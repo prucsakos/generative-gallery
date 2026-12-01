@@ -1,0 +1,207 @@
+# Generative Gallery
+
+A static gallery of generative art. Each piece is a canvas animation written in plain HTML, CSS and JavaScript. There are no dependencies and no build step.
+
+## Run it
+
+Open `index.html` in a browser. Nothing needs to be installed or served.
+
+## Layout
+
+```
+index.html                          Gallery page: one card per piece
+styles.css                          Shared stylesheet (dark theme, cards, piece pages)
+shared.js                           Shared helpers, exposed as the global `Gallery`
+pieces/
+  <name>.html                       Page for one piece
+  <name>.js                         Code for that piece
+```
+
+## Keys and seeds on each piece
+
+Every piece page shows its seed in the bottom-right corner. Two keys work on every piece:
+
+- **N** draws a new random seed (1 to 99,999) and reloads the piece with it, so the URL becomes `?seed=<number>`.
+- **S** saves the canvas as a PNG named `<piece>-seed-<number>.png`. The fixed grain layer and the header are not in the image, because they are page layers, not canvas drawing.
+
+Preview frames on the gallery page and in exhibition mode show neither the label nor the keys.
+
+## Exhibition mode
+
+Open `index.html?exhibition` (or use the "Exhibition mode" link under the gallery title). Each piece fills the window for one minute, then cross-fades into the next. "Exit" returns to the gallery. The piece list is the set of cards on `index.html`, so adding a card adds the piece to the exhibition.
+
+## Shared helpers (`shared.js`)
+
+Every helper is a property of the global `Gallery`.
+
+- `Gallery.seedFromUrl(fallback)` returns the number in `?seed=<number>`, or `fallback` when it is missing.
+- `Gallery.createRandom(seed)` returns a seeded generator with `next()`, `range(min, max)` and `pick(items)`. The same seed always gives the same output.
+- `Gallery.createNoise(rng)` returns a 2D value-noise function `noise(x, y)` in [0, 1). Its lattice is filled from `rng`.
+- `Gallery.createLayeredNoise(rng, octaves)` returns a noise function that sums several octaves, with each octave at twice the frequency and half the amplitude.
+- `Gallery.createTrailField(options)` returns `{ setup, draw }` for a field of particles that each follow an angle and leave a fading stroke. See below.
+- `Gallery.fillBackground(ctx, size, color)` paints the whole canvas one colour.
+- `Gallery.paletteAt(palette, fraction)` returns the colour at a fraction (0 to 1) along a palette, as an `rgb()` string, blending between neighbouring colours. The `sunset` palette runs from violet to orange.
+- `Gallery.fillRadialGlow(ctx, size, inner, outer)` paints a soft radial glow, `inner` at the centre fading to `outer`.
+- `Gallery.fillLinearSky(ctx, size, top, bottom)` paints a vertical gradient from `top` to `bottom`.
+- `Gallery.hypotrochoidPoint(outer, rolling, pen, t)` returns `{x, y}` on a spirograph curve: a pen `pen` from the centre of a circle of radius `rolling` rolling inside a circle of radius `outer`, at angle `t`.
+- `Gallery.strokeHypotrochoid(ctx, curve, scale, samples, turns)` strokes a whole spirograph as one polyline. `curve` holds `outer`, `rolling` and `pen`.
+- `Gallery.createRingCentres(rng, count, periodMin, periodMax)` returns `count` ring sources, each with a random position (as fractions of the window), period and phase.
+- `Gallery.ringsAt(centres, time, size, ringSpeed)` returns each source's ring at `time`: position, radius and strength.
+- `Gallery.ringWave(tile, rings, ringWidth)` returns how far the rings turn a tile, from 0 to 1.
+- `Gallery.buildLSystemLevels({ axiom, rule, iterations, angle, shrink, startAngle })` rewrites `axiom` by `rule` and reads the result with a turtle (F forward, + and - turn, [ ] branch). Returns segments grouped by bracket depth, in unit lengths.
+- `Gallery.drawLSystemGrowth(ctx, scaledLevels, reach, { widthAt, alphaAt })` draws an L-system as it grows. `reach` runs from 0 to the number of levels. Segments appear whole, one after another. Returns the growing tip, or null.
+- `Gallery.strokeContourLevel(ctx, corners, cols, rows, cell, level)` strokes one contour of a scalar field by marching squares. `corners` holds the field at each grid point, row by row, with `cols + 1` points per row; `cell` is the cell size in pixels.
+- `Gallery.growBranchTree(rng, options)` grows a recursive branching tree and returns its nodes, parents first. `options` sets the depth, trunk size, width and length ratios, the spread of branches, and the chance of three-way forks. Each node has `parent`, `depth`, `angle` (relative to its parent), `length`, `width`, `phase` and `tip`.
+- `Gallery.createBoids(rng, size, { count, minSpeed, maxSpeed, colourOf })` places birds at random, with headings and speeds. `colourOf(rng)` gives each bird's colour.
+- `Gallery.stepBoids(birds, size, dt, rules)` moves birds by the flocking rules. `rules` holds `neighbourRange`, `separationRange`, `align`, `cohere`, `separate`, `minSpeed` and `maxSpeed`.
+- `Gallery.wrap(value, limit)` wraps a number into `[0, limit)`, so a grid or window can be read past its edges. `Gallery.mix(a, b, t)` blends two `[r, g, b]` colours, with `t` from 0 to 1.
+- `Gallery.createPixelBuffer(width, height)` returns `{ canvas, ctx, image }` for drawing one sample per pixel: write colours into `image.data`, call `ctx.putImageData(image, 0, 0)`, then stretch the canvas over the window. Used by the grid pieces (fire, ink, lichen, sand and others) instead of each building its own offscreen canvas.
+- `Gallery.drawStretched(ctx, canvas, size, smooth)` stretches an offscreen canvas over the whole window. `smooth` is `true` for smoothed scaling and `false` for pixelated scaling (the borders piece uses `false`).
+- `Gallery.drawChevron(ctx, x, y, heading, size)` draws a small bird as two wings meeting at `(x, y)`, pointing along `heading` (radians), each wing `size` pixels long. Pieces that draw birds use it instead of their own copy.
+- `Gallery.createGrowingLoop(options)` returns a closed line that grows by differential growth. `reset(size, count)` starts a small loop at the centre, `step()` advances it, and `points` holds its `{x, y}` points. Options are `startRadius`, `edgeRest`, `edgeSplit`, `repelRange`, `repelPush`, `spring`, `growth`, `damping` and `maxPoints`, the lengths as fractions of the shorter side.
+- `Gallery.createGrayScott({ feed, kill, seedRadiusMin, seedRadiusMax })` returns a Gray-Scott reaction-diffusion grid. Call `reset(width, height, rng, seedCount)` to set it up, `step()` to advance it, and read `u`, `v` and `size()`.
+- `Gallery.createSandpile(columns, restSlope)` returns a sandpile: `add(column)` drops a grain and lets the pile settle, `heights` holds the grains per column, `tallest()` and `clear()` do what they say.
+- `Gallery.packCircles(rng, size, { attempts, minRadius, maxRadius, gap, extra })` packs non-overlapping circles at random. Radii are fractions of the shorter side. `extra(rng)`, optional, adds fields to each circle.
+- `Gallery.createGrainPattern(ctx, seed, size)` returns a repeating pattern of random specks, for `ctx.fillStyle`. Painting it every frame makes it build up over a veil, so for a fixed grain use the `grain-overlay` layer described below.
+- `Gallery.createTruchetTiles(seed, size, tileFraction)` returns `{ tiles, tileSize }`: a grid of Truchet tiles covering the window, each with a random starting turn.
+- `Gallery.strokeTruchetArcs(ctx, half)` strokes the two quarter-circle arcs of a Truchet tile centred on the current origin. `half` is half the tile's side.
+- `Gallery.palettes` holds named colour arrays: `dusk`, `ember`, `moss`, `ink`, `neon`, `pastel`, `dune` and `indigo`.
+- `Gallery.animate({ canvas, setup, draw })` runs an animation loop. `setup(ctx, size)` runs once and again after each resize. `draw(ctx, size, dt, time)` runs every frame, where `dt` is seconds since the last frame and `time` is seconds since the page loaded. It returns a `stop()` function.
+
+### `createTrailField` options
+
+| Option | Meaning |
+| --- | --- |
+| `rng` | Generator from `createRandom`, used to place and colour particles |
+| `background` | Colour painted at setup |
+| `veil` | CSS colour painted each frame. A lower alpha gives longer trails. |
+| `palette` | Array of colours. Each particle takes one. |
+| `density` | Particles per square pixel of canvas |
+| `speed` | Pixels per second |
+| `lifeMin`, `lifeMax` | Particle lifetime range, in seconds |
+| `alpha` | Peak stroke opacity, from 0 to 1 |
+| `lineWidth` | Stroke width, in pixels |
+| `angleAt(x, y, time)` | Returns the direction of travel, in radians |
+
+Example: a particle field whose direction is a fixed angle with a little noise.
+
+```js
+const field = Gallery.createTrailField({
+  rng: random,
+  background: '#f3ecdf',
+  veil: 'rgba(243, 236, 223, 0.01)',
+  palette: Gallery.palettes.dune,
+  density: 1 / 900,
+  speed: 16,
+  lifeMin: 8,
+  lifeMax: 16,
+  alpha: 0.9,
+  lineWidth: 1.8,
+  angleAt: (x, y, time) => 0.2 + noise(x * 0.002, y * 0.002 + time * 0.02),
+});
+Gallery.animate({ canvas, setup: field.setup, draw: field.draw });
+```
+
+## Pieces
+
+| Piece | Page | Technique |
+| --- | --- | --- |
+| Flow Field | `pieces/flow-field.html` | Particles following a single-octave noise field |
+| Where the Light Forgets Its Way | `pieces/where-the-light-forgets.html` | Seven Lissajous curves with drifting phases |
+| Moss Keeps the Long Patience | `pieces/moss-keeps-the-long-patience.html` | Recursive branching tree with lichen tips |
+| Wind Writes Slowly on Sand | `pieces/wind-writes-slowly-on-sand.html` | Trail field driven by three-octave noise |
+| Borders the Wind Keeps Moving | `pieces/borders-the-wind-keeps-moving.html` | Voronoi diagram with drifting seeds |
+| What the Shuttle Carries Across | `pieces/what-the-shuttle-carries-across.html` | Greedy circle packing with a sweeping warm line |
+| Each Drop Turns the Water's Page | `pieces/each-drop-turns-the-waters-page.html` | Truchet tiles turning in rings from falling drops |
+| The Storm Learns to Turn | `pieces/the-storm-learns-to-turn.html` | Nested hypotrochoids (spirographs) that brighten and quicken as a storm swells |
+| A Flock Learns the Lake's Rhythm | `pieces/a-flock-learns-the-lakes-rhythm.html` | Boids flocking simulation with gold rain rings |
+| Frost Writes What the Breath Forgets | `pieces/frost-writes-what-the-breath-forgets.html` | Monochrome Truchet tiles in frost-like ripples over a fixed grain |
+| A Thread of Cooling Glass | `pieces/a-thread-of-cooling-glass.html` | Lissajous curves drawn as glowing monochrome glass, with hot cores |
+| A Tide of Heat Through the Glass | `pieces/a-tide-of-heat-through-the-glass.html` | Truchet tiles of molten glass with glowing arcs, in a violet-to-orange sunset |
+| The Loom Keeps the Dusk Thread | `pieces/the-loom-keeps-the-dusk-thread.html` | Truchet tiles in a violet-to-orange sunset, woven over warp threads |
+| The Reef Keeps Turning Its Small Suns | `pieces/the-reef-keeps-turning-its-small-suns.html` | Nested spirographs in coral and sand tones, with polyps travelling their curves |
+| A Thousand Wings in a Strange Current | `pieces/a-thousand-wings-in-a-strange-current.html` | Clifford strange attractor drawn point by point, in monochrome over a fine grain |
+| Slow Branches Charting the Old Heavens | `pieces/slow-branches-charting-the-old-heavens.html` | L-system plant growing over faint star-chart rings |
+| A Storm Writes Its Name in Light | `pieces/a-storm-writes-its-name-in-light.html` | L-system lightning bolt growing down a darkening sky, then flashing |
+| A Curtain of Light Is Pulled North | `pieces/a-curtain-of-light-is-pulled-north.html` | Particles pulled by drifting gravity wells, drawn as monochrome northern lights |
+| The Frost Hums in Ochre | `pieces/the-frost-hums-in-ochre.html` | Lissajous curves in warm earth tones, each haloed in pale frost |
+| A Plume of Colour in Still Water | `pieces/a-plume-of-colour-in-still-water.html` | Clifford strange attractor in pastel, drawn point by point with multiply blending |
+| The Routes of the Birds Unfold | `pieces/the-routes-of-the-birds-unfold.html` | L-system of migration routes in deep blue, with birds at the ends and one warm accent |
+| The Forest Turns at Dusk | `pieces/the-forest-turns-at-dusk.html` | Nested spirographs in warm earth tones above a treeline at dusk |
+| A Loom Weaves the Grains of Gold | `pieces/a-loom-weaves-the-grains-of-gold.html` | Sandpile in muted greens warming to gold, with warp threads over it |
+| Where the Waves Meet in the Glass | `pieces/where-the-waves-meet-in-the-glass.html` | Interference of ripples from drifting sources, shaded in warm earth tones |
+| Birds Fly the Routes as They Grow | `pieces/birds-fly-the-routes-as-they-grow.html` | L-system flyways that grow over time, with birds flying their routes |
+| Ink Unfurls in Warm Water | `pieces/ink-unfurls-in-warm-water.html` | L-system of earth-toned ink spreading through pale water, multiplied where it meets |
+| A Frost of Neon Circles | `pieces/a-frost-of-neon-circles.html` | Packed circles, dark centres with neon rims, shimmering like frost |
+| Ink Spreads by Its Own Rule | `pieces/ink-spreads-by-its-own-rule.html` | Cellular automaton of ink blots in deep blue water, with a warm fresh edge |
+| The Branches Release Their Birds | `pieces/the-branches-release-their-birds.html` | Recursive tree beneath a looping flock of birds, black, white and one red |
+| The City Lights Learn Their Own Rhythm | `pieces/the-city-lights-learn-their-own-rhythm.html` | Life-style automaton of city windows in deep blue, with newly lit windows flashing warm |
+| A Slow Vein Cools Through the Glass | `pieces/a-slow-vein-cools-through-the-glass.html` | L-system that grows over time, drawn as a glowing vein in warm glass, gold at the tips and umber at the roots |
+| A Ring of Unread Spines Grows Along the Shelf | `pieces/a-ring-of-unread-spines-grows-along-the-shelf.html` | Differential growth of a closed line drawn as a ring of muted green book spines with gold bands |
+| Neon Lights Climb the Spiral of the Night | `pieces/neon-lights-climb-the-spiral-of-the-night.html` | Phyllotaxis spiral of neon city lights, joined by neon streets, on near-black |
+| The City Glow Is Drawn in Pastel Rings | `pieces/the-city-glow-is-drawn-in-pastel-rings.html` | Marching-squares rings of pastel city light, brightest at the centre, on a pale ground |
+| A Forest of Blue Crowns Keeps One Warm Light | `pieces/a-forest-of-blue-crowns-keeps-one-warm-light.html` | Phyllotaxis spiral of deep blue tree crowns, with one warm light at dusk |
+| Each Packed Star Draws Its Own Thread | `pieces/each-packed-star-draws-its-own-thread.html` | Combines circle packing with Lissajous curves: each packed circle holds its own drifting thread |
+| A Chart of Packed Stars Keeps Its Gold Rings | `pieces/a-chart-of-packed-stars-keeps-its-gold-rings.html` | Circle packing drawn as gold-ringed stars on green, under slowly turning meridian circles |
+| A Pale Loom Weaves Its Slow Cells | `pieces/a-pale-loom-weaves-its-slow-cells.html` | Voronoi cells in pastel, drifting over a fine warp-and-weft weave on a pale ground |
+| Four Sources Draw the Glass Into Its Bands | `pieces/four-sources-draw-the-glass-into-its-bands.html` | Interference from four drifting sources, in black and white bands with red cores |
+| Unread Threads Wait Along the Dark Shelves | `pieces/unread-threads-wait-along-the-dark-shelves.html` | Neon Lissajous curves drawn as rows of faint spines over dark shelf rules |
+| A Dune Folds Its Crescent in the Wind | `pieces/a-dune-folds-its-crescent-in-the-wind.html` | Differential growth of a closed sand-coloured line, pushed by wind into a crescent over ripples |
+| Rain Draws Its Rings Across the Drifting Threads | `pieces/rain-draws-its-rings-across-the-drifting-threads.html` | Pastel Lissajous threads with drifting phases over a pale lake struck by rain rings |
+| Grains Hold the Last Red Light of the Sky | `pieces/grains-hold-the-last-red-light-of-the-sky.html` | Sandpile of white grains on black under a drifting aurora band, with one red column |
+| A City Seen From Above Keeps Its Golden Lamps | `pieces/a-city-seen-from-above-keeps-its-golden-lamps.html` | Phyllotaxis spiral of flickering warm lamps, joined by faint streets, lighting a city at night |
+| A Silent Circle Frosts as It Folds | `pieces/a-silent-circle-frosts-as-it-folds.html` | Combines differential growth with the Hopalong attractor: each point of a folding ink line grows its own frost crystal |
+| A Loom of Deep Blue Threads Keeps One Gold | `pieces/a-loom-of-deep-blue-threads-keeps-one-gold.html` | Dense marching-squares contours in two deep blues, woven like cloth with one gold thread |
+| Embers Ride the Ridges of the Wind | `pieces/embers-ride-the-ridges-of-the-wind.html` | Combines boids with the dune field: the flock is steered by the same noise that draws the ridges |
+| A Drop of Green Ink Learns the Water's Shape | `pieces/a-drop-of-green-ink-learns-the-waters-shape.html` | Differential growth of a closed ink line through green water, shifting from green to gold |
+| The Dunes Are Written by the Wind | `pieces/the-dunes-are-written-by-the-wind.html` | Marching-squares contours of sideways-stretched noise, drifting as neon ridges on near-black |
+| The Glass Turns Its Slow Molten Spirals | `pieces/the-glass-turns-its-slow-molten-spirals.html` | Cyclic automaton: muted green fronts roll and curl into gold, like cooling glass |
+| A Hopalong Frost Forgets Its Pattern | `pieces/a-hopalong-frost-forgets-its-pattern.html` | Hopalong attractor drawn as grey marks that form and melt like frost |
+| The Loom Keeps Its Phases in Grey Thread | `pieces/the-loom-keeps-its-phases-in-grey-thread.html` | Monochrome Lissajous threads with drifting phases, reweaving a grey cloth |
+| A Flock Crosses the Circles of Grey | `pieces/a-flock-crosses-the-circles-of-grey.html` | Circle packing with a monochrome flock of ink birds migrating over grey discs |
+| The Old Sky Folds Its Silent Circle | `pieces/the-old-sky-folds-its-silent-circle.html` | Differential growth of a closed ink line strewn with stars, over faint meridian circles on parchment |
+| The Blue Stones Keep One Warm Lichen | `pieces/the-blue-stones-keep-one-warm-lichen.html` | Voronoi stones in deep blues that shift slowly, with one warm lichen patch moving across them |
+| The Canopy Holds the Last of the Light | `pieces/the-canopy-holds-the-last-of-the-light.html` | Recursive branching canopy seen from below, swaying over a dusk sky with gold-lit tips |
+| A Strange Loom Weaves the Pale Cloth | `pieces/a-strange-loom-weaves-the-pale-cloth.html` | De Jong attractor plotted point by point, weaving pastel bands of colour into cloth |
+| Unopened Volumes Drift Along the Quiet Shelves | `pieces/unopened-volumes-drift-along-the-quiet-shelves.html` | Boids as pastel book spines flocking over pale shelf rules |
+| What the Sand Keeps of the Dropped Ink | `pieces/what-the-sand-keeps-of-the-dropped-ink.html` | Falling-sand automaton: warm ink grains fall through pale water, leaving plumes, and pile up |
+| A Flock of Embers Unrolls the Northern Light | `pieces/a-flock-of-embers-unrolls-the-northern-light.html` | Boids leave fading warm streaks on a night sky, building into curtains of light |
+| The Forest Keeps Its One Red Fire | `pieces/the-forest-keeps-its-one-red-fire.html` | Forest-fire automaton: white trees on black ground, with one red fire passing through |
+| The Lake Remembers Each Falling Drop | `pieces/the-lake-remembers-each-falling-drop.html` | Greenberg-Hastings automaton: gold rain rings on deep green water, cooling as they fade |
+| The Unread Shelves Fold Quietly Inward | `pieces/the-unread-shelves-fold-quietly-inward.html` | Differential growth of a closed umber line over shelf rules, on warm parchment |
+| Birds Cross the Contours of the Land | `pieces/birds-cross-the-contours-of-the-land.html` | Earth-toned marching-squares contours of a land, with birds migrating across them |
+| The Canopy Keeps the Sunset | `pieces/the-canopy-keeps-the-sunset.html` | Marching-squares contours of a forest canopy in a violet-to-orange sunset |
+| The Circles Tremble Before the Storm | `pieces/the-circles-tremble-before-the-storm.html` | Packed muted-green circles with gold rims that tremble as a storm gathers |
+| Weft Is Drawn by Unseen Wells | `pieces/weft-is-drawn-by-unseen-wells.html` | Particles pulled by drifting gravity wells, drawn as monochrome threads over warp lines |
+| A City Is Drawn by Its Own Edge | `pieces/a-city-is-drawn-by-its-own-edge.html` | Differential-growth outline of a town at night, with warm lamps inside |
+| A Ring Folds Itself on Still Water | `pieces/a-ring-folds-itself-on-still-water.html` | Differential growth of a closed line over a deep blue lake, with one warm stretch |
+| Light Writes Its Own Curtains | `pieces/curtains-the-reaction-leaves-of-light.html` | Gray-Scott reaction-diffusion curtains in black and white, with one red crest |
+| A Storm Draws Its Contours in Neon | `pieces/a-storm-draws-its-contours-in-neon.html` | Marching-squares contours in neon, crowding together as a storm gathers |
+| A City Unfolds Its Streets at Night | `pieces/a-city-unfolds-its-streets-at-night.html` | L-system of white streets growing outward at night, with lamps and one red tip |
+| Lichen Finds the Seams of Stone | `pieces/lichen-finds-the-seams-of-stone.html` | Voronoi stones on near black, with neon lichen along shifting seams |
+| Curtains of Light Turn in the Dark | `pieces/curtains-of-light-turn-in-the-dark.html` | Truchet tiles turning in drifting neon bands, like northern lights on near black |
+| A Forest Keeps the Last Gold | `pieces/a-forest-keeps-the-last-gold.html` | Layers of recursive branching trees in muted green, lit gold at dusk |
+| Grains Fall Where the Rain Is Still | `pieces/grains-fall-where-the-rain-is-still.html` | Greyscale sandpile over black water, with a red crest and rain rings |
+| A Sand Keeps the Aurora | `pieces/a-sand-keeps-the-aurora.html` | Sandpile in warm earth tones beneath swaying curtains of ochre light |
+| A Flock of Threads on the Loom | `pieces/a-flock-of-threads-on-the-loom.html` | Boids drawn as pastel threads across a pale woven cloth |
+| A City of Lamps Settles in Gold | `pieces/a-city-of-lamps-settles-in-gold.html` | Sandpile in muted greens and gold, with lamps in the dark, like a city at night |
+| What the Glass Remembers of Falling Sand | `pieces/what-the-glass-remembers-of-falling-sand.html` | Sandpile built grain by grain from a swinging source, shaded like glass, over a fine grain |
+| The Spiral Grows in the Dusk | `pieces/the-spiral-grows-in-the-dusk.html` | Phyllotaxis spiral of grey points growing on a charcoal ground, over a fine grain |
+| A Drop of Ink Finds the Water | `pieces/a-drop-of-ink-finds-the-water.html` | Packed pastel circles blooming like ink in still water, overlapping by multiply |
+| A Slow Fire in the Glass | `pieces/a-slow-fire-in-the-glass.html` | Cyclic cellular automaton of neon waves on near-black glass |
+| Light Slants Through the Last Trees | `pieces/light-slants-through-the-last-trees.html` | Layered-noise flow field of ochre and rust streaks at dusk |
+| A Tree of Stars on Old Parchment | `pieces/a-tree-of-stars-on-old-parchment.html` | Recursive branching drawn as a star chart on parchment, in warm earth tones |
+| The Reef Draws Its Own Shore | `pieces/the-reef-draws-its-own-shore.html` | Marching-squares contour lines of a drifting noise field, in coral and sand tones |
+| Lights Gather Over the Sleeping City | `pieces/lights-gather-over-the-sleeping-city.html` | Gray-Scott reaction-diffusion spots in deep blue with a warm accent, like city lights from above |
+
+Pieces that accept `?seed=<number>` in the URL show a different arrangement for each seed.
+
+Where the Light Forgets Its Way responds to the pointer. Moving the mouse or dragging a finger shifts the curves' phases gently toward it, and they ease back to rest when the pointer leaves or lifts. It uses pointer events, so mouse and touch behave the same. The canvas sets `touch-action: none` so a touch on the art does not scroll the page.
+
+## Add a piece
+
+1. Copy `pieces/flow-field.html` to `pieces/<name>.html`. Change the `<title>`, the header text, the canvas `aria-label` and the script name to `<name>.js`. Add `piece-page--pale` to the `<body>` class for a light background, or `piece-page--header-fade` for a busy one.
+2. Create `pieces/<name>.js`. Wrap it in an IIFE, get the seed with `Gallery.seedFromUrl`, and create a generator with `Gallery.createRandom`. Either build a `createTrailField` or write your own `setup` and `draw`, then call `Gallery.animate` on `.piece-canvas`. Paint the background in `setup`, because a resize clears the canvas.
+3. In `index.html`, add an `<li>` containing a card link to `pieces/<name>.html`. Copy an existing card for its structure, and set `data-patterns` on the `<li>` to the piece's technique (see `CLAUDE.md`); the advanced search on the index page filters by it. The index page design itself is locked, as `CLAUDE.md` describes.
+   For a fixed grain over a piece, add `<div class="grain-overlay" aria-hidden="true"></div>` after the canvas. It is a page layer, so it does not build up over time.
+4. In `styles.css`, add an `.art-<name>` rule with a background gradient for the card preview, and set that class on the card's `card-art` element.

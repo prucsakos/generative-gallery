@@ -1,0 +1,47 @@
+{
+  "techniques": [
+    {
+      "pattern": "diffusion aggregation",
+      "technique": "diffusion limited aggregation where wandering particles stick and grow a branching crystal"
+    },
+    {
+      "pattern": "slime mold",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails"
+    },
+    {
+      "pattern": "string art",
+      "technique": "string art of straight chords around a circle with a slowly changing multiplier"
+    },
+    {
+      "pattern": "moire",
+      "technique": "moire patterns from two fine line grids that rotate slowly against each other"
+    },
+    {
+      "pattern": "hilbert curve",
+      "technique": "a space filling Hilbert curve traced slowly with color shifting along its length"
+    },
+    {
+      "pattern": "cloth simulation",
+      "technique": "a hanging cloth of points and springs that sways in a soft wind"
+    }
+  ],
+  "themes": [
+    "a cathedral lit by candles",
+    "embers in a dying fire",
+    "a silk scarf in slow air",
+    "a clockmaker at work",
+    "snow falling on a mountain pass",
+    "an orchard in bloom at night"
+  ],
+  "palettes": [
+    "burgundy and plum with brushed copper",
+    "charcoal with teal and pale silver",
+    "ivory lines on deep indigo",
+    "amber and rose fading into black"
+  ],
+  "refinements": [
+    "Give each piece a slow fade in when it starts and a gentle fade and restart when its drawing is complete, so no piece ever ends on a static or overfilled frame.",
+    "Make every piece sharp on high density screens by scaling the canvas to the device pixel ratio, and check that line widths and particle sizes still look right.",
+    "Add a key that pauses and resumes the animation in every piece, and pause automatically while the browser tab is hidden."
+  ]
+}

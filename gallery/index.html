@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generative Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="gallery-header">
+    <h1 class="gallery-title">Generative Gallery</h1>
+    <p class="gallery-intro">Small pieces made with code and the canvas. Each one runs live in your browser.</p>
+    <p class="gallery-actions"><a class="exhibition-link" href="index.html?exhibition">Exhibition mode</a></p>
+  </header>
+
+  <main>
+    <!-- Advanced search. The pattern buttons are built from the
+         data-patterns attribute of the cards below, so a new card only
+         needs that attribute to be searchable. -->
+    <section class="gallery-search" aria-label="Search the gallery">
+      <input class="search-input" type="search" placeholder="Search titles and descriptions" aria-label="Search titles and descriptions">
+      <details class="search-advanced">
+        <summary class="search-toggle">Advanced search</summary>
+        <div class="search-panel">
+          <div class="search-row">
+            <span class="search-label">Patterns</span>
+            <label class="search-mode"><input type="radio" name="pattern-mode" value="any" checked> any selected</label>
+            <label class="search-mode"><input type="radio" name="pattern-mode" value="all"> all selected</label>
+          </div>
+          <div class="pattern-list"></div>
+        </div>
+      </details>
+      <p class="search-status" aria-live="polite">
+        <span class="search-count"></span>
+        <button class="search-clear" type="button" hidden>Clear</button>
+      </p>
+    </section>
+
+    <ul class="grid">
+      <li data-patterns="flow field">
+        <a class="card" href="pieces/flow-field.html">
+          <div class="card-art art-flow-field">
+            <iframe class="card-preview" src="pieces/flow-field.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Flow Field</h2>
+            <p class="card-meta">Drifting particles along a slow noise field</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="lissajous">
+        <a class="card" href="pieces/where-the-light-forgets.html">
+          <div class="card-art art-where-the-light-forgets">
+            <iframe class="card-preview" src="pieces/where-the-light-forgets.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Where the Light Forgets Its Way</h2>
+            <p class="card-meta">Neon Lissajous curves drifting in the deep ocean</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="fractal branching">
+        <a class="card" href="pieces/moss-keeps-the-long-patience.html">
+          <div class="card-art art-moss-keeps-the-long-patience">
+            <iframe class="card-preview" src="pieces/moss-keeps-the-long-patience.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Moss Keeps the Long Patience</h2>
+            <p class="card-meta">A branching tree of pastel lichen, swaying slowly</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="flow field">
+        <a class="card" href="pieces/wind-writes-slowly-on-sand.html">
+          <div class="card-art art-wind-writes-slowly-on-sand">
+            <iframe class="card-preview" src="pieces/wind-writes-slowly-on-sand.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Wind Writes Slowly on Sand</h2>
+            <p class="card-meta">Pastel grains carried over pale dunes by layered wind</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="voronoi">
+        <a class="card" href="pieces/borders-the-wind-keeps-moving.html">
+          <div class="card-art art-borders-the-wind-keeps-moving">
+            <iframe class="card-preview" src="pieces/borders-the-wind-keeps-moving.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Borders the Wind Keeps Moving</h2>
+            <p class="card-meta">A Voronoi diagram in black, white and one red cell</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="circle packing">
+        <a class="card" href="pieces/what-the-shuttle-carries-across.html">
+          <div class="card-art art-what-the-shuttle-carries-across">
+            <iframe class="card-preview" src="pieces/what-the-shuttle-carries-across.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">What the Shuttle Carries Across</h2>
+            <p class="card-meta">Packed blue circles crossed by a slow warm shuttle</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="truchet tiles">
+        <a class="card" href="pieces/each-drop-turns-the-waters-page.html">
+          <div class="card-art art-each-drop-turns-the-waters-page">
+            <iframe class="card-preview" src="pieces/each-drop-turns-the-waters-page.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Each Drop Turns the Water's Page</h2>
+            <p class="card-meta">Truchet tiles turning in rings from falling rain</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="boids">
+        <a class="card" href="pieces/a-flock-learns-the-lakes-rhythm.html">
+          <div class="card-art art-a-flock-learns-the-lakes-rhythm">
+            <iframe class="card-preview" src="pieces/a-flock-learns-the-lakes-rhythm.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Flock Learns the Lake's Rhythm</h2>
+            <p class="card-meta">Boids wheeling over dark water, with gold rings of rain</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="truchet tiles">
+        <a class="card" href="pieces/frost-writes-what-the-breath-forgets.html">
+          <div class="card-art art-frost-writes-what-the-breath-forgets">
+            <iframe class="card-preview" src="pieces/frost-writes-what-the-breath-forgets.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Frost Writes What the Breath Forgets</h2>
+            <p class="card-meta">Monochrome Truchet tiles turning in frost-like ripples</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/slow-branches-charting-the-old-heavens.html">
+          <div class="card-art art-slow-branches-charting-the-old-heavens">
+            <iframe class="card-preview" src="pieces/slow-branches-charting-the-old-heavens.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Slow Branches Charting the Old Heavens</h2>
+            <p class="card-meta">An L-system plant growing over faint star-chart rings</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="truchet tiles">
+        <a class="card" href="pieces/the-loom-keeps-the-dusk-thread.html">
+          <div class="card-art art-the-loom-keeps-the-dusk-thread">
+            <iframe class="card-preview" src="pieces/the-loom-keeps-the-dusk-thread.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Loom Keeps the Dusk Thread</h2>
+            <p class="card-meta">Truchet tiles woven in a violet-to-orange sunset</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="spirograph">
+        <a class="card" href="pieces/the-reef-keeps-turning-its-small-suns.html">
+          <div class="card-art art-the-reef-keeps-turning-its-small-suns">
+            <iframe class="card-preview" src="pieces/the-reef-keeps-turning-its-small-suns.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Reef Keeps Turning Its Small Suns</h2>
+            <p class="card-meta">Nested spirographs in coral and sand, with polyps travelling their curves</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/a-thousand-wings-in-a-strange-current.html">
+          <div class="card-art art-a-thousand-wings-in-a-strange-current">
+            <iframe class="card-preview" src="pieces/a-thousand-wings-in-a-strange-current.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Thousand Wings in a Strange Current</h2>
+            <p class="card-meta">A strange attractor drawn point by point, like birds migrating in monochrome</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/a-storm-writes-its-name-in-light.html">
+          <div class="card-art art-a-storm-writes-its-name-in-light">
+            <iframe class="card-preview" src="pieces/a-storm-writes-its-name-in-light.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Storm Writes Its Name in Light</h2>
+            <p class="card-meta">A lightning bolt branching down a grey sky, monochrome</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="reaction diffusion">
+        <a class="card" href="pieces/lights-gather-over-the-sleeping-city.html">
+          <div class="card-art art-lights-gather-over-the-sleeping-city">
+            <iframe class="card-preview" src="pieces/lights-gather-over-the-sleeping-city.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Lights Gather Over the Sleeping City</h2>
+            <p class="card-meta">Reaction-diffusion spots in deep blue, like city lights from above</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares">
+        <a class="card" href="pieces/the-reef-draws-its-own-shore.html">
+          <div class="card-art art-the-reef-draws-its-own-shore">
+            <iframe class="card-preview" src="pieces/the-reef-draws-its-own-shore.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Reef Draws Its Own Shore</h2>
+            <p class="card-meta">Marching-squares contour lines in coral and sand, drifting slowly</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="fractal branching">
+        <a class="card" href="pieces/a-tree-of-stars-on-old-parchment.html">
+          <div class="card-art art-a-tree-of-stars-on-old-parchment">
+            <iframe class="card-preview" src="pieces/a-tree-of-stars-on-old-parchment.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Tree of Stars on Old Parchment</h2>
+            <p class="card-meta">Recursive branches as a star chart, in warm earth tones</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="flow field">
+        <a class="card" href="pieces/light-slants-through-the-last-trees.html">
+          <div class="card-art art-light-slants-through-the-last-trees">
+            <iframe class="card-preview" src="pieces/light-slants-through-the-last-trees.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Light Slants Through the Last Trees</h2>
+            <p class="card-meta">Layered-noise flow of ochre light through a dusk forest</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="cellular automaton">
+        <a class="card" href="pieces/a-slow-fire-in-the-glass.html">
+          <div class="card-art art-a-slow-fire-in-the-glass">
+            <iframe class="card-preview" src="pieces/a-slow-fire-in-the-glass.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Slow Fire in the Glass</h2>
+            <p class="card-meta">A cyclic cellular automaton of neon waves in near-black glass</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="circle packing">
+        <a class="card" href="pieces/a-drop-of-ink-finds-the-water.html">
+          <div class="card-art art-a-drop-of-ink-finds-the-water">
+            <iframe class="card-preview" src="pieces/a-drop-of-ink-finds-the-water.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Drop of Ink Finds the Water</h2>
+            <p class="card-meta">Packed pastel circles blooming like ink in still water</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="phyllotaxis">
+        <a class="card" href="pieces/the-spiral-grows-in-the-dusk.html">
+          <div class="card-art art-the-spiral-grows-in-the-dusk">
+            <iframe class="card-preview" src="pieces/the-spiral-grows-in-the-dusk.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Spiral Grows in the Dusk</h2>
+            <p class="card-meta">A golden-angle spiral in grey, growing on a charcoal ground</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/what-the-glass-remembers-of-falling-sand.html">
+          <div class="card-art art-what-the-glass-remembers-of-falling-sand">
+            <iframe class="card-preview" src="pieces/what-the-glass-remembers-of-falling-sand.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">What the Glass Remembers of Falling Sand</h2>
+            <p class="card-meta">A grey sandpile building up with a glossy, glass-like sheen</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/a-plume-of-colour-in-still-water.html">
+          <div class="card-art art-a-plume-of-colour-in-still-water">
+            <iframe class="card-preview" src="pieces/a-plume-of-colour-in-still-water.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Plume of Colour in Still Water</h2>
+            <p class="card-meta">A strange attractor in pastel, spreading like ink in water</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="lissajous">
+        <a class="card" href="pieces/the-frost-hums-in-ochre.html">
+          <div class="card-art art-the-frost-hums-in-ochre">
+            <iframe class="card-preview" src="pieces/the-frost-hums-in-ochre.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Frost Hums in Ochre</h2>
+            <p class="card-meta">Lissajous curves in warm earth tones, haloed in frost</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="gravity wells">
+        <a class="card" href="pieces/a-curtain-of-light-is-pulled-north.html">
+          <div class="card-art art-a-curtain-of-light-is-pulled-north">
+            <iframe class="card-preview" src="pieces/a-curtain-of-light-is-pulled-north.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Curtain of Light Is Pulled North</h2>
+            <p class="card-meta">Particles drawn by drifting gravity wells, like northern lights</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="truchet tiles">
+        <a class="card" href="pieces/a-tide-of-heat-through-the-glass.html">
+          <div class="card-art art-a-tide-of-heat-through-the-glass">
+            <iframe class="card-preview" src="pieces/a-tide-of-heat-through-the-glass.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Tide of Heat Through the Glass</h2>
+            <p class="card-meta">Truchet tiles of molten glass in a violet-to-orange sunset</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="lissajous">
+        <a class="card" href="pieces/a-thread-of-cooling-glass.html">
+          <div class="card-art art-a-thread-of-cooling-glass">
+            <iframe class="card-preview" src="pieces/a-thread-of-cooling-glass.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Thread of Cooling Glass</h2>
+            <p class="card-meta">Glowing monochrome Lissajous curves, like molten glass</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/a-city-of-lamps-settles-in-gold.html">
+          <div class="card-art art-a-city-of-lamps-settles-in-gold">
+            <iframe class="card-preview" src="pieces/a-city-of-lamps-settles-in-gold.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A City of Lamps Settles in Gold</h2>
+            <p class="card-meta">Sand heaps in muted greens and gold, like a city seen at night</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="boids">
+        <a class="card" href="pieces/a-flock-of-threads-on-the-loom.html">
+          <div class="card-art art-a-flock-of-threads-on-the-loom">
+            <iframe class="card-preview" src="pieces/a-flock-of-threads-on-the-loom.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Flock of Threads on the Loom</h2>
+            <p class="card-meta">Boids drawn as pastel threads across a pale woven cloth</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/a-sand-keeps-the-aurora.html">
+          <div class="card-art art-a-sand-keeps-the-aurora">
+            <iframe class="card-preview" src="pieces/a-sand-keeps-the-aurora.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Sand Keeps the Aurora</h2>
+            <p class="card-meta">A sandpile in warm earth tones beneath curtains of light</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/grains-fall-where-the-rain-is-still.html">
+          <div class="card-art art-grains-fall-where-the-rain-is-still">
+            <iframe class="card-preview" src="pieces/grains-fall-where-the-rain-is-still.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Grains Fall Where the Rain Is Still</h2>
+            <p class="card-meta">A grey sandpile over black water, with one red crest</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="fractal branching">
+        <a class="card" href="pieces/a-forest-keeps-the-last-gold.html">
+          <div class="card-art art-a-forest-keeps-the-last-gold">
+            <iframe class="card-preview" src="pieces/a-forest-keeps-the-last-gold.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Forest Keeps the Last Gold</h2>
+            <p class="card-meta">Layers of branching trees in muted green, lit gold at dusk</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="truchet tiles">
+        <a class="card" href="pieces/curtains-of-light-turn-in-the-dark.html">
+          <div class="card-art art-curtains-of-light-turn-in-the-dark">
+            <iframe class="card-preview" src="pieces/curtains-of-light-turn-in-the-dark.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Curtains of Light Turn in the Dark</h2>
+            <p class="card-meta">Truchet tiles turning in neon bands, like northern lights</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="voronoi">
+        <a class="card" href="pieces/lichen-finds-the-seams-of-stone.html">
+          <div class="card-art art-lichen-finds-the-seams-of-stone">
+            <iframe class="card-preview" src="pieces/lichen-finds-the-seams-of-stone.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Lichen Finds the Seams of Stone</h2>
+            <p class="card-meta">Voronoi stones with neon lichen along shifting seams</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/a-city-unfolds-its-streets-at-night.html">
+          <div class="card-art art-a-city-unfolds-its-streets-at-night">
+            <iframe class="card-preview" src="pieces/a-city-unfolds-its-streets-at-night.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A City Unfolds Its Streets at Night</h2>
+            <p class="card-meta">An L-system of streets growing outward, lamps glimmering, one red tip</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares">
+        <a class="card" href="pieces/a-storm-draws-its-contours-in-neon.html">
+          <div class="card-art art-a-storm-draws-its-contours-in-neon">
+            <iframe class="card-preview" src="pieces/a-storm-draws-its-contours-in-neon.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Storm Draws Its Contours in Neon</h2>
+            <p class="card-meta">Marching-squares contours crowding together as a storm gathers</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="wave interference">
+        <a class="card" href="pieces/where-the-waves-meet-in-the-glass.html">
+          <div class="card-art art-where-the-waves-meet-in-the-glass">
+            <iframe class="card-preview" src="pieces/where-the-waves-meet-in-the-glass.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Where the Waves Meet in the Glass</h2>
+            <p class="card-meta">Ripples from drifting sources crossing like molten glass, in earth tones</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/a-loom-weaves-the-grains-of-gold.html">
+          <div class="card-art art-a-loom-weaves-the-grains-of-gold">
+            <iframe class="card-preview" src="pieces/a-loom-weaves-the-grains-of-gold.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Loom Weaves the Grains of Gold</h2>
+            <p class="card-meta">A sandpile woven like cloth, green warming to gold</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="spirograph">
+        <a class="card" href="pieces/the-forest-turns-at-dusk.html">
+          <div class="card-art art-the-forest-turns-at-dusk">
+            <iframe class="card-preview" src="pieces/the-forest-turns-at-dusk.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Forest Turns at Dusk</h2>
+            <p class="card-meta">Nested spirographs in ochre and rust above a dark treeline</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/the-routes-of-the-birds-unfold.html">
+          <div class="card-art art-the-routes-of-the-birds-unfold">
+            <iframe class="card-preview" src="pieces/the-routes-of-the-birds-unfold.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Routes of the Birds Unfold</h2>
+            <p class="card-meta">An L-system of migration routes in deep blue, with one warm accent</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="reaction diffusion">
+        <a class="card" href="pieces/curtains-the-reaction-leaves-of-light.html">
+          <div class="card-art art-curtains-the-reaction-leaves-of-light">
+            <iframe class="card-preview" src="pieces/curtains-the-reaction-leaves-of-light.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Light Writes Its Own Curtains</h2>
+            <p class="card-meta">Reaction-diffusion curtains of black, white and one red crest</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/a-ring-folds-itself-on-still-water.html">
+          <div class="card-art art-a-ring-folds-itself-on-still-water">
+            <iframe class="card-preview" src="pieces/a-ring-folds-itself-on-still-water.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Ring Folds Itself on Still Water</h2>
+            <p class="card-meta">Differential growth of a closed line over a deep blue lake</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="fractal branching, boids">
+        <a class="card" href="pieces/the-branches-release-their-birds.html">
+          <div class="card-art art-the-branches-release-their-birds">
+            <iframe class="card-preview" src="pieces/the-branches-release-their-birds.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Branches Release Their Birds</h2>
+            <p class="card-meta">A recursive tree beneath a flock of birds, black and white with one red</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="cellular automaton">
+        <a class="card" href="pieces/ink-spreads-by-its-own-rule.html">
+          <div class="card-art art-ink-spreads-by-its-own-rule">
+            <iframe class="card-preview" src="pieces/ink-spreads-by-its-own-rule.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Ink Spreads by Its Own Rule</h2>
+            <p class="card-meta">A cellular automaton of ink blots in deep blue water, with a warm edge</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="circle packing">
+        <a class="card" href="pieces/a-frost-of-neon-circles.html">
+          <div class="card-art art-a-frost-of-neon-circles">
+            <iframe class="card-preview" src="pieces/a-frost-of-neon-circles.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Frost of Neon Circles</h2>
+            <p class="card-meta">Packed circles with neon rims, shimmering like frost on dark glass</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/ink-unfurls-in-warm-water.html">
+          <div class="card-art art-ink-unfurls-in-warm-water">
+            <iframe class="card-preview" src="pieces/ink-unfurls-in-warm-water.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Ink Unfurls in Warm Water</h2>
+            <p class="card-meta">An L-system of earth-toned ink spreading through pale water</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/birds-fly-the-routes-as-they-grow.html">
+          <div class="card-art art-birds-fly-the-routes-as-they-grow">
+            <iframe class="card-preview" src="pieces/birds-fly-the-routes-as-they-grow.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Birds Fly the Routes as They Grow</h2>
+            <p class="card-meta">A growing flyway network with birds flying its routes, deep blue and one warm accent</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/a-city-is-drawn-by-its-own-edge.html">
+          <div class="card-art art-a-city-is-drawn-by-its-own-edge">
+            <iframe class="card-preview" src="pieces/a-city-is-drawn-by-its-own-edge.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A City Is Drawn by Its Own Edge</h2>
+            <p class="card-meta">A folding outline grown from within, lamps glimmering in warm earth tones</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="gravity wells">
+        <a class="card" href="pieces/weft-is-drawn-by-unseen-wells.html">
+          <div class="card-art art-weft-is-drawn-by-unseen-wells">
+            <iframe class="card-preview" src="pieces/weft-is-drawn-by-unseen-wells.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Weft Is Drawn by Unseen Wells</h2>
+            <p class="card-meta">Particles pulled by drifting wells, threaded over a monochrome loom</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="circle packing">
+        <a class="card" href="pieces/the-circles-tremble-before-the-storm.html">
+          <div class="card-art art-the-circles-tremble-before-the-storm">
+            <iframe class="card-preview" src="pieces/the-circles-tremble-before-the-storm.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Circles Tremble Before the Storm</h2>
+            <p class="card-meta">Packed green circles with gold rims, trembling as a storm gathers</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares">
+        <a class="card" href="pieces/the-canopy-keeps-the-sunset.html">
+          <div class="card-art art-the-canopy-keeps-the-sunset">
+            <iframe class="card-preview" src="pieces/the-canopy-keeps-the-sunset.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Canopy Keeps the Sunset</h2>
+            <p class="card-meta">Contour lines of a forest canopy in a violet-to-orange sunset</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="cellular automaton">
+        <a class="card" href="pieces/the-city-lights-learn-their-own-rhythm.html">
+          <div class="card-art art-the-city-lights-learn-their-own-rhythm">
+            <iframe class="card-preview" src="pieces/the-city-lights-learn-their-own-rhythm.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The City Lights Learn Their Own Rhythm</h2>
+            <p class="card-meta">A cellular automaton of city windows flickering on at night, new lights glowing warm</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="l system">
+        <a class="card" href="pieces/a-slow-vein-cools-through-the-glass.html">
+          <div class="card-art art-a-slow-vein-cools-through-the-glass">
+            <iframe class="card-preview" src="pieces/a-slow-vein-cools-through-the-glass.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Slow Vein Cools Through the Glass</h2>
+            <p class="card-meta">A branching L-system vein glows gold at its tips and cools to umber in warm glass</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/a-ring-of-unread-spines-grows-along-the-shelf.html">
+          <div class="card-art art-a-ring-of-unread-spines-grows-along-the-shelf">
+            <iframe class="card-preview" src="pieces/a-ring-of-unread-spines-grows-along-the-shelf.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Ring of Unread Spines Grows Along the Shelf</h2>
+            <p class="card-meta">A growing ring of green book spines with gold bands, shelved across dark wood</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="phyllotaxis">
+        <a class="card" href="pieces/neon-lights-climb-the-spiral-of-the-night.html">
+          <div class="card-art art-neon-lights-climb-the-spiral-of-the-night">
+            <iframe class="card-preview" src="pieces/neon-lights-climb-the-spiral-of-the-night.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Neon Lights Climb the Spiral of the Night</h2>
+            <p class="card-meta">Neon city lights in a golden-angle spiral, joined by neon streets on near-black</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares">
+        <a class="card" href="pieces/the-city-glow-is-drawn-in-pastel-rings.html">
+          <div class="card-art art-the-city-glow-is-drawn-in-pastel-rings">
+            <iframe class="card-preview" src="pieces/the-city-glow-is-drawn-in-pastel-rings.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The City Glow Is Drawn in Pastel Rings</h2>
+            <p class="card-meta">Marching-squares rings of pastel city light on a pale ground, breathing slowly</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="phyllotaxis">
+        <a class="card" href="pieces/a-forest-of-blue-crowns-keeps-one-warm-light.html">
+          <div class="card-art art-a-forest-of-blue-crowns-keeps-one-warm-light">
+            <iframe class="card-preview" src="pieces/a-forest-of-blue-crowns-keeps-one-warm-light.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Forest of Blue Crowns Keeps One Warm Light</h2>
+            <p class="card-meta">Deep blue tree crowns in a golden-angle spiral, with one warm light at dusk</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="circle packing, lissajous">
+        <a class="card" href="pieces/each-packed-star-draws-its-own-thread.html">
+          <div class="card-art art-each-packed-star-draws-its-own-thread">
+            <iframe class="card-preview" src="pieces/each-packed-star-draws-its-own-thread.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Each Packed Star Draws Its Own Thread</h2>
+            <p class="card-meta">Packed circles on green, each holding a slowly drifting gold Lissajous thread</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="circle packing">
+        <a class="card" href="pieces/a-chart-of-packed-stars-keeps-its-gold-rings.html">
+          <div class="card-art art-a-chart-of-packed-stars-keeps-its-gold-rings">
+            <iframe class="card-preview" src="pieces/a-chart-of-packed-stars-keeps-its-gold-rings.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Chart of Packed Stars Keeps Its Gold Rings</h2>
+            <p class="card-meta">Gold-ringed stars packed on green, under faint turning meridian circles</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="voronoi">
+        <a class="card" href="pieces/a-pale-loom-weaves-its-slow-cells.html">
+          <div class="card-art art-a-pale-loom-weaves-its-slow-cells">
+            <iframe class="card-preview" src="pieces/a-pale-loom-weaves-its-slow-cells.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Pale Loom Weaves Its Slow Cells</h2>
+            <p class="card-meta">Pastel Voronoi cells drifting over a fine woven weave on a pale ground</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="wave interference">
+        <a class="card" href="pieces/four-sources-draw-the-glass-into-its-bands.html">
+          <div class="card-art art-four-sources-draw-the-glass-into-its-bands">
+            <iframe class="card-preview" src="pieces/four-sources-draw-the-glass-into-its-bands.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Four Sources Draw the Glass Into Its Bands</h2>
+            <p class="card-meta">Interfering ripples from four drifting sources, black and white bands with red cores</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="lissajous">
+        <a class="card" href="pieces/unread-threads-wait-along-the-dark-shelves.html">
+          <div class="card-art art-unread-threads-wait-along-the-dark-shelves">
+            <iframe class="card-preview" src="pieces/unread-threads-wait-along-the-dark-shelves.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Unread Threads Wait Along the Dark Shelves</h2>
+            <p class="card-meta">Neon Lissajous spines stand in rows over dark shelf rules, like unopened books</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/a-dune-folds-its-crescent-in-the-wind.html">
+          <div class="card-art art-a-dune-folds-its-crescent-in-the-wind">
+            <iframe class="card-preview" src="pieces/a-dune-folds-its-crescent-in-the-wind.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Dune Folds Its Crescent in the Wind</h2>
+            <p class="card-meta">A growing sand-coloured line, pushed by wind into a crescent over ripples</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="lissajous">
+        <a class="card" href="pieces/rain-draws-its-rings-across-the-drifting-threads.html">
+          <div class="card-art art-rain-draws-its-rings-across-the-drifting-threads">
+            <iframe class="card-preview" src="pieces/rain-draws-its-rings-across-the-drifting-threads.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Rain Draws Its Rings Across the Drifting Threads</h2>
+            <p class="card-meta">Pastel Lissajous threads over a pale lake, with rain rings spreading across them</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/grains-hold-the-last-red-light-of-the-sky.html">
+          <div class="card-art art-grains-hold-the-last-red-light-of-the-sky">
+            <iframe class="card-preview" src="pieces/grains-hold-the-last-red-light-of-the-sky.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Grains Hold the Last Red Light of the Sky</h2>
+            <p class="card-meta">White sand piles on black beneath a drifting band of light, one red column</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="phyllotaxis">
+        <a class="card" href="pieces/a-city-seen-from-above-keeps-its-golden-lamps.html">
+          <div class="card-art art-a-city-seen-from-above-keeps-its-golden-lamps">
+            <iframe class="card-preview" src="pieces/a-city-seen-from-above-keeps-its-golden-lamps.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A City Seen From Above Keeps Its Golden Lamps</h2>
+            <p class="card-meta">Golden lamps set in a spiral, with faint streets, lighting a city at night</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor, differential growth">
+        <a class="card" href="pieces/a-silent-circle-frosts-as-it-folds.html">
+          <div class="card-art art-a-silent-circle-frosts-as-it-folds">
+            <iframe class="card-preview" src="pieces/a-silent-circle-frosts-as-it-folds.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Silent Circle Frosts as It Folds</h2>
+            <p class="card-meta">A growing ink outline with a Hopalong frost crystal blooming at each point</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares">
+        <a class="card" href="pieces/a-loom-of-deep-blue-threads-keeps-one-gold.html">
+          <div class="card-art art-a-loom-of-deep-blue-threads-keeps-one-gold">
+            <iframe class="card-preview" src="pieces/a-loom-of-deep-blue-threads-keeps-one-gold.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Loom of Deep Blue Threads Keeps One Gold</h2>
+            <p class="card-meta">Dense marching-squares threads in deep blue, woven with one warm gold line</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="boids, marching squares">
+        <a class="card" href="pieces/embers-ride-the-ridges-of-the-wind.html">
+          <div class="card-art art-embers-ride-the-ridges-of-the-wind">
+            <iframe class="card-preview" src="pieces/embers-ride-the-ridges-of-the-wind.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Embers Ride the Ridges of the Wind</h2>
+            <p class="card-meta">A boids flock steered by a dune field, riding neon ridges on near-black</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/a-drop-of-green-ink-learns-the-waters-shape.html">
+          <div class="card-art art-a-drop-of-green-ink-learns-the-waters-shape">
+            <iframe class="card-preview" src="pieces/a-drop-of-green-ink-learns-the-waters-shape.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Drop of Green Ink Learns the Water's Shape</h2>
+            <p class="card-meta">A closed line of ink spreads through green water, turning from green to gold</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares">
+        <a class="card" href="pieces/the-dunes-are-written-by-the-wind.html">
+          <div class="card-art art-the-dunes-are-written-by-the-wind">
+            <iframe class="card-preview" src="pieces/the-dunes-are-written-by-the-wind.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Dunes Are Written by the Wind</h2>
+            <p class="card-meta">Neon contours of stretched noise ridge across near-black, drifting like dunes</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="cellular automaton">
+        <a class="card" href="pieces/the-glass-turns-its-slow-molten-spirals.html">
+          <div class="card-art art-the-glass-turns-its-slow-molten-spirals">
+            <iframe class="card-preview" src="pieces/the-glass-turns-its-slow-molten-spirals.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Glass Turns Its Slow Molten Spirals</h2>
+            <p class="card-meta">A cyclic automaton: green fronts roll and curl into gold, like cooling glass</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/a-hopalong-frost-forgets-its-pattern.html">
+          <div class="card-art art-a-hopalong-frost-forgets-its-pattern">
+            <iframe class="card-preview" src="pieces/a-hopalong-frost-forgets-its-pattern.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Hopalong Frost Forgets Its Pattern</h2>
+            <p class="card-meta">A Hopalong attractor drawn in grey marks, forming and melting like frost</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="lissajous">
+        <a class="card" href="pieces/the-loom-keeps-its-phases-in-grey-thread.html">
+          <div class="card-art art-the-loom-keeps-its-phases-in-grey-thread">
+            <iframe class="card-preview" src="pieces/the-loom-keeps-its-phases-in-grey-thread.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Loom Keeps Its Phases in Grey Thread</h2>
+            <p class="card-meta">Grey Lissajous threads with drifting phases reweave a monochrome cloth</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="boids, circle packing">
+        <a class="card" href="pieces/a-flock-crosses-the-circles-of-grey.html">
+          <div class="card-art art-a-flock-crosses-the-circles-of-grey">
+            <iframe class="card-preview" src="pieces/a-flock-crosses-the-circles-of-grey.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Flock Crosses the Circles of Grey</h2>
+            <p class="card-meta">Ink birds migrate in one flock across packed grey circles on pale paper</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/the-old-sky-folds-its-silent-circle.html">
+          <div class="card-art art-the-old-sky-folds-its-silent-circle">
+            <iframe class="card-preview" src="pieces/the-old-sky-folds-its-silent-circle.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Old Sky Folds Its Silent Circle</h2>
+            <p class="card-meta">A monochrome star chart: a closed line folds across parchment, strewn with stars</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="voronoi">
+        <a class="card" href="pieces/the-blue-stones-keep-one-warm-lichen.html">
+          <div class="card-art art-the-blue-stones-keep-one-warm-lichen">
+            <iframe class="card-preview" src="pieces/the-blue-stones-keep-one-warm-lichen.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Blue Stones Keep One Warm Lichen</h2>
+            <p class="card-meta">Deep blue Voronoi stones shift slowly, with one warm patch of lichen moving across them</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="fractal branching">
+        <a class="card" href="pieces/the-canopy-holds-the-last-of-the-light.html">
+          <div class="card-art art-the-canopy-holds-the-last-of-the-light">
+            <iframe class="card-preview" src="pieces/the-canopy-holds-the-last-of-the-light.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Canopy Holds the Last of the Light</h2>
+            <p class="card-meta">A branching canopy seen from below, its tips catching dusk light</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/a-strange-loom-weaves-the-pale-cloth.html">
+          <div class="card-art art-a-strange-loom-weaves-the-pale-cloth">
+            <iframe class="card-preview" src="pieces/a-strange-loom-weaves-the-pale-cloth.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Strange Loom Weaves the Pale Cloth</h2>
+            <p class="card-meta">A De Jong attractor plotted point by point, weaving pastel threads into cloth</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="boids">
+        <a class="card" href="pieces/unopened-volumes-drift-along-the-quiet-shelves.html">
+          <div class="card-art art-unopened-volumes-drift-along-the-quiet-shelves">
+            <iframe class="card-preview" src="pieces/unopened-volumes-drift-along-the-quiet-shelves.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Unopened Volumes Drift Along the Quiet Shelves</h2>
+            <p class="card-meta">Pastel book spines flock across pale shelves, turning as they travel</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="falling sand">
+        <a class="card" href="pieces/what-the-sand-keeps-of-the-dropped-ink.html">
+          <div class="card-art art-what-the-sand-keeps-of-the-dropped-ink">
+            <iframe class="card-preview" src="pieces/what-the-sand-keeps-of-the-dropped-ink.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">What the Sand Keeps of the Dropped Ink</h2>
+            <p class="card-meta">Warm ink grains fall through pale water and pile into earth-toned heaps</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="boids">
+        <a class="card" href="pieces/a-flock-of-embers-unrolls-the-northern-light.html">
+          <div class="card-art art-a-flock-of-embers-unrolls-the-northern-light">
+            <iframe class="card-preview" src="pieces/a-flock-of-embers-unrolls-the-northern-light.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">A Flock of Embers Unrolls the Northern Light</h2>
+            <p class="card-meta">Boids leave warm streaks across a night sky, building into soft light</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="cellular automaton">
+        <a class="card" href="pieces/the-forest-keeps-its-one-red-fire.html">
+          <div class="card-art art-the-forest-keeps-its-one-red-fire">
+            <iframe class="card-preview" src="pieces/the-forest-keeps-its-one-red-fire.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Forest Keeps Its One Red Fire</h2>
+            <p class="card-meta">White trees grow out of black ground, and one red fire passes through</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="cellular automaton">
+        <a class="card" href="pieces/the-lake-remembers-each-falling-drop.html">
+          <div class="card-art art-the-lake-remembers-each-falling-drop">
+            <iframe class="card-preview" src="pieces/the-lake-remembers-each-falling-drop.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Lake Remembers Each Falling Drop</h2>
+            <p class="card-meta">Gold rings from each raindrop spread across green water and cool away</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="differential growth">
+        <a class="card" href="pieces/the-unread-shelves-fold-quietly-inward.html">
+          <div class="card-art art-the-unread-shelves-fold-quietly-inward">
+            <iframe class="card-preview" src="pieces/the-unread-shelves-fold-quietly-inward.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Unread Shelves Fold Quietly Inward</h2>
+            <p class="card-meta">A closed line folds over shelf rules, like pages no one has opened</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="marching squares, boids">
+        <a class="card" href="pieces/birds-cross-the-contours-of-the-land.html">
+          <div class="card-art art-birds-cross-the-contours-of-the-land">
+            <iframe class="card-preview" src="pieces/birds-cross-the-contours-of-the-land.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Birds Cross the Contours of the Land</h2>
+            <p class="card-meta">Earth-toned contour lines of a land, crossed by migrating birds</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="spirograph">
+        <a class="card" href="pieces/the-storm-learns-to-turn.html">
+          <div class="card-art art-the-storm-learns-to-turn">
+            <iframe class="card-preview" src="pieces/the-storm-learns-to-turn.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">The Storm Learns to Turn</h2>
+            <p class="card-meta">Nested spirographs brightening as a storm gathers</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <script>
+    // Exhibition mode, opened with index.html?exhibition. Each piece fills the
+    // window for a minute, then cross-fades into the next. The pieces are the
+    // cards on this page, so the list is kept in one place.
+    (function () {
+      'use strict';
+      if (!new URLSearchParams(location.search).has('exhibition')) return;
+
+      const HOLD_MS = 60 * 1000;
+      const FADE_MS = 2000; // must match the transition in styles.css
+      const pieces = Array.from(document.querySelectorAll('.card')).map(function (card) {
+        return card.getAttribute('href') + '?preview';
+      });
+      if (pieces.length === 0) return;
+
+      document.querySelector('.gallery-header').remove();
+      document.querySelector('main').remove();
+
+      const stage = document.createElement('div');
+      stage.className = 'exhibition-stage';
+      document.body.appendChild(stage);
+
+      const exit = document.createElement('a');
+      exit.className = 'exhibition-exit';
+      exit.href = 'index.html';
+      exit.textContent = 'Exit';
+      document.body.appendChild(exit);
+
+      let next = 0;
+      let current = null;
+
+      // Adds the next piece on top, fades it in once it has loaded, and fades
+      // out the one it replaces.
+      function showNext() {
+        const frame = document.createElement('iframe');
+        frame.className = 'exhibition-frame';
+        frame.title = '';
+        frame.src = pieces[next];
+        next = (next + 1) % pieces.length;
+        stage.appendChild(frame);
+
+        frame.addEventListener('load', function () {
+          frame.classList.add('is-visible');
+        }, { once: true });
+
+        if (current) {
+          const previous = current;
+          previous.classList.remove('is-visible');
+          setTimeout(function () {
+            previous.remove();
+          }, FADE_MS);
+        }
+        current = frame;
+        setTimeout(showNext, HOLD_MS);
+      }
+
+      showNext();
+    })();
+  </script>
+
+  <script>
+    // Advanced search. Filters the cards by free text (title and description)
+    // and by pattern. Each card's list item carries its patterns in a
+    // data-patterns attribute, as a comma separated list.
+    (function () {
+      'use strict';
+      const search = document.querySelector('.gallery-search');
+      if (!search || !search.isConnected) return; // removed in exhibition mode
+
+      const input = search.querySelector('.search-input');
+      const patternList = search.querySelector('.pattern-list');
+      const count = search.querySelector('.search-count');
+      const clear = search.querySelector('.search-clear');
+
+      const items = Array.from(document.querySelectorAll('.grid > li')).map(function (li) {
+        return {
+          li: li,
+          text: li.textContent.toLowerCase(),
+          patterns: (li.dataset.patterns || '').split(',').map(function (name) {
+            return name.trim().toLowerCase();
+          }).filter(Boolean),
+        };
+      });
+
+      const totals = new Map();
+      items.forEach(function (item) {
+        item.patterns.forEach(function (name) {
+          totals.set(name, (totals.get(name) || 0) + 1);
+        });
+      });
+
+      const selected = new Set();
+      Array.from(totals.keys()).sort().forEach(function (name) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pattern-chip';
+        button.setAttribute('aria-pressed', 'false');
+        button.textContent = name + ' ';
+        const total = document.createElement('span');
+        total.className = 'pattern-count';
+        total.textContent = totals.get(name);
+        button.appendChild(total);
+        button.addEventListener('click', function () {
+          const isOn = !selected.has(name);
+          if (isOn) selected.add(name); else selected.delete(name);
+          button.setAttribute('aria-pressed', String(isOn));
+          apply();
+        });
+        patternList.appendChild(button);
+      });
+
+      function apply() {
+        const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        const matchAll = search.querySelector('input[name="pattern-mode"]:checked').value === 'all';
+        const wanted = Array.from(selected);
+        let shown = 0;
+        items.forEach(function (item) {
+          const hasPattern = function (name) { return item.patterns.includes(name); };
+          // A typed word matches the title, the description or a pattern name.
+          const textOk = words.every(function (word) {
+            return item.text.includes(word) || item.patterns.some(function (name) {
+              return name.includes(word);
+            });
+          });
+          const patternOk = wanted.length === 0 ||
+            (matchAll ? wanted.every(hasPattern) : wanted.some(hasPattern));
+          const isShown = textOk && patternOk;
+          item.li.hidden = !isShown;
+          if (isShown) shown += 1;
+        });
+        const isFiltered = words.length > 0 || wanted.length > 0;
+        count.textContent = isFiltered
+          ? shown + ' of ' + items.length + ' pieces'
+          : items.length + ' pieces';
+        clear.hidden = !isFiltered;
+      }
+
+      input.addEventListener('input', apply);
+      search.querySelectorAll('input[name="pattern-mode"]').forEach(function (radio) {
+        radio.addEventListener('change', apply);
+      });
+      clear.addEventListener('click', function () {
+        input.value = '';
+        selected.clear();
+        patternList.querySelectorAll('.pattern-chip').forEach(function (button) {
+          button.setAttribute('aria-pressed', 'false');
+        });
+        apply();
+      });
+
+      apply();
+    })();
+  </script>
+</body>
+</html>
