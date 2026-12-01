@@ -235,7 +235,12 @@ def load_ideas() -> dict:
     """Ideas Fable added in earlier calls; empty pools when there are none."""
     if not IDEAS_FILE.exists():
         return valid_ideas(None)
-    return valid_ideas(json.loads(IDEAS_FILE.read_text(encoding="utf-8")))
+    try:
+        return valid_ideas(json.loads(IDEAS_FILE.read_text(encoding="utf-8")))
+    except (OSError, json.JSONDecodeError) as error:
+        # A half-written or hand-edited file must not stop the typing loop.
+        print(f"Ignoring unreadable {IDEAS_FILE.name}: {error!r}")
+        return valid_ideas(None)
 
 
 def idea_pools() -> dict:
