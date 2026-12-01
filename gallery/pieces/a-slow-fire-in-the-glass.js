@@ -134,6 +134,7 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
+    cycle: 120, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,
   });

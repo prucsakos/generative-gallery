@@ -40,6 +40,7 @@
   let image = null;
   let frame = 0;
   let steps = 0;
+  let full = false; // true once the pile reaches the top; the loop then restarts the piece
 
   function clearSand() {
     grain.fill(0);
@@ -55,6 +56,7 @@
     plumeColour = new Float32Array(w * h * 3);
     frame = 0;
     steps = 0;
+    full = false;
 
     const pixels = Gallery.createPixelBuffer(w, h);
     offscreen = pixels.canvas;
@@ -161,7 +163,7 @@
       step();
       steps++;
       if (pileIsFull()) {
-        clearSand();
+        full = true;
       }
     }
     frame++;
@@ -184,6 +186,9 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
+    done: function () {
+      return full;
+    },
     setup: setup,
     draw: draw,
   });

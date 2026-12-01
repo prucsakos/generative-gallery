@@ -19,12 +19,26 @@ pieces/
 
 ## Keys and seeds on each piece
 
-Every piece page shows its seed in the bottom-right corner. Two keys work on every piece:
+Every piece page shows its seed in the bottom-right corner. Three keys work on every piece:
 
 - **N** draws a new random seed (1 to 99,999) and reloads the piece with it, so the URL becomes `?seed=<number>`.
 - **S** saves the canvas as a PNG named `<piece>-seed-<number>.png`. The fixed grain layer and the header are not in the image, because they are page layers, not canvas drawing.
+- **P** or **Space** pauses and resumes the animation. While it is paused the corner label ends with `· paused`. The piece's clock does not run while paused, so it resumes exactly where it stopped.
 
-Preview frames on the gallery page and in exhibition mode show neither the label nor the keys.
+The animation also pauses by itself while the browser tab is hidden, and resumes when the tab returns. It does the same for a canvas scrolled out of view. This is handled once, in `Gallery.animate`, so every piece gets it without any code of its own.
+
+Preview frames on the gallery page and in exhibition mode show neither the label nor the keys. They still pause while their tab is hidden.
+
+## Fading in and starting again
+
+Every piece fades in when it starts, over about two and a half seconds. This is the canvas's opacity, handled once in `Gallery.animate`, so a piece draws nothing for it.
+
+A piece that has a natural end asks the loop to fade it out and start it again, with one of two options on `Gallery.animate`:
+
+- `cycle: <seconds>` restarts the piece after that many seconds. Growing outlines, reaction-diffusion fields and the other pieces that settle into a fixed pattern use it, so none of them ends on a frozen frame.
+- `done: function () { return <true when finished>; }` restarts the piece when it reports that it is finished, for example when a crystal has reached the window's edge or a pile of sand has reached the top.
+
+When either fires, the piece fades out over the same two and a half seconds (it keeps drawing while it fades), `setup` runs again from the piece's seed, the piece's `time` starts again from zero, and it fades back in. A piece that never ends, such as a flow field, needs neither option.
 
 ## Exhibition mode
 
@@ -135,6 +149,30 @@ Gallery.animate({ canvas, setup: field.setup, draw: field.draw });
 | A Frost of Neon Circles | `pieces/a-frost-of-neon-circles.html` | Packed circles, dark centres with neon rims, shimmering like frost |
 | Ink Spreads by Its Own Rule | `pieces/ink-spreads-by-its-own-rule.html` | Cellular automaton of ink blots in deep blue water, with a warm fresh edge |
 | The Branches Release Their Birds | `pieces/the-branches-release-their-birds.html` | Recursive tree beneath a looping flock of birds, black, white and one red |
+| Two Copper Skies Slip Out of Register | `pieces/two-copper-skies-slip-out-of-register.html` | Moire fringes from two fine copper line grids turning slowly against each other, over burgundy and plum |
+| Soft Lichen Writes Its Slow Rosettes on Stone | `pieces/soft-lichen-writes-its-slow-rosettes-on-stone.html` | L-system rosettes of pastel lichen growing outward from scattered colonies on pale stone |
+| The Wind Gathers the Blue Grains into Dunes | `pieces/the-wind-gathers-the-blue-grains-into-dunes.html` | Particle system with a steady wind and moving gravity wells: blue grains gather into drifting ridges around one gold well |
+| Candles Light the Nave of a Strange Attractor | `pieces/candles-light-the-nave-of-a-strange-attractor.html` | Svensson strange attractor in mirrored neon points on near-black, with a row of flickering candle flames |
+| Wind Writes the Dune Ridges in Ink | `pieces/wind-writes-the-dune-ridges-in-ink.html` | Differential growth of a closed ink line sheared by wind into a crescent, leaving nested dune ridges on pale paper |
+| Circles Gather Their Light from the Nave Candles | `pieces/circles-gather-their-light-from-the-nave-candles.html` | Circle packing in monochrome, lit from below by a row of flickering candle flames |
+| The Wind Builds a Copper Crystal Grain by Grain | `pieces/the-wind-builds-a-copper-crystal-grain-by-grain.html` | Diffusion-limited aggregation: wandering grains stick and grow a branching burgundy, plum and copper crystal that leans into the wind |
+| Snow Falls Through the Gold of the Pass | `pieces/snow-falls-through-the-gold-of-the-pass.html` | Lorenz strange attractor drawn point by point as pale gold snow behind dark green mountain ridges |
+| The Reef Grows Its Green Coral Toward the Light | `pieces/the-reef-grows-its-green-coral-toward-the-light.html` | Gray-Scott reaction-diffusion coral in muted greens, glowing gold where it is thickest |
+| The Rain Circles the Wells of the Sunset Lake | `pieces/the-rain-circles-the-wells-of-the-sunset-lake.html` | Particle system pulled and turned by moving gravity wells into rings, on a lake shaded violet to orange |
+| A Rose Window Is Strung in Gold by Candlelight | `pieces/a-rose-window-is-strung-in-gold-by-candlelight.html` | String art: gold and green straight chords round a circle with a slowly changing multiplier, over flickering candles |
+| Seven Candles Ripple the Pale Nave | `pieces/seven-candles-ripple-the-pale-nave.html` | Wave interference from seven swaying candle sources, in pastel bands over pale stone |
+| Lichen Rings Gather on the Grey Stone | `pieces/lichen-rings-gather-on-the-grey-stone.html` | Marching-squares contour rings like lichen crusts, gathering in drifting patches on grey stone |
+| White Moss and One Red Lichen Spread on Black Stone | `pieces/white-moss-and-one-red-lichen-spread-on-black-stone.html` | Gray-Scott reaction-diffusion colonies in black and white, with the one strongest spot red |
+| The Orchard Keeps Its Copper Blossom Through the Night | `pieces/the-orchard-keeps-its-copper-blossom-through-the-night.html` | Recursive fractal branching: two rows of copper trees under a plum night sky, their tips glowing with blossom |
+| A Teal Curtain Sways in the Falling Snow | `pieces/a-teal-curtain-sways-in-the-falling-snow.html` | Hanging cloth of points and springs swaying in a soft wind, in charcoal and teal with pale silver folds, with snow falling in front |
+| Pale Curtains of Light Grow Down from the Sky | `pieces/pale-curtains-of-light-grow-down-from-the-sky.html` | Diffusion-limited aggregation seeded along the top edge: branching pastel curtains hang down like the northern lights |
+| Ivory Dunes Ripple Across the Indigo Night | `pieces/ivory-dunes-ripple-across-the-indigo-night.html` | Lissajous ripples with drifting phases, stacked in ivory lines on deep indigo like rows of dunes |
+| The Slime Finds Its Way Between Unread Books | `pieces/the-slime-finds-its-way-between-unread-books.html` | Slime mold simulation: agents follow and reinforce fading trails, drawn in warm earth tones as veins between book spines |
+| A Charcoal Ring Folds in the Falling Snow | `pieces/a-charcoal-ring-folds-in-the-falling-snow.html` | Differential growth of a closed line shaded from teal to pale silver, with snow falling before charcoal mountain ridges |
+| A Constellation Is Drawn Branch by Branch | `pieces/a-constellation-is-drawn-branch-by-branch.html` | L-system growing seven fine ink arms with a star at each branch point, inside a ring of degree ticks |
+| A Lantern Drifts Through the Deep Water Bands | `pieces/a-lantern-drifts-through-the-deep-water-bands.html` | Wave interference from five drifting sources in deep blue bands that darken with depth, with one amber lantern source |
+| Northern Lights Spin Their Slow Blue Orbits | `pieces/northern-lights-spin-their-slow-blue-orbits.html` | Spirograph of three nested rotating circles tracing glowing blue curtains, with one warm point at the pen |
+| The Orchard Strings Its Blossom in Blue Thread | `pieces/the-orchard-strings-its-blossom-in-blue-thread.html` | String art: seven tree crowns of straight blue chords with drifting multipliers, one crown glowing warm |
 | The City Lights Learn Their Own Rhythm | `pieces/the-city-lights-learn-their-own-rhythm.html` | Life-style automaton of city windows in deep blue, with newly lit windows flashing warm |
 | A Slow Vein Cools Through the Glass | `pieces/a-slow-vein-cools-through-the-glass.html` | L-system that grows over time, drawn as a glowing vein in warm glass, gold at the tips and umber at the roots |
 | A Ring of Unread Spines Grows Along the Shelf | `pieces/a-ring-of-unread-spines-grows-along-the-shelf.html` | Differential growth of a closed line drawn as a ring of muted green book spines with gold bands |

@@ -259,6 +259,204 @@ a {
     #05060a;
 }
 
+.art-two-copper-skies-slip-out-of-register {
+  background:
+    repeating-linear-gradient(33deg, rgba(214, 142, 96, 0.35) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-27deg, rgba(226, 150, 104, 0.3) 0 1px, transparent 1px 7px),
+    radial-gradient(ellipse at 50% 50%, #4b1a4a, #34081a);
+}
+
+.art-soft-lichen-writes-its-slow-rosettes-on-stone {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(242, 184, 181, 0.7) 0 9%, transparent 10%),
+    radial-gradient(circle at 62% 55%, rgba(191, 227, 208, 0.75) 0 11%, transparent 12%),
+    radial-gradient(circle at 48% 25%, rgba(214, 196, 236, 0.7) 0 8%, transparent 9%),
+    linear-gradient(180deg, #f4f1ea, #e8e3d8);
+}
+
+.art-the-wind-gathers-the-blue-grains-into-dunes {
+  background:
+    radial-gradient(ellipse at 55% 45%, rgba(236, 166, 104, 0.65) 0 4%, transparent 14%),
+    repeating-linear-gradient(8deg, rgba(118, 164, 220, 0.28) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, #060d1e, #0f2347);
+}
+
+.art-candles-light-the-nave-of-a-strange-attractor {
+  background:
+    radial-gradient(circle at 20% 90%, rgba(255, 176, 0, 0.7) 0 2%, transparent 7%),
+    radial-gradient(circle at 50% 92%, rgba(255, 176, 0, 0.7) 0 2%, transparent 7%),
+    radial-gradient(circle at 80% 90%, rgba(255, 176, 0, 0.7) 0 2%, transparent 7%),
+    radial-gradient(ellipse at 50% 45%, rgba(0, 240, 255, 0.35) 0 12%, transparent 40%),
+    radial-gradient(ellipse at 35% 45%, rgba(255, 46, 136, 0.3) 0 10%, transparent 34%),
+    #07080c;
+}
+
+.art-wind-writes-the-dune-ridges-in-ink {
+  background:
+    radial-gradient(ellipse at 45% 50%, transparent 0 14%, rgba(31, 31, 31, 0.5) 15% 15.6%, transparent 16.2%),
+    radial-gradient(ellipse at 52% 50%, transparent 0 24%, rgba(31, 31, 31, 0.3) 25% 25.6%, transparent 26.2%),
+    radial-gradient(ellipse at 58% 50%, transparent 0 36%, rgba(31, 31, 31, 0.2) 37% 37.6%, transparent 38.2%),
+    linear-gradient(180deg, #efeeea, #e0ded8);
+}
+
+.art-circles-gather-their-light-from-the-nave-candles {
+  background:
+    radial-gradient(circle at 20% 92%, rgba(236, 236, 232, 0.8) 0 1.5%, transparent 5%),
+    radial-gradient(circle at 50% 92%, rgba(236, 236, 232, 0.8) 0 1.5%, transparent 5%),
+    radial-gradient(circle at 80% 92%, rgba(236, 236, 232, 0.8) 0 1.5%, transparent 5%),
+    radial-gradient(circle at 35% 70%, transparent 0 7%, rgba(236, 236, 232, 0.5) 8% 8.8%, transparent 9.6%),
+    radial-gradient(circle at 62% 78%, transparent 0 9%, rgba(236, 236, 232, 0.5) 10% 10.8%, transparent 11.6%),
+    radial-gradient(circle at 48% 48%, transparent 0 6%, rgba(236, 236, 232, 0.25) 7% 7.8%, transparent 8.6%),
+    #08080a;
+}
+
+.art-the-wind-builds-a-copper-crystal-grain-by-grain {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(232, 162, 114, 0.9) 0 1.5%, transparent 3%),
+    repeating-conic-gradient(from 20deg at 50% 50%, rgba(196, 124, 76, 0.55) 0deg 2deg, transparent 2deg 22deg),
+    radial-gradient(ellipse at 50% 50%, #3a0f2e, #240812);
+}
+
+.art-snow-falls-through-the-gold-of-the-pass {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(230, 200, 106, 0.55) 0 8%, transparent 26%),
+    radial-gradient(ellipse at 35% 30%, rgba(207, 224, 184, 0.4) 0 6%, transparent 20%),
+    linear-gradient(180deg, transparent 0 70%, #1f3a2b 70% 84%, #132619 84%),
+    linear-gradient(180deg, #16281f, #2c4332);
+}
+
+.art-the-reef-grows-its-green-coral-toward-the-light {
+  background:
+    radial-gradient(circle at 40% 50%, rgba(236, 201, 110, 0.7) 0 6%, transparent 14%),
+    repeating-radial-gradient(circle at 55% 55%, rgba(79, 122, 78, 0.6) 0 3px, transparent 3px 11px),
+    #0e1e16;
+}
+
+.art-the-rain-circles-the-wells-of-the-sunset-lake {
+  background:
+    radial-gradient(circle at 40% 60%, transparent 0 9%, rgba(255, 236, 214, 0.5) 10% 11%, transparent 12%),
+    radial-gradient(circle at 40% 60%, transparent 0 18%, rgba(255, 236, 214, 0.35) 19% 20%, transparent 21%),
+    radial-gradient(circle at 68% 42%, transparent 0 8%, rgba(255, 236, 214, 0.4) 9% 10%, transparent 11%),
+    linear-gradient(180deg, #3a1a63, #7a3a8c 40%, #d65a7a 72%, #ff9a4c);
+}
+
+.art-a-rose-window-is-strung-in-gold-by-candlelight {
+  background:
+    radial-gradient(circle at 50% 47%, transparent 0 40%, rgba(214, 178, 88, 0.6) 41% 42%, transparent 43%),
+    repeating-conic-gradient(from 0deg at 50% 47%, rgba(214, 178, 88, 0.28) 0deg 1deg, rgba(122, 164, 116, 0.22) 1deg 3deg, transparent 3deg 12deg),
+    radial-gradient(circle at 30% 94%, rgba(230, 200, 106, 0.8) 0 1.5%, transparent 5%),
+    radial-gradient(circle at 70% 94%, rgba(230, 200, 106, 0.8) 0 1.5%, transparent 5%),
+    linear-gradient(180deg, #101c16, #1b2d22);
+}
+
+.art-seven-candles-ripple-the-pale-nave {
+  background:
+    repeating-radial-gradient(circle at 50% 108%, rgba(242, 184, 181, 0.55) 0 10px, rgba(185, 212, 240, 0.5) 10px 20px, rgba(245, 231, 161, 0.5) 20px 30px, rgba(191, 227, 208, 0.5) 30px 40px),
+    #f7f2e9;
+}
+
+.art-lichen-rings-gather-on-the-grey-stone {
+  background:
+    radial-gradient(circle at 35% 45%, transparent 0 5%, rgba(38, 38, 36, 0.45) 5.6% 6.2%, transparent 6.8% 10%, rgba(38, 38, 36, 0.4) 10.6% 11.2%, transparent 11.8% 15%, rgba(38, 38, 36, 0.3) 15.6% 16.2%, transparent 16.8%),
+    radial-gradient(circle at 68% 62%, transparent 0 4%, rgba(38, 38, 36, 0.45) 4.6% 5.2%, transparent 5.8% 9%, rgba(38, 38, 36, 0.35) 9.6% 10.2%, transparent 10.8%),
+    linear-gradient(180deg, #ecebe6, #dddbd4);
+}
+
+.art-white-moss-and-one-red-lichen-spread-on-black-stone {
+  background:
+    radial-gradient(circle at 62% 38%, rgba(215, 38, 30, 0.9) 0 2.2%, transparent 3.2%),
+    radial-gradient(circle at 22% 30%, rgba(238, 238, 234, 0.85) 0 3.4%, transparent 4.4%),
+    radial-gradient(circle at 40% 62%, rgba(238, 238, 234, 0.85) 0 4%, transparent 5%),
+    radial-gradient(circle at 78% 68%, rgba(238, 238, 234, 0.85) 0 3%, transparent 4%),
+    radial-gradient(circle at 55% 80%, rgba(238, 238, 234, 0.85) 0 2.6%, transparent 3.6%),
+    #0a0a09;
+}
+
+.art-the-orchard-keeps-its-copper-blossom-through-the-night {
+  background:
+    radial-gradient(circle at 26% 62%, rgba(232, 164, 122, 0.8) 0 1.2%, transparent 3%),
+    radial-gradient(circle at 34% 56%, rgba(217, 138, 154, 0.8) 0 1.2%, transparent 3%),
+    radial-gradient(circle at 62% 58%, rgba(232, 164, 122, 0.8) 0 1.2%, transparent 3%),
+    radial-gradient(circle at 72% 64%, rgba(217, 138, 154, 0.8) 0 1.2%, transparent 3%),
+    linear-gradient(180deg, transparent 0 88%, #2a0a1a 88%),
+    linear-gradient(180deg, #241034, #4a1228);
+}
+
+.art-a-teal-curtain-sways-in-the-falling-snow {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(214, 224, 228, 0.7) 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 62% 34%, rgba(214, 224, 228, 0.7) 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 80% 18%, rgba(214, 224, 228, 0.7) 0 0.8%, transparent 1.6%),
+    repeating-linear-gradient(95deg, rgba(44, 128, 134, 0.85) 0 18px, rgba(214, 224, 228, 0.55) 18px 24px, rgba(35, 42, 46, 0.9) 24px 44px),
+    linear-gradient(180deg, #1b2023, #2a3236);
+}
+
+.art-pale-curtains-of-light-grow-down-from-the-sky {
+  background:
+    repeating-linear-gradient(90deg, rgba(159, 214, 189, 0.85) 0 3px, transparent 3px 14px),
+    linear-gradient(180deg, rgba(159, 214, 189, 0.9) 0 16%, rgba(169, 207, 232, 0.85) 16% 32%, rgba(191, 178, 230, 0.8) 32% 46%, transparent 46%),
+    linear-gradient(180deg, #f7f5f0, #ece9e2);
+}
+
+.art-ivory-dunes-ripple-across-the-indigo-night {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 14px, rgba(246, 240, 222, 0.5) 14px 15px, transparent 15px 22px),
+    radial-gradient(ellipse at 50% 100%, rgba(246, 240, 222, 0.2), transparent 60%),
+    linear-gradient(180deg, #0b0f2c, #1d2358);
+}
+
+.art-the-slime-finds-its-way-between-unread-books {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 15%, rgba(231, 188, 128, 0.3) 15% 15.6%, transparent 15.6% 18%),
+    radial-gradient(ellipse at 40% 45%, rgba(236, 197, 140, 0.6) 0 5%, transparent 22%),
+    radial-gradient(ellipse at 66% 60%, rgba(201, 138, 78, 0.55) 0 5%, transparent 20%),
+    linear-gradient(180deg, #1a110c, #2c1b12);
+}
+
+.art-a-charcoal-ring-folds-in-the-falling-snow {
+  background:
+    radial-gradient(circle at 28% 24%, rgba(214, 224, 228, 0.7) 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 70% 18%, rgba(214, 224, 228, 0.7) 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 46% 38%, rgba(214, 224, 228, 0.7) 0 0.8%, transparent 1.6%),
+    radial-gradient(ellipse at 50% 46%, transparent 0 17%, rgba(48, 138, 144, 0.85) 18% 19.4%, transparent 20.6%),
+    radial-gradient(ellipse at 50% 46%, transparent 0 27%, rgba(214, 224, 228, 0.6) 28% 29%, transparent 30%),
+    linear-gradient(180deg, transparent 0 74%, #20282b 74% 86%, #161c1f 86%),
+    linear-gradient(180deg, #171c1f, #2a3236);
+}
+
+.art-a-constellation-is-drawn-branch-by-branch {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 40%, rgba(36, 35, 31, 0.5) 41% 41.8%, transparent 42.6%),
+    repeating-conic-gradient(from 10deg at 50% 50%, rgba(36, 35, 31, 0.45) 0deg 0.7deg, transparent 0.7deg 51deg),
+    radial-gradient(circle at 50% 50%, rgba(36, 35, 31, 0.55) 0 1.4%, transparent 2.6%),
+    linear-gradient(180deg, #eeebe2, #dfdbcf);
+}
+
+.art-a-lantern-drifts-through-the-deep-water-bands {
+  background:
+    radial-gradient(circle at 62% 42%, rgba(255, 178, 100, 0.85) 0 3%, rgba(255, 178, 100, 0.25) 4% 12%, transparent 24%),
+    repeating-radial-gradient(circle at 30% 30%, rgba(42, 106, 168, 0.5) 0 9px, rgba(10, 29, 66, 0.2) 9px 20px),
+    linear-gradient(180deg, #123a73, #040a1c);
+}
+
+.art-northern-lights-spin-their-slow-blue-orbits {
+  background:
+    radial-gradient(circle at 62% 44%, rgba(255, 178, 92, 0.9) 0 1.4%, rgba(255, 178, 92, 0.25) 2% 6%, transparent 9%),
+    repeating-conic-gradient(from 8deg at 50% 50%, rgba(79, 180, 232, 0.55) 0deg 1.4deg, transparent 1.4deg 17deg),
+    radial-gradient(ellipse at 50% 50%, rgba(47, 127, 208, 0.45), transparent 62%),
+    linear-gradient(180deg, #050a22, #0e1f4c);
+}
+
+.art-the-orchard-strings-its-blossom-in-blue-thread {
+  background:
+    radial-gradient(circle at 30% 44%, transparent 0 12%, rgba(88, 150, 226, 0.7) 13% 14%, transparent 15%),
+    radial-gradient(circle at 66% 44%, transparent 0 12%, rgba(255, 182, 104, 0.8) 13% 14%, transparent 15%),
+    radial-gradient(circle at 20% 72%, transparent 0 15%, rgba(88, 150, 226, 0.7) 16% 17%, transparent 18%),
+    radial-gradient(circle at 50% 72%, transparent 0 15%, rgba(88, 150, 226, 0.7) 16% 17%, transparent 18%),
+    radial-gradient(circle at 80% 72%, transparent 0 15%, rgba(88, 150, 226, 0.7) 16% 17%, transparent 18%),
+    linear-gradient(180deg, #050a22, #10234f);
+}
+
 .card-body {
   padding: 16px 18px 20px;
 }

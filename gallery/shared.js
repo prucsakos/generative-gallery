@@ -48,6 +48,19 @@
   // `dt` is seconds since the last frame (capped, so a background tab does
   // not jump), and `time` is seconds since the page loaded.
   // Returns a `stop` function that ends the loop.
+  //
+  // Every piece fades in when it starts. A piece that has a natural end can ask for
+  // a gentle restart by giving either of two options. `cycle` is a number of
+  // seconds: once that much time has passed since the start, the piece fades out,
+  // runs `setup` again from its seed, and fades back in. `done` is a function
+  // that returns true when the piece has finished, for example when a crystal has
+  // reached the window's edge or a pile of sand is full; it does the same. The
+  // piece's `time` counts from zero at each restart. Neither option is needed for
+  // a piece that never ends.
+  //
+  // Set by animate, so the piece page's keys can pause and resume the loop.
+  let activeLoop = null;
+
   function animate(options) {
     const canvas = options.canvas;
     const ctx = canvas.getContext('2d');
@@ -55,6 +68,23 @@
     let last = null;
     let frameId = 0;
     let running = false;
+
+    // The loop runs only when none of these three reasons to wait holds.
+    let userPaused = false; // the pause key
+    let hidden = !!(global.document && global.document.hidden); // the tab is hidden
+    let offscreen = false; // the canvas is scrolled out of view
+    let pausedAt = null; // when the loop last stopped
+    let offset = 0; // milliseconds spent paused, so a piece's clock does not jump
+
+    // The piece's life: it fades in, runs, and, if it has an end, fades out and restarts.
+    const FADE_MS = 2500;
+    let phase = 'in'; // 'in', 'run' or 'out'
+    let phaseStart = null; // the clock when the phase began, in milliseconds
+    let epoch = 0; // the clock at the last restart, so a piece's time counts from its start
+
+    function now() {
+      return (global.performance || Date).now();
+    }
 
     function fit() {
       const dpr = Math.min(global.devicePixelRatio || 1, 2);
@@ -66,10 +96,46 @@
       options.setup(ctx, size);
     }
 
-    function frame(now) {
-      const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.1);
-      last = now;
-      options.draw(ctx, size, dt, now / 1000);
+    // The fade is the canvas's opacity, so no piece needs to draw it.
+    function showOpacity(value) {
+      if (canvas.style) canvas.style.opacity = String(value);
+    }
+
+    // True when the piece has reached its end and should fade out and restart.
+    function isFinished(time) {
+      if (options.cycle && time >= options.cycle) return true;
+      return !!(options.done && options.done());
+    }
+
+    function frame(stamp) {
+      const clock = stamp - offset;
+      const dt = last === null ? 0 : Math.min((stamp - last) / 1000, 0.1);
+      last = stamp;
+      if (phaseStart === null) phaseStart = clock;
+
+      let opacity = 1;
+      if (phase === 'in') {
+        opacity = Math.min(1, (clock - phaseStart) / FADE_MS);
+        if (opacity >= 1) phase = 'run';
+      } else if (phase === 'out') {
+        opacity = Math.max(0, 1 - (clock - phaseStart) / FADE_MS);
+        if (opacity <= 0) {
+          // Fully faded: start the piece again from its seed, and fade it back in.
+          epoch = clock;
+          fit();
+          phase = 'in';
+          phaseStart = clock;
+          opacity = 0;
+        }
+      }
+
+      const time = (clock - epoch) / 1000;
+      options.draw(ctx, size, dt, time);
+      if (phase === 'run' && isFinished(time)) {
+        phase = 'out';
+        phaseStart = clock;
+      }
+      showOpacity(opacity);
       frameId = global.requestAnimationFrame(frame);
     }
 
@@ -77,36 +143,74 @@
       if (running) return;
       running = true;
       last = null;
+      if (pausedAt !== null) {
+        offset += now() - pausedAt;
+        pausedAt = null;
+      }
       frameId = global.requestAnimationFrame(frame);
     }
 
     function pause() {
+      if (!running) return;
       running = false;
       global.cancelAnimationFrame(frameId);
+      pausedAt = now();
+    }
+
+    function update() {
+      if (userPaused || hidden || offscreen) {
+        pause();
+      } else {
+        resume();
+      }
+    }
+
+    function onVisibility() {
+      hidden = !!global.document.hidden;
+      update();
     }
 
     fit();
-    resume();
+    update();
     global.addEventListener('resize', fit);
 
-    // A canvas scrolled out of view, such as a card preview, stops drawing
-    // until it returns. This saves CPU and does not change what is drawn.
+    // A hidden tab stops drawing until it returns, and so does a canvas scrolled
+    // out of view, such as a card preview. This saves CPU, and the piece's
+    // clock does not run while it waits.
     let observer = null;
     if (global.IntersectionObserver) {
       observer = new global.IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-          resume();
-        } else {
-          pause();
-        }
+        offscreen = !entries[0].isIntersecting;
+        update();
       });
       observer.observe(canvas);
     }
+    const watchesVisibility = !!(global.document && global.document.addEventListener);
+    if (watchesVisibility) {
+      global.document.addEventListener('visibilitychange', onVisibility);
+    }
+
+    const control = {
+      // Flips the pause key's state, and returns true when the loop is now paused.
+      toggle: function () {
+        userPaused = !userPaused;
+        update();
+        return userPaused;
+      },
+      isPaused: function () {
+        return userPaused;
+      },
+    };
+    activeLoop = control;
 
     return function stop() {
       pause();
       if (observer) observer.disconnect();
       global.removeEventListener('resize', fit);
+      if (watchesVisibility) {
+        global.document.removeEventListener('visibilitychange', onVisibility);
+      }
+      if (activeLoop === control) activeLoop = null;
     };
   }
 
@@ -156,14 +260,26 @@
 
     const label = global.document.createElement('div');
     label.className = 'piece-chrome';
-    label.textContent = 'seed ' + usedSeed + '  ·  N new seed  ·  S save PNG';
+    const hint = 'seed ' + usedSeed + '  ·  N new seed  ·  S save PNG  ·  P pause';
+    // Shows the hint, and says so when the animation is paused.
+    function showLabel() {
+      label.textContent = hint + (activeLoop && activeLoop.isPaused() ? '  ·  paused' : '');
+    }
+    showLabel();
     global.document.body.appendChild(label);
 
     global.addEventListener('keydown', function (event) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const key = event.key.toLowerCase();
 
-      if (key === 'n') {
+      if (key === 'p' || key === ' ') {
+        // Pauses or resumes the animation. Space would otherwise scroll the page.
+        if (activeLoop) {
+          event.preventDefault();
+          activeLoop.toggle();
+          showLabel();
+        }
+      } else if (key === 'n') {
         const next = Math.floor(Math.random() * 99999) + 1;
         global.location.search = '?seed=' + next;
       } else if (key === 's') {

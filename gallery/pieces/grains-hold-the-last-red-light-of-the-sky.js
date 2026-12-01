@@ -26,12 +26,14 @@
   const random = Gallery.createRandom(seed);
 
   let pile = null;
+  let full = false;
   let frame = 0;
   let columnWidth = 1;
   let grainHeight = 1; // pixels per grain, so a full pile fills RESET_FRACTION of the window
 
   function setup(ctx, size) {
     pile = Gallery.createSandpile(COLUMNS, REST_SLOPE);
+    full = false;
     columnWidth = size.width / COLUMNS;
     grainHeight = (size.height * RESET_FRACTION) / RESET_GRAINS;
     frame = 0;
@@ -65,7 +67,7 @@
 
     // The sand starts again once the tallest column reaches the reset height.
     if (pile.tallest() >= RESET_GRAINS) {
-      pile.clear();
+      full = true; // the loop fades the piece out and starts it again
     }
 
     ctx.fillStyle = SKY;
@@ -87,6 +89,9 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
+    done: function () {
+      return full;
+    },
     setup: setup,
     draw: draw,
   });

@@ -29,6 +29,7 @@
   function setup(ctx, size) {
     rows = Math.max(2, Math.round((COLUMNS * size.height) / size.width));
     pile.clear();
+    full = false;
     const pixels = Gallery.createPixelBuffer(COLUMNS, rows);
     offscreen = pixels.canvas;
     offscreenCtx = pixels.ctx;
@@ -47,9 +48,11 @@
   }
 
   // Clears the pile back to flat once it is close to the top of the grid.
+  // True once the pile has reached the top. The loop then fades the piece out and starts it again.
+  let full = false;
   function clearIfTall() {
     if (pile.tallest() > rows * CLEAR_AT) {
-      pile.clear();
+      full = true;
     }
   }
 
@@ -93,6 +96,9 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
+    done: function () {
+      return full;
+    },
     setup: setup,
     draw: draw,
   });

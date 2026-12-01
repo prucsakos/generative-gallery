@@ -70,7 +70,7 @@
 
     drawShelves(ctx, size);
 
-    if (time - cycleStart > CYCLE) {
+    if (time - cycleStart > CYCLE + 10) {
       reset(size, time);
     }
 
@@ -115,6 +115,7 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
+    cycle: CYCLE, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,
   });

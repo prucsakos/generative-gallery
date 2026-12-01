@@ -84,7 +84,7 @@
     ctx.fillStyle = VEIL;
     ctx.fillRect(0, 0, size.width, size.height);
 
-    if (time - cycleStart > CYCLE) {
+    if (time - cycleStart > CYCLE + 10) {
       reset(size, time);
     }
     for (let s = 0; s < STEPS_PER_FRAME; s++) {
@@ -129,6 +129,7 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
+    cycle: CYCLE, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,
   });
