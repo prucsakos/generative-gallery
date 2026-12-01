@@ -1,11 +1,11 @@
 # Generative gallery
 
-A generative art gallery that Claude Haiku builds piece by piece, and the
+A generative art gallery that Claude Sonnet builds piece by piece, and the
 script that feeds it prompts.
 
 | Path | What it is |
 |---|---|
-| `claude.py` | The launcher. Opens a console in `~/coorp-project`, starts Claude Code on Haiku, and types one art task about every 3 minutes. |
+| `claude.py` | The launcher. Opens a console in `~/coorp-project`, starts Claude Code on Sonnet, and types one art task about every 3 minutes. |
 | `ideas.json` | Prompt ideas added by Fable. Created and extended by `claude.py`. |
 | `state.json` | Number of tasks typed so far. |
 | `gallery/` | Snapshot of the gallery from `~/coorp-project`. Open `gallery/index.html`. |
@@ -43,7 +43,7 @@ attribute of the card set to moire."
 ## Locked index page and pattern search
 
 The design of `gallery/index.html` is locked: `CLAUDE.md` in the gallery folder
-tells Haiku to change nothing on it except adding one card, and every task ends
+tells Sonnet to change nothing on it except adding one card, and every task ends
 with a reminder. Each card's `<li>` carries `data-patterns`, for example
 `data-patterns="boids, marching squares"`. The advanced search on the index
 page builds its pattern buttons from those attributes, so a new pattern shows
@@ -51,7 +51,7 @@ up without a change to the page.
 
 ## Updating the snapshot
 
-`gallery/` is a copy, not the live folder, so the Haiku session has no access
+`gallery/` is a copy, not the live folder, so the Sonnet session has no access
 to this repository. To refresh it:
 
 ```

@@ -1,4 +1,4 @@
-"""Opens cmd in the project folder, starts Claude Code on Haiku, and types
+"""Opens cmd in the project folder, starts Claude Code on Sonnet, and types
 art-building tasks for it with noisy key timing. Every IDEA_REFRESH_EVERY_TASKS
 tasks it asks Fable, through a headless Claude call, for new prompt ideas and
 adds them to the pools the tasks are drawn from.
@@ -21,11 +21,11 @@ from pathlib import Path
 import pyautogui
 
 PROJECT_DIR = Path.home() / "coorp-project"
-CLAUDE_COMMAND = "claude --dangerously-skip-permissions --model haiku --effort low"
+CLAUDE_COMMAND = "claude --dangerously-skip-permissions --model sonnet --effort medium"
 # Resumes the most recent Claude conversation in the project folder.
 CLAUDE_CONTINUE_FLAG = " --continue"
 
-# Kept beside the script, not in the project folder, so Haiku cannot edit it.
+# Kept beside the script, not in the project folder, so Sonnet cannot edit it.
 STATE_FILE = Path(__file__).with_name("state.json")
 TASKS_SENT_KEY = "tasks_sent"
 
@@ -151,7 +151,7 @@ KEY_DELAY_MEAN_SECONDS = 0.09
 KEY_DELAY_NOISE_SECONDS = 0.04
 KEY_DELAY_MIN_SECONDS = 0.02
 
-# About one task every 3 minutes. Claude queues a task typed while Haiku is
+# About one task every 3 minutes. Claude queues a task typed while Sonnet is
 # still working on the previous one.
 TASK_PAUSE_MEAN_SECONDS = 180.0
 TASK_PAUSE_NOISE_SECONDS = 30.0
@@ -320,7 +320,7 @@ def ask_fable(prompt: str) -> dict:
         text=True,
         encoding="utf-8",
         timeout=IDEA_CALL_TIMEOUT_SECONDS,
-        # Not the project folder: the Haiku session there is resumed with
+        # Not the project folder: the Sonnet session there is resumed with
         # --continue, which picks the most recent conversation in its folder.
         cwd=Path(__file__).parent,
         creationflags=subprocess.CREATE_NO_WINDOW,
