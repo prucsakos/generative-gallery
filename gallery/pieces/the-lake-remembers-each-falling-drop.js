@@ -48,7 +48,7 @@
       stateColours.push(REST);
     } else {
       const t = (s - 1) / (STATES - 2);
-      const parts = Gallery.paletteAt(RING_PALETTE, t).match(/\d+/g).map(Number);
+      const parts = Gallery.paletteRgb(RING_PALETTE, t);
       stateColours.push(parts);
     }
   }

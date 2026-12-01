@@ -24,16 +24,18 @@
     rng: random,
     background: '#1a1210',
     veil: 'rgba(26, 18, 16, 0.006)', // slow fade, so light lingers
+    veilEvery: 6, // laid on one frame in six, six times as strong, so no grey haze is left behind
     palette: Gallery.palettes.forest,
-    density: 1 / 700,
+    density: 1 / 1100,
     speed: 26,
     lifeMin: 9,
     lifeMax: 16,
     alpha: 0.8,
     lineWidth: 1.6,
     composite: 'lighter', // crossings add together, as light does
-    glowWidth: 9,
-    glowAlpha: 0.1,
+    glowWidth: 6,
+    glowEvery: 6, // each glow is drawn one frame in six, six times as strong
+    glowAlpha: 0.14,
     angleAt: function (x, y, time) {
       const current = layeredNoise(x * FLOW_SCALE, y * FLOW_SCALE + time * FLOW_DRIFT);
       return FLOW_DIRECTION + (current - 0.5) * FLOW_SPREAD;

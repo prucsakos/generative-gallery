@@ -58,9 +58,9 @@
 
   // Grid sized to a fixed budget whatever the window's shape.
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    w = Math.max(2, Math.round(Math.sqrt(SAMPLE_BUDGET * aspect)));
-    h = Math.max(2, Math.round(SAMPLE_BUDGET / w));
+    const grid = Gallery.gridForBudget(SAMPLE_BUDGET, size, 2);
+    w = grid.width;
+    h = grid.height;
     lit = new Uint8Array(w * h);
     nextLit = new Uint8Array(w * h);
     age = new Uint8Array(w * h);

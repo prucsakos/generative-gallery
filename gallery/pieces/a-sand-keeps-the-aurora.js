@@ -94,11 +94,7 @@
 
   // The night sky: a vertical gradient, then the curtains of light.
   function drawSky(ctx, size, time) {
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, 'rgb(' + SKY_TOP.join(', ') + ')');
-    sky.addColorStop(1, 'rgb(' + SKY_BOTTOM.join(', ') + ')');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillLinearSky(ctx, size, 'rgb(' + SKY_TOP.join(', ') + ')', 'rgb(' + SKY_BOTTOM.join(', ') + ')');
 
     for (const curtain of curtains) {
       const sway = Math.sin(0.12 * time + curtain.phase) * 0.04;

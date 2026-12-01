@@ -40,8 +40,7 @@
 
   function draw(ctx, size, dt, time) {
     // Fade the previous frame slightly, then plot this frame's points.
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     const k = constantsAt(time);
     const scale = (Math.min(size.width, size.height) / 2) / EXTENT;

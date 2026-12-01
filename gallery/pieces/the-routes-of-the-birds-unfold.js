@@ -103,11 +103,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, SKY_TOP);
-    sky.addColorStop(1, SKY_BOTTOM);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillLinearSky(ctx, size, SKY_TOP, SKY_BOTTOM);
 
     const t = time % CYCLE;
     const alpha = alphaAt(t);

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 6161;
   const GROUND_CENTRE = '#3b3a3e';
   const GROUND_EDGE = '#17161a';

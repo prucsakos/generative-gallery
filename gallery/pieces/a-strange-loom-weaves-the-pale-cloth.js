@@ -72,8 +72,7 @@
 
   function draw(ctx, size, dt, time) {
     // The faint veil lets earlier points fade, so the weave keeps renewing.
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     const k = constantsAt(time);
     for (let i = 0; i < POINTS_PER_FRAME; i++) {

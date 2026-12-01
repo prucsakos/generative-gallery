@@ -34,9 +34,7 @@
   let lut = null; // colours for each strength of V
 
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    const width = Math.max(2, Math.round(Math.sqrt(CELL_BUDGET * aspect)));
-    const height = Math.max(2, Math.round(Math.sqrt(CELL_BUDGET / aspect)));
+    const { width, height } = Gallery.gridForBudgetBySides(CELL_BUDGET, size, 2);
     simulation.reset(width, height, Gallery.createRandom(seed), SEED_COUNT);
 
     const pixels = Gallery.createPixelBuffer(width, height);
@@ -44,10 +42,7 @@
     offscreenCtx = pixels.ctx;
     image = pixels.image;
 
-    lut = [];
-    for (let i = 0; i <= 255; i++) {
-      lut.push(Gallery.paletteAt(PALETTE, i / 255).match(/\d+/g).map(Number));
-    }
+    lut = Gallery.paletteTable(PALETTE, 256);
   }
 
   // Colours each cell by the strength of V: the sea where V is absent, and

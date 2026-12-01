@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 1717;
   const SKY_TOP = '#2a2418';
   const SKY_HORIZON = '#8a5a2b';
@@ -50,11 +50,7 @@
   }
 
   function drawSky(ctx, size) {
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, SKY_TOP);
-    sky.addColorStop(1, SKY_HORIZON);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillLinearSky(ctx, size, SKY_TOP, SKY_HORIZON);
   }
 
   // A soft low glow at the horizon, where the last light is.

@@ -100,8 +100,8 @@
 
       const fromX = g.x;
       const fromY = g.y;
-      g.x = (((g.x + g.vx * dt) % size.width) + size.width) % size.width;
-      g.y = (((g.y + g.vy * dt) % size.height) + size.height) % size.height;
+      g.x = Gallery.wrap((g.x + g.vx * dt), size.width);
+      g.y = Gallery.wrap((g.y + g.vy * dt), size.height);
       // Where the grain was, unless it wrapped, so no streak crosses the window.
       const wrapped = Math.abs(g.x - fromX) > size.width / 2 || Math.abs(g.y - fromY) > size.height / 2;
       g.px = wrapped ? g.x : fromX;
@@ -111,8 +111,7 @@
 
   function draw(ctx, size, dt, time) {
     ctx.globalAlpha = 1;
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     step(size, dt, time);
 

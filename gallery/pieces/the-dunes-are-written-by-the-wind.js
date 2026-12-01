@@ -10,7 +10,7 @@
   const DEFAULT_SEED = 4444;
   const BACKGROUND = '#07080c';
   const NEON = ['#ff2e88', '#00f0ff', '#b6ff3b', '#9d4dff', '#ffb000'];
-  const CELLS_ACROSS = 90; // grid cells across the shorter side
+  const CELLS_ACROSS = 72; // grid cells across the shorter side
   const LEVEL_START = 0.3;
   const LEVEL_STEP = 0.05;
   const LEVEL_COUNT = 9;
@@ -58,11 +58,13 @@
       const level = LEVEL_START + k * LEVEL_STEP;
       const colour = NEON[k % NEON.length];
 
-      // A soft glow beneath the line, then the line itself.
+      // A soft glow beneath every other line, twice as strong to make up, then the line itself.
       ctx.strokeStyle = colour;
-      ctx.globalAlpha = 0.18;
-      ctx.lineWidth = 6;
-      Gallery.strokeContourLevel(ctx, corners, cols, rows, cell, level);
+      if (k % 2 === 0) {
+        ctx.globalAlpha = 0.3;
+        ctx.lineWidth = 6;
+        Gallery.strokeContourLevel(ctx, corners, cols, rows, cell, level);
+      }
 
       ctx.globalAlpha = 0.85;
       ctx.lineWidth = 1.3;

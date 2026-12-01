@@ -55,8 +55,7 @@
     }
 
     ctx.globalAlpha = GRAIN_ALPHA;
-    ctx.fillStyle = grainPattern;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, grainPattern);
     ctx.globalAlpha = 1;
   }
 

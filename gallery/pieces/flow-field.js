@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 1729;
   const FIELD_SCALE = 0.0025; // smaller value gives larger swirls
   const FIELD_DRIFT = 0.03; // how fast the field itself changes, per second

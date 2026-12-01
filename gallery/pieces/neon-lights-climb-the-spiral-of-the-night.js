@@ -46,8 +46,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    ctx.fillStyle = BACKGROUND;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, BACKGROUND);
 
     const t = time % CYCLE;
     const fade = Math.min(1, Math.max(0, (CYCLE - t) / FADE));

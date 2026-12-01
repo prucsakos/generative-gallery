@@ -81,8 +81,7 @@
 
   function draw(ctx, size, dt, time) {
     // Frost slowly thaws: a faint veil over the whole window each frame.
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     if (time - cycleStart > CYCLE + 10) {
       reset(size, time);

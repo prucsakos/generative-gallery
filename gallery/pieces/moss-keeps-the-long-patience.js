@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 811;
   const BACKGROUND = '#f1efe8';
   const STEM = '#a7ae9c';

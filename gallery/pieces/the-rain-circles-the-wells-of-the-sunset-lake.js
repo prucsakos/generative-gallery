@@ -53,7 +53,7 @@
 
   // The sunset colour at a height, as [r, g, b] numbers.
   function sunsetAt(t) {
-    return Gallery.paletteAt(SUNSET, t).match(/\d+/g).map(Number);
+    return Gallery.paletteRgb(SUNSET, t);
   }
 
   function setup(ctx, size) {
@@ -106,8 +106,8 @@
 
       const fromX = d.x;
       const fromY = d.y;
-      d.x = (((d.x + d.vx * dt) % size.width) + size.width) % size.width;
-      d.y = (((d.y + d.vy * dt) % size.height) + size.height) % size.height;
+      d.x = Gallery.wrap((d.x + d.vx * dt), size.width);
+      d.y = Gallery.wrap((d.y + d.vy * dt), size.height);
       // Where the drop was, unless it wrapped, so no streak crosses the window.
       const wrapped = Math.abs(d.x - fromX) > size.width / 2 || Math.abs(d.y - fromY) > size.height / 2;
       d.px = wrapped ? d.x : fromX;
@@ -123,8 +123,7 @@
     lake.addColorStop(0.75, SUNSET[2]);
     lake.addColorStop(1, SUNSET[3]);
     ctx.globalAlpha = VEIL_ALPHA;
-    ctx.fillStyle = lake;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, lake);
     ctx.globalAlpha = 1;
 
     step(size, dt, time);

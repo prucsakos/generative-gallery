@@ -30,7 +30,7 @@
   // Colour of each state, computed once from the palette.
   const stateColours = [];
   for (let s = 0; s < STATES; s++) {
-    const parts = Gallery.paletteAt(PALETTE, s / (STATES - 1)).match(/\d+/g).map(Number);
+    const parts = Gallery.paletteRgb(PALETTE, s / (STATES - 1));
     stateColours.push(parts);
   }
 

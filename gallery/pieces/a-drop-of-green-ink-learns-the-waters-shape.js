@@ -53,8 +53,7 @@
     const water = ctx.createLinearGradient(0, 0, 0, size.height);
     water.addColorStop(0, WATER_TOP);
     water.addColorStop(1, WATER_BOTTOM);
-    ctx.fillStyle = water;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, water);
   }
 
   // Strokes the closed line in colour stretches, so it changes colour around

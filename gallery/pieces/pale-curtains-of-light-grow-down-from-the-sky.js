@@ -69,9 +69,9 @@
   }
 
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    w = Math.max(20, Math.round(Math.sqrt(SAMPLE_BUDGET * aspect)));
-    h = Math.max(20, Math.round(SAMPLE_BUDGET / w));
+    const grid = Gallery.gridForBudget(SAMPLE_BUDGET, size, 20);
+    w = grid.width;
+    h = grid.height;
     cells = new Int32Array(w * h);
     walkers = [];
     for (let i = 0; i < WALKERS; i++) walkers.push({ x: 0, y: 0 });
@@ -84,7 +84,7 @@
     // A colour for each row: green near the sky, then blue, violet and rose below.
     rowColours = [];
     for (let row = 0; row < h; row++) {
-      const c = Gallery.paletteAt(PALETTE, Math.min(1, row / (h * RESET_DEPTH))).match(/\d+/g).map(Number);
+      const c = Gallery.paletteRgb(PALETTE, Math.min(1, row / (h * RESET_DEPTH)));
       const lighten = MARK_LIGHTEN * (1 - Math.min(1, row / (h * 0.3)));
       rowColours.push([
         c[0] + (255 - c[0]) * lighten,

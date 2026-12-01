@@ -43,9 +43,9 @@
 
   // Grid sized to a fixed sample budget whatever the window's shape.
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    w = Math.max(2, Math.round(Math.sqrt(SAMPLE_BUDGET * aspect)));
-    h = Math.max(2, Math.round(SAMPLE_BUDGET / w));
+    const grid = Gallery.gridForBudget(SAMPLE_BUDGET, size, 2);
+    w = grid.width;
+    h = grid.height;
     const pixels = Gallery.createPixelBuffer(w, h);
     offscreen = pixels.canvas;
     offscreenCtx = pixels.ctx;
@@ -53,7 +53,7 @@
 
     lut = [];
     for (let i = 0; i <= 255; i++) {
-      const c = Gallery.paletteAt(PASTELS, i / 255).match(/\d+/g).map(Number);
+      const c = Gallery.paletteRgb(PASTELS, i / 255);
       lut.push([
         c[0] + (PALE[0] - c[0]) * WASH,
         c[1] + (PALE[1] - c[1]) * WASH,

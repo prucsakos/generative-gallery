@@ -130,11 +130,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, BACKGROUND_TOP);
-    sky.addColorStop(1, BACKGROUND_BOTTOM);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillLinearSky(ctx, size, BACKGROUND_TOP, BACKGROUND_BOTTOM);
 
     drawRain(ctx, size, time);
     drawRipples(ctx, time);

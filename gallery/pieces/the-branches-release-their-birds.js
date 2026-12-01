@@ -81,11 +81,7 @@
     pointer = null;
   }
 
-  window.addEventListener('pointermove', trackPointer);
-  window.addEventListener('pointerdown', trackPointer);
-  window.addEventListener('pointerup', forgetPointer);
-  window.addEventListener('pointercancel', forgetPointer);
-  document.documentElement.addEventListener('pointerleave', forgetPointer);
+  Gallery.trackWindowPointer(trackPointer, forgetPointer);
 
   // Eases the lean toward the pointer, or back to zero without one.
   function updateLean(dt) {

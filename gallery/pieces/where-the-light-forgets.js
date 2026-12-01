@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 4242;
   const BACKGROUND = '#05060a';
   const VEIL = 'rgba(5, 6, 10, 0.06)';
@@ -59,11 +59,7 @@
     targetY = 0;
   }
 
-  window.addEventListener('pointermove', pointAt);
-  window.addEventListener('pointerdown', pointAt);
-  window.addEventListener('pointerup', rest);
-  window.addEventListener('pointercancel', rest);
-  document.documentElement.addEventListener('pointerleave', rest);
+  Gallery.trackWindowPointer(pointAt, rest);
 
   function setup(ctx, size) {
     Gallery.fillBackground(ctx, size, BACKGROUND);
@@ -93,8 +89,7 @@
     shiftY += (targetY - shiftY) * follow;
 
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     const cx = size.width / 2;
     const cy = size.height / 2;

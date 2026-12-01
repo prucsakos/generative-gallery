@@ -33,9 +33,7 @@
   const CELL_BUDGET = GRID_WIDTH * GRID_WIDTH;
 
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    const width = Math.max(2, Math.round(Math.sqrt(CELL_BUDGET * aspect)));
-    const height = Math.max(2, Math.round(Math.sqrt(CELL_BUDGET / aspect)));
+    const { width, height } = Gallery.gridForBudgetBySides(CELL_BUDGET, size, 2);
     simulation.reset(width, height, Gallery.createRandom(seed), SEED_COUNT);
 
     const pixels = Gallery.createPixelBuffer(width, height);

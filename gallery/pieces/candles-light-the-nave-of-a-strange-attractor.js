@@ -98,8 +98,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     const k = constantsAt(time);
     ctx.globalCompositeOperation = 'lighter';

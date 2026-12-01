@@ -93,8 +93,8 @@
 
       const fromX = p.x;
       const fromY = p.y;
-      p.x = (((p.x + p.vx * dt) % size.width) + size.width) % size.width;
-      p.y = (((p.y + p.vy * dt) % size.height) + size.height) % size.height;
+      p.x = Gallery.wrap((p.x + p.vx * dt), size.width);
+      p.y = Gallery.wrap((p.y + p.vy * dt), size.height);
       // Where the particle was, unless it wrapped, so no thread crosses the window.
       const wrapped = Math.abs(p.x - fromX) > size.width / 2 || Math.abs(p.y - fromY) > size.height / 2;
       p.px = wrapped ? p.x : fromX;
@@ -115,8 +115,7 @@
 
   function draw(ctx, size, dt, time) {
     ctx.globalAlpha = 1;
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
     drawWarp(ctx, size);
 
     step(size, dt, time);

@@ -45,25 +45,11 @@
   let flakes = [];
   let ridge = [];
   let reach = 1; // the pointer's reach in pixels
-  let pointer = null; // { x, y } in pixels while a mouse or finger is over the canvas
 
   const noise = Gallery.createLayeredNoise(random, 3);
 
-  // Pointer events cover both mouse and touch, and the canvas keeps touch-action: none,
-  // so a finger drags the cloth instead of scrolling the page.
-  const canvas = document.querySelector('.piece-canvas');
-  function pointerFrom(event) {
-    const box = canvas.getBoundingClientRect();
-    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
-  }
-  canvas.addEventListener('pointerdown', pointerFrom);
-  canvas.addEventListener('pointermove', pointerFrom);
-  canvas.addEventListener('pointerleave', function () {
-    pointer = null;
-  });
-  canvas.addEventListener('pointercancel', function () {
-    pointer = null;
-  });
+  // A mouse or finger over the canvas drags the cloth instead of scrolling the page.
+  const pointerState = Gallery.trackCanvasPointer(document.querySelector('.piece-canvas'));
 
   function setup(ctx, size) {
     const count = COLS * ROWS;
@@ -113,6 +99,7 @@
   // One step of the cloth: every free point moves on, pushed by gravity and wind,
   // and the springs then pull each neighbouring pair back toward its rest distance.
   function simulate(time) {
+    const pointer = pointerState.position;
     for (let i = 0; i < x.length; i++) {
       if (pinned[i]) continue;
       const vx = (x[i] - prevX[i]) * DAMPING;

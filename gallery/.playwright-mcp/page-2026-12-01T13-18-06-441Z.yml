@@ -1,8 +1,0 @@
-- generic [active]:
-  - banner:
-    - link "← Gallery" [ref=f3e1] [cursor=pointer]:
-      - /url: ../index.html
-    - heading "The Orchard Strings Its Blossom in Blue Thread" [level=1] [ref=f3e2]
-  - paragraph: Seven trees stand in two rows under a deep blue night, each crown strung with straight threads from every point on a circle to a multiple of its angle. As each multiplier drifts out of step with the others, the threads sweep through shapes like blossom opening, and one tree glows warm.
-  - generic "Seven trees with crowns of deep blue string-art threads in two rows under a night sky, one crown glowing warm amber" [ref=f3e3]
-  - generic: seed 3377 · N new seed · S save PNG · P pause

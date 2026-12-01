@@ -63,7 +63,7 @@
     for (let k = slot - 1; k <= slot; k++) {
       const age = time - k * RAIN_PERIOD;
       if (age < 0 || age > RAIN_LIFE) continue;
-      const point = rainSlots[((k % RAIN_SLOTS) + RAIN_SLOTS) % RAIN_SLOTS];
+      const point = rainSlots[Gallery.wrap(k, RAIN_SLOTS)];
       ctx.globalAlpha = 0.3 * (1 - age / RAIN_LIFE);
       ctx.strokeStyle = GOLD;
       ctx.beginPath();

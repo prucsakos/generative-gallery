@@ -1,5 +1,21 @@
 {
   "pieces": {
+    "a-candle-walks-the-hilbert-aisles-of-the-nave": {
+      "title": "A Candle Walks the Hilbert Aisles of the Nave",
+      "page": "gallery/pieces/a-candle-walks-the-hilbert-aisles-of-the-nave.html",
+      "patterns": [
+        "hilbert curve"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:15:35.420Z",
+      "prompt": "Add a new piece to the gallery. Technique, a space filling Hilbert curve traced slowly with color shifting along its length. Mood, a cathedral lit by candles. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to hilbert curve. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:15:09.900Z",
+      "technique": "a space filling Hilbert curve traced slowly with color shifting along its length",
+      "mood": "a cathedral lit by candles",
+      "palette": "deep blues with one warm accent",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "a-charcoal-ring-folds-in-the-falling-snow": {
       "title": "A Charcoal Ring Folds in the Falling Snow",
       "page": "gallery/pieces/a-charcoal-ring-folds-in-the-falling-snow.html",
@@ -289,6 +305,54 @@
       "palette": "neon colors on near black",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "a-green-rose-window-is-lit-by-a-thousand-gold-points": {
+      "title": "A Green Rose Window Is Lit by a Thousand Gold Points",
+      "page": "gallery/pieces/a-green-rose-window-is-lit-by-a-thousand-gold-points.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:44:10.448Z",
+      "prompt": "Add a new piece to the gallery. Technique, a strange attractor drawn point by point. Mood, a cathedral lit by candles. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to strange attractor. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:43:36.966Z",
+      "technique": "a strange attractor drawn point by point",
+      "mood": "a cathedral lit by candles",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "a-green-silk-grows-its-gold-ferns-in-slow-air": {
+      "title": "A Green Silk Grows Its Gold Ferns in Slow Air",
+      "page": "gallery/pieces/a-green-silk-grows-its-gold-ferns-in-slow-air.html",
+      "patterns": [
+        "l system"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:02:08.437Z",
+      "prompt": "Add a new piece to the gallery. Technique, an L system that grows over time. Mood, a silk scarf in slow air. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to l system. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:00:38.211Z",
+      "technique": "an L system that grows over time",
+      "mood": "a silk scarf in slow air",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "a-green-veil-of-gold-stars-stirs-in-the-wind": {
+      "title": "A Green Veil of Gold Stars Stirs in the Wind",
+      "page": "gallery/pieces/a-green-veil-of-gold-stars-stirs-in-the-wind.html",
+      "patterns": [
+        "cloth simulation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:06:13.531Z",
+      "prompt": "Add a new piece to the gallery. Technique, a hanging cloth of points and springs that sways in a soft wind. Mood, old star charts. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cloth simulation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:05:32.527Z",
+      "technique": "a hanging cloth of points and springs that sways in a soft wind",
+      "mood": "old star charts",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "a-hopalong-frost-forgets-its-pattern": {
       "title": "A Hopalong Frost Forgets Its Pattern",
       "page": "gallery/pieces/a-hopalong-frost-forgets-its-pattern.html",
@@ -351,6 +415,22 @@
       "technique": "a sand drawing where grains fall and pile up",
       "mood": "a loom weaving cloth",
       "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "a-pale-chart-of-six-wandering-stars": {
+      "title": "A Pale Chart of Six Wandering Stars",
+      "page": "gallery/pieces/a-pale-chart-of-six-wandering-stars.html",
+      "patterns": [
+        "wave interference"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:54:46.329Z",
+      "prompt": "Add a new piece to the gallery. Technique, wave interference from several moving sources. Mood, old star charts. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to wave interference. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:53:57.615Z",
+      "technique": "wave interference from several moving sources",
+      "mood": "old star charts",
+      "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "a-pale-loom-weaves-its-slow-cells": {
@@ -449,6 +529,22 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "a-sheet-of-glass-swirls-around-its-bright-heart": {
+      "title": "A Sheet of Glass Swirls Around Its Bright Heart",
+      "page": "gallery/pieces/a-sheet-of-glass-swirls-around-its-bright-heart.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:28:48.960Z",
+      "prompt": "Add a new piece to the gallery. Technique, a phyllotaxis spiral. Mood, molten glass. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to phyllotaxis. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:27:33.373Z",
+      "technique": "a phyllotaxis spiral",
+      "mood": "molten glass",
+      "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "a-silent-circle-frosts-as-it-folds": {
       "title": "A Silent Circle Frosts as It Folds",
       "page": "gallery/pieces/a-silent-circle-frosts-as-it-folds.html",
@@ -464,6 +560,38 @@
       "technique": null,
       "mood": null,
       "palette": null,
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "a-silver-bloom-uncurls-in-the-dark-water": {
+      "title": "A Silver Bloom Uncurls in the Dark Water",
+      "page": "gallery/pieces/a-silver-bloom-uncurls-in-the-dark-water.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:47:24.196Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, ink dropped in water. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:46:57.655Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "ink dropped in water",
+      "palette": "charcoal with teal and pale silver",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "a-single-coral-thread-fills-the-reef-in-pastel": {
+      "title": "A Single Coral Thread Fills the Reef in Pastel",
+      "page": "gallery/pieces/a-single-coral-thread-fills-the-reef-in-pastel.html",
+      "patterns": [
+        "hilbert curve"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:54:37.467Z",
+      "prompt": "Add a new piece to the gallery. Technique, a space filling Hilbert curve traced slowly with color shifting along its length. Mood, a coral reef. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to hilbert curve. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:53:10.779Z",
+      "technique": "a space filling Hilbert curve traced slowly with color shifting along its length",
+      "mood": "a coral reef",
+      "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "a-slow-fire-in-the-glass": {
@@ -496,6 +624,22 @@
       "technique": "an L system that grows over time",
       "mood": "molten glass",
       "palette": "warm earth tones",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "a-spiral-of-small-gears-turns-in-pastel-hours": {
+      "title": "A Spiral of Small Gears Turns in Pastel Hours",
+      "page": "gallery/pieces/a-spiral-of-small-gears-turns-in-pastel-hours.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:32:43.550Z",
+      "prompt": "Add a new piece to the gallery. Technique, a phyllotaxis spiral. Mood, a clockmaker at work. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to phyllotaxis. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:32:15.142Z",
+      "technique": "a phyllotaxis spiral",
+      "mood": "a clockmaker at work",
+      "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "a-storm-draws-its-contours-in-neon": {
@@ -626,6 +770,38 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "a-violet-silk-ripples-into-orange-in-slow-air": {
+      "title": "A Violet Silk Ripples into Orange in Slow Air",
+      "page": "gallery/pieces/a-violet-silk-ripples-into-orange-in-slow-air.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:20:10.144Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, a silk scarf in slow air. Palette, a sunset gradient from violet to orange. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:19:34.820Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "a silk scarf in slow air",
+      "palette": "a sunset gradient from violet to orange",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "amber-ink-turns-the-tiles-of-the-dark-water": {
+      "title": "Amber Ink Turns the Tiles of the Dark Water",
+      "page": "gallery/pieces/amber-ink-turns-the-tiles-of-the-dark-water.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:28:00.882Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, ink dropped in water. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:27:34.250Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "ink dropped in water",
+      "palette": "amber and rose fading into black",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "birds-cross-the-contours-of-the-land": {
       "title": "Birds Cross the Contours of the Land",
       "page": "gallery/pieces/birds-cross-the-contours-of-the-land.html",
@@ -659,6 +835,38 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "blue-lichen-fills-the-stone-ring-by-ring": {
+      "title": "Blue Lichen Fills the Stone Ring by Ring",
+      "page": "gallery/pieces/blue-lichen-fills-the-stone-ring-by-ring.html",
+      "patterns": [
+        "circle packing"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:31:04.843Z",
+      "prompt": "Add a new piece to the gallery. Technique, circle packing. Mood, moss and lichen on stone. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to circle packing. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:29:18.322Z",
+      "technique": "circle packing",
+      "mood": "moss and lichen on stone",
+      "palette": "deep blues with one warm accent",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "blue-traffic-hums-through-the-sleeping-grid": {
+      "title": "Blue Traffic Hums Through the Sleeping Grid",
+      "page": "gallery/pieces/blue-traffic-hums-through-the-sleeping-grid.html",
+      "patterns": [
+        "cellular automaton"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:08:31.221Z",
+      "prompt": "Add a new piece to the gallery. Technique, a cellular automaton. Mood, a city seen from above at night. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cellular automaton. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:07:45.072Z",
+      "technique": "a cellular automaton",
+      "mood": "a city seen from above at night",
+      "palette": "deep blues with one warm accent",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "borders-the-wind-keeps-moving": {
       "title": "Borders the Wind Keeps Moving",
       "page": "gallery/pieces/borders-the-wind-keeps-moving.html",
@@ -673,6 +881,38 @@
       "technique": "a Voronoi diagram that slowly shifts",
       "mood": "desert dunes in the wind",
       "palette": "black, white and a single red",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "burgundy-ink-turns-the-tiles-and-leaves-a-copper-wake": {
+      "title": "Burgundy Ink Turns the Tiles and Leaves a Copper Wake",
+      "page": "gallery/pieces/burgundy-ink-turns-the-tiles-and-leaves-a-copper-wake.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:28:40.372Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, ink dropped in water. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:24:57.188Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "ink dropped in water",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "candle-heat-lifts-the-dust-into-arches": {
+      "title": "Candle Heat Lifts the Dust into Arches",
+      "page": "gallery/pieces/candle-heat-lifts-the-dust-into-arches.html",
+      "patterns": [
+        "gravity wells"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:45:09.894Z",
+      "prompt": "Add a new piece to the gallery. Technique, a particle system pulled by moving gravity wells. Mood, a cathedral lit by candles. Palette, a sunset gradient from violet to orange. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to gravity wells. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:43:13.532Z",
+      "technique": "a particle system pulled by moving gravity wells",
+      "mood": "a cathedral lit by candles",
+      "palette": "a sunset gradient from violet to orange",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "candles-light-the-nave-of-a-strange-attractor": {
@@ -705,6 +945,22 @@
       "technique": "circle packing",
       "mood": "a cathedral lit by candles",
       "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "copper-snow-fills-the-plum-pass-grain-by-grain": {
+      "title": "Copper Snow Fills the Plum Pass Grain by Grain",
+      "page": "gallery/pieces/copper-snow-fills-the-plum-pass-grain-by-grain.html",
+      "patterns": [
+        "falling sand"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:50:19.358Z",
+      "prompt": "Add a new piece to the gallery. Technique, a sand drawing where grains fall and pile up. Mood, snow falling on a mountain pass. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to falling sand. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:49:52.528Z",
+      "technique": "a sand drawing where grains fall and pile up",
+      "mood": "snow falling on a mountain pass",
+      "palette": "burgundy and plum with brushed copper",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "curtains-of-light-turn-in-the-dark": {
@@ -789,6 +1045,22 @@
       "palette": null,
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "five-silver-blossoms-turn-in-the-night-orchard": {
+      "title": "Five Silver Blossoms Turn in the Night Orchard",
+      "page": "gallery/pieces/five-silver-blossoms-turn-in-the-night-orchard.html",
+      "patterns": [
+        "spirograph"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:43:40.319Z",
+      "prompt": "Add a new piece to the gallery. Technique, a spirograph of nested rotating circles. Mood, an orchard in bloom at night. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to spirograph. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:43:04.434Z",
+      "technique": "a spirograph of nested rotating circles",
+      "mood": "an orchard in bloom at night",
+      "palette": "charcoal with teal and pale silver",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "flow-field": {
       "title": "Flow Field",
       "page": "gallery/pieces/flow-field.html",
@@ -837,6 +1109,70 @@
       "palette": "monochrome with fine grain",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "gold-frost-grows-fern-by-fern-on-the-green-pass": {
+      "title": "Gold Frost Grows Fern by Fern on the Green Pass",
+      "page": "gallery/pieces/gold-frost-grows-fern-by-fern-on-the-green-pass.html",
+      "patterns": [
+        "diffusion aggregation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T18:01:00.473Z",
+      "prompt": "Add a new piece to the gallery. Technique, diffusion limited aggregation where wandering particles stick and grow a branching crystal. Mood, snow falling on a mountain pass. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to diffusion aggregation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T18:00:29.933Z",
+      "technique": "diffusion limited aggregation where wandering particles stick and grow a branching crystal",
+      "mood": "snow falling on a mountain pass",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "gold-sand-banks-against-the-stars-of-the-chart": {
+      "title": "Gold Sand Banks Against the Stars of the Chart",
+      "page": "gallery/pieces/gold-sand-banks-against-the-stars-of-the-chart.html",
+      "patterns": [
+        "falling sand"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:12:39.665Z",
+      "prompt": "Add a new piece to the gallery. Technique, a sand drawing where grains fall and pile up. Mood, old star charts. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to falling sand. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:11:41.995Z",
+      "technique": "a sand drawing where grains fall and pile up",
+      "mood": "old star charts",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "gold-slime-gathers-the-green-rings-of-the-rain": {
+      "title": "Gold Slime Gathers the Green Rings of the Rain",
+      "page": "gallery/pieces/gold-slime-gathers-the-green-rings-of-the-rain.html",
+      "patterns": [
+        "slime mold"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:36:11.468Z",
+      "prompt": "Add a new piece to the gallery. Technique, a slime mold simulation where agents follow and reinforce fading trails. Mood, rain on a lake. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to slime mold. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:35:04.773Z",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails",
+      "mood": "rain on a lake",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "gold-snow-turns-the-green-tiles-of-the-pass": {
+      "title": "Gold Snow Turns the Green Tiles of the Pass",
+      "page": "gallery/pieces/gold-snow-turns-the-green-tiles-of-the-pass.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:53:57.532Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, snow falling on a mountain pass. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:53:29.152Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "snow falling on a mountain pass",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "grains-fall-where-the-rain-is-still": {
       "title": "Grains Fall Where the Rain Is Still",
       "page": "gallery/pieces/grains-fall-where-the-rain-is-still.html",
@@ -867,6 +1203,38 @@
       "technique": "a sand drawing where grains fall and pile up",
       "mood": "northern lights",
       "palette": "black, white and a single red",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "grey-lichen-creeps-along-the-currents-of-the-stone": {
+      "title": "Grey Lichen Creeps Along the Currents of the Stone",
+      "page": "gallery/pieces/grey-lichen-creeps-along-the-currents-of-the-stone.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:50:18.038Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, moss and lichen on stone. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:49:48.198Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "moss and lichen on stone",
+      "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "grey-wind-drives-the-snow-through-the-pass": {
+      "title": "Grey Wind Drives the Snow Through the Pass",
+      "page": "gallery/pieces/grey-wind-drives-the-snow-through-the-pass.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:47:24.523Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, snow falling on a mountain pass. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:47:01.881Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "snow falling on a mountain pass",
+      "palette": "monochrome with fine grain",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "ink-spreads-by-its-own-rule": {
@@ -913,6 +1281,38 @@
       "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, desert dunes in the wind. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
       "prompt_sent_at": "2026-12-01T12:45:17.579Z",
       "technique": "Lissajous curves with drifting phases",
+      "mood": "desert dunes in the wind",
+      "palette": "ivory lines on deep indigo",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "ivory-lines-wander-the-indigo-chart": {
+      "title": "Ivory Lines Wander the Indigo Chart",
+      "page": "gallery/pieces/ivory-lines-wander-the-indigo-chart.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:09:09.126Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, old star charts. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:08:45.746Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "old star charts",
+      "palette": "ivory lines on deep indigo",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "ivory-ridges-march-before-the-indigo-wind": {
+      "title": "Ivory Ridges March Before the Indigo Wind",
+      "page": "gallery/pieces/ivory-ridges-march-before-the-indigo-wind.html",
+      "patterns": [
+        "cellular automaton"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:16:25.150Z",
+      "prompt": "Add a new piece to the gallery. Technique, a cellular automaton. Mood, desert dunes in the wind. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cellular automaton. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:12:23.215Z",
+      "technique": "a cellular automaton",
       "mood": "desert dunes in the wind",
       "palette": "ivory lines on deep indigo",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
@@ -997,6 +1397,22 @@
       "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "neon-grains-settle-on-the-lichen-stone": {
+      "title": "Neon Grains Settle on the Lichen Stone",
+      "page": "gallery/pieces/neon-grains-settle-on-the-lichen-stone.html",
+      "patterns": [
+        "falling sand"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:15:47.300Z",
+      "prompt": "Add a new piece to the gallery. Technique, a sand drawing where grains fall and pile up. Mood, moss and lichen on stone. Palette, neon colors on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to falling sand. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:15:07.580Z",
+      "technique": "a sand drawing where grains fall and pile up",
+      "mood": "moss and lichen on stone",
+      "palette": "neon colors on near black",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "neon-lights-climb-the-spiral-of-the-night": {
       "title": "Neon Lights Climb the Spiral of the Night",
       "page": "gallery/pieces/neon-lights-climb-the-spiral-of-the-night.html",
@@ -1011,6 +1427,22 @@
       "technique": "a phyllotaxis spiral",
       "mood": "a city seen from above at night",
       "palette": "neon colors on near black",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "nine-hundred-ochre-wings-turn-on-the-golden-angle": {
+      "title": "Nine Hundred Ochre Wings Turn on the Golden Angle",
+      "page": "gallery/pieces/nine-hundred-ochre-wings-turn-on-the-golden-angle.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:57:33.217Z",
+      "prompt": "Add a new piece to the gallery. Technique, a phyllotaxis spiral. Mood, migrating birds. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to phyllotaxis. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:57:03.051Z",
+      "technique": "a phyllotaxis spiral",
+      "mood": "migrating birds",
+      "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "northern-lights-spin-their-slow-blue-orbits": {
@@ -1045,6 +1477,38 @@
       "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "pastel-currents-sway-the-sea-fans-of-the-reef": {
+      "title": "Pastel Currents Sway the Sea Fans of the Reef",
+      "page": "gallery/pieces/pastel-currents-sway-the-sea-fans-of-the-reef.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:29:04.722Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, a coral reef. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:28:23.609Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "a coral reef",
+      "palette": "pastel colors on a pale background",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "pastel-glass-pours-through-slow-currents": {
+      "title": "Pastel Glass Pours Through Slow Currents",
+      "page": "gallery/pieces/pastel-glass-pours-through-slow-currents.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:24:51.508Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, molten glass. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:24:22.978Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "molten glass",
+      "palette": "pastel colors on a pale background",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "rain-draws-its-rings-across-the-drifting-threads": {
       "title": "Rain Draws Its Rings Across the Drifting Threads",
       "page": "gallery/pieces/rain-draws-its-rings-across-the-drifting-threads.html",
@@ -1061,6 +1525,55 @@
       "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "rain-writes-its-branches-on-the-grey-lake": {
+      "title": "Rain Writes Its Branches on the Grey Lake",
+      "page": "gallery/pieces/rain-writes-its-branches-on-the-grey-lake.html",
+      "patterns": [
+        "l system"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:40:54.964Z",
+      "prompt": "Add a new piece to the gallery. Technique, an L system that grows over time. Mood, rain on a lake. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to l system. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:39:41.900Z",
+      "technique": "an L system that grows over time",
+      "mood": "rain on a lake",
+      "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "ripples-pass-through-the-golden-sunflower": {
+      "title": "Ripples Pass Through the Golden Sunflower",
+      "page": "gallery/pieces/ripples-pass-through-the-golden-sunflower.html",
+      "patterns": [
+        "phyllotaxis",
+        "wave interference"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:33:55.875Z",
+      "prompt": "Pick two existing pieces and create a new piece that combines their techniques into something neither does alone. Add it to the gallery, and list both patterns in the data patterns attribute of its card. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:32:52.927Z",
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "rose-slime-traces-the-rings-of-the-rain": {
+      "title": "Rose Slime Traces the Rings of the Rain",
+      "page": "gallery/pieces/rose-slime-traces-the-rings-of-the-rain.html",
+      "patterns": [
+        "slime mold"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:28:44.166Z",
+      "prompt": "Add a new piece to the gallery. Technique, a slime mold simulation where agents follow and reinforce fading trails. Mood, rain on a lake. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to slime mold. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:28:10.735Z",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails",
+      "mood": "rain on a lake",
+      "palette": "amber and rose fading into black",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "seven-candles-ripple-the-pale-nave": {
       "title": "Seven Candles Ripple the Pale Nave",
       "page": "gallery/pieces/seven-candles-ripple-the-pale-nave.html",
@@ -1075,6 +1588,22 @@
       "technique": "wave interference from several moving sources",
       "mood": "a cathedral lit by candles",
       "palette": "pastel colors on a pale background",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "six-green-storm-fronts-close-in-on-a-gold-eye": {
+      "title": "Six Green Storm Fronts Close In on a Gold Eye",
+      "page": "gallery/pieces/six-green-storm-fronts-close-in-on-a-gold-eye.html",
+      "patterns": [
+        "wave interference"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:32:10.163Z",
+      "prompt": "Add a new piece to the gallery. Technique, wave interference from several moving sources. Mood, a storm gathering. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to wave interference. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:31:46.151Z",
+      "technique": "wave interference from several moving sources",
+      "mood": "a storm gathering",
+      "palette": "muted greens and gold",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "slow-branches-charting-the-old-heavens": {
@@ -1125,6 +1654,38 @@
       "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "teal-avenues-light-the-night-city-point-by-point": {
+      "title": "Teal Avenues Light the Night City Point by Point",
+      "page": "gallery/pieces/teal-avenues-light-the-night-city-point-by-point.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:47:49.387Z",
+      "prompt": "Add a new piece to the gallery. Technique, a strange attractor drawn point by point. Mood, a city seen from above at night. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to strange attractor. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:46:19.889Z",
+      "technique": "a strange attractor drawn point by point",
+      "mood": "a city seen from above at night",
+      "palette": "charcoal with teal and pale silver",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "teal-ink-spreads-its-pale-coral-through-the-dark": {
+      "title": "Teal Ink Spreads Its Pale Coral Through the Dark",
+      "page": "gallery/pieces/teal-ink-spreads-its-pale-coral-through-the-dark.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:00:36.029Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, ink dropped in water. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:00:14.427Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "ink dropped in water",
+      "palette": "charcoal with teal and pale silver",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-blue-stones-keep-one-warm-lichen": {
       "title": "The Blue Stones Keep One Warm Lichen",
       "page": "gallery/pieces/the-blue-stones-keep-one-warm-lichen.html",
@@ -1138,6 +1699,22 @@
       "prompt_sent_at": "2026-11-30T18:34:06.886Z",
       "technique": "a Voronoi diagram that slowly shifts",
       "mood": "moss and lichen on stone",
+      "palette": "deep blues with one warm accent",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-blue-storm-gathers-its-spirals-from-chance": {
+      "title": "The Blue Storm Gathers Its Spirals from Chance",
+      "page": "gallery/pieces/the-blue-storm-gathers-its-spirals-from-chance.html",
+      "patterns": [
+        "cellular automaton"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:08:29.115Z",
+      "prompt": "Add a new piece to the gallery. Technique, a cellular automaton. Mood, a storm gathering. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cellular automaton. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:08:06.638Z",
+      "technique": "a cellular automaton",
+      "mood": "a storm gathering",
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
@@ -1156,6 +1733,22 @@
       "technique": "recursive fractal branching",
       "mood": "migrating birds",
       "palette": "black, white and a single red",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-butterfly-of-unread-pages-opens-on-the-shelf": {
+      "title": "The Butterfly of Unread Pages Opens on the Shelf",
+      "page": "gallery/pieces/the-butterfly-of-unread-pages-opens-on-the-shelf.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:51:46.529Z",
+      "prompt": "Add a new piece to the gallery. Technique, a strange attractor drawn point by point. Mood, a library of unread books. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to strange attractor. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:51:16.759Z",
+      "technique": "a strange attractor drawn point by point",
+      "mood": "a library of unread books",
+      "palette": "ivory lines on deep indigo",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "the-canopy-holds-the-last-of-the-light": {
@@ -1238,6 +1831,54 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-clockmaker-strings-the-blue-hours-round-one-gold-hand": {
+      "title": "The Clockmaker Strings the Blue Hours Round One Gold Hand",
+      "page": "gallery/pieces/the-clockmaker-strings-the-blue-hours-round-one-gold-hand.html",
+      "patterns": [
+        "string art"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:22:48.507Z",
+      "prompt": "Add a new piece to the gallery. Technique, string art of straight chords around a circle with a slowly changing multiplier. Mood, a clockmaker at work. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to string art. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:20:05.026Z",
+      "technique": "string art of straight chords around a circle with a slowly changing multiplier",
+      "mood": "a clockmaker at work",
+      "palette": "deep blues with one warm accent",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-clockmaker-turns-two-copper-wheels-against-the-dark": {
+      "title": "The Clockmaker Turns Two Copper Wheels Against the Dark",
+      "page": "gallery/pieces/the-clockmaker-turns-two-copper-wheels-against-the-dark.html",
+      "patterns": [
+        "moire"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:59:23.974Z",
+      "prompt": "Add a new piece to the gallery. Technique, moire patterns from two fine line grids that rotate slowly against each other. Mood, a clockmaker at work. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to moire. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:57:24.856Z",
+      "technique": "moire patterns from two fine line grids that rotate slowly against each other",
+      "mood": "a clockmaker at work",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-deep-water-braids-its-copper-ribbons-in-the-dark": {
+      "title": "The Deep Water Braids Its Copper Ribbons in the Dark",
+      "page": "gallery/pieces/the-deep-water-braids-its-copper-ribbons-in-the-dark.html",
+      "patterns": [
+        "lissajous"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:56:06.956Z",
+      "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, the deep ocean. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:55:46.037Z",
+      "technique": "Lissajous curves with drifting phases",
+      "mood": "the deep ocean",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-dunes-are-written-by-the-wind": {
       "title": "The Dunes Are Written by the Wind",
       "page": "gallery/pieces/the-dunes-are-written-by-the-wind.html",
@@ -1318,6 +1959,38 @@
       "palette": "muted greens and gold",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-gold-flocks-go-north-over-the-green-dusk": {
+      "title": "The Gold Flocks Go North over the Green Dusk",
+      "page": "gallery/pieces/the-gold-flocks-go-north-over-the-green-dusk.html",
+      "patterns": [
+        "boids"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:44:18.921Z",
+      "prompt": "Add a new piece to the gallery. Technique, a boids flocking simulation. Mood, migrating birds. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to boids. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:42:07.328Z",
+      "technique": "a boids flocking simulation",
+      "mood": "migrating birds",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-grey-train-of-wheels-turns-in-silver-thread": {
+      "title": "The Grey Train of Wheels Turns in Silver Thread",
+      "page": "gallery/pieces/the-grey-train-of-wheels-turns-in-silver-thread.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:11:38.595Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, a clockmaker at work. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:11:16.453Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "a clockmaker at work",
+      "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-lake-remembers-each-falling-drop": {
       "title": "The Lake Remembers Each Falling Drop",
       "page": "gallery/pieces/the-lake-remembers-each-falling-drop.html",
@@ -1331,6 +2004,38 @@
       "prompt_sent_at": "2026-11-30T18:01:57.143Z",
       "technique": "a cellular automaton",
       "mood": "rain on a lake",
+      "palette": "muted greens and gold",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-last-embers-drift-up-and-go-grey": {
+      "title": "The Last Embers Drift Up and Go Grey",
+      "page": "gallery/pieces/the-last-embers-drift-up-and-go-grey.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:36:45.622Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, embers in a dying fire. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:36:16.625Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "embers in a dying fire",
+      "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-last-violet-light-bends-the-bare-tree-before-the-storm": {
+      "title": "The Last Violet Light Bends the Bare Tree Before the Storm",
+      "page": "gallery/pieces/the-last-violet-light-bends-the-bare-tree-before-the-storm.html",
+      "patterns": [
+        "fractal branching"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T18:04:34.950Z",
+      "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.\n\n<system-reminder>\n<tools-used-before-summary>Agent, Bash, Edit, Glob, Grep, PowerShell, Read, TaskStop, ToolSearch, Write, mcp__playwright_placeholder, mcp__plugin_playwright_playwright__browser_close, mcp__plugin_playwright_playwright__browser_console_messages, mcp__plugin_playwright_playwright__browser_evaluate, mcp__plugin_playwright_playwright__browser_navigate, mcp__plugin_playwright_playwright__browser_press_key, mcp__plugin_playwright_playwright__browser_run_code_unsafe, mcp__plugin_playwright_playwright__browser_take_screenshot, mcp__plugin_playwright_playwright__browser_wait_for</tools-used-before-summary>\n</system-reminder>\nSummary:\n1. Primary Request and Intent:\n   The user is building a static generative-art gallery (plain HTML/CSS/JS, canvas, no build) in `C:\\Users\\akos.prucs\\coorp-project` and keeps issuing requests of the form: \"Add a new piece to the gallery. Technique X. Mood Y. Palette Z. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to P. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\" There are also cross-cutting requests (repeated): fade in and fade-and-restart for every piece, pause key and hidden-tab pause, mouse/touch interaction on one piece, a title plus two-sentence statement per piece, DPR sharpness, and a check of every piece for errors, slow frame rates, fill and resize. All were already implemented or verified. Rules: `index.html` is locked except appending one card as the last `<li>` of `<ul class=\"grid\">` (exact card format, with `data-patterns`); only `styles.css` change is adding `.art-NAME` gradient; reuse existing pattern names, or the name the user states.\n   MOST RECENT REQUEST (not yet built): \"Add a new piece to the gallery. Technique, diffusion limited aggregation where wandering particles stick and grow a branching crystal. Mood, snow falling on a mountain pass. Palette, muted greens and gold. ... with the data patterns attribute of the card set to diffusion aggregation. ... Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\"\n   User's global CLAUDE.md: do obvious next steps myself, build only what was asked (state assumptions), report with full paths and commit status (folder is not a git repo, so all uncommitted), define project terms at first use, counts with conditions, cap verification effort.\n\n2. Key Technical Concepts:\n   - Canvas 2D with `Gallery.animate({canvas, setup, draw, cycle?, done?})` in `shared.js`: DPR scaling (cap 2) with an adaptive fallback (90-frame average above 24 ms lowers density 2→1.5→1 and restarts with a fade-in), 2.5 s fade in/out, default 300 s restart (`cycle: 0` opts out, `?run=<s>` overrides), pause via P/Space and hidden tab or offscreen, clock offset.\n   - Shared helpers: `createRandom`, `seedFromUrl`, `createLayeredNoise`, `createTrailField` (options `veilEvery`, `glowEvery`), `paletteAt`, `paletteRgb`, `paletteTable`, `gridForBudget`, `gridForBudgetBySides`, `wrap`, `mix`, `TAU`, `fillBackground`, `fillLinearSky`, `createPixelBuffer`, `drawStretched`, `trackCanvasPointer`/`trackWindowPointer`, `createGrayScott`, `createSandGrid`, `createRainSlime`, `createTruchetTiles`/`createTruchetRipples`, `createAttractorDensity`, `hilbertCells`, `packCirclesDescending`, `createBoids`/`stepBoids`/`drawChevron`, `strokeContourLevel`, `buildLSystemLevels`/`drawLSystemGrowth`, `growBranchTree`, `hypotrochoidPoint`/`strokeHypotrochoid`, `ringsAt` etc.\n   - 8-bit canvas rounding leaves a haze with very faint veils; fix by laying the veil on one frame in n at n× strength (`veilEvery`).\n   - Verification tooling: Node snapshot harness (`scratchpad/snapshot.js`, hash of drawing calls, bypasses `Gallery.animate`), `bench.js`, `hash-all.sh`, Playwright audits (fresh tab/context, cache disabled, fps via rAF count, resize at 800×500 and 390×760), `/tmp/chk.js` (title = h1 = card title, counts), `scratchpad/add-card.js` (appends card, gradient and README row from a JSON arg).\n   - Slime mold engines collapse into swarms or ropes with strong positive feedback.\n   - Cyclic CA with Moore neighbourhood forms squares, not spirals; the excitable-medium rule is robust.\n\n3. Files and Code Sections:\n   - `C:\\Users\\akos.prucs\\coorp-project\\shared.js`: central library, with all helpers listed above, including the newly added `createRainSlime` (hub options optional, unused), `createSandGrid`, `createTruchetRipples`, `createAttractorDensity`, `hilbertCells`, and `animate`'s density fallback.\n   - `index.html`, `styles.css`, `README.md`: only cards, `.art-NAME` gradients and README rows appended; README also documents the shared helpers, \"Sharp on dense screens\", \"Fading in and starting again\", keys.\n   - `pieces/*.html` and `pieces/*.js`: 171 pieces; each `.html` has `piece-header` with h1, a two-sentence `.piece-statement`, canvas with aria-label, `grain-overlay` div, scripts `../shared.js` and the piece script (`piece-page--pale` class for pale pieces).\n   - `pieces/the-wind-builds-a-copper-crystal-grain-by-grain.js` (just read, the template for the next piece): existing DLA piece. Key structure:\n     ```js\n     const SAMPLE_BUDGET = 36000; const WALKERS = 600; const STEPS_PER_FRAME = 10; const WIND = 0.16; const SPAWN_MARGIN = 6; const KILL_MARGIN = 40;\n     const grid = Gallery.gridForBudget(SAMPLE_BUDGET, size, 20);\n     cells = new Int32Array(w*h);            // 0 empty, else order it stuck\n     function touchesCluster(x,y){ /* 8 neighbours */ }\n     // wander(): random step with wind bias; respawn if out of bounds or beyond kill radius; stick when empty cell touches cluster; set full when near edge\n     lut = Gallery.paletteTable(PALETTE, 256); // colour by stick order / PALETTE_SPAN\n     Gallery.animate({ canvas, done: () => full, setup, draw });\n     ```\n   - Scratchpad scripts (dir `C:\\Users\\AKOS~1.PRU\\AppData\\Local\\Temp\\claude\\09e9f7f7f02ca36f\\54bf3565-5357-4309-83dd-4894318503f4\\scratchpad`): `add-card.js` (usage `node add-card.js '<json {name,title,meta,pattern,gradient,readmeRow}>'`), `snapshot.js`, `bench.js`, `remove-piece.js`, and `refactor/` scripts and hashes.\n   - Pieces created or modified in this segment are listed in the analysis above (all at 60 fps, no errors).\n\n4. Errors and fixes:\n   - Blue storm CA stayed static noise (12 states/threshold 3), then collapsed into blocks (8/2): tested rules in Node and switched to an excitable-medium rule; reworded statement (squares, not spirals).\n   - Attractor piece collapsed to a single dot with chosen constants: replaced with a=1.7, b=1.7, c=0.6, d=1.2.\n   - `paletteRgb` typo (regex lost its backslash) caught by the hash check; fixed earlier.\n   - Lichen/grey/gold slime blobs: lowered deposit and brightness; migration slime piece unfixable, removed.\n   - Light-slants grey haze: added `veilEvery` option; glow cost: `glowEvery`.\n   - Plume/scarf/dunes frame rates fixed by batching or reducing work; later readings of 30–50 fps were a sluggish browser, not the pieces.\n   - Bash heredoc apostrophe failures: use the Write tool.\n   - I once called a nonexistent tool name (`mcp__playwright_placeholder`); got an error and moved on.\n\n5. Problem Solving:\n   - Solved: all pieces error-free, filling and resize-correct; DPR sharpness plus adaptive fallback; shared-engine refactors hash-identical; titles and statements everywhere.\n   - Open/unsatisfactory (unchanged, repeatedly reported): `white-hot-veins-run-through-the-black-glass`, `pastel-glass-pours-through-slow-currents`, `the-slime-finds-its-way-between-unread-books`, `the-slime-rides-the-ripples-of-three-slow-suns`.\n   - Not tested for new pieces: S key (PNG save) and touch (except where noted).\n\n6. All user messages (this segment, in order; all end with the index.html lock sentence where it applies):\n   - \"Check every piece for errors and for slow frame rates. Fix what you find and make sure every piece fills the window and handles resize. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\" (also earlier in the session)\n   - New-piece requests (technique / mood / palette → pattern): lissajous / orchard in bloom at night / warm earth tones; cellular automaton / storm gathering / deep blues + one warm accent; falling sand / old star charts / muted greens and gold; hilbert curve (a space filling Hilbert curve traced slowly with color shifting along its length) / cathedral lit by candles / deep blues + one warm accent; spirograph / old star charts / pastel on pale; truchet tiles / ink dropped in water / burgundy and plum with brushed copper; flow field / coral reef / pastel on pale; wave interference / storm gathering / muted greens and gold; slime mold / migrating birds / amber and rose fading into black (built then dropped); boids / migrating birds / muted greens and gold; reaction diffusion / library of unread books / sunset violet to orange; strange attractor / city seen from above at night / charcoal, teal, pale silver; falling sand / snow falling on a mountain pass / burgundy and plum with brushed copper; hilbert curve / coral reef / pastel on pale; phyllotaxis / migrating birds / warm earth tones.\n   - Cross-cutting repeats: \"Add mouse and touch interaction to one piece that does not have it yet, so the art reacts gently to the pointer.\"; \"Give each piece a slow fade in ... gentle fade and restart ... no piece ever ends on a static or overfilled frame.\"; \"Add a key that pauses and resumes the animation in every piece, and pause automatically while the browser tab is hidden.\"; \"Add a title and a two sentence artist statement to each piece that does not have one yet, shown subtly on its page.\"; \"Make every piece sharp on high density screens by scaling the canvas to the device pixel ratio, and check that line widths and particle sizes still look right.\"; \"Refactor the shared script so the pieces share more code, without changing how any piece looks. Update the README.\"\n   - MOST RECENT: \"Add a new piece to the gallery. Technique, diffusion limited aggregation where wandering particles stick and grow a branching crystal. Mood, snow falling on a mountain pass. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to diffusion aggregation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\"\n\n7. Pending Tasks:\n   - Build the DLA piece for the most recent request (see Current Work), including html, js, card, gradient, README row, then verify in a browser.\n   - Open items listed above remain unresolved; no new instruction to fix them.\n\n8. Current Work:\n   Immediately before this summary I had read `pieces/the-wind-builds-a-copper-crystal-grain-by-grain.js` to reuse its DLA approach for the new \"diffusion aggregation\" piece (snow on a mountain pass, muted greens and gold). No files for the new piece have been written yet. The last completed task was `nine-hundred-ochre-wings-turn-on-the-golden-angle` (171 pieces, 171 cards), after which the test server and Playwright browser were closed and temporary files removed. Working directory is `C:\\Users\\akos.prucs\\coorp-project` (the env note says `...\\pieces`).\n\n9. Optional Next Step:\n   Write the new DLA piece for: \"Add a new piece to the gallery. Technique, diffusion limited aggregation where wandering particles stick and grow a branching crystal. Mood, snow falling on a mountain pass. Palette, muted greens and gold.\" Plan: create `pieces/<poetic-name>.js` and `.html` (two-sentence statement, aria-label, grain overlay), using a grid from `Gallery.gridForBudget`, walkers drifting downward like snow, a seed line along a mountain-pass ridge at the bottom, a frost-like crystal growing upward, a muted green to gold colour by stick order or height via `Gallery.paletteTable`, `done` when the crystal reaches the top so the loop fades and restarts. Then add the card with `data-patterns=\"diffusion aggregation\"` through `scratchpad/add-card.js` (writing the JSON to a file with the Write tool), start `python -m http.server 8869`, check fps, fill, resize and a screenshot in a fresh Playwright browser (cache disabled), run `node --check` on all pieces and `/tmp/chk.js`, then clean up the server, browser and temp files and report with full paths and the \"uncommitted, not a git repo\" status.\n\nIf you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\\Users\\akos.prucs\\.claude\\projects\\C--Users-akos-prucs-coorp-project\\54bf3565-5357-4309-83dd-4894318503f4.jsonl\nContinue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with \"I'll continue\" or similar. Pick up the last task as if the break never happened.\n\nThe messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.",
+      "prompt_sent_at": "2026-12-01T18:02:07.066Z",
+      "technique": "diffusion limited aggregation where wandering particles stick and grow a branching crystal",
+      "mood": "snow falling on a mountain pass",
       "palette": "muted greens and gold",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
@@ -1366,6 +2071,54 @@
       "palette": "a sunset gradient from violet to orange",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-loom-turns-its-teal-thread-in-ripples": {
+      "title": "The Loom Turns Its Teal Thread in Ripples",
+      "page": "gallery/pieces/the-loom-turns-its-teal-thread-in-ripples.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:30:15.972Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, a loom weaving cloth. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:25:16.378Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "a loom weaving cloth",
+      "palette": "charcoal with teal and pale silver",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-night-city-turns-its-lights-around-five-plazas": {
+      "title": "The Night City Turns Its Lights Around Five Plazas",
+      "page": "gallery/pieces/the-night-city-turns-its-lights-around-five-plazas.html",
+      "patterns": [
+        "gravity wells"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:09:32.244Z",
+      "prompt": "Add a new piece to the gallery. Technique, a particle system pulled by moving gravity wells. Mood, a city seen from above at night. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to gravity wells. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:08:41.734Z",
+      "technique": "a particle system pulled by moving gravity wells",
+      "mood": "a city seen from above at night",
+      "palette": "warm earth tones",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-ochre-orchard-sways-its-looping-blossom-by-night": {
+      "title": "The Ochre Orchard Sways Its Looping Blossom by Night",
+      "page": "gallery/pieces/the-ochre-orchard-sways-its-looping-blossom-by-night.html",
+      "patterns": [
+        "lissajous"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:01:05.685Z",
+      "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, an orchard in bloom at night. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:00:38.576Z",
+      "technique": "Lissajous curves with drifting phases",
+      "mood": "an orchard in bloom at night",
+      "palette": "warm earth tones",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-old-sky-folds-its-silent-circle": {
       "title": "The Old Sky Folds Its Silent Circle",
       "page": "gallery/pieces/the-old-sky-folds-its-silent-circle.html",
@@ -1378,6 +2131,22 @@
       "prompt": "Add a new piece to the gallery. Technique, differential growth of a closed line. Mood, old star charts. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html. Aim for something a person would hang on a wall.",
       "prompt_sent_at": "2026-11-30T18:36:56.371Z",
       "technique": "differential growth of a closed line",
+      "mood": "old star charts",
+      "palette": "monochrome with fine grain",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-old-sky-is-packed-with-silver-rings": {
+      "title": "The Old Sky Is Packed with Silver Rings",
+      "page": "gallery/pieces/the-old-sky-is-packed-with-silver-rings.html",
+      "patterns": [
+        "circle packing"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:16:34.153Z",
+      "prompt": "Add a new piece to the gallery. Technique, circle packing. Mood, old star charts. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to circle packing. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:16:06.159Z",
+      "technique": "circle packing",
       "mood": "old star charts",
       "palette": "monochrome with fine grain",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
@@ -1478,6 +2247,22 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-round-loom-strings-its-copper-pins-with-plum-thread": {
+      "title": "The Round Loom Strings Its Copper Pins with Plum Thread",
+      "page": "gallery/pieces/the-round-loom-strings-its-copper-pins-with-plum-thread.html",
+      "patterns": [
+        "string art"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:24:57.290Z",
+      "prompt": "Add a new piece to the gallery. Technique, string art of straight chords around a circle with a slowly changing multiplier. Mood, a loom weaving cloth. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to string art. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:23:21.130Z",
+      "technique": "string art of straight chords around a circle with a slowly changing multiplier",
+      "mood": "a loom weaving cloth",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-routes-of-the-birds-unfold": {
       "title": "The Routes of the Birds Unfold",
       "page": "gallery/pieces/the-routes-of-the-birds-unfold.html",
@@ -1494,6 +2279,54 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-scarf-folds-its-copper-light-in-slow-air": {
+      "title": "The Scarf Folds Its Copper Light in Slow Air",
+      "page": "gallery/pieces/the-scarf-folds-its-copper-light-in-slow-air.html",
+      "patterns": [
+        "marching squares"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:44:00.322Z",
+      "prompt": "Add a new piece to the gallery. Technique, marching squares over a noise field. Mood, a silk scarf in slow air. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to marching squares. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:43:33.313Z",
+      "technique": "marching squares over a noise field",
+      "mood": "a silk scarf in slow air",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-shelves-keep-their-unread-rule-of-ivory": {
+      "title": "The Shelves Keep Their Unread Rule of Ivory",
+      "page": "gallery/pieces/the-shelves-keep-their-unread-rule-of-ivory.html",
+      "patterns": [
+        "cellular automaton"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:12:53.644Z",
+      "prompt": "Add a new piece to the gallery. Technique, a cellular automaton. Mood, a library of unread books. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cellular automaton. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:12:16.400Z",
+      "technique": "a cellular automaton",
+      "mood": "a library of unread books",
+      "palette": "ivory lines on deep indigo",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-shuttles-weave-a-pastel-cloth-from-their-flight": {
+      "title": "The Shuttles Weave a Pastel Cloth from Their Flight",
+      "page": "gallery/pieces/the-shuttles-weave-a-pastel-cloth-from-their-flight.html",
+      "patterns": [
+        "boids"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:20:36.686Z",
+      "prompt": "Add a new piece to the gallery. Technique, a boids flocking simulation. Mood, a loom weaving cloth. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to boids. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:15:58.092Z",
+      "technique": "a boids flocking simulation",
+      "mood": "a loom weaving cloth",
+      "palette": "pastel colors on a pale background",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-slime-finds-its-way-between-unread-books": {
       "title": "The Slime Finds Its Way Between Unread Books",
       "page": "gallery/pieces/the-slime-finds-its-way-between-unread-books.html",
@@ -1508,6 +2341,39 @@
       "technique": "a slime mold simulation where agents follow and reinforce fading trails",
       "mood": "a library of unread books",
       "palette": "warm earth tones",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-slime-rides-the-ripples-of-three-slow-suns": {
+      "title": "The Slime Rides the Ripples of Three Slow Suns",
+      "page": "gallery/pieces/the-slime-rides-the-ripples-of-three-slow-suns.html",
+      "patterns": [
+        "slime mold",
+        "wave interference"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:23:15.231Z",
+      "prompt": "Pick two existing pieces and create a new piece that combines their techniques into something neither does alone. Add it to the gallery, and list both patterns in the data patterns attribute of its card. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:20:10.136Z",
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-snow-keeps-one-lamp-lit-on-the-pass": {
+      "title": "The Snow Keeps One Lamp Lit on the Pass",
+      "page": "gallery/pieces/the-snow-keeps-one-lamp-lit-on-the-pass.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:47:03.471Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, snow falling on a mountain pass. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:46:14.937Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "snow falling on a mountain pass",
+      "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "the-spiral-grows-in-the-dusk": {
@@ -1539,6 +2405,38 @@
       "prompt_sent_at": "2026-11-30T11:05:45.744Z",
       "technique": "a spirograph of nested rotating circles",
       "mood": "a storm gathering",
+      "palette": "black, white and a single red",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-swifts-of-the-nave-turn-toward-the-candles": {
+      "title": "The Swifts of the Nave Turn Toward the Candles",
+      "page": "gallery/pieces/the-swifts-of-the-nave-turn-toward-the-candles.html",
+      "patterns": [
+        "boids"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T16:40:08.796Z",
+      "prompt": "Add a new piece to the gallery. Technique, a boids flocking simulation. Mood, a cathedral lit by candles. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to boids. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T16:39:14.578Z",
+      "technique": "a boids flocking simulation",
+      "mood": "a cathedral lit by candles",
+      "palette": "deep blues with one warm accent",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-unread-pages-roll-up-in-black-and-white": {
+      "title": "The Unread Pages Roll Up in Black and White",
+      "page": "gallery/pieces/the-unread-pages-roll-up-in-black-and-white.html",
+      "patterns": [
+        "circle packing"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T15:07:58.674Z",
+      "prompt": "Add a new piece to the gallery. Technique, circle packing. Mood, a library of unread books. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to circle packing. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T15:05:16.743Z",
+      "technique": "circle packing",
+      "mood": "a library of unread books",
       "palette": "black, white and a single red",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
@@ -1574,6 +2472,38 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-wind-combs-the-silver-brush-across-the-dunes": {
+      "title": "The Wind Combs the Silver Brush Across the Dunes",
+      "page": "gallery/pieces/the-wind-combs-the-silver-brush-across-the-dunes.html",
+      "patterns": [
+        "fractal branching"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T14:55:10.864Z",
+      "prompt": "Add a new piece to the gallery. Technique, recursive fractal branching. Mood, desert dunes in the wind. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to fractal branching. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T14:53:44.935Z",
+      "technique": "recursive fractal branching",
+      "mood": "desert dunes in the wind",
+      "palette": "charcoal with teal and pale silver",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-wind-draws-the-dunes-in-white-thread": {
+      "title": "The Wind Draws the Dunes in White Thread",
+      "page": "gallery/pieces/the-wind-draws-the-dunes-in-white-thread.html",
+      "patterns": [
+        "string art"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:51:27.029Z",
+      "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.\n\n<system-reminder>\n<tools-used-before-summary>Agent, Bash, Edit, Glob, Grep, Read, ToolSearch, Write, mcp__plugin_playwright_playwright__browser_close, mcp__plugin_playwright_playwright__browser_console_messages, mcp__plugin_playwright_playwright__browser_evaluate, mcp__plugin_playwright_playwright__browser_navigate, mcp__plugin_playwright_playwright__browser_press_key, mcp__plugin_playwright_playwright__browser_take_screenshot, mcp__plugin_playwright_playwright__browser_wait_for</tools-used-before-summary>\n</system-reminder>\nSummary:\n1. Primary Request and Intent:\n   The user is building a static generative-art gallery (plain HTML/CSS/JS, canvas, no build) in `C:\\Users\\akos.prucs\\coorp-project` and keeps issuing requests of the form: \"Add a new piece to the gallery. Technique X. Mood Y. Palette Z. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to P. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\" Also cross-cutting requests: (a) slow fade in plus gentle fade-and-restart when drawing is complete so no piece ends on a static/overfilled frame; (b) a pause/resume key and auto-pause while the tab is hidden; (c) \"pick two existing pieces and combine their techniques,\" listing both patterns in the card's data-patterns. Project rules from `CLAUDE.md`: `index.html` design is locked; the only allowed change is appending one card as the last `<li>` of `<ul class=\"grid\">` in the exact card format with `data-patterns`; the only allowed `styles.css` index-rule change is adding the `.art-NAME` gradient; every card needs `data-patterns` (reuse existing names listed: boids, cellular automaton, circle packing, differential growth, falling sand, flow field, fractal branching, gravity wells, l system, lissajous, marching squares, phyllotaxis, reaction diffusion, spirograph, strange attractor, truchet tiles, voronoi, wave interference; combined techniques separated by comma+space; a new name only for techniques not in the list). The user's global CLAUDE.md also asks: do obvious next steps yourself, build only what was asked (state assumptions), report with full paths, state commit status (folder is not a git repo; all changes uncommitted), define project terms, give counts with conditions, cap verification effort.\n\n2. Key Technical Concepts:\n   - Canvas 2D with `Gallery.animate({canvas, setup, draw, cycle?, done?})`; DPR scaling; resize refits via `fit()` → `setup`.\n   - Shared loop lifecycle: fade in (canvas opacity, 2.5 s), run, then fade out and restart when `cycle` seconds elapse (default 300 s if omitted; `cycle: 0` opts out; `?run=<s>` overrides) or `done()` returns true; restart re-runs `setup`, piece `time` restarts at 0; pause/hidden/offscreen handled with a clock `offset` so paused time doesn't count; P/Space key via `installPieceChrome`; corner label `seed N · N new seed · S save PNG · P pause [· paused]`.\n   - Techniques used: slime mold (Physarum agents sensing/depositing/diffusing trails), wave interference (summed cosine ripples from drifting sources, tanh squash), phyllotaxis (golden angle), flow field with layered noise (`createTrailField`, `createLayeredNoise`), gravity wells (pull + swirl/lift), differential growth (`createGrowingLoop`), L-systems (`buildLSystemLevels`, `drawLSystemGrowth`; one arm copied/rotated for rosettes), string art, spirograph (nested rotating circles; ring buffer of path points), moiré (tiled hairline patterns rotated with `createPattern`), DLA, reaction-diffusion (`createGrayScott`), marching squares, Verlet cloth, boids, sandpile.\n   - Pixel buffers (`createPixelBuffer`, `drawStretched`), palettes (`Gallery.paletteAt`, sunset violet→orange), seeds via `?seed=`, grain overlay and `.piece-page--pale` for pale pages.\n   - Veil-based trail fading on a persistent canvas leaves residue (8-bit rounding), so pale-ground pastel trails haze and dark trails leave grey; fixes: stronger veil or redraw a stored path each frame.\n   - Slime-mold simulations collapse into blobs/rods when trail memory, deposit and source scent are too high; wrapping edges allow ring loops, so bounce edges instead.\n   - Verification tooling: Node harness benchmark (`bench.js`), drawing-call hash harness (`hash-all.sh`/`snapshot.js`), Playwright browser fps and screenshots; harness bypasses `Gallery.animate`, so loop features need browser tests.\n\n3. Files and Code Sections:\n   - `C:\\Users\\akos.prucs\\coorp-project\\shared.js` — central library. Added this segment: lifecycle in `Gallery.animate` (constants `FADE_MS = 2500`, `DEFAULT_RUN_SECONDS = 300`, `runParam`/`defaultRun`, phases `'in'/'run'/'out'`, `epoch`, `showOpacity`, `isFinished(time)`: `const limit = options.cycle === undefined ? defaultRun : options.cycle; if (limit > 0 && time >= limit) return true; return !!(options.done && options.done());`), doc comment explaining `cycle`, `done`, default restart and `?run=`. Earlier this session: `wrap`, `mix`, `drawChevron`, `createPixelBuffer`, `drawStretched`, pause machinery.\n   - `C:\\Users\\akos.prucs\\coorp-project\\index.html`, `styles.css`, `README.md` — only appended cards / `.art-NAME` gradients / README table rows via `add-card.js`. README also has the keys section (N, S, P/Space) and \"## Fading in and starting again\" (does not yet mention the 300 s default or `?run=`).\n   - Pieces created this segment (each `.js` + `.html` in `pieces/`, card, gradient, README row): `the-slime-finds-its-way-between-unread-books` (slime mold), `a-charcoal-ring-folds-in-the-falling-snow` (differential growth), `a-constellation-is-drawn-branch-by-branch` (l system), `a-lantern-drifts-through-the-deep-water-bands` (wave interference), `northern-lights-spin-their-slow-blue-orbits` (spirograph), `the-orchard-strings-its-blossom-in-blue-thread` (string art), `white-hot-veins-run-through-the-black-glass` (slime mold), `the-slime-rides-the-ripples-of-three-slow-suns` (`slime mold, wave interference`), `pastel-glass-pours-through-slow-currents` (flow field), `a-sheet-of-glass-swirls-around-its-bright-heart` (phyllotaxis), `ripples-pass-through-the-golden-sunflower` (`phyllotaxis, wave interference`), `two-sunset-skies-drift-out-of-register` (moire), `candle-heat-lifts-the-dust-into-arches` (gravity wells), `the-snow-keeps-one-lamp-lit-on-the-pass` (flow field). Earlier this overall session: two-copper-skies-slip-out-of-register (moire), soft-lichen-writes-its-slow-rosettes-on-stone (l system), the-wind-gathers-the-blue-grains-into-dunes, candles-light-the-nave-of-a-strange-attractor, wind-writes-the-dune-ridges-in-ink, circles-gather-their-light-from-the-nave-candles, the-wind-builds-a-copper-crystal-grain-by-grain, snow-falls-through-the-gold-of-the-pass, the-reef-grows-its-green-coral-toward-the-light, the-rain-circles-the-wells-of-the-sunset-lake, a-rose-window-is-strung-in-gold-by-candlelight, seven-candles-ripple-the-pale-nave, lichen-rings-gather-on-the-grey-stone, white-moss-and-one-red-lichen-spread-on-black-stone, the-orchard-keeps-its-copper-blossom-through-the-night, a-teal-curtain-sways-in-the-falling-snow (has pointer reaction), pale-curtains-of-light-grow-down-from-the-sky, ivory-dunes-ripple-across-the-indigo-night.\n   - Key code in last piece `the-snow-keeps-one-lamp-lit-on-the-pass.js`: `Gallery.createTrailField({rng, background:'#060c20', veil:'rgba(6, 12, 32, 0.075)', palette:['#e6f1ff','#b4d2f4','#86b0e6','#5a88cc'], density:1/900, speed:26, lifeMin:7, lifeMax:14, alpha:0.85, lineWidth:1.8, glowWidth:0, glowAlpha:0, angleAt: (x,y,time) => Math.PI/2 + (noise(x*FIELD_SCALE, y*FIELD_SCALE + time*FIELD_DRIFT) - 0.5) * 2 * SWIRL})`; its own `setup` calls `field.setup`, builds two ridges and places a lamp (`LAMP=[255,178,96]`) on the near ridge; `draw` calls `field.draw`, draws ridges, then a flickering lamp halo and point. Card `data-patterns=\"flow field\"`.\n   - Last piece before that, `candle-heat-lifts-the-dust-into-arches.js`: 7 swaying candle wells (`WELL_PULL=2400`, `LIFT=70`, `LIFT_WIDTH=0.09`, damping 0.5, max speed 50) with streak colours by height from the sunset palette; card `data-patterns=\"gravity wells\"`.\n   - Scratchpad scripts: `add-card.js`, `convert-fades.js`, `add-fade.js`, `add-default-run.js`, `add-pause.js`, `bench.js`, `snapshot.js`, `hash-all.sh`.\n\n4. Errors and fixes:\n   - See analysis: slime pieces collapsing (retuned; still unsatisfactory), moiré slowness (tiling), lichen L-system bracket-depth crash (build one arm, rotate copies), DLA/sand abrupt resets (flags + `done`), harness stub lacking `addEventListener` (fixed), spirograph ghost/halo bugs (ring-buffer rebuild), flow-field haze vs faintness (veil tuning; last value not verified), cached `shared.js` (force refetch), unexplained automatic N-key navigation (not reproduced). No user corrections of approach were received in this segment beyond the repeated/new requests.\n\n5. Problem Solving:\n   - Solved/verified: fade-in/fade-out/restart lifecycle (tested with a temporary 6 s page, since deleted, and with `?run=10` on candle-heat page); default 300 s restart added without changing any piece's drawing (all 117 hashes identical at that time); pause/resume/hidden tab verified with fades; many new pieces verified at 60 fps with good renders.\n   - Open/unsatisfactory: `white-hot-veins-run-through-the-black-glass` (weakest; collapses to rods; final tuning unchecked); `pastel-glass-pours-through-slow-currents` (final veil 0.08 unchecked; haze vs faint trade-off); `the-slime-finds-its-way-between-unread-books` (thick ropes, not fine veins); combination slime piece unchecked after edge-bounce change; constellation stars bead the arms; lantern bands blocky; ~10 older pieces benchmark 16–23 ms today on a slower machine though ~60 fps in browser where checked; statement text hard to read over busy pieces; S key (PNG save), phone-width layout, touch not tested for new pieces; README not yet updated for default 300 s restart and `?run=`.\n\n6. All user messages:\n   - \"Give each piece a slow fade in when it starts and a gentle fade and restart when its drawing is complete, so no piece ever ends on a static or overfilled frame. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\" (received twice: first early in this segment, then again later)\n   - \"Add a new piece to the gallery. Technique, a spirograph of nested rotating circles. Mood, northern lights. Palette, deep blues with one warm accent. ... data patterns attribute ... spirograph ...\"\n   - \"Add a new piece ... string art of straight chords around a circle with a slowly changing multiplier. Mood, an orchard in bloom at night. Palette, deep blues with one warm accent. ... string art ...\"\n   - \"Add a new piece ... a slime mold simulation where agents follow and reinforce fading trails. Mood, molten glass. Palette, black, white and a single red. ... slime mold ...\"\n   - \"Pick two existing pieces and create a new piece that combines their techniques into something neither does alone. Add it to the gallery, and list both patterns in the data patterns attribute of its card. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\" (received twice)\n   - \"Add a new piece ... a flow field driven by layered noise. Mood, molten glass. Palette, pastel colors on a pale background. ... flow field ...\"\n   - \"Add a new piece ... a phyllotaxis spiral. Mood, molten glass. Palette, monochrome with fine grain. ... phyllotaxis ...\"\n   - \"Add a key that pauses and resumes the animation in every piece, and pause automatically while the browser tab is hidden. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.\" (repeat)\n   - \"Add a new piece ... moire patterns from two fine line grids that rotate slowly against each other. Mood, old star charts. Palette, a sunset gradient from violet to orange. ... moire ...\"\n   - \"Add a new piece ... a particle system pulled by moving gravity wells. Mood, a cathedral lit by candles. Palette, a sunset gradient from violet to orange. ... gravity wells ...\"\n   - \"Add a new piece ... a flow field driven by layered noise. Mood, snow falling on a mountain pass. Palette, deep blues with one warm accent. ... flow field ...\"\n   - Earlier in the segment (before the CLAUDE.md update): slime mold + library of unread books + warm earth tones; differential growth + snow on a mountain pass + charcoal/teal/pale silver; l system + old star charts + monochrome with fine grain; wave interference + deep ocean + deep blues with one warm accent (each with the matching data-patterns).\n\n7. Pending Tasks:\n   - The two most recent requests (gravity wells cathedral piece; flow field snow-pass piece) are built and carded; remaining for them: view the `candle-heat-lifts-the-dust-into-arches` screenshot (taken, not yet read), stop the port-8869 server and delete `.playwright-mcp`, run final counts, and give the user a final report.\n   - Unverified retunes: `pastel-glass-pours-through-slow-currents` (veil 0.08), `white-hot-veins-run-through-the-black-glass` (latest params), the combination slime piece after edge-bounce.\n   - README should document the default 300 s restart and `?run=<seconds>`.\n\n8. Current Work:\n   Immediately before this summary request I was finishing the last two user requests. I had written, carded and benchmarked `candle-heat-lifts-the-dust-into-arches` (gravity wells, 7 swaying candle wells, sunset violet→orange; bench ~0.5–2.9 ms; 122 frames/2 s in browser; `?run=10` restart test succeeded) and `the-snow-keeps-one-lamp-lit-on-the-pass` (flow field of three-octave layered noise biased downward, deep blue trails, two dark ridges, one amber lamp; bench ~0.5–3.1 ms; 122 frames/2 s; screenshot viewed and looked right). I had just navigated back to the candle-heat page and taken `candle-heat-check.png` (not yet viewed). Server on port 8869 and `.playwright-mcp` still need cleanup. Gallery count was 117 at the last full check and is now 119 (cards, gradients and README rows added for both new pieces by `add-card.js`).\n\n9. Optional Next Step:\n   Finish the in-progress request: view `C:/Users/akos.prucs/coorp-project/.playwright-mcp/candle-heat-check.png`, then close the browser, stop the port-8869 server (`netstat` + `taskkill`), `rm -rf .playwright-mcp`, run the final check (syntax of all pieces/shared.js, counts of pieces/cards/data-patterns, every card has its piece file and `.art-NAME` gradient), and report to the user — noting the open items (white-hot-veins and pastel-glass need rework, slime ropes, README addition for default restart/`?run=`). The most recent user request being finished was: \"Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, snow falling on a mountain pass. Palette, deep blues with one warm accent. ... with the data patterns attribute of the card set to flow field.\"\n\nIf you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\\Users\\akos.prucs\\.claude\\projects\\C--Users-akos-prucs-coorp-project\\54bf3565-5357-4309-83dd-4894318503f4.jsonl\nContinue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with \"I'll continue\" or similar. Pick up the last task as if the break never happened.\n\nThe messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.",
+      "prompt_sent_at": "2026-12-01T13:50:55.158Z",
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "the-wind-gathers-the-blue-grains-into-dunes": {
       "title": "The Wind Gathers the Blue Grains into Dunes",
       "page": "gallery/pieces/the-wind-gathers-the-blue-grains-into-dunes.html",
@@ -1590,6 +2520,22 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "three-pale-circles-draw-the-old-chart-star": {
+      "title": "Three Pale Circles Draw the Old Chart Star",
+      "page": "gallery/pieces/three-pale-circles-draw-the-old-chart-star.html",
+      "patterns": [
+        "spirograph"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:23:04.879Z",
+      "prompt": "Add a new piece to the gallery. Technique, a spirograph of nested rotating circles. Mood, old star charts. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to spirograph. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:21:22.550Z",
+      "technique": "a spirograph of nested rotating circles",
+      "mood": "old star charts",
+      "palette": "pastel colors on a pale background",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
     "two-copper-skies-slip-out-of-register": {
       "title": "Two Copper Skies Slip Out of Register",
       "page": "gallery/pieces/two-copper-skies-slip-out-of-register.html",
@@ -1604,6 +2550,22 @@
       "technique": "moire patterns from two fine line grids that rotate slowly against each other",
       "mood": "old star charts",
       "palette": "burgundy and plum with brushed copper",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "two-sunset-skies-drift-out-of-register": {
+      "title": "Two Sunset Skies Drift out of Register",
+      "page": "gallery/pieces/two-sunset-skies-drift-out-of-register.html",
+      "patterns": [
+        "moire"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:36:35.455Z",
+      "prompt": "Add a new piece to the gallery. Technique, moire patterns from two fine line grids that rotate slowly against each other. Mood, old star charts. Palette, a sunset gradient from violet to orange. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to moire. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:35:45.827Z",
+      "technique": "moire patterns from two fine line grids that rotate slowly against each other",
+      "mood": "old star charts",
+      "palette": "a sunset gradient from violet to orange",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "unopened-volumes-drift-along-the-quiet-shelves": {
@@ -1636,6 +2598,22 @@
       "technique": "Lissajous curves with drifting phases",
       "mood": "a library of unread books",
       "palette": "neon colors on near black",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "violet-spines-fade-to-orange-along-the-unread-shelf": {
+      "title": "Violet Spines Fade to Orange Along the Unread Shelf",
+      "page": "gallery/pieces/violet-spines-fade-to-orange-along-the-unread-shelf.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T17:45:27.283Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, a library of unread books. Palette, a sunset gradient from violet to orange. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T17:38:37.924Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "a library of unread books",
+      "palette": "a sunset gradient from violet to orange",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "weft-is-drawn-by-unseen-wells": {
@@ -1732,6 +2710,22 @@
       "technique": "wave interference from several moving sources",
       "mood": "molten glass",
       "palette": "warm earth tones",
+      "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "white-hot-veins-run-through-the-black-glass": {
+      "title": "White-Hot Veins Run Through the Black Glass",
+      "page": "gallery/pieces/white-hot-veins-run-through-the-black-glass.html",
+      "patterns": [
+        "slime mold"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "created_at": "2026-12-01T13:22:54.878Z",
+      "prompt": "Add a new piece to the gallery. Technique, a slime mold simulation where agents follow and reinforce fading trails. Mood, molten glass. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to slime mold. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-01T13:16:01.928Z",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails",
+      "mood": "molten glass",
+      "palette": "black, white and a single red",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
     "white-moss-and-one-red-lichen-spread-on-black-stone": {

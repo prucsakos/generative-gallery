@@ -147,8 +147,7 @@
     const flash = flashAt(t);
     if (flash > 0) {
       ctx.globalAlpha = 0.35 * flash;
-      ctx.fillStyle = INK;
-      ctx.fillRect(0, 0, size.width, size.height);
+      Gallery.fillBackground(ctx, size, INK);
     }
 
     if (tip) {

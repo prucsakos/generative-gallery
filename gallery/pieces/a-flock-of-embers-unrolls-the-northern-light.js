@@ -50,15 +50,13 @@
         return rng.pick(EMBERS);
       },
     });
-    ctx.fillStyle = SKY_BOTTOM;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, SKY_BOTTOM);
   }
 
   function draw(ctx, size, dt, time) {
     // The veil is painted over the whole window each frame, so old streaks fade
     // and the new ones stand out.
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     Gallery.stepBoids(birds, size, dt, RULES);
 

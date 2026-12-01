@@ -67,7 +67,7 @@
     for (let k = slot - 3; k <= slot; k++) {
       const age = time - k * RAIN_PERIOD;
       if (age < 0 || age > RAIN_LIFE) continue;
-      const drop = drops[((k % RAIN_SLOTS) + RAIN_SLOTS) % RAIN_SLOTS];
+      const drop = drops[Gallery.wrap(k, RAIN_SLOTS)];
       ctx.globalAlpha = 0.8 * (1 - age / RAIN_LIFE);
       ctx.strokeStyle = '#5f8fb8';
       ctx.beginPath();

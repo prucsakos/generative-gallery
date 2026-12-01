@@ -28,6 +28,10 @@ this format exactly and append it as the last item of `<ul class="grid">`:
 The only allowed change to the index rules in `styles.css` is adding the
 `.art-NAME` preview gradient for a new card.
 
+The page shows the cards in categories. A script in `index.html` sorts them at
+load time, from `data-patterns`. Do not sort or group the cards in the HTML,
+and do not add category markup: keep one flat list and append to it.
+
 ## Every card needs data-patterns
 
 `data-patterns` on the `<li>` is what the advanced search filters by. Its value

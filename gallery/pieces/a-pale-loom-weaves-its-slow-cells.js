@@ -32,7 +32,7 @@
       u: random.next(),
       v: random.next(),
       heading: random.range(0, Math.PI * 2),
-      colour: Gallery.paletteAt(PASTELS, random.next()).match(/\d+/g).map(Number),
+      colour: Gallery.paletteRgb(PASTELS, random.next()),
     });
   }
 
@@ -45,9 +45,9 @@
 
   // Grid sized to a fixed sample budget whatever the window's shape.
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    w = Math.max(2, Math.round(Math.sqrt(SAMPLE_BUDGET * aspect)));
-    h = Math.max(2, Math.round(SAMPLE_BUDGET / w));
+    const grid = Gallery.gridForBudget(SAMPLE_BUDGET, size, 2);
+    w = grid.width;
+    h = grid.height;
     step = size.width / w;
     const pixels = Gallery.createPixelBuffer(w, h);
     offscreen = pixels.canvas;

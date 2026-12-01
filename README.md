@@ -51,6 +51,13 @@ with a reminder. Each card's `<li>` carries `data-patterns`, for example
 page builds its pattern buttons from those attributes, so a new pattern shows
 up without a change to the page.
 
+The same script sorts the cards into categories when the page loads: Swarms and
+particles, Curves and lines, Growth and branching, Cells and tilings, Waves and
+fields. The cards stay one flat list in the HTML. A card goes to the category
+of its first listed pattern that has one, and a pattern that is in no category
+appears under "Other techniques". To assign a pattern, add its name to the
+`CATEGORIES` list in the script of `~/coorp-project/index.html`.
+
 ## Automatic sync, metadata and pushes
 
 After every task it types, the launcher runs `sync()` from `sync.py` on a

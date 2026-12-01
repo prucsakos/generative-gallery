@@ -70,9 +70,9 @@
   }
 
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    w = Math.max(20, Math.round(Math.sqrt(SAMPLE_BUDGET * aspect)));
-    h = Math.max(20, Math.round(SAMPLE_BUDGET / w));
+    const grid = Gallery.gridForBudget(SAMPLE_BUDGET, size, 20);
+    w = grid.width;
+    h = grid.height;
     cells = new Int32Array(w * h);
     walkers = [];
     for (let i = 0; i < WALKERS; i++) walkers.push({ x: 0, y: 0 });
@@ -82,10 +82,7 @@
     offscreenCtx = pixels.ctx;
     image = pixels.image;
 
-    lut = [];
-    for (let i = 0; i <= 255; i++) {
-      lut.push(Gallery.paletteAt(PALETTE, i / 255).match(/\d+/g).map(Number));
-    }
+    lut = Gallery.paletteTable(PALETTE, 256);
     startCrystal();
   }
 
@@ -134,8 +131,7 @@
     const ground = ctx.createRadialGradient(size.width / 2, size.height / 2, 0, size.width / 2, size.height / 2, radius);
     ground.addColorStop(0, GROUND_CENTRE);
     ground.addColorStop(1, GROUND_EDGE);
-    ctx.fillStyle = ground;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, ground);
 
     // The crystal: each grain coloured by when it stuck.
     const data = image.data;

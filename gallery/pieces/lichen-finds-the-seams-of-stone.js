@@ -40,7 +40,7 @@
   const SEAM_LUT_SIZE = 256;
   const seamLut = [];
   for (let i = 0; i < SEAM_LUT_SIZE; i++) {
-    const numbers = Gallery.paletteAt(NEON, i / (SEAM_LUT_SIZE - 1)).match(/\d+/g).map(Number);
+    const numbers = Gallery.paletteRgb(NEON, i / (SEAM_LUT_SIZE - 1));
     seamLut.push(numbers);
   }
 

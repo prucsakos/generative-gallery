@@ -69,9 +69,9 @@
   }
 
   function setup(ctx, size) {
-    const aspect = size.width / size.height;
-    w = Math.max(40, Math.round(Math.sqrt(CELL_BUDGET * aspect)));
-    h = Math.max(40, Math.round(CELL_BUDGET / w));
+    const grid = Gallery.gridForBudget(CELL_BUDGET, size, 40);
+    w = grid.width;
+    h = grid.height;
     trail = new Float32Array(w * h);
     spread = new Float32Array(w * h);
     scent = new Uint8Array(w * h);
@@ -95,16 +95,13 @@
     offscreen = pixels.canvas;
     offscreenCtx = pixels.ctx;
     image = pixels.image;
-    lut = [];
-    for (let i = 0; i <= 255; i++) {
-      lut.push(Gallery.paletteAt(PALETTE, i / 255).match(/\d+/g).map(Number));
-    }
+    lut = Gallery.paletteTable(PALETTE, 256);
   }
 
   // The trail at a point ahead of an agent, with the grid wrapping at its edges.
   function sample(x, y) {
-    const ix = ((Math.floor(x) % w) + w) % w;
-    const iy = ((Math.floor(y) % h) + h) % h;
+    const ix = Gallery.wrap(Math.floor(x), w);
+    const iy = Gallery.wrap(Math.floor(y), h);
     return trail[iy * w + ix];
   }
 

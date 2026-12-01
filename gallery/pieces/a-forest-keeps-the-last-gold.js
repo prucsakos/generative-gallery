@@ -86,11 +86,7 @@
   }
 
   function drawSky(ctx, size) {
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, SKY_TOP);
-    sky.addColorStop(1, SKY_HORIZON);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillLinearSky(ctx, size, SKY_TOP, SKY_HORIZON);
 
     const sun = ctx.createRadialGradient(
       size.width * 0.5, size.height * 0.7, 0,
@@ -98,8 +94,7 @@
     );
     sun.addColorStop(0, 'rgba(' + GLOW.join(', ') + ', 0.55)');
     sun.addColorStop(1, 'rgba(' + GLOW.join(', ') + ', 0)');
-    ctx.fillStyle = sun;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, sun);
   }
 
   function draw(ctx, size, dt, time) {

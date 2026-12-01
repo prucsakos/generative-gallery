@@ -65,8 +65,7 @@
     const paper = ctx.createLinearGradient(0, 0, 0, size.height);
     paper.addColorStop(0, PAPER_TOP);
     paper.addColorStop(1, PAPER_BOTTOM);
-    ctx.fillStyle = paper;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, paper);
 
     drawShelves(ctx, size);
 

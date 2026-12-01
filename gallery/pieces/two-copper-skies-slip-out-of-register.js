@@ -133,8 +133,7 @@
     const ground = ctx.createRadialGradient(size.width / 2, size.height / 2, 0, size.width / 2, size.height / 2, radius);
     ground.addColorStop(0, GROUND_CENTRE);
     ground.addColorStop(1, GROUND_EDGE);
-    ctx.fillStyle = ground;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, ground);
 
     // The two grids add their light where they cross, which makes the moire.
     ctx.globalCompositeOperation = 'lighter';

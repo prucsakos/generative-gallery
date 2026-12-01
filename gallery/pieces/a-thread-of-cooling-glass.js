@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 9393;
   const BACKGROUND = '#060607';
   const CURVE_COUNT = 5;

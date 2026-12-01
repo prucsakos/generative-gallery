@@ -55,8 +55,7 @@
     band.addColorStop(0, 'rgba(255, 255, 255, 0)');
     band.addColorStop(0.5, SKY_BAND);
     band.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = band;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, band);
   }
 
   function draw(ctx, size, dt, time) {

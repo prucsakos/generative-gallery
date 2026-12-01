@@ -92,8 +92,8 @@
 
       const fromX = p.x;
       const fromY = p.y;
-      p.x = (((p.x + p.vx * dt) % size.width) + size.width) % size.width;
-      p.y = (((p.y + p.vy * dt) % size.height) + size.height) % size.height;
+      p.x = Gallery.wrap((p.x + p.vx * dt), size.width);
+      p.y = Gallery.wrap((p.y + p.vy * dt), size.height);
       // Stores where the particle was, so the wrap does not draw across the window.
       p.px = Math.abs(p.x - fromX) > size.width / 2 || Math.abs(p.y - fromY) > size.height / 2 ? p.x : fromX;
       p.py = Math.abs(p.x - fromX) > size.width / 2 || Math.abs(p.y - fromY) > size.height / 2 ? p.y : fromY;
@@ -102,8 +102,7 @@
 
   function draw(ctx, size, dt, time) {
     ctx.globalAlpha = 1;
-    ctx.fillStyle = VEIL;
-    ctx.fillRect(0, 0, size.width, size.height);
+    Gallery.fillBackground(ctx, size, VEIL);
 
     step(size, dt, time);
 

@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 606;
   const BACKGROUND = '#0b1a2e';
   const WARP_COLOR = 'rgba(120, 160, 210, 0.06)';
