@@ -7,6 +7,8 @@ script that feeds it prompts.
 |---|---|
 | `claude.py` | The launcher. Opens a console in `~/coorp-project`, starts Claude Code on Sonnet, and types one art task about every 3 minutes. |
 | `ideas.json` | Prompt ideas added by Fable. Created and extended by `claude.py`. |
+| `sync.py` | Copies the gallery here, writes `metadata.json`, commits and pushes. Run by the launcher after every task. |
+| `metadata.json` | For each piece: model, effort, prompt, technique, mood, palette, patterns and creation time. |
 | `state.json` | Number of tasks typed so far. |
 | `gallery/` | Snapshot of the gallery from `~/coorp-project`. Open `gallery/index.html`. |
 | `BENCHMARKS.md` | Creativity benchmark comparison of Claude and Gemini 4 models. |
@@ -49,11 +51,46 @@ with a reminder. Each card's `<li>` carries `data-patterns`, for example
 page builds its pattern buttons from those attributes, so a new pattern shows
 up without a change to the page.
 
-## Updating the snapshot
+## Automatic sync, metadata and pushes
 
-`gallery/` is a copy, not the live folder, so the Sonnet session has no access
-to this repository. To refresh it:
+After every task it types, the launcher runs `sync()` from `sync.py` on a
+background thread. One sync does three things:
+
+1. Mirrors `~/coorp-project` into `gallery/`. It is a copy, not the live
+   folder, so the Sonnet session has no access to this repository.
+2. Rewrites `metadata.json`, one record per piece.
+3. Commits everything that changed as "Sync gallery after task N: M pieces" and
+   pushes to `origin/main`. A failed push is retried by the next sync.
+
+To run one sync by hand:
 
 ```
-robocopy C:\Users\akos.prucs\coorp-project C:\Users\akos.prucs\claude\gallery /MIR
+C:\Python314\python.exe C:\Users\akos.prucs\claude\sync.py
 ```
+
+`metadata.json` is built from the transcript that Claude Code keeps of the
+builder session, which records every prompt, every file written and the model
+that wrote it. A record looks like this:
+
+```json
+"where-the-light-forgets": {
+  "title": "Where the Light Forgets Its Way",
+  "page": "gallery/pieces/where-the-light-forgets.html",
+  "patterns": ["lissajous"],
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "created_at": "2026-11-24T14:11:55.416Z",
+  "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, the deep ocean. ...",
+  "prompt_sent_at": "2026-11-24T14:11:42.444Z",
+  "technique": "Lissajous curves with drifting phases",
+  "mood": "the deep ocean",
+  "palette": "neon colors on near black",
+  "session": "54bf3565-5357-4309-83dd-4894318503f4"
+}
+```
+
+`model` and `effort` are those of the call that created the piece's page.
+`technique`, `mood` and `palette` are empty for a piece that came from a
+refinement task, such as one that combines two pieces. When prompts were queued
+and several were waiting, a piece is matched to the prompt whose technique,
+mood and palette words its page uses most.

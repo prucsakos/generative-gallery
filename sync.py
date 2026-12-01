@@ -41,7 +41,10 @@ PROMPT_PARTS_PATTERN = re.compile(
     r"Technique, (?P<technique>.+?)\. Mood, (?P<mood>.+?)\. Palette, (?P<palette>.+?)\. Give"
 )
 PIECE_PATH_PATTERN = re.compile(r"pieces[\\/]+([^\\/]+)\.html$")
-TITLE_PATTERN = re.compile(r"<title>(.*?)</title>", re.DOTALL)
+PIECE_MENTION_PATTERN = re.compile(r"pieces/([a-z0-9-]+)\.html")
+# Words long enough to say something about a piece.
+WORD_PATTERN = re.compile(r"[a-z]{4,}")
+TITLE_PATTERN =re.compile(r"<title>(.*?)</title>", re.DOTALL)
 CARD_PATTERN = re.compile(
     r'<li data-patterns="([^"]*)">\s*<a class="card" href="pieces/([^"]+)\.html"'
 )
@@ -97,14 +100,39 @@ def typed_prompt(entry: dict) -> str | None:
     return content
 
 
+def best_waiting(waiting: deque, page: str) -> dict | None:
+    """Remove and return the waiting prompt that fits `page` best, if any waits.
+
+    The fit is the number of the prompt's technique, mood and palette words
+    that the page uses. The oldest prompt wins a tie.
+    """
+    if not waiting:
+        return None
+    page_words = set(WORD_PATTERN.findall(page.lower()))
+
+    def fit(source: dict) -> int:
+        parts = PROMPT_PARTS_PATTERN.search(source["prompt"])
+        words = WORD_PATTERN.findall(" ".join(parts.groups()).lower()) if parts else []
+        return len(page_words.intersection(words))
+
+    best = max(waiting, key=fit)  # max keeps the first of equal items
+    waiting.remove(best)
+    return best
+
+
 def piece_origins() -> dict:
     """For each piece the builder wrote: the prompt, the model and the time.
 
-    A piece belongs to the oldest waiting prompt that asked for a piece and has
-    not produced one yet, because queued prompts are worked off in order. When
-    no such prompt is waiting, it belongs to the latest prompt.
+    A piece belongs to a waiting prompt: one that asked for a piece and has not
+    produced one yet. When several wait, because prompts were queued, the piece
+    goes to the one whose words its page uses most. When none waits, it belongs
+    to the latest prompt.
+
+    A piece that was not created with the Write tool gets the prompt that was
+    active when a tool call first named its page.
     """
     origins = {}
+    mentions = {}
     waiting = deque()
     latest = None
     for transcript in sorted(TRANSCRIPT_DIR.glob("*.jsonl"), key=lambda p: p.stat().st_mtime):
@@ -114,7 +142,7 @@ def piece_origins() -> dict:
                 if not (
                     '"type":"user"' in line
                     or "queued_command" in line
-                    or ('"Write"' in line and "pieces" in line)
+                    or ('"tool_use"' in line and "pieces" in line)
                 ):
                     continue
                 try:
@@ -134,21 +162,33 @@ def piece_origins() -> dict:
                     continue
                 message = entry.get("message", {})
                 for block in message.get("content") or []:
-                    if block.get("type") != "tool_use" or block.get("name") != "Write":
+                    if block.get("type") != "tool_use":
                         continue
-                    match = PIECE_PATH_PATTERN.search(block["input"].get("file_path", ""))
-                    if match is None or match.group(1) in origins:
-                        continue
-                    source = waiting.popleft() if waiting else latest
-                    origins[match.group(1)] = {
-                        "model": message.get("model"),
-                        "effort": entry.get("effort"),
-                        "created_at": entry.get("timestamp"),
-                        "prompt": source["prompt"] if source else None,
-                        "prompt_sent_at": source["sent_at"] if source else None,
-                        "session": entry.get("sessionId"),
-                    }
-    return origins
+                    tool_input = block.get("input") or {}
+                    match = PIECE_PATH_PATTERN.search(tool_input.get("file_path", ""))
+                    is_new_page = (
+                        block.get("name") == "Write"
+                        and match is not None
+                        and match.group(1) not in origins
+                    )
+                    if is_new_page:
+                        source = best_waiting(waiting, tool_input.get("content", "")) or latest
+                        names = [match.group(1)]
+                        target = origins
+                    else:
+                        source = waiting[0] if waiting else latest
+                        names = PIECE_MENTION_PATTERN.findall(json.dumps(tool_input))
+                        target = mentions
+                    for name in names:
+                        target.setdefault(name, {
+                            "model": message.get("model"),
+                            "effort": entry.get("effort"),
+                            "created_at": entry.get("timestamp"),
+                            "prompt": source["prompt"] if source else None,
+                            "prompt_sent_at": source["sent_at"] if source else None,
+                            "session": entry.get("sessionId"),
+                        })
+    return {**mentions, **origins}
 
 
 def build_metadata() -> dict:

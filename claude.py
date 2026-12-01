@@ -1,7 +1,8 @@
 """Opens cmd in the project folder, starts Claude Code on Sonnet, and types
 art-building tasks for it with noisy key timing. Every IDEA_REFRESH_EVERY_TASKS
 tasks it asks Fable, through a headless Claude call, for new prompt ideas and
-adds them to the pools the tasks are drawn from.
+adds them to the pools the tasks are drawn from. After every task it copies
+the gallery into this repository, commits and pushes (see sync.py).
 
 Stop it with Ctrl+C in the launching terminal, or by moving the mouse to a
 screen corner (pyautogui fail-safe).
@@ -20,7 +21,8 @@ from pathlib import Path
 
 import pyautogui
 
-PROJECT_DIR = Path.home() / "coorp-project"
+from sync import PROJECT_DIR, sync
+
 CLAUDE_COMMAND = "claude --dangerously-skip-permissions --model sonnet --effort medium"
 # Resumes the most recent Claude conversation in the project folder.
 CLAUDE_CONTINUE_FLAG = " --continue"
@@ -443,6 +445,9 @@ def main() -> None:
                 type_line(task)
                 tasks_sent += 1
                 save_tasks_sent(tasks_sent)
+                # Uploads what the earlier tasks produced: copies the gallery
+                # into this repository with its metadata, commits and pushes.
+                threading.Thread(target=sync, args=(tasks_sent,), daemon=True).start()
                 if tasks_sent % IDEA_REFRESH_EVERY_TASKS == 0:
                     threading.Thread(target=refresh_ideas, daemon=True).start()
                 task = next_task()
