@@ -207,8 +207,8 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
-/* On a phone the links wrap to several rows, too tall to keep in view. */
-@media (max-width: 600px) {
+/* On a narrow window the links wrap to several rows, too tall to keep in view. */
+@media (max-width: 900px) {
   .category-nav {
     position: static;
   }
@@ -234,7 +234,7 @@ a {
 }
 
 .category {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 120px;
 }
 
 .category-title {
