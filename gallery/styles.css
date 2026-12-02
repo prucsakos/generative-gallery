@@ -164,10 +164,118 @@ a {
   font-size: 0.75rem;
 }
 
+.search-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+
 .search-status {
-  margin: 16px 0 0;
+  margin: 0;
   font-size: 0.875rem;
   color: var(--muted);
+}
+
+.search-switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.gallery-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.25s ease;
+}
+
+.gallery-switch:hover {
+  color: var(--text);
+}
+
+.switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.switch-track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.switch-input:checked + .switch-track {
+  border-color: var(--accent);
+  background: rgba(199, 168, 107, 0.16);
+}
+
+.switch-input:checked + .switch-track::after {
+  transform: translateX(16px);
+  background: var(--accent);
+}
+
+.switch-input:checked ~ .switch-label {
+  color: var(--accent);
+}
+
+.switch-input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch-note {
+  opacity: 0.65;
+  font-size: 0.8rem;
+}
+
+.card-id {
+  display: none;
+  margin-right: 8px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  vertical-align: 0.12em;
+}
+
+.show-ids .card-id {
+  display: inline;
+}
+
+.category-nav[hidden],
+.all-pieces[hidden] {
+  display: none;
 }
 
 .search-clear {
@@ -1030,6 +1138,45 @@ a {
     radial-gradient(ellipse 60% 30% at 70% 10%, rgba(20, 8, 36, 0.7), transparent),
     linear-gradient(180deg, transparent 0 88%, #0a0412 88%),
     linear-gradient(180deg, #1d0f3d, #4a2278 35%, #a23a82 62%, #e8683f 82%, #ffa94d);
+}
+
+.art-candlelight-drifts-through-the-leaded-nave {
+  background:
+    radial-gradient(circle at 38% 46%, rgba(245, 193, 108, 0.72) 0 8%, rgba(224, 138, 46, 0.42) 18%, transparent 44%),
+    radial-gradient(circle at 68% 58%, rgba(184, 103, 62, 0.62) 0 10%, rgba(143, 29, 50, 0.48) 24%, transparent 50%),
+    repeating-linear-gradient(58deg, transparent 0 24px, rgba(10, 7, 11, 0.78) 24px 26px),
+    repeating-linear-gradient(-34deg, transparent 0 28px, rgba(10, 7, 11, 0.72) 28px 30px),
+    radial-gradient(ellipse at 50% 50%, #6e1423, #4b1d4a 52%, #2d1330 78%, #0a070b);
+}
+
+.art-brass-astrolabes-turn-out-of-phase-in-the-quiet-shop {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(236, 229, 214, 0.85) 0 1.4%, transparent 3%),
+    radial-gradient(circle at 50% 50%, transparent 0 40%, rgba(212, 173, 99, 0.65) 40.8% 42%, transparent 43%),
+    repeating-radial-gradient(circle at 48% 49%, transparent 0 5px, rgba(242, 216, 155, 0.32) 5px 6px),
+    repeating-radial-gradient(circle at 53% 51%, transparent 0 5.4px, rgba(212, 173, 99, 0.3) 5.4px 6.4px),
+    repeating-conic-gradient(from 8deg at 50% 50%, rgba(138, 101, 52, 0.32) 0 0.8deg, transparent 0.8deg 6deg),
+    radial-gradient(circle at 38% 36%, rgba(212, 173, 99, 0.14), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, #131116, #08080c);
+}
+
+.art-moonlight-folds-a-silk-veil-above-the-orchard {
+  background:
+    linear-gradient(180deg, transparent 0 74%, rgba(208, 140, 96, 0.55) 75.5%, transparent 78%),
+    radial-gradient(ellipse at 32% 38%, rgba(242, 237, 226, 0.42) 0 10%, transparent 34%),
+    radial-gradient(ellipse at 58% 46%, rgba(197, 212, 232, 0.34) 0 12%, transparent 38%),
+    linear-gradient(180deg, transparent 0 84%, #050915 88%),
+    linear-gradient(180deg, #070b18, #101b36);
+}
+
+.art-silver-dendrites-gather-in-the-charcoal-tide {
+  background:
+    radial-gradient(circle at 42% 48%, rgba(247, 250, 252, 0.85) 0 1.2%, rgba(139, 211, 206, 0.5) 3.5%, rgba(42, 140, 143, 0.32) 11%, transparent 24%),
+    radial-gradient(circle at 70% 34%, rgba(226, 236, 240, 0.78) 0 1%, rgba(78, 205, 196, 0.42) 4%, rgba(42, 140, 143, 0.22) 10%, transparent 20%),
+    radial-gradient(circle at 64% 72%, rgba(226, 236, 240, 0.72) 0 0.9%, rgba(139, 211, 206, 0.36) 3.5%, rgba(42, 140, 143, 0.2) 9%, transparent 18%),
+    radial-gradient(circle at 22% 68%, rgba(226, 236, 240, 0.65) 0 0.9%, rgba(78, 205, 196, 0.3) 3.2%, transparent 15%),
+    repeating-conic-gradient(from 14deg at 42% 48%, rgba(226, 236, 240, 0.22) 0deg 1.1deg, transparent 1.1deg 23deg),
+    radial-gradient(ellipse at 50% 48%, #131920, #0b0e12);
 }
 
 .card-body {

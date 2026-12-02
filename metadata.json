@@ -883,6 +883,22 @@
       "palette": "black, white and a single red",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "brass-astrolabes-turn-out-of-phase-in-the-quiet-shop": {
+      "title": "Brass Astrolabes Turn Out of Phase in the Quiet Shop",
+      "page": "gallery/pieces/brass-astrolabes-turn-out-of-phase-in-the-quiet-shop.html",
+      "patterns": [
+        "moire"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": null,
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": null
+    },
     "burgundy-ink-turns-the-tiles-and-leaves-a-copper-wake": {
       "title": "Burgundy Ink Turns the Tiles and Leaves a Copper Wake",
       "page": "gallery/pieces/burgundy-ink-turns-the-tiles-and-leaves-a-copper-wake.html",
@@ -914,6 +930,22 @@
       "mood": "a cathedral lit by candles",
       "palette": "a sunset gradient from violet to orange",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "candlelight-drifts-through-the-leaded-nave": {
+      "title": "Candlelight Drifts Through the Leaded Nave",
+      "page": "gallery/pieces/candlelight-drifts-through-the-leaded-nave.html",
+      "patterns": [
+        "voronoi"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": null,
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": null
     },
     "candles-light-the-nave-of-a-strange-attractor": {
       "title": "Candles Light the Nave of a Strange Attractor",
@@ -1381,6 +1413,22 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "moonlight-folds-a-silk-veil-above-the-orchard": {
+      "title": "Moonlight Folds a Silk Veil Above the Orchard",
+      "page": "gallery/pieces/moonlight-folds-a-silk-veil-above-the-orchard.html",
+      "patterns": [
+        "cloth simulation"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": null,
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": null
+    },
     "moss-keeps-the-long-patience": {
       "title": "Moss Keeps the Long Patience",
       "page": "gallery/pieces/moss-keeps-the-long-patience.html",
@@ -1589,6 +1637,22 @@
       "mood": "a cathedral lit by candles",
       "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "silver-dendrites-gather-in-the-charcoal-tide": {
+      "title": "Silver Dendrites Gather in the Charcoal Tide",
+      "page": "gallery/pieces/silver-dendrites-gather-in-the-charcoal-tide.html",
+      "patterns": [
+        "diffusion aggregation"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": null,
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": null
     },
     "six-green-storm-fronts-close-in-on-a-gold-eye": {
       "title": "Six Green Storm Fronts Close In on a Gold Eye",
