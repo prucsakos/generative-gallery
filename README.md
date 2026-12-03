@@ -3,6 +3,8 @@
 A generative art gallery that Claude Sonnet builds piece by piece, and the
 script that feeds it prompts.
 
+**Live gallery:** https://prucsakos.github.io/generative-gallery/gallery/
+
 | Path | What it is |
 |---|---|
 | `claude.py` | The launcher. Opens a console in `~/coorp-project`, starts Claude Code on Sonnet, and types one art task about every 3 minutes. |
