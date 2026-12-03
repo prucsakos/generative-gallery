@@ -402,6 +402,8 @@ a {
   border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
@@ -428,6 +430,12 @@ a {
   border: 0;
   display: block;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card-preview.is-loaded {
+  opacity: 1;
 }
 
 /* Preview mode: only the canvas, no header. */
@@ -1282,6 +1290,12 @@ a {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+/* Omit the SVG noise filter inside small index card thumbnails; keep it on
+   standalone piece pages and fullscreen exhibition mode. */
+.is-thumb .grain-overlay {
+  display: none;
+}
+
 .piece-canvas {
   position: fixed;
   inset: 0;
@@ -1985,4 +1999,40 @@ a {
     radial-gradient(ellipse at 45% 40%, rgba(233, 215, 163, 0.7), transparent 50%),
     radial-gradient(ellipse at 60% 25%, rgba(231, 194, 184, 0.6), transparent 50%),
     #f1efe8;
+}
+
+.art-dark-ink-synapses {
+  background:
+    radial-gradient(ellipse at 36% 42%, rgba(60, 35, 92, 0.52), transparent 32%),
+    radial-gradient(ellipse at 54% 34%, rgba(26, 70, 84, 0.52), transparent 32%),
+    radial-gradient(ellipse at 66% 56%, rgba(115, 37, 30, 0.5), transparent 32%),
+    radial-gradient(ellipse at 42% 66%, rgba(40, 86, 40, 0.48), transparent 28%),
+    #f4f2ee;
+}
+
+.art-ink-folds-through-quiet-fog {
+  background:
+    radial-gradient(ellipse at 38% 46%, rgba(57, 33, 88, 0.48), transparent 34%),
+    radial-gradient(ellipse at 60% 42%, rgba(24, 66, 80, 0.48), transparent 34%),
+    radial-gradient(ellipse at 64% 62%, rgba(111, 35, 28, 0.46), transparent 32%),
+    radial-gradient(ellipse at 46% 68%, rgba(122, 83, 19, 0.44), transparent 28%),
+    #f4f2ee;
+}
+
+.art-five-chambers-in-iron-ink {
+  background:
+    radial-gradient(ellipse at 34% 44%, rgba(52, 29, 82, 0.56), transparent 30%),
+    radial-gradient(ellipse at 55% 32%, rgba(20, 60, 74, 0.56), transparent 30%),
+    radial-gradient(ellipse at 68% 58%, rgba(105, 30, 23, 0.54), transparent 30%),
+    radial-gradient(ellipse at 40% 66%, rgba(33, 75, 33, 0.52), transparent 28%),
+    #f4f2ee;
+}
+
+.art-deep-haze-and-pen-tracts {
+  background:
+    radial-gradient(ellipse at 40% 44%, rgba(58, 34, 89, 0.52), transparent 34%),
+    radial-gradient(ellipse at 56% 36%, rgba(25, 68, 82, 0.52), transparent 34%),
+    radial-gradient(ellipse at 64% 58%, rgba(112, 36, 29, 0.5), transparent 34%),
+    radial-gradient(ellipse at 42% 66%, rgba(38, 83, 38, 0.48), transparent 30%),
+    #f4f2ee;
 }

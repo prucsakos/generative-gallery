@@ -3,6 +3,26 @@
 (function (global) {
   'use strict';
 
+  const pageParams = new global.URLSearchParams(global.location ? global.location.search : '');
+  const isPreview = pageParams.has('preview');
+  let isCardFrame = false;
+  try {
+    isCardFrame = !!(global.frameElement && global.frameElement.classList &&
+      global.frameElement.classList.contains('card-preview'));
+  } catch (_) {
+    isCardFrame = false;
+  }
+  const isThumbPreview = isPreview && (pageParams.has('thumb') || isCardFrame);
+
+  // A piece opened with ?preview from an index card or exhibition shows only its canvas.
+  // Card thumbnails additionally get `is-thumb` so styles can omit heavy overlays.
+  if (isPreview && global.document && global.document.documentElement) {
+    global.document.documentElement.classList.add('is-preview');
+    if (isThumbPreview) {
+      global.document.documentElement.classList.add('is-thumb');
+    }
+  }
+
   // mulberry32: a small seeded PRNG. The same seed always gives the same
   // sequence, so a piece looks identical on every visit.
   function createRandom(seed) {
@@ -83,11 +103,13 @@
     // The piece's life: it fades in, runs, and, if it has an end, fades out and restarts.
     const FADE_MS = 2500;
     const DEFAULT_RUN_SECONDS = 300;
-    const runParam = Number(new global.URLSearchParams(global.location ? global.location.search : '').get('run'));
+    const runParam = Number(pageParams.get('run'));
     const defaultRun = runParam > 0 ? runParam : DEFAULT_RUN_SECONDS;
     let phase = 'in'; // 'in', 'run' or 'out'
     let phaseStart = null; // the clock when the phase began, in milliseconds
     let epoch = 0; // the clock at the last restart, so a piece's time counts from its start
+    let pendingRestart = false; // a restart occurred while the canvas was 0x0; reset on recovery
+    let lastZeroCheck = null; // last timestamp a 0x0 canvas was probed, throttled by minFrameMs
 
     function now() {
       return (global.performance || Date).now();
@@ -96,8 +118,11 @@
     // The canvas is drawn at the screen's pixel density, up to twice, so lines stay sharp on dense
     // screens. A piece's drawing is in CSS pixels whatever the density, so line widths and sizes
     // look the same. If a screen cannot keep up at that density, the loop steps the density down by
-    // half a step, down to one, rather than let the piece stutter.
-    let density = Math.min(global.devicePixelRatio || 1, 2);
+    // half a step, down to one, rather than let the piece stutter. Small index card thumbnails draw
+    // at density 1 and a gentler frame rate while standalone and exhibition views stay full quality.
+    let density = isThumbPreview ? 1 : Math.min(global.devicePixelRatio || 1, 2);
+    const THUMB_FRAME_MS = 41; // ~24 fps cap for small card thumbnails
+    const minFrameMs = isThumbPreview ? THUMB_FRAME_MS : 0;
     const SLOW_FRAME_MS = 24; // a frame slower than this on average, about 41 frames a second, is too slow
     const WATCH_FRAMES = 90; // frames averaged before judging
     const WARM_UP_FRAMES = 20; // frames ignored after the canvas is refitted, while the piece settles
@@ -106,21 +131,32 @@
     let warmUp = WARM_UP_FRAMES;
 
     function fit() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) {
+        size = null;
+        return false;
+      }
       const dpr = density;
       warmUp = WARM_UP_FRAMES;
       watched = 0;
       watchedMs = 0;
-      const rect = canvas.getBoundingClientRect();
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       size = { width: rect.width, height: rect.height };
       options.setup(ctx, size);
+      return true;
     }
 
+    let lastOpacity = null;
     // The fade is the canvas's opacity, so no piece needs to draw it.
     function showOpacity(value) {
-      if (canvas.style) canvas.style.opacity = String(value);
+      if (!canvas.style) return;
+      const text = String(value);
+      if (text !== lastOpacity) {
+        canvas.style.opacity = text;
+        lastOpacity = text;
+      }
     }
 
     // True when the piece has reached its end and should fade out and restart.
@@ -132,7 +168,30 @@
     }
 
     function frame(stamp) {
+      if (!size) {
+        if (minFrameMs > 0 && lastZeroCheck !== null && stamp - lastZeroCheck < minFrameMs) {
+          frameId = global.requestAnimationFrame(frame);
+          return;
+        }
+        if (!fit()) {
+          lastZeroCheck = stamp;
+          frameId = global.requestAnimationFrame(frame);
+          return;
+        }
+        lastZeroCheck = null;
+        last = null;
+      } else if (minFrameMs > 0 && last !== null && stamp - last < minFrameMs) {
+        frameId = global.requestAnimationFrame(frame);
+        return;
+      }
+
       const clock = stamp - offset;
+      if (pendingRestart) {
+        epoch = clock;
+        phase = 'in';
+        phaseStart = clock;
+        pendingRestart = false;
+      }
       const dt = last === null ? 0 : Math.min((stamp - last) / 1000, 0.1);
       last = stamp;
       if (phaseStart === null) phaseStart = clock;
@@ -146,15 +205,15 @@
         if (opacity <= 0) {
           // Fully faded: start the piece again from its seed, and fade it back in.
           epoch = clock;
-          fit();
           phase = 'in';
           phaseStart = clock;
+          pendingRestart = !fit();
           opacity = 0;
         }
       }
 
       // Watch how long frames really take, and lower the density if they are too slow.
-      if (last !== null && phase !== 'out') {
+      if (density > 1 && phase !== 'out') {
         if (warmUp > 0) {
           warmUp--;
         } else if (dt > 0 && dt < 0.1) {
@@ -165,9 +224,9 @@
               density = Math.max(1, density - 0.5);
               // The piece starts again at the lower density, and fades back in.
               epoch = clock;
-              fit();
               phase = 'in';
               phaseStart = clock;
+              pendingRestart = !fit();
               opacity = 0;
             }
             watched = 0;
@@ -176,11 +235,13 @@
         }
       }
 
-      const time = (clock - epoch) / 1000;
-      options.draw(ctx, size, dt, time);
-      if (phase === 'run' && isFinished(time)) {
-        phase = 'out';
-        phaseStart = clock;
+      if (size) {
+        const time = (clock - epoch) / 1000;
+        options.draw(ctx, size, dt, time);
+        if (phase === 'run' && isFinished(time)) {
+          phase = 'out';
+          phaseStart = clock;
+        }
       }
       showOpacity(opacity);
       frameId = global.requestAnimationFrame(frame);
@@ -188,8 +249,10 @@
 
     function resume() {
       if (running) return;
+      if (!size) fit();
       running = true;
       last = null;
+      lastZeroCheck = null;
       if (pausedAt !== null) {
         offset += now() - pausedAt;
         pausedAt = null;
@@ -217,7 +280,6 @@
       update();
     }
 
-    fit();
     update();
     global.addEventListener('resize', fit);
 
@@ -303,7 +365,7 @@
   // piece with a new seed, S saves the canvas as a PNG. Preview frames on the
   // index page and in exhibition mode show neither.
   function installPieceChrome() {
-    if (new URLSearchParams(global.location.search).has('preview')) return;
+    if (isPreview) return;
 
     const label = global.document.createElement('div');
     label.className = 'piece-chrome';
@@ -1861,11 +1923,6 @@
     ctx.beginPath();
     ctx.arc(half, half, half, Math.PI, (Math.PI * 3) / 2);
     ctx.stroke();
-  }
-
-  // A piece opened with ?preview from an index card shows only its canvas.
-  if (new URLSearchParams(global.location.search).has('preview')) {
-    global.document.documentElement.classList.add('is-preview');
   }
 
   global.Gallery = {

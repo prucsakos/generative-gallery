@@ -14,9 +14,7 @@ this format exactly and append it as the last item of `<ul class="grid">`:
 ```html
       <li data-patterns="flow field">
         <a class="card" href="pieces/NAME.html">
-          <div class="card-art art-NAME">
-            <iframe class="card-preview" src="pieces/NAME.html?preview" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
-          </div>
+          <div class="card-art art-NAME"></div>
           <div class="card-body">
             <h2 class="card-title">Title of the Piece</h2>
             <p class="card-meta">One line that describes the piece</p>
@@ -24,6 +22,10 @@ this format exactly and append it as the last item of `<ul class="grid">`:
         </a>
       </li>
 ```
+
+Do not put a static `<iframe>` inside `.card-art`: `index.html` mounts live
+`<iframe class="card-preview">` thumbnails dynamically on scroll for
+performance (and still adopts legacy static iframes if present).
 
 The only allowed change to the index rules in `styles.css` is adding the
 `.art-NAME` preview gradient for a new card.
