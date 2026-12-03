@@ -1027,6 +1027,38 @@
       "palette": "black, white and a single red",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "dark-ink-synapses": {
+      "title": "Dark Ink Synapses",
+      "page": "gallery/pieces/dark-ink-synapses.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": "2026-12-03T21:15:00.000Z",
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": "High-contrast Clifford strange attractor iterated dark fountain-pen filaments with sparse subtle light synapse motes",
+      "mood": "high-contrast inked alien brain in five separated category hues (Cedula / Szekcio)",
+      "palette": "deep pine, bronze, oxblood, petrol and aubergine inks on warm paper",
+      "session": null
+    },
+    "deep-haze-and-pen-tracts": {
+      "title": "Deep Haze and Pen Tracts",
+      "page": "gallery/pieces/deep-haze-and-pen-tracts.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": "2026-12-03T21:15:00.000Z",
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": "High-contrast Clifford strange attractor dark stippled brain fog crossed by bold fountain-pen highways and sparse subtle light motes",
+      "mood": "dense dark atmospheric brain fog crossed by clear ink pathways (Cedula / Szekcio)",
+      "palette": "deep pine, bronze, oxblood, petrol and aubergine inks on warm paper",
+      "session": null
+    },
     "each-drop-turns-the-waters-page": {
       "title": "Each Drop Turns the Water's Page",
       "page": "gallery/pieces/each-drop-turns-the-waters-page.html",
@@ -1076,6 +1108,22 @@
       "mood": null,
       "palette": null,
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "five-chambers-in-iron-ink": {
+      "title": "Five Chambers in Iron Ink",
+      "page": "gallery/pieces/five-chambers-in-iron-ink.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": "2026-12-03T21:15:00.000Z",
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": "High-contrast Clifford strange attractor F^3 radial fiber tracts and F^4 iron-dark caustic folds with tiny subtle light motes",
+      "mood": "anatomical iron-ink alien mind with five separated category chambers (Cedula / Szekcio)",
+      "palette": "iron-dark pine, bronze, oxblood, petrol and aubergine inks on warm paper",
+      "session": null
     },
     "five-silver-blossoms-turn-in-the-night-orchard": {
       "title": "Five Silver Blossoms Turn in the Night Orchard",
@@ -1268,6 +1316,22 @@
       "mood": "snow falling on a mountain pass",
       "palette": "monochrome with fine grain",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "ink-folds-through-quiet-fog": {
+      "title": "Ink Folds Through Quiet Fog",
+      "page": "gallery/pieces/ink-folds-through-quiet-fog.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": null,
+      "effort": null,
+      "created_at": "2026-12-03T21:15:00.000Z",
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": "High-contrast Clifford strange attractor iterated grid ink folds with restrained dark stippled brain fog and tiny subtle light motes",
+      "mood": "logical dark ink mesh parting quiet brain fog (Cedula / Szekcio)",
+      "palette": "deep pine, bronze, oxblood, petrol and aubergine inks on warm paper",
+      "session": null
     },
     "ink-spreads-by-its-own-rule": {
       "title": "Ink Spreads by Its Own Rule",
