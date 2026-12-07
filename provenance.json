@@ -1,0 +1,47 @@
+{
+  "pieces": {
+    "noon-knits-a-bright-net-on-the-cistern-floor": {
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 8,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var1",
+        "selection_rationale": "var1, Long Exposure at Slack Water, is the only sibling that fully answers the brief's mood of still, submerged, slow breathing and hypnotic. The water runs at 0.38 of the baseline tempo and the floor holds the light for 1.6 s, so each fold of the net drags a soft wake and the hard wire of the other seven becomes silk. That softness is what gives the depth: the lines read as light scattered through a volume of water, not as strokes on a flat plane, and the dark cells between them stay clean black teal. The long blend over time also averages out the ray lattice, so var1 shows no dotted gauze weave inside its wide ribbons, unlike var2, var5 and var8, where it is visible at full resolution. The palette is exactly as asked: black teal ground, aquamarine light, and a brass fringe that stays a thin edge. From 1.5 s to 5.0 s the net tightens and brightens without changing character, and it holds 60 frames per second at 1280 by 800 with no console errors, a clean resize and a clean card preview. Its one flaw is at the start: the ten sample pre roll shows as stepped ghost streaks behind the fastest folds for about the first 4 seconds, and is gone by 5 s. var8 was the close second for its real added depth plane and motes, but it moves at the livelier baseline tempo, its knots clip to white, and its weave does not go away.",
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "b4361027-6289-4223-b27c-b3073529ffe5",
+            "completed_at": "2026-12-07T10:41:57.566Z"
+          },
+          "pass2_variations": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "4abe0f15-e4d7-47dc-9bd7-d921522cc65b",
+            "completed_at": "2026-12-07T11:15:32.017Z"
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "f9801536-0ebe-464e-af46-e597d520fcbd",
+            "completed_at": "2026-12-07T11:29:39.402Z"
+          }
+        }
+      },
+      "created_at": "2026-12-07T11:29:39.402Z",
+      "patterns": [
+        "caustics",
+        "wave interference"
+      ],
+      "technique": "forward ray splatting of light refracted through a sum of travelling surface waves",
+      "mood": "still, submerged, slow breathing, hypnotic",
+      "palette": "black teal ground, aquamarine light, thin brass fringe",
+      "prompt": "Add a new piece to the gallery. Technique, forward ray splatting of light refracted through a sum of travelling surface waves. Mood, still, submerged, slow breathing, hypnotic. Palette, black teal ground, aquamarine light, thin brass fringe. Give it the winning design from the eight close variations. Read brief3.md in the threepass folder, inspect the rendered images and code of all eight variations, choose the single most immersive art piece of the eight, promote only that winner into pieces and index.html and styles.css with data patterns set to caustics, wave interference, delete the seven non winning variations, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "session": "f9801536-0ebe-464e-af46-e597d520fcbd"
+    }
+  }
+}

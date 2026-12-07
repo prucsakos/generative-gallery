@@ -1683,6 +1683,51 @@
           </div>
         </a>
       </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/orbit-chord-harp.html">
+          <div class="card-art art-orbit-chord-harp"></div>
+          <div class="card-body">
+            <h2 class="card-title">Orbit Chord Harp</h2>
+            <p class="card-meta">A variation of #24: angular-sorted Clifford orbit woven into tensioned curved harp-string chords in five hues</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/crystalline-vault.html">
+          <div class="card-art art-crystalline-vault"></div>
+          <div class="card-body">
+            <h2 class="card-title">Crystalline Vault</h2>
+            <p class="card-meta">A variation of #24: high-symmetry orthogonal grid folded three times through a Clifford attractor around a dark vault</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor">
+        <a class="card" href="pieces/geodesic-web.html">
+          <div class="card-art art-geodesic-web"></div>
+          <div class="card-body">
+            <h2 class="card-title">Geodesic Web</h2>
+            <p class="card-meta">A variation of #24: Fibonacci-seeded Clifford manifold nodes linked live into proximity tension filaments</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="strange attractor, wave interference">
+        <a class="card" href="pieces/moire-echo-waves.html">
+          <div class="card-art art-moire-echo-waves"></div>
+          <div class="card-body">
+            <h2 class="card-title">Moiré Echo Waves</h2>
+            <p class="card-meta">A variation of #24: twenty-eight phase-shifted trefoil Clifford echoes creating shimmering moiré ripple crests</p>
+          </div>
+        </a>
+      </li>
+      <li data-patterns="caustics, wave interference">
+        <a class="card" href="pieces/noon-knits-a-bright-net-on-the-cistern-floor.html">
+          <div class="card-art art-noon-knits-a-bright-net-on-the-cistern-floor"></div>
+          <div class="card-body">
+            <h2 class="card-title">Noon Knits a Bright Net on the Cistern Floor</h2>
+            <p class="card-meta">Refracted rays crowd into a slow silk net of aquamarine light on a black teal cistern floor</p>
+          </div>
+        </a>
+      </li>
     </ul>
   </main>
 
@@ -1696,8 +1741,13 @@
 
       const HOLD_MS = 60 * 1000;
       const FADE_MS = 2000; // must match the transition in styles.css
-      const pieces = Array.from(document.querySelectorAll('.card')).map(function (card) {
-        return card.getAttribute('href') + '?preview';
+      const pieces = Array.from(document.querySelectorAll('.card')).map(function (card, index) {
+        const titleEl = card.querySelector('.card-title');
+        return {
+          id: index + 1,
+          title: titleEl ? titleEl.textContent.trim() : '',
+          href: card.getAttribute('href'),
+        };
       });
       if (pieces.length === 0) return;
 
@@ -1708,41 +1758,190 @@
       stage.className = 'exhibition-stage';
       document.body.appendChild(stage);
 
-      const exit = document.createElement('a');
-      exit.className = 'exhibition-exit';
-      exit.href = 'index.html';
-      exit.textContent = 'Exit';
-      document.body.appendChild(exit);
+      const caption = document.createElement('div');
+      caption.className = 'exhibition-caption';
+      caption.hidden = true;
+      caption.setAttribute('aria-live', 'polite');
+      document.body.appendChild(caption);
 
-      let next = 0;
-      let current = null;
+      const controls = document.createElement('div');
+      controls.className = 'exhibition-controls';
+      controls.setAttribute('role', 'toolbar');
+      controls.setAttribute('aria-label', 'Exhibition controls');
 
-      // Adds the next piece on top, fades it in once it has loaded, and fades
-      // out the one it replaces.
-      function showNext() {
+      function makeBtn(label, title, onClick, ariaLabel) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'exhibition-btn';
+        btn.textContent = label;
+        if (title) btn.title = title;
+        if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+        btn.addEventListener('click', function () {
+          btn.blur();
+          onClick();
+        });
+        return btn;
+      }
+
+      let currentIndex = 0;
+      let currentSeed = null; // null = piece's default seed
+      let currentFrame = null;
+      let advanceTimer = 0;
+      let renderToken = 0;
+      let autoPaused = false;
+      let showId = false;
+
+      function pieceUrl(piece, seed) {
+        const base = piece.href + '?preview';
+        return seed != null ? base + '&seed=' + encodeURIComponent(String(seed)) : base;
+      }
+
+      function updateCaption() {
+        const piece = pieces[currentIndex];
+        caption.hidden = !showId;
+        if (!showId) return;
+        const seedText = currentSeed != null ? ' · seed ' + currentSeed : '';
+        caption.textContent = '#' + piece.id + ' · ' + piece.title + seedText;
+      }
+
+      function scheduleAdvance() {
+        clearTimeout(advanceTimer);
+        if (autoPaused) return;
+        advanceTimer = setTimeout(function () {
+          showPiece((currentIndex + 1) % pieces.length, null);
+        }, HOLD_MS);
+      }
+
+      // Mounts the requested piece on top, fades it in once loaded, and removes
+      // the previous frame after the cross-fade finishes.
+      function showPiece(index, seed) {
+        currentIndex = ((index % pieces.length) + pieces.length) % pieces.length;
+        currentSeed = seed != null ? seed : null;
+        renderToken += 1;
+        const myToken = renderToken;
+        const piece = pieces[currentIndex];
+
+        updateCaption();
+        scheduleAdvance();
+
         const frame = document.createElement('iframe');
         frame.className = 'exhibition-frame';
-        frame.title = '';
-        frame.src = pieces[next];
-        next = (next + 1) % pieces.length;
+        frame.title = piece.title;
+        frame.src = pieceUrl(piece, currentSeed);
         stage.appendChild(frame);
 
         frame.addEventListener('load', function () {
+          if (myToken !== renderToken) {
+            frame.remove();
+            return;
+          }
           frame.classList.add('is-visible');
         }, { once: true });
 
-        if (current) {
-          const previous = current;
+        if (currentFrame) {
+          const previous = currentFrame;
+          try {
+            if (previous.contentWindow) {
+              previous.contentWindow.postMessage({ type: 'exhibition-pause' }, '*');
+            }
+          } catch (_) {
+            // ignore if frame was already detached
+          }
           previous.classList.remove('is-visible');
           setTimeout(function () {
             previous.remove();
           }, FADE_MS);
         }
-        current = frame;
-        setTimeout(showNext, HOLD_MS);
+        currentFrame = frame;
+        window.focus();
       }
 
-      showNext();
+      function goNext() {
+        showPiece(currentIndex + 1, null);
+      }
+
+      function goPrev() {
+        showPiece(currentIndex - 1, null);
+      }
+
+      function rollNewSeed() {
+        const nextSeed = Math.floor(Math.random() * 99999) + 1;
+        showPiece(currentIndex, nextSeed);
+      }
+
+      function resetSeed() {
+        showPiece(currentIndex, null);
+      }
+
+      const prevBtn = makeBtn('←', 'Previous piece (←)', goPrev, 'Previous piece');
+      const nextBtn = makeBtn('→', 'Next piece (→)', goNext, 'Next piece');
+      const pauseBtn = makeBtn('Pause', 'Pause auto-advance (Space)', function () {
+        autoPaused = !autoPaused;
+        pauseBtn.textContent = autoPaused ? 'Resume' : 'Pause';
+        pauseBtn.setAttribute('aria-pressed', String(autoPaused));
+        scheduleAdvance();
+      });
+      pauseBtn.setAttribute('aria-pressed', 'false');
+
+      const newSeedBtn = makeBtn('New seed', 'Reload current piece with a random seed (N)', rollNewSeed);
+      const resetSeedBtn = makeBtn('Reset seed', 'Reload current piece with its default seed (R)', resetSeed);
+
+      const showIdBtn = makeBtn('Show ID', 'Toggle piece #ID and title (I)', function () {
+        showId = !showId;
+        showIdBtn.setAttribute('aria-pressed', String(showId));
+        updateCaption();
+      });
+      showIdBtn.setAttribute('aria-pressed', 'false');
+
+      const exit = document.createElement('a');
+      exit.className = 'exhibition-btn exhibition-exit';
+      exit.href = 'index.html';
+      exit.textContent = 'Exit';
+      exit.title = 'Return to gallery (Esc)';
+
+      controls.append(prevBtn, nextBtn, pauseBtn, newSeedBtn, resetSeedBtn, showIdBtn, exit);
+      document.body.appendChild(controls);
+
+      function handleKey(key, event) {
+        if (!key) return;
+        const lower = key.length === 1 ? key.toLowerCase() : key;
+        if (lower === 'ArrowRight') {
+          if (event) event.preventDefault();
+          goNext();
+        } else if (lower === 'ArrowLeft') {
+          if (event) event.preventDefault();
+          goPrev();
+        } else if (lower === ' ') {
+          if (event) event.preventDefault();
+          pauseBtn.click();
+        } else if (lower === 'n') {
+          rollNewSeed();
+        } else if (lower === 'r') {
+          resetSeed();
+        } else if (lower === 'i') {
+          showIdBtn.click();
+        } else if (lower === 'Escape') {
+          location.href = 'index.html';
+        }
+      }
+
+      window.addEventListener('keydown', function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        handleKey(event.key, event);
+      });
+
+      window.addEventListener('message', function (event) {
+        const data = event.data;
+        if (!data || data.type !== 'exhibition-key' || typeof data.key !== 'string') return;
+        const fromStage = Array.from(stage.children).some(function (el) {
+          return el.contentWindow === event.source;
+        });
+        if (!fromStage) return;
+        handleKey(data.key, null);
+      });
+
+      window.focus();
+      showPiece(0, null);
     })();
   </script>
 

@@ -7,10 +7,12 @@ script that feeds it prompts.
 
 | Path | What it is |
 |---|---|
-| `claude.py` | The launcher. Opens a console in `~/coorp-project`, starts Claude Code on Sonnet, and types one art task about every 3 minutes. |
+| `claude.py` | The original single-pass launcher. Opens a console in `~/coorp-project`, starts Claude Code on Sonnet, and types one art task about every 3 minutes. |
+| `claude_three_pass.py` | Three-pass launcher on Claude Fable 5.2 (`high`). Uses the same `pyautogui` console concept: Pass 1 invents one concept + 8 close variations, Pass 2 implements all 8, Playwright renders them, Pass 3 visually judges all 8 and promotes only the single most immersive piece, then deletes the other 7 and syncs. |
 | `ideas.json` | Prompt ideas added by Fable. Created and extended by `claude.py`. |
 | `sync.py` | Copies the gallery here, writes `metadata.json`, commits and pushes. Run by the launcher after every task. |
-| `metadata.json` | For each piece: model, effort, prompt, technique, mood, palette, patterns and creation time. |
+| `metadata.json` | For each piece: model, effort, workflow, workflow details, prompt, technique, mood, palette, patterns and creation time. |
+| `provenance.json` | Per-piece multi-pass workflow provenance written by `claude_three_pass.py` (all 3 pass sessions, model, effort, winner ID, rationale). |
 | `state.json` | Number of tasks typed so far. |
 | `gallery/` | Snapshot of the gallery from `~/coorp-project`. Open `gallery/index.html`. |
 | `BENCHMARKS.md` | Creativity benchmark comparison of Claude and Gemini 4 models. |
@@ -23,6 +25,33 @@ C:\Python314\python.exe C:\Users\akos.prucs\claude\claude.py
 
 Stop it with Ctrl+C in the launching terminal, or move the mouse to a screen
 corner.
+
+## Three-pass launcher (Fable 5.2 high)
+
+`claude_three_pass.py` leaves `claude.py` untouched and uses the same
+`pyautogui` interactive console concept, pinned to `--model fable --effort high`
+(Claude Fable 5.2) across all three passes:
+
+1. **Pass 1 (Idea):** One Fable 5.2 high call invents one original gallery
+   concept and 8 close variations in `~/coorp-project/threepass/idea.json`.
+2. **Pass 2 (8 Close Variations):** One Fable 5.2 high call implements all 8
+   variations (`var1.html`..`var8.html`) and writes `threepass/manifest.json`.
+3. **Visual Render (Playwright):** Renders all 8 variations in headless Chromium
+   at `1280x800` (early + developed frames), checks for runtime errors, blank
+   canvases, and frozen motion, and writes individual PNGs, a 4x2 contact sheet
+   (`threepass/renders/sheet.png`), and `threepass/renders/report.json`.
+4. **Pass 3 (Select & Promote):** One Fable 5.2 high call inspects the rendered
+   images, diagnostics, and code, selects the single most immersive piece of the
+   8, promotes only that winner into `pieces/`, `index.html`, and `styles.css`,
+   and deletes the 7 non-winning variations. After a Playwright smoke check on
+   the promoted piece, `threepass/` is removed and `sync.py` mirrors and pushes.
+
+Run continuously or for a fixed number of pieces:
+
+```
+C:\Python314\python.exe C:\Users\akos.prucs\claude\claude_three_pass.py
+C:\Python314\python.exe C:\Users\akos.prucs\claude\claude_three_pass.py --cycles 1
+```
 
 ## New prompt ideas from Fable
 
@@ -77,9 +106,12 @@ To run one sync by hand:
 C:\Python314\python.exe C:\Users\akos.prucs\claude\sync.py
 ```
 
-`metadata.json` is built from the transcript that Claude Code keeps of the
-builder session, which records every prompt, every file written and the model
-that wrote it. A record looks like this:
+`metadata.json` is built from Claude Code transcripts plus `provenance.json`
+(for multi-pass runs) and prior entries. Every piece is also stamped directly in
+its HTML `<head>` with idempotent `<meta name="art:...">` tags (`art:model`,
+`art:effort`, `art:workflow`, plus `art:generator`, `art:passes`, `art:variations`,
+and `art:winner-id` for three-pass pieces) so each piece carries its own
+provenance standalone. A record in `metadata.json` looks like this:
 
 ```json
 "where-the-light-forgets": {
@@ -88,6 +120,8 @@ that wrote it. A record looks like this:
   "patterns": ["lissajous"],
   "model": "claude-haiku-5-5",
   "effort": "low",
+  "workflow": "single-pass-pyautogui",
+  "workflow_details": null,
   "created_at": "2026-11-24T14:11:55.416Z",
   "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, the deep ocean. ...",
   "prompt_sent_at": "2026-11-24T14:11:42.444Z",

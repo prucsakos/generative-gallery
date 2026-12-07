@@ -1249,20 +1249,83 @@ a {
   opacity: 1;
 }
 
-.exhibition-exit {
+.exhibition-controls {
   position: fixed;
   top: 16px;
   right: var(--gutter);
   z-index: 2;
-  font-size: 0.85rem;
-  color: var(--muted);
-  opacity: 0.6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(11, 12, 16, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
 }
 
-.exhibition-exit:hover,
-.exhibition-exit:focus-visible {
+.exhibition-controls:hover,
+.exhibition-controls:focus-within {
   opacity: 1;
+}
+
+.exhibition-btn {
+  padding: 5px 11px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.exhibition-btn:hover,
+.exhibition-btn:focus-visible {
   color: var(--accent);
+  border-color: rgba(199, 168, 107, 0.45);
+  background: rgba(199, 168, 107, 0.08);
+  outline: none;
+}
+
+.exhibition-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(199, 168, 107, 0.14);
+}
+
+.exhibition-exit {
+  color: var(--muted);
+}
+
+.exhibition-caption {
+  position: fixed;
+  left: var(--gutter);
+  bottom: 16px;
+  z-index: 2;
+  padding: 6px 14px;
+  background: rgba(11, 12, 16, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.exhibition-caption[hidden] {
+  display: none;
 }
 
 /* Corner label with the seed and key hints, shown on every piece page. */
@@ -2035,4 +2098,48 @@ a {
     radial-gradient(ellipse at 64% 58%, rgba(112, 36, 29, 0.5), transparent 34%),
     radial-gradient(ellipse at 42% 66%, rgba(38, 83, 38, 0.48), transparent 30%),
     #f4f2ee;
+}
+
+.art-orbit-chord-harp {
+  background:
+    radial-gradient(ellipse at 34% 40%, rgba(176, 145, 235, 0.36), transparent 34%),
+    radial-gradient(ellipse at 64% 34%, rgba(105, 200, 227, 0.34), transparent 34%),
+    radial-gradient(ellipse at 36% 64%, rgba(114, 204, 160, 0.34), transparent 34%),
+    radial-gradient(ellipse at 60% 68%, rgba(235, 182, 99, 0.34), transparent 34%),
+    #090c13;
+}
+
+.art-crystalline-vault {
+  background:
+    radial-gradient(circle at 48% 54%, #05070c 0 11%, transparent 24%),
+    radial-gradient(ellipse at 42% 34%, rgba(176, 145, 235, 0.36), transparent 36%),
+    radial-gradient(ellipse at 62% 48%, rgba(235, 124, 112, 0.32), transparent 36%),
+    radial-gradient(ellipse at 44% 72%, rgba(114, 204, 160, 0.32), transparent 36%),
+    #090c13;
+}
+
+.art-geodesic-web {
+  background:
+    radial-gradient(ellipse at 36% 42%, rgba(52, 29, 82, 0.44), transparent 32%),
+    radial-gradient(ellipse at 62% 38%, rgba(20, 60, 74, 0.42), transparent 32%),
+    radial-gradient(ellipse at 64% 64%, rgba(105, 30, 23, 0.38), transparent 32%),
+    radial-gradient(ellipse at 40% 66%, rgba(33, 75, 33, 0.40), transparent 30%),
+    #f4f2ee;
+}
+
+.art-moire-echo-waves {
+  background:
+    radial-gradient(ellipse at 44% 42%, rgba(105, 200, 227, 0.42), transparent 34%),
+    radial-gradient(ellipse at 36% 56%, rgba(176, 145, 235, 0.38), transparent 32%),
+    radial-gradient(ellipse at 68% 58%, rgba(235, 124, 112, 0.36), transparent 34%),
+    #090c13;
+}
+
+.art-noon-knits-a-bright-net-on-the-cistern-floor {
+  background:
+    radial-gradient(ellipse at 28% 32%, rgba(111, 224, 208, 0.36), transparent 26%),
+    radial-gradient(ellipse at 66% 60%, rgba(111, 224, 208, 0.28), transparent 30%),
+    radial-gradient(ellipse at 50% 46%, rgba(224, 164, 74, 0.10), transparent 20%),
+    radial-gradient(ellipse at 50% 50%, rgba(11, 74, 82, 0.60), transparent 72%),
+    #020b10;
 }

@@ -121,9 +121,10 @@
     // half a step, down to one, rather than let the piece stutter. Small index card thumbnails draw
     // at density 1 and a gentler frame rate while standalone and exhibition views stay full quality.
     let density = isThumbPreview ? 1 : Math.min(global.devicePixelRatio || 1, 2);
+    let pendingDensity = null;
     const THUMB_FRAME_MS = 41; // ~24 fps cap for small card thumbnails
     const minFrameMs = isThumbPreview ? THUMB_FRAME_MS : 0;
-    const SLOW_FRAME_MS = 24; // a frame slower than this on average, about 41 frames a second, is too slow
+    const SLOW_FRAME_MS = 45; // only step down density on genuine stutter (< ~22 fps)
     const WATCH_FRAMES = 90; // frames averaged before judging
     const WARM_UP_FRAMES = 20; // frames ignored after the canvas is refitted, while the piece settles
     let watched = 0;
@@ -203,7 +204,11 @@
       } else if (phase === 'out') {
         opacity = Math.max(0, 1 - (clock - phaseStart) / FADE_MS);
         if (opacity <= 0) {
-          // Fully faded: start the piece again from its seed, and fade it back in.
+          // Fully faded: apply any pending density step-down, restart from seed, and fade back in.
+          if (pendingDensity !== null) {
+            density = pendingDensity;
+            pendingDensity = null;
+          }
           epoch = clock;
           phase = 'in';
           phaseStart = clock;
@@ -212,8 +217,9 @@
         }
       }
 
-      // Watch how long frames really take, and lower the density if they are too slow.
-      if (density > 1 && phase !== 'out') {
+      // Watch how long frames really take once fully faded in, and smoothly
+      // fade out to lower density only if the piece is genuinely stuttering.
+      if (density > 1 && phase === 'run') {
         if (warmUp > 0) {
           warmUp--;
         } else if (dt > 0 && dt < 0.1) {
@@ -221,13 +227,9 @@
           watchedMs += dt * 1000;
           if (watched >= WATCH_FRAMES) {
             if (watchedMs / watched > SLOW_FRAME_MS && density > 1) {
-              density = Math.max(1, density - 0.5);
-              // The piece starts again at the lower density, and fades back in.
-              epoch = clock;
-              phase = 'in';
+              pendingDensity = Math.max(1, density - 0.5);
+              phase = 'out';
               phaseStart = clock;
-              pendingRestart = !fit();
-              opacity = 0;
             }
             watched = 0;
             watchedMs = 0;
@@ -306,6 +308,10 @@
         update();
         return userPaused;
       },
+      pause: function () {
+        userPaused = true;
+        update();
+      },
       isPaused: function () {
         return userPaused;
       },
@@ -365,7 +371,36 @@
   // piece with a new seed, S saves the canvas as a PNG. Preview frames on the
   // index page and in exhibition mode show neither.
   function installPieceChrome() {
-    if (isPreview) return;
+    if (isPreview) {
+      // In fullscreen exhibition mode (non-thumb preview inside an iframe),
+      // forward navigation and control keys to the parent so arrow keys and
+      // shortcuts still work even after clicking inside the canvas (including file://).
+      if (!isThumbPreview && global.parent && global.parent !== global) {
+        const forwardedKeys = {
+          ArrowLeft: true,
+          ArrowRight: true,
+          ' ': true,
+          n: true,
+          r: true,
+          i: true,
+          Escape: true,
+        };
+        global.addEventListener('keydown', function (event) {
+          if (event.ctrlKey || event.metaKey || event.altKey) return;
+          const k = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+          if (!forwardedKeys[k]) return;
+          event.preventDefault();
+          global.parent.postMessage({ type: 'exhibition-key', key: event.key }, '*');
+        });
+        global.addEventListener('message', function (event) {
+          if (event.source !== global.parent) return;
+          if (event.data && event.data.type === 'exhibition-pause' && activeLoop && activeLoop.pause) {
+            activeLoop.pause();
+          }
+        });
+      }
+      return;
+    }
 
     const label = global.document.createElement('div');
     label.className = 'piece-chrome';

@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Round 2 — 8 More Divergent Line Variations of #24 (09–16)</title>
+  <style>
+    :root {
+      --bar-h: 44px;
+      --drawer-w: 276px;
+      --ui-bg: #111319;
+      --ui-surface: #181b24;
+      --ui-border: rgba(255, 255, 255, 0.1);
+      --ui-text: #e7e9ef;
+      --ui-muted: #9299aa;
+      --ui-accent: #e5b869;
+      --ui-accent-soft: rgba(229, 184, 105, 0.16);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0d12;
+      color: var(--ui-text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .topbar {
+      height: var(--bar-h);
+      background: var(--ui-bg);
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      z-index: 30;
+      position: relative;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .brand-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--ui-accent-soft);
+      color: var(--ui-accent);
+      border: 1px solid rgba(229, 184, 105, 0.28);
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-surface);
+      color: var(--ui-text);
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: #232735; border-color: rgba(255, 255, 255, 0.22); }
+    .btn.active { background: var(--ui-accent-soft); border-color: rgba(229, 184, 105, 0.55); color: var(--ui-accent); }
+
+    .btn-group { display: inline-flex; border-radius: 6px; overflow: hidden; border: 1px solid var(--ui-border); }
+    .btn-group .btn { border: none; border-right: 1px solid var(--ui-border); border-radius: 0; }
+    .btn-group .btn:last-child { border-right: none; }
+
+    .seed-pill { font-family: var(--mono); font-size: 11px; color: var(--ui-muted); padding: 0 5px; }
+
+    .workspace {
+      display: flex;
+      height: calc(100vh - var(--bar-h));
+      width: 100vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid {
+      flex: 1 1 auto;
+      display: grid;
+      gap: 2px;
+      background: #1c202c;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .grid.layout-all8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
+    .grid.layout-quad1, .grid.layout-quad2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+
+    .grid.layout-quad1 .panel[data-idx="4"],
+    .grid.layout-quad1 .panel[data-idx="5"],
+    .grid.layout-quad1 .panel[data-idx="6"],
+    .grid.layout-quad1 .panel[data-idx="7"] { display: none; }
+
+    .grid.layout-quad2 .panel[data-idx="0"],
+    .grid.layout-quad2 .panel[data-idx="1"],
+    .grid.layout-quad2 .panel[data-idx="2"],
+    .grid.layout-quad2 .panel[data-idx="3"] { display: none; }
+
+    .grid.solo-mode { grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; }
+    .grid.solo-mode .panel:not(.is-solo) { display: none !important; }
+
+    .panel { position: relative; overflow: hidden; background: #f4f2ee; min-width: 0; min-height: 0; }
+    .panel.dark { background: #080b11; }
+    .panel canvas { display: block; width: 100%; height: 100%; }
+
+    .hud-tl, .hud-tr { position: absolute; z-index: 10; pointer-events: none; display: flex; align-items: center; gap: 5px; }
+    .hud-tl { top: 8px; left: 8px; flex-direction: column; align-items: flex-start; gap: 2px; max-width: calc(100% - 120px); }
+    .hud-tr { top: 8px; right: 8px; pointer-events: auto; }
+
+    .panel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .panel:not(.dark) .panel-tag { background: rgba(244, 242, 238, 0.80); color: #1c1f26; border: 1px solid rgba(28, 31, 38, 0.14); }
+    .panel.dark .panel-tag { background: rgba(12, 15, 22, 0.74); color: #eef1f7; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .panel-num { font-family: var(--mono); font-size: 10px; opacity: 0.7; }
+
+    .panel-desc {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0.86;
+      line-height: 1.25;
+    }
+    .panel:not(.dark) .panel-desc { background: rgba(244, 242, 238, 0.68); color: #3a3f4a; }
+    .panel.dark .panel-desc { background: rgba(12, 15, 22, 0.62); color: #b4bccd; }
+
+    .panel-btn {
+      appearance: none;
+      font-family: var(--font);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .panel:not(.dark) .panel-btn { background: rgba(244, 242, 238, 0.84); color: #1f232c; border: 1px solid rgba(28, 31, 38, 0.18); }
+    .panel:not(.dark) .panel-btn:hover { background: #fff; }
+    .panel.dark .panel-btn { background: rgba(15, 19, 28, 0.78); color: #eef1f7; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .panel.dark .panel-btn:hover { background: rgba(30, 36, 52, 0.92); border-color: rgba(229, 184, 105, 0.55); color: #f9dea3; }
+
+    .drawer {
+      width: var(--drawer-w);
+      flex: 0 0 var(--drawer-w);
+      background: var(--ui-bg);
+      border-left: 1px solid var(--ui-border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      transition: width 0.2s ease, flex-basis 0.2s ease;
+    }
+    .drawer.collapsed { width: 0; flex-basis: 0; border-left-width: 0; }
+    .drawer-scroll { flex: 1 1 auto; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+
+    .section { display: flex; flex-direction: column; gap: 9px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .section:last-child { border-bottom: none; }
+    .section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ui-accent); }
+
+    .control { display: flex; flex-direction: column; gap: 4px; }
+    .control-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .control-name { font-size: 11.5px; color: #d6dae4; }
+    .control-val { font-family: var(--mono); font-size: 11px; color: var(--ui-muted); }
+
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: #272c3a; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--ui-accent); border: 2px solid #111319; cursor: pointer; }
+
+    select.select-input { width: 100%; background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 6px; padding: 5px 8px; font-family: var(--font); font-size: 11.5px; cursor: pointer; }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #d6dae4; cursor: pointer; }
+    .toggle-row input { accent-color: var(--ui-accent); cursor: pointer; }
+
+    .drawer-footer { padding: 10px 12px; border-top: 1px solid var(--ui-border); display: flex; gap: 6px; background: #0e1016; }
+    .drawer-footer .btn { flex: 1; justify-content: center; }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: #1b202e; color: #f4e3be; border: 1px solid rgba(229, 184, 105, 0.45);
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">Round 2 · 09–16</span>
+      <span class="brand-title">8 More Divergent Line Explorations of #24</span>
+    </div>
+
+    <div class="toolbar">
+      <span class="seed-pill" id="seedDisplay">seed 5050</span>
+      <div class="btn-group" title="Grid layout">
+        <button class="btn active" id="btnAll8">⊞ All 8 (4×2)</button>
+        <button class="btn" id="btnQuad1">09–12</button>
+        <button class="btn" id="btnQuad2">13–16</button>
+      </div>
+      <div class="btn-group" title="Switch Light / Dark across all 8">
+        <button class="btn" id="btnAllLight">☀ Light</button>
+        <button class="btn" id="btnSplitTheme">◐ Mix</button>
+        <button class="btn" id="btnAllDark">☾ Dark</button>
+      </div>
+      <button class="btn" id="btnPause" title="Pause / Play (Space)">❚❚ Pause</button>
+      <button class="btn" id="btnNewSeed" title="New seed (N)">↻ Seed</button>
+      <button class="btn" id="btnToggleDrawer" title="Toggle controls (C)">⚙ Controls</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="grid layout-all8" id="grid"></section>
+
+    <aside class="drawer collapsed" id="drawer">
+      <div class="drawer-scroll">
+        <div class="section">
+          <div class="section-title">Global Controls (09–16)</div>
+
+          <div class="control">
+            <div class="control-top"><span class="control-name">Ink Palette</span></div>
+            <select class="select-input" id="selPalette"></select>
+          </div>
+
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Line Weight</span>
+              <span class="control-val" id="valWeight">1.00×</span>
+            </div>
+            <input type="range" id="rngWeight" min="0.4" max="2.0" step="0.05" value="1.0" />
+          </div>
+
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Motion Speed</span>
+              <span class="control-val" id="valSpeed">1.00×</span>
+            </div>
+            <input type="range" id="rngSpeed" min="0.0" max="2.5" step="0.05" value="1.0" />
+          </div>
+
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Scale / Volume</span>
+              <span class="control-val" id="valScale">1.00×</span>
+            </div>
+            <input type="range" id="rngScale" min="0.72" max="1.38" step="0.02" value="1.0" />
+          </div>
+
+          <div class="control">
+            <div class="control-top">
+              <span class="control-name">Line Contrast</span>
+              <span class="control-val" id="valContrast">1.00×</span>
+            </div>
+            <input type="range" id="rngContrast" min="0.5" max="1.5" step="0.05" value="1.0" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Subtle Traveling Lights</span>
+            <input type="checkbox" id="chkLights" checked />
+          </label>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Saved to Gallery (#182–#185)</div>
+          <div style="font-size:11px;color:#9aa2b4;line-height:1.45;">
+            • #182 Orbit Chord Harp<br/>
+            • #183 Crystalline Vault<br/>
+            • #184 Geodesic Web<br/>
+            • #185 Moiré Echo Waves
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="btn" id="btnReset">Reset</button>
+        <button class="btn active" id="btnCopySummary">📋 Copy Config</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. Seeded PRNG & Palettes
+      // =========================================================================
+      function createRandom(seed) {
+        let state = seed >>> 0;
+        function next() {
+          state = (state + 0x6d2b79f5) >>> 0;
+          let t = state;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+        return {
+          next: next,
+          range: function (min, max) { return min + (max - min) * next(); },
+        };
+      }
+
+      const PALETTES = {
+        ironFive: {
+          name: 'Iron Five (#180 / #181)',
+          light: {
+            bg: '#f4f2ee', bgEdge: '#eae6de',
+            wash: ['#446e40', '#8f6922', '#87382e', '#2b5867', '#503571'],
+            ink:  ['#1d471d', '#6f490c', '#661a14', '#113a48', '#311a4f'],
+            deep: ['#0a1d0b', '#382003', '#300906', '#061820', '#140824'],
+            spark: '#fff8de', halo: 'rgba(232,200,124,',
+          },
+          dark: {
+            bg: '#0a0d14', bgEdge: '#05060b',
+            wash: ['#479872', '#bd8a3d', '#ba554e', '#4492aa', '#8465b8'],
+            ink:  ['#72cca0', '#ebb663', '#eb7c70', '#69c8e3', '#b091eb'],
+            deep: ['#d4faea', '#ffebc2', '#ffd1c9', '#ccf3ff', '#eadcff'],
+            spark: '#fffbe8', halo: 'rgba(255,208,125,',
+          },
+        },
+        pastelPlume: {
+          name: 'Pastel Plume (#24)',
+          light: {
+            bg: '#f5f2ec', bgEdge: '#ebe6dc',
+            wash: ['#7ba872', '#bfa052', '#be7566', '#62909c', '#8870a6'],
+            ink:  ['#3f6b39', '#8b681f', '#8e3d32', '#2b5c68', '#523871'],
+            deep: ['#193618', '#4d3307', '#4f1610', '#102f38', '#27163d'],
+            spark: '#fffcf0', halo: 'rgba(240,210,138,',
+          },
+          dark: {
+            bg: '#0c0e16', bgEdge: '#06070c',
+            wash: ['#6fb280', '#cfa85d', '#cc756a', '#64a9b8', '#987cc0'],
+            ink:  ['#a2e2b0', '#f6d182', '#f7a295', '#96dce9', '#c7acf0'],
+            deep: ['#e0fce6', '#fff2ce', '#ffdcd6', '#dbf7fc', '#efe2fc'],
+            spark: '#fffcf0', halo: 'rgba(255,215,135,',
+          },
+        },
+        amberCharcoal: {
+          name: 'Charcoal & Gold',
+          light: {
+            bg: '#f3efe7', bgEdge: '#e7e0d4',
+            wash: ['#52565c', '#99702d', '#784030', '#364c5b', '#594856'],
+            ink:  ['#21242a', '#764e10', '#572114', '#182d3c', '#342632'],
+            deep: ['#090b0f', '#3c2303', '#2b0c05', '#08141d', '#160d15'],
+            spark: '#fff8e2', halo: 'rgba(245,198,98,',
+          },
+          dark: {
+            bg: '#09090e', bgEdge: '#040407',
+            wash: ['#798396', '#d09742', '#bd6348', '#5886a2', '#927696'],
+            ink:  ['#bfc8dc', '#fccb74', '#ee9374', '#88bfe2', '#ccb0d0'],
+            deep: ['#f2f5ff', '#fff0c6', '#ffd6c7', '#d8f0ff', '#f5e4f7'],
+            spark: '#fff8de', halo: 'rgba(255,196,94,',
+          },
+        },
+        biolumSlate: {
+          name: 'Bioluminescent Slate',
+          light: {
+            bg: '#eff2f4', bgEdge: '#e2e8ec',
+            wash: ['#2b7166', '#3a698a', '#674f88', '#874f5f', '#527444'],
+            ink:  ['#114a40', '#1a4464', '#402962', '#622638', '#2f4e22'],
+            deep: ['#05241f', '#0a2032', '#1d0f32', '#320d19', '#14260d'],
+            spark: '#f2feff', halo: 'rgba(148,224,235,',
+          },
+          dark: {
+            bg: '#070b12', bgEdge: '#03050a',
+            wash: ['#34a191', '#4290c6', '#8263c1', '#c05c79', '#6db258'],
+            ink:  ['#5de3cf', '#6dc3fc', '#b08ff7', '#f38dab', '#9ce683'],
+            deep: ['#d1fff8', '#d6f0ff', '#ece0ff', '#ffdbe6', '#e4ffd9'],
+            spark: '#ebfeff', halo: 'rgba(120,228,255,',
+          },
+        },
+      };
+
+      const GLOBAL = { palette: 'ironFive', weight: 1.0, speed: 1.0, scale: 1.0, contrast: 1.0, lights: true };
+
+      function getPal(dark) {
+        const set = PALETTES[GLOBAL.palette] || PALETTES.ironFive;
+        return dark ? set.dark : set.light;
+      }
+
+      function fillBg(ctx, w, h, pal) {
+        const g = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.08, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+        g.addColorStop(0, pal.bg);
+        g.addColorStop(1, pal.bgEdge);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      function hueBin(x, y) {
+        return Math.floor(((Math.atan2(y, x) + Math.PI) / (Math.PI * 2)) * 5) % 5;
+      }
+
+      function drawSpark(ctx, x, y, r, pal, dark, alpha) {
+        const haloR = r * (dark ? 4.4 : 3.2);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, haloR);
+        g.addColorStop(0, pal.halo + (0.85 * alpha).toFixed(3) + ')');
+        g.addColorStop(0.35, pal.halo + (0.40 * alpha).toFixed(3) + ')');
+        g.addColorStop(1, pal.halo + '0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pal.spark;
+        ctx.globalAlpha = Math.min(1, alpha);
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // =========================================================================
+      // 2. Round 2 — 8 Brand-New Divergent #24 Line Engines (09–16)
+      // =========================================================================
+
+      // --- 09: Voronoi Shatter Glass (Exact half-plane clipped Voronoi facets of #24 nuclei) ---
+      function createVoronoiGlass(seed) {
+        const rng = createRandom(seed + 909);
+        const COUNT = 64;
+        const u0 = new Float32Array(COUNT);
+        const v0 = new Float32Array(COUNT);
+        const golden = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < COUNT; i++) {
+          const r = 1.78 * Math.sqrt((i + 0.5) / COUNT);
+          const ang = i * golden;
+          u0[i] = Math.cos(ang) * r;
+          v0[i] = Math.sin(ang) * r;
+        }
+        const sx = new Float32Array(COUNT);
+        const sy = new Float32Array(COUNT);
+        const bin = new Uint8Array(COUNT);
+        const pA = seed === 5050 ? 0.5 : rng.range(0, 6.28);
+        const pB = seed === 5050 ? 1.8 : rng.range(0, 6.28);
+
+        // Clip convex polygon against half-plane (p - mid) · n <= 0
+        function clipPoly(poly, mx, my, nx, ny) {
+          const out = [];
+          const len = poly.length;
+          if (len === 0) return out;
+          let prev = poly[len - 1];
+          let prevD = (prev[0] - mx) * nx + (prev[1] - my) * ny;
+          for (let i = 0; i < len; i++) {
+            const cur = poly[i];
+            const curD = (cur[0] - mx) * nx + (cur[1] - my) * ny;
+            if (curD <= 0) {
+              if (prevD > 0) {
+                const t = prevD / (prevD - curD);
+                out.push([prev[0] + (cur[0] - prev[0]) * t, prev[1] + (cur[1] - prev[1]) * t]);
+              }
+              out.push(cur);
+            } else if (prevD <= 0) {
+              const t = prevD / (prevD - curD);
+              out.push([prev[0] + (cur[0] - prev[0]) * t, prev[1] + (cur[1] - prev[1]) * t]);
+            }
+            prev = cur;
+            prevD = curD;
+          }
+          return out;
+        }
+
+        // Regular 12-gon local clip radius per site so cells stay gracefully bound to the attractor silhouette!
+        const BASE_POLY_PTS = 12;
+        const cosP = new Float32Array(BASE_POLY_PTS);
+        const sinP = new Float32Array(BASE_POLY_PTS);
+        for (let k = 0; k < BASE_POLY_PTS; k++) {
+          const ang = (Math.PI * 2 * k) / BASE_POLY_PTS;
+          cosP[k] = Math.cos(ang); sinP[k] = Math.sin(ang);
+        }
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.95) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a = -1.50 + 0.11 * Math.sin(time * 0.022 + pA);
+            const b =  1.62 + 0.10 * Math.cos(time * 0.017 + pB);
+            const c =  1.08 + 0.10 * Math.sin(time * 0.015 + pA + 1.1);
+            const d =  0.76 + 0.10 * Math.cos(time * 0.020 + pB + 2.1);
+
+            for (let i = 0; i < COUNT; i++) {
+              let x = u0[i], y = v0[i];
+              for (let it = 0; it < 3; it++) {
+                const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                x = nx; y = ny;
+              }
+              sx[i] = cx + x * scale;
+              sy[i] = cy - y * scale;
+              bin[i] = hueBin(x, y);
+            }
+
+            const cellRad = short * 0.118;
+            const maxCheckSq = Math.pow(cellRad * 2.1, 2);
+            const polysByHue = [[], [], [], [], []];
+
+            for (let i = 0; i < COUNT; i++) {
+              const xi = sx[i], yi = sy[i];
+              let poly = [];
+              for (let k = 0; k < BASE_POLY_PTS; k++) {
+                poly.push([xi + cosP[k] * cellRad, yi + sinP[k] * cellRad]);
+              }
+              for (let j = 0; j < COUNT; j++) {
+                if (j === i) continue;
+                const dx = sx[j] - xi, dy = sy[j] - yi;
+                const d2 = dx * dx + dy * dy;
+                if (d2 > maxCheckSq || d2 < 1e-4) continue;
+                poly = clipPoly(poly, (xi + sx[j]) * 0.5, (yi + sy[j]) * 0.5, dx, dy);
+                if (poly.length < 3) break;
+              }
+              if (poly.length >= 3) polysByHue[bin[i]].push({ poly, xi, yi });
+            }
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineJoin = 'miter';
+            for (let col = 0; col < 5; col++) {
+              const list = polysByHue[col];
+              // Inner radial crystal facets (delicate lines from nucleus to each Voronoi corner)
+              ctx.strokeStyle = pal.wash[col];
+              ctx.lineWidth = Math.max(0.45, short * 0.00095 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.65, (dark ? 0.30 : 0.32) * GLOBAL.contrast);
+              ctx.beginPath();
+              for (const item of list) {
+                for (const pt of item.poly) {
+                  ctx.moveTo(item.xi, item.yi);
+                  ctx.lineTo(pt[0], pt[1]);
+                }
+              }
+              ctx.stroke();
+
+              // Crisp outer stained-glass Voronoi borders
+              ctx.strokeStyle = pal.deep[col];
+              ctx.lineWidth = Math.max(0.85, short * 0.0018 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(1, (dark ? 0.80 : 0.84) * GLOBAL.contrast);
+              ctx.beginPath();
+              for (const item of list) {
+                const p = item.poly;
+                ctx.moveTo(p[0][0], p[0][1]);
+                for (let k = 1; k < p.length; k++) ctx.lineTo(p[k][0], p[k][1]);
+                ctx.closePath();
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (let i = 0; i < COUNT; i += 5) {
+                const pulse = 0.55 + 0.45 * Math.sin(time * 2.1 + i * 0.9);
+                drawSpark(ctx, sx[i], sy[i], Math.max(1.1, short * 0.0021), pal, dark, pulse);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 10: Tangent Needle Caustics (Straight Tangent Lines Forming Optical Curved Envelopes!) ---
+      function createTangentCaustics(seed) {
+        const rng = createRandom(seed + 1010);
+        const SAMPLES = 340;
+        const RINGS = 3;
+        const ringDefs = [
+          { r: 1.05, iters: 3 },
+          { r: 1.42, iters: 3 },
+          { r: 1.74, iters: 3 },
+        ];
+        const pA = seed === 5050 ? 0.2 : rng.range(0, 6.28);
+        const pB = seed === 5050 ? 1.5 : rng.range(0, 6.28);
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.55) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a = -1.48 + 0.09 * Math.sin(time * 0.022 + pA);
+            const b =  1.60 + 0.08 * Math.cos(time * 0.017 + pB);
+            const c =  1.06 + 0.09 * Math.sin(time * 0.014 + pA + 1.2);
+            const d =  0.72 + 0.09 * Math.cos(time * 0.019 + pB + 2.3);
+
+            const needleHalf = short * 0.145;
+            const byHue = [[], [], [], [], []];
+            const sparkPts = [];
+
+            for (let ri = 0; ri < RINGS; ri++) {
+              const rad = ringDefs[ri].r;
+              const px = new Float32Array(SAMPLES + 1);
+              const py = new Float32Array(SAMPLES + 1);
+              const pbin = new Uint8Array(SAMPLES + 1);
+              for (let s = 0; s <= SAMPLES; s++) {
+                const ang = (Math.PI * 2 * s) / SAMPLES;
+                let x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
+                for (let it = 0; it < 3; it++) {
+                  const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                  const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                  x = nx; y = ny;
+                }
+                px[s] = cx + x * scale;
+                py[s] = cy - y * scale;
+                pbin[s] = hueBin(x, y);
+              }
+              for (let s = 1; s < SAMPLES; s++) {
+                const tx = px[s + 1] - px[s - 1];
+                const ty = py[s + 1] - py[s - 1];
+                const len = Math.hypot(tx, ty);
+                if (len < 0.05 || len > short * 0.16) continue;
+                const ux = (tx / len) * needleHalf;
+                const uy = (ty / len) * needleHalf;
+                byHue[pbin[s]].push(px[s] - ux, py[s] - uy, px[s] + ux, py[s] + uy);
+              }
+              for (let k = 0; k < 5; k++) {
+                const si = Math.floor(((time * 26 + k * (SAMPLES / 5) + ri * 40) % SAMPLES + SAMPLES) % SAMPLES);
+                sparkPts.push([px[si], py[si]]);
+              }
+            }
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineWidth = Math.max(0.45, short * 0.0009 * GLOBAL.weight);
+            ctx.globalAlpha = Math.min(0.75, (dark ? 0.28 : 0.30) * GLOBAL.contrast);
+            for (let col = 0; col < 5; col++) {
+              const arr = byHue[col];
+              ctx.strokeStyle = pal.ink[col];
+              ctx.beginPath();
+              for (let i = 0; i < arr.length; i += 4) {
+                ctx.moveTo(arr[i], arr[i + 1]);
+                ctx.lineTo(arr[i + 2], arr[i + 3]);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (const sp of sparkPts) {
+                drawSpark(ctx, sp[0], sp[1], Math.max(1.15, short * 0.0022), pal, dark, 0.85);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 11: Ribcage Bridge Helix (Paired Phase-Offset Clifford Curves Joined by Transverse Ribs) ---
+      function createRibcageHelix(seed) {
+        const rng = createRandom(seed + 1111);
+        const SAMPLES = 320;
+        const pA = seed === 5050 ? 0.6 : rng.range(0, 6.28);
+        const pB = seed === 5050 ? 2.2 : rng.range(0, 6.28);
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.40) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a1 = -1.54 + 0.11 * Math.sin(time * 0.025 + pA);
+            const b1 =  1.60 + 0.10 * Math.cos(time * 0.019 + pB);
+            const c1 =  1.02 + 0.09 * Math.sin(time * 0.016 + pA + 1.0);
+            const d1 =  0.78 + 0.09 * Math.cos(time * 0.021 + pB + 2.0);
+
+            // Second rail offset gently in phase -> creates dramatic sculptural 3D ribbon twist!
+            const a2 = a1 + 0.16 * Math.cos(time * 0.03 + 0.4);
+            const b2 = b1 - 0.14 * Math.sin(time * 0.025 + 1.1);
+            const c2 = c1 - 0.10;
+            const d2 = d1 + 0.12;
+
+            const ax = new Float32Array(SAMPLES + 1), ay = new Float32Array(SAMPLES + 1);
+            const bx = new Float32Array(SAMPLES + 1), by = new Float32Array(SAMPLES + 1);
+            const bin = new Uint8Array(SAMPLES + 1);
+
+            for (let s = 0; s <= SAMPLES; s++) {
+              const ang = (Math.PI * 2 * s) / SAMPLES;
+              const r = 1.38 + 0.24 * Math.sin(2 * ang + time * 0.12);
+              const u = Math.cos(ang) * r, v = Math.sin(ang) * r;
+
+              let x = u, y = v;
+              for (let it = 0; it < 3; it++) {
+                const nx = Math.sin(a1 * y) + c1 * Math.cos(a1 * x);
+                const ny = Math.sin(b1 * x) + d1 * Math.cos(b1 * y);
+                x = nx; y = ny;
+              }
+              ax[s] = cx + x * scale; ay[s] = cy - y * scale;
+              bin[s] = hueBin(x, y);
+
+              x = u; y = v;
+              for (let it = 0; it < 3; it++) {
+                const nx = Math.sin(a2 * y) + c2 * Math.cos(a2 * x);
+                const ny = Math.sin(b2 * x) + d2 * Math.cos(b2 * y);
+                x = nx; y = ny;
+              }
+              bx[s] = cx + x * scale; by[s] = cy - y * scale;
+            }
+
+            const maxRibSq = Math.pow(short * 0.44, 2);
+            const maxSegSq = Math.pow(short * 0.12, 2);
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineCap = 'round';
+            for (let col = 0; col < 5; col++) {
+              // Transverse suspension ribs connecting Rail A <-> Rail B
+              ctx.strokeStyle = pal.ink[col];
+              ctx.lineWidth = Math.max(0.55, short * 0.00125 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.85, (dark ? 0.56 : 0.62) * GLOBAL.contrast);
+              ctx.beginPath();
+              for (let s = 0; s <= SAMPLES; s++) {
+                if (bin[s] !== col) continue;
+                const dx = bx[s] - ax[s], dy = by[s] - ay[s];
+                if (dx * dx + dy * dy <= maxRibSq) {
+                  ctx.moveTo(ax[s], ay[s]);
+                  ctx.lineTo(bx[s], by[s]);
+                }
+              }
+              ctx.stroke();
+
+              // Crisp twin spine rails (A and B)
+              ctx.strokeStyle = pal.deep[col];
+              ctx.lineWidth = Math.max(0.95, short * 0.0022 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(1, 0.88 * GLOBAL.contrast);
+              ctx.beginPath();
+              let runA = false, runB = false;
+              for (let s = 1; s <= SAMPLES; s++) {
+                if (bin[s] === col) {
+                  if (Math.hypot(ax[s] - ax[s - 1], ay[s] - ay[s - 1]) <= Math.sqrt(maxSegSq)) {
+                    if (!runA) { ctx.moveTo(ax[s - 1], ay[s - 1]); runA = true; }
+                    ctx.lineTo(ax[s], ay[s]);
+                  } else runA = false;
+                } else runA = false;
+              }
+              for (let s = 1; s <= SAMPLES; s++) {
+                if (bin[s] === col) {
+                  if (Math.hypot(bx[s] - bx[s - 1], by[s] - by[s - 1]) <= Math.sqrt(maxSegSq)) {
+                    if (!runB) { ctx.moveTo(bx[s - 1], by[s - 1]); runB = true; }
+                    ctx.lineTo(bx[s], by[s]);
+                  } else runB = false;
+                } else runB = false;
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (let k = 0; k < 12; k++) {
+                const si = Math.floor(((time * 30 + k * (SAMPLES / 12)) % SAMPLES + SAMPLES) % SAMPLES);
+                const useA = k % 2 === 0;
+                drawSpark(ctx, useA ? ax[si] : bx[si], useA ? ay[si] : by[si], Math.max(1.2, short * 0.0023), pal, dark, 0.88);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 12: Fractured Origami Shards (F^4 Symmetric Polar Spiderweb -> Geometric Facets) ---
+      function createOrigamiShards(seed) {
+        const rng = createRandom(seed + 1212);
+        const curves = [];
+        // 12 concentric polygonal loops + 24 radial spokes pushed 4 iterations!
+        for (let ri = 0; ri < 12; ri++) {
+          const rad = 0.25 + (1.65 * ri) / 11;
+          const n = 221, u0 = new Float32Array(n), v0 = new Float32Array(n);
+          for (let s = 0; s < n; s++) {
+            const ang = (Math.PI * 2 * s) / (n - 1);
+            u0[s] = Math.cos(ang) * rad; v0[s] = Math.sin(ang) * rad;
+          }
+          curves.push({ n, u0, v0, sx: new Float32Array(n), sy: new Float32Array(n), bin: new Uint8Array(n) });
+        }
+        for (let si = 0; si < 24; si++) {
+          const ang = (Math.PI * 2 * si) / 24;
+          const n = 161, u0 = new Float32Array(n), v0 = new Float32Array(n);
+          for (let s = 0; s < n; s++) {
+            const r = 0.15 + (1.80 * s) / (n - 1);
+            u0[s] = Math.cos(ang) * r; v0[s] = Math.sin(ang) * r;
+          }
+          curves.push({ n, u0, v0, sx: new Float32Array(n), sy: new Float32Array(n), bin: new Uint8Array(n) });
+        }
+        const pA = seed === 5050 ? 0.3 : rng.range(0, 6.28);
+        const sparks = Array.from({ length: 14 }, (_, i) => ({
+          ci: (i * 2) % curves.length, pos: rng.range(0, 140), dir: i % 2 ? 1 : -1, spd: rng.range(0.02, 0.045), ph: rng.range(0, 6.28),
+        }));
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.95) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a =  1.50 + 0.07 * Math.sin(time * 0.016 + pA);
+            const b = -1.78 + 0.07 * Math.cos(time * 0.014 + pA + 0.8);
+            const c =  1.52 + 0.07 * Math.sin(time * 0.013 + pA + 1.6);
+            const d =  0.88 + 0.07 * Math.cos(time * 0.015 + pA + 2.4);
+
+            for (const cv of curves) {
+              for (let s = 0; s < cv.n; s++) {
+                let x = cv.u0[s], y = cv.v0[s];
+                for (let it = 0; it < 4; it++) {
+                  const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                  const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                  x = nx; y = ny;
+                }
+                cv.sx[s] = cx + x * scale;
+                cv.sy[s] = cy - y * scale;
+                cv.bin[s] = hueBin(x, y);
+              }
+            }
+
+            const maxSegSq = Math.pow(short * 0.10, 2);
+            const foldSq = Math.pow(short * 0.0085, 2);
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineCap = 'butt'; ctx.lineJoin = 'bevel';
+            for (let col = 0; col < 5; col++) {
+              ctx.strokeStyle = pal.ink[col];
+              ctx.lineWidth = Math.max(0.50, short * 0.00115 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.9, (dark ? 0.50 : 0.56) * GLOBAL.contrast);
+              ctx.beginPath();
+              for (const cv of curves) {
+                let run = false;
+                for (let s = 1; s < cv.n; s++) {
+                  const dx = cv.sx[s] - cv.sx[s - 1], dy = cv.sy[s] - cv.sy[s - 1];
+                  if (cv.bin[s] === col && dx * dx + dy * dy <= maxSegSq) {
+                    if (!run) { ctx.moveTo(cv.sx[s - 1], cv.sy[s - 1]); run = true; }
+                    ctx.lineTo(cv.sx[s], cv.sy[s]);
+                  } else run = false;
+                }
+              }
+              ctx.stroke();
+
+              ctx.strokeStyle = pal.deep[col];
+              ctx.lineWidth = Math.max(0.85, short * 0.0020 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(1, 0.82 * GLOBAL.contrast);
+              ctx.beginPath();
+              for (const cv of curves) {
+                let run = false;
+                for (let s = 1; s < cv.n; s++) {
+                  const dx = cv.sx[s] - cv.sx[s - 1], dy = cv.sy[s] - cv.sy[s - 1];
+                  if (cv.bin[s] === col && dx * dx + dy * dy <= foldSq) {
+                    if (!run) { ctx.moveTo(cv.sx[s - 1], cv.sy[s - 1]); run = true; }
+                    ctx.lineTo(cv.sx[s], cv.sy[s]);
+                  } else run = false;
+                }
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (const sp of sparks) {
+                const cv = curves[sp.ci];
+                sp.pos += sp.dir * sp.spd * 160 * dt;
+                if (sp.pos >= cv.n - 1) { sp.pos = cv.n - 2; sp.dir = -1; }
+                if (sp.pos < 0) { sp.pos = 0; sp.dir = 1; }
+                const i0 = Math.max(0, Math.min(cv.n - 2, Math.floor(sp.pos)));
+                drawSpark(ctx, cv.sx[i0], cv.sy[i0], Math.max(1.15, short * 0.0022), pal, dark, 0.8 + 0.2 * Math.sin(time * 2 + sp.ph));
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 13: Acoustic Shock Ripples (Expanding Concentric Wave Rings Warped through Baroque Lens) ---
+      function createAcousticRipples(seed) {
+        const rng = createRandom(seed + 1313);
+        const RINGS = 26;
+        const SAMPLES = 240;
+        const pA = seed === 5050 ? 0.5 : rng.range(0, 6.28);
+        const cosA = new Float32Array(SAMPLES + 1);
+        const sinA = new Float32Array(SAMPLES + 1);
+        for (let s = 0; s <= SAMPLES; s++) {
+          const ang = (Math.PI * 2 * s) / SAMPLES;
+          cosA[s] = Math.cos(ang); sinA[s] = Math.sin(ang);
+        }
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.38) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a = -1.60 + 0.09 * Math.sin(time * 0.022 + pA);
+            const b =  1.50 + 0.08 * Math.cos(time * 0.018 + pA + 1.0);
+            const c =  0.82 + 0.09 * Math.sin(time * 0.015 + pA + 2.0);
+            const d = -0.86 + 0.09 * Math.cos(time * 0.020 + pA + 3.0);
+
+            const maxSegSq = Math.pow(short * 0.12, 2);
+            const sx = new Float32Array(SAMPLES + 1);
+            const sy = new Float32Array(SAMPLES + 1);
+            const bin = new Uint8Array(SAMPLES + 1);
+            const sparks = [];
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineCap = 'butt'; ctx.lineJoin = 'bevel';
+
+            for (let ri = 0; ri < RINGS; ri++) {
+              // Continuous outward acoustic expansion!
+              const phase = ((ri / RINGS) + time * 0.055) % 1;
+              const rad = 0.14 + phase * 1.92;
+              const env = Math.sin(phase * Math.PI); // fades gently in at birth and out at outer rim
+
+              for (let s = 0; s <= SAMPLES; s++) {
+                let x = cosA[s] * rad, y = sinA[s] * rad;
+                for (let it = 0; it < 3; it++) {
+                  const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                  const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                  x = nx; y = ny;
+                }
+                sx[s] = cx + x * scale;
+                sy[s] = cy - y * scale;
+                bin[s] = hueBin(x, y);
+              }
+
+              const isPeak = env > 0.85;
+              ctx.lineWidth = Math.max(0.50, short * (0.0010 + 0.0011 * env) * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.95, (0.20 + 0.62 * env) * GLOBAL.contrast);
+
+              for (let col = 0; col < 5; col++) {
+                ctx.strokeStyle = isPeak ? pal.deep[col] : pal.ink[col];
+                ctx.beginPath();
+                let run = false;
+                for (let s = 1; s <= SAMPLES; s++) {
+                  const dx = sx[s] - sx[s - 1], dy = sy[s] - sy[s - 1];
+                  if (bin[s] === col && dx * dx + dy * dy <= maxSegSq) {
+                    if (!run) { ctx.moveTo(sx[s - 1], sy[s - 1]); run = true; }
+                    ctx.lineTo(sx[s], sy[s]);
+                  } else run = false;
+                }
+                ctx.stroke();
+              }
+
+              if (ri % 3 === 0 && env > 0.4) {
+                const si = Math.floor(((time * 22 + ri * 29) % SAMPLES + SAMPLES) % SAMPLES);
+                sparks.push([sx[si], sy[si], env]);
+              }
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (const sp of sparks) {
+                drawSpark(ctx, sp[0], sp[1], Math.max(1.15, short * 0.0022), pal, dark, sp[2]);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 14: Guilloché Moiré Sunburst (Dual Counter-Rotating Radial Rosettes through Clifford Lens) ---
+      function createGuillocheSunburst(seed) {
+        const rng = createRandom(seed + 1414);
+        const RAYS = 42;
+        const SAMPLES = 110;
+        const pA = seed === 5050 ? 0.7 : rng.range(0, 6.28);
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.48) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a = -1.42 + 0.08 * Math.sin(time * 0.02 + pA);
+            const b =  1.66 + 0.08 * Math.cos(time * 0.016 + pA + 1.1);
+            const c =  0.98 + 0.08 * Math.sin(time * 0.014 + pA + 2.2);
+            const d =  0.86 + 0.08 * Math.cos(time * 0.018 + pA + 3.3);
+
+            const maxSegSq = Math.pow(short * 0.12, 2);
+            const sx = new Float32Array(SAMPLES + 1);
+            const sy = new Float32Array(SAMPLES + 1);
+            const bin = new Uint8Array(SAMPLES + 1);
+            const sparks = [];
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineCap = 'butt'; ctx.lineJoin = 'bevel';
+
+            // Two counter-rotating spiral sunburst families -> shimmering banknote guilloché moiré!
+            for (let fam = 0; fam < 2; fam++) {
+              const twist = fam === 0 ? 0.85 : -0.85;
+              const rot = (fam === 0 ? 1 : -1) * time * 0.045;
+              ctx.lineWidth = Math.max(0.48, short * 0.0011 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.85, (dark ? 0.46 : 0.52) * GLOBAL.contrast);
+
+              for (let ri = 0; ri < RAYS; ri++) {
+                const baseAng = (Math.PI * 2 * ri) / RAYS + rot;
+                for (let s = 0; s <= SAMPLES; s++) {
+                  const t = s / SAMPLES;
+                  const r = 0.10 + t * 1.92;
+                  const ang = baseAng + t * twist;
+                  let x = Math.cos(ang) * r, y = Math.sin(ang) * r;
+                  for (let it = 0; it < 3; it++) {
+                    const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                    const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                    x = nx; y = ny;
+                  }
+                  sx[s] = cx + x * scale;
+                  sy[s] = cy - y * scale;
+                  bin[s] = hueBin(x, y);
+                }
+
+                for (let col = 0; col < 5; col++) {
+                  ctx.strokeStyle = fam === 0 ? pal.ink[col] : pal.deep[col];
+                  ctx.beginPath();
+                  let run = false;
+                  for (let s = 1; s <= SAMPLES; s++) {
+                    const dx = sx[s] - sx[s - 1], dy = sy[s] - sy[s - 1];
+                    if (bin[s] === col && dx * dx + dy * dy <= maxSegSq) {
+                      if (!run) { ctx.moveTo(sx[s - 1], sy[s - 1]); run = true; }
+                      ctx.lineTo(sx[s], sy[s]);
+                    } else run = false;
+                  }
+                  ctx.stroke();
+                }
+
+                if (fam === 0 && ri % 4 === 0) {
+                  const si = Math.floor(((time * 24 + ri * 9) % SAMPLES + SAMPLES) % SAMPLES);
+                  sparks.push([sx[si], sy[si]]);
+                }
+              }
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (const sp of sparks) {
+                drawSpark(ctx, sp[0], sp[1], Math.max(1.1, short * 0.0021), pal, dark, 0.85);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 15: Calligraphic Orbit Plumes (340 Sweeping Multi-Step Curved Feather Strokes) ---
+      function createOrbitPlumes(seed) {
+        const rng = createRandom(seed + 1515);
+        const COUNT = 320;
+        const u0 = new Float32Array(COUNT);
+        const v0 = new Float32Array(COUNT);
+        const golden = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < COUNT; i++) {
+          const r = 1.92 * Math.sqrt((i + 0.5) / COUNT);
+          const ang = i * golden;
+          u0[i] = Math.cos(ang) * r;
+          v0[i] = Math.sin(ang) * r;
+        }
+        const pA = seed === 5050 ? 1.2 : rng.range(0, 6.28);
+        const pB = seed === 5050 ? 2.5 : rng.range(0, 6.28);
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.48) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a = -1.64 + 0.10 * Math.sin(time * 0.024 + pA);
+            const b =  1.44 + 0.10 * Math.cos(time * 0.019 + pB);
+            const c =  1.10 + 0.10 * Math.sin(time * 0.016 + pA + 1.0);
+            const d =  0.88 + 0.10 * Math.cos(time * 0.021 + pB + 2.0);
+
+            // Smooth fractional-blended Clifford orbits -> sweeping feather/murmuration arcs!
+            const STEPS = 14;
+            const blend = 0.24;
+            const byHue = [[], [], [], [], []];
+            const sparks = [];
+
+            for (let i = 0; i < COUNT; i++) {
+              let x = u0[i], y = v0[i];
+              // Warm 2 full iterates onto the attractor surface
+              for (let w0 = 0; w0 < 2; w0++) {
+                const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                x = nx; y = ny;
+              }
+              const startX = x, startY = y;
+              const pts = new Float32Array((STEPS + 1) * 2);
+              pts[0] = cx + x * scale;
+              pts[1] = cy - y * scale;
+              for (let s = 1; s <= STEPS; s++) {
+                const tx = Math.sin(a * y) + c * Math.cos(a * x);
+                const ty = Math.sin(b * x) + d * Math.cos(b * y);
+                x = x + (tx - x) * blend;
+                y = y + (ty - y) * blend;
+                pts[s * 2] = cx + x * scale;
+                pts[s * 2 + 1] = cy - y * scale;
+              }
+              byHue[hueBin(startX, startY)].push(pts);
+              if (i % 22 === 0) {
+                const si = Math.floor(((time * 9 + i) % STEPS + STEPS) % STEPS);
+                sparks.push([pts[si * 2], pts[si * 2 + 1]]);
+              }
+            }
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            for (let col = 0; col < 5; col++) {
+              const list = byHue[col];
+              ctx.strokeStyle = pal.wash[col];
+              ctx.lineWidth = Math.max(1.3, short * 0.0030 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.38, (dark ? 0.16 : 0.18) * GLOBAL.contrast);
+              ctx.beginPath();
+              for (const pts of list) {
+                ctx.moveTo(pts[0], pts[1]);
+                for (let k = 2; k < pts.length; k += 2) ctx.lineTo(pts[k], pts[k + 1]);
+              }
+              ctx.stroke();
+
+              ctx.strokeStyle = pal.ink[col];
+              ctx.lineWidth = Math.max(0.60, short * 0.00135 * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.95, (dark ? 0.64 : 0.70) * GLOBAL.contrast);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (const sp of sparks) {
+                drawSpark(ctx, sp[0], sp[1], Math.max(1.15, short * 0.0022), pal, dark, 0.85);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // --- 16: Lissajous-Clifford Astrolabe Loom (Harmonic Lissajous Knots Folded Through F^2 Clifford) ---
+      function createAstrolabeLoom(seed) {
+        const rng = createRandom(seed + 1616);
+        const LAYERS = 16;
+        const SAMPLES = 360;
+        const pA = seed === 5050 ? 0.4 : rng.range(0, 6.28);
+
+        return {
+          draw(ctx, w, h, dt, time, dark) {
+            const pal = getPal(dark);
+            fillBg(ctx, w, h, pal);
+            const short = Math.min(w, h);
+            const scale = (short * 0.5 / 2.38) * GLOBAL.scale;
+            const cx = w * 0.5, cy = h * 0.52;
+
+            const a = -1.56 + 0.08 * Math.sin(time * 0.02 + pA);
+            const b =  1.56 + 0.08 * Math.cos(time * 0.017 + pA + 0.9);
+            const c =  0.94 + 0.08 * Math.sin(time * 0.015 + pA + 1.8);
+            const d =  0.94 + 0.08 * Math.cos(time * 0.019 + pA + 2.7);
+            const lissPhase = time * 0.14 + pA;
+
+            const maxSegSq = Math.pow(short * 0.12, 2);
+            const sx = new Float32Array(SAMPLES + 1);
+            const sy = new Float32Array(SAMPLES + 1);
+            const bin = new Uint8Array(SAMPLES + 1);
+            const sparks = [];
+
+            ctx.save();
+            ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+            ctx.lineCap = 'butt'; ctx.lineJoin = 'bevel';
+
+            for (let li = 0; li < LAYERS; li++) {
+              const frac = li / (LAYERS - 1);
+              const amp = 0.55 + frac * 1.32;
+              const ph = lissPhase + frac * 0.72;
+
+              for (let s = 0; s <= SAMPLES; s++) {
+                const t = (Math.PI * 2 * s) / SAMPLES;
+                let x = Math.sin(3 * t + ph) * amp;
+                let y = Math.sin(4 * t) * amp;
+                for (let it = 0; it < 2; it++) {
+                  const nx = Math.sin(a * y) + c * Math.cos(a * x);
+                  const ny = Math.sin(b * x) + d * Math.cos(b * y);
+                  x = nx; y = ny;
+                }
+                sx[s] = cx + x * scale;
+                sy[s] = cy - y * scale;
+                bin[s] = hueBin(x, y);
+              }
+
+              const isOuter = li >= LAYERS - 3;
+              ctx.lineWidth = Math.max(0.50, short * (isOuter ? 0.00175 : 0.00115) * GLOBAL.weight);
+              ctx.globalAlpha = Math.min(0.95, (isOuter ? 0.76 : 0.44) * GLOBAL.contrast);
+
+              for (let col = 0; col < 5; col++) {
+                ctx.strokeStyle = isOuter ? pal.deep[col] : pal.ink[col];
+                ctx.beginPath();
+                let run = false;
+                for (let s = 1; s <= SAMPLES; s++) {
+                  const dx = sx[s] - sx[s - 1], dy = sy[s] - sy[s - 1];
+                  if (bin[s] === col && dx * dx + dy * dy <= maxSegSq) {
+                    if (!run) { ctx.moveTo(sx[s - 1], sy[s - 1]); run = true; }
+                    ctx.lineTo(sx[s], sy[s]);
+                  } else run = false;
+                }
+                ctx.stroke();
+              }
+
+              if (li % 2 === 0) {
+                const si = Math.floor(((time * 32 + li * 37) % SAMPLES + SAMPLES) % SAMPLES);
+                sparks.push([sx[si], sy[si]]);
+              }
+            }
+            ctx.restore();
+
+            if (GLOBAL.lights) {
+              ctx.save();
+              ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+              for (const sp of sparks) {
+                drawSpark(ctx, sp[0], sp[1], Math.max(1.15, short * 0.0022), pal, dark, 0.86);
+              }
+              ctx.restore();
+            }
+          },
+        };
+      }
+
+      // =========================================================================
+      // 3. Roster of Round 2 Variations (09–16)
+      // =========================================================================
+      const VARIATIONS = [
+        { num: '09', id: 'voronoi-glass',      title: 'Voronoi Shatter',    desc: 'Exact clipped Voronoi crystal cells of #24 nuclei',         defaultDark: true,  factory: createVoronoiGlass },
+        { num: '10', id: 'tangent-caustics',   title: 'Tangent Caustics',   desc: 'Extended straight tangent needles forming curved envelopes', defaultDark: false, factory: createTangentCaustics },
+        { num: '11', id: 'ribcage-helix',      title: 'Ribcage Helix',      desc: 'Two phase-offset Clifford rails joined by suspension ribs',  defaultDark: true,  factory: createRibcageHelix },
+        { num: '12', id: 'origami-shards',     title: 'Origami Shards',     desc: 'Fourth-iterate F⁴ symmetric polar web · folded shards',     defaultDark: false, factory: createOrigamiShards },
+        { num: '13', id: 'acoustic-ripples',   title: 'Acoustic Ripples',   desc: 'Expanding wave rings warped through a Baroque lens',         defaultDark: false, factory: createAcousticRipples },
+        { num: '14', id: 'guilloche-sunburst', title: 'Guilloché Moiré',    desc: 'Dual counter-rotating sunbursts · optical interference',     defaultDark: true,  factory: createGuillocheSunburst },
+        { num: '15', id: 'orbit-plumes',       title: 'Calligraphic Plumes',desc: '320 curved fractional-step Clifford feather strokes',        defaultDark: false, factory: createOrbitPlumes },
+        { num: '16', id: 'astrolabe-loom',     title: 'Astrolabe Loom',     desc: '16 harmonic Lissajous knots folded through Clifford F²',     defaultDark: true,  factory: createAstrolabeLoom },
+      ];
+
+      // =========================================================================
+      // 4. Panel Lifecycle & Grid Wiring
+      // =========================================================================
+      const gridEl = document.getElementById('grid');
+      const drawer = document.getElementById('drawer');
+      const seedDisplay = document.getElementById('seedDisplay');
+      const toastEl = document.getElementById('toast');
+
+      let currentSeed = 5050;
+      let paused = false;
+      let soloIdx = -1;
+      let currentLayout = 'layout-all8';
+      let globalTime = 0;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      const panels = VARIATIONS.map((spec, idx) => {
+        const el = document.createElement('div');
+        el.className = 'panel' + (spec.defaultDark ? ' dark' : '');
+        el.dataset.idx = String(idx);
+
+        const canvas = document.createElement('canvas');
+        el.appendChild(canvas);
+
+        const tl = document.createElement('div');
+        tl.className = 'hud-tl';
+        const tag = document.createElement('button');
+        tag.type = 'button';
+        tag.className = 'panel-tag';
+        tag.innerHTML = '<span class="panel-num">' + spec.num + '</span> ' + spec.title;
+        tag.title = 'Click to solo / restore';
+        const desc = document.createElement('div');
+        desc.className = 'panel-desc';
+        desc.textContent = spec.desc;
+        tl.appendChild(tag);
+        tl.appendChild(desc);
+
+        const tr = document.createElement('div');
+        tr.className = 'hud-tr';
+        const themeBtn = document.createElement('button');
+        themeBtn.type = 'button';
+        themeBtn.className = 'panel-btn';
+        const soloBtn = document.createElement('button');
+        soloBtn.type = 'button';
+        soloBtn.className = 'panel-btn';
+        soloBtn.textContent = '⤢';
+        soloBtn.title = 'Fullscreen / restore';
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'panel-btn';
+        saveBtn.textContent = '↓';
+        saveBtn.title = 'Save PNG';
+        tr.appendChild(themeBtn);
+        tr.appendChild(soloBtn);
+        tr.appendChild(saveBtn);
+
+        el.appendChild(tl);
+        el.appendChild(tr);
+        gridEl.appendChild(el);
+
+        const state = {
+          idx, spec, el, canvas,
+          ctx: canvas.getContext('2d'),
+          themeBtn, soloBtn,
+          dark: spec.defaultDark,
+          w: 0, h: 0, dpr: 1,
+          engine: spec.factory(currentSeed),
+          updateThemeBtn() {
+            this.el.classList.toggle('dark', this.dark);
+            this.themeBtn.textContent = this.dark ? '☀' : '☾';
+            this.themeBtn.title = this.dark ? 'Switch to Light mode' : 'Switch to Dark mode';
+          },
+          isVisible() {
+            if (soloIdx !== -1) return soloIdx === this.idx;
+            if (currentLayout === 'layout-quad1') return this.idx < 4;
+            if (currentLayout === 'layout-quad2') return this.idx >= 4;
+            return true;
+          },
+          resize() {
+            if (!this.isVisible()) return;
+            const rect = this.canvas.getBoundingClientRect();
+            if (rect.width < 2 || rect.height < 2) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, soloIdx === this.idx ? 2 : 1.5);
+            const w = Math.round(rect.width);
+            const h = Math.round(rect.height);
+            if (w === this.w && h === this.h && dpr === this.dpr) return;
+            this.w = w; this.h = h; this.dpr = dpr;
+            this.canvas.width = Math.max(1, Math.round(w * dpr));
+            this.canvas.height = Math.max(1, Math.round(h * dpr));
+            this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          },
+        };
+        state.updateThemeBtn();
+
+        themeBtn.addEventListener('click', () => { state.dark = !state.dark; state.updateThemeBtn(); });
+        soloBtn.addEventListener('click', () => toggleSolo(idx));
+        tag.addEventListener('click', () => toggleSolo(idx));
+        saveBtn.addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.download = 'var' + spec.num + '-' + spec.id + '-' + (state.dark ? 'dark' : 'light') + '-seed' + currentSeed + '.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        });
+
+        return state;
+      });
+
+      function resizeVisible() { for (const p of panels) p.resize(); }
+
+      function toggleSolo(idx) {
+        if (soloIdx === idx) {
+          soloIdx = -1;
+          gridEl.classList.remove('solo-mode');
+          panels.forEach(p => { p.el.classList.remove('is-solo'); p.soloBtn.textContent = '⤢'; });
+        } else {
+          soloIdx = idx;
+          gridEl.classList.add('solo-mode');
+          panels.forEach((p, i) => {
+            p.el.classList.toggle('is-solo', i === idx);
+            p.soloBtn.textContent = i === idx ? '⊞' : '⤢';
+          });
+        }
+        requestAnimationFrame(resizeVisible);
+      }
+
+      function setLayout(cls, activeBtn) {
+        if (soloIdx !== -1) toggleSolo(soloIdx);
+        gridEl.classList.remove('layout-all8', 'layout-quad1', 'layout-quad2');
+        gridEl.classList.add(cls);
+        currentLayout = cls;
+        ['btnAll8', 'btnQuad1', 'btnQuad2'].forEach(id => {
+          document.getElementById(id).classList.toggle('active', id === activeBtn);
+        });
+        requestAnimationFrame(resizeVisible);
+      }
+
+      document.getElementById('btnAll8').addEventListener('click', () => setLayout('layout-all8', 'btnAll8'));
+      document.getElementById('btnQuad1').addEventListener('click', () => setLayout('layout-quad1', 'btnQuad1'));
+      document.getElementById('btnQuad2').addEventListener('click', () => setLayout('layout-quad2', 'btnQuad2'));
+
+      document.getElementById('btnAllLight').addEventListener('click', () => { panels.forEach(p => { p.dark = false; p.updateThemeBtn(); }); });
+      document.getElementById('btnAllDark').addEventListener('click', () => { panels.forEach(p => { p.dark = true; p.updateThemeBtn(); }); });
+      document.getElementById('btnSplitTheme').addEventListener('click', () => { panels.forEach(p => { p.dark = p.spec.defaultDark; p.updateThemeBtn(); }); });
+
+      const btnPause = document.getElementById('btnPause');
+      function togglePause() {
+        paused = !paused;
+        btnPause.textContent = paused ? '▶ Play' : '❚❚ Pause';
+        btnPause.classList.toggle('active', paused);
+      }
+      btnPause.addEventListener('click', togglePause);
+
+      function randomizeSeed() {
+        currentSeed = Math.floor(Math.random() * 99999) + 1;
+        seedDisplay.textContent = 'seed ' + currentSeed;
+        panels.forEach(p => { p.engine = p.spec.factory(currentSeed); });
+        showToast('New seed ' + currentSeed);
+      }
+      document.getElementById('btnNewSeed').addEventListener('click', randomizeSeed);
+
+      const btnToggleDrawer = document.getElementById('btnToggleDrawer');
+      function toggleDrawer() {
+        const collapsed = drawer.classList.toggle('collapsed');
+        btnToggleDrawer.classList.toggle('active', !collapsed);
+        setTimeout(resizeVisible, 220);
+      }
+      btnToggleDrawer.addEventListener('click', toggleDrawer);
+
+      const selPalette = document.getElementById('selPalette');
+      Object.keys(PALETTES).forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = PALETTES[k].name;
+        selPalette.appendChild(opt);
+      });
+      selPalette.addEventListener('change', () => { GLOBAL.palette = selPalette.value; });
+
+      function bindRange(id, valId, key) {
+        const el = document.getElementById(id);
+        const val = document.getElementById(valId);
+        el.addEventListener('input', () => {
+          GLOBAL[key] = parseFloat(el.value);
+          val.textContent = GLOBAL[key].toFixed(2) + '×';
+        });
+      }
+      bindRange('rngWeight', 'valWeight', 'weight');
+      bindRange('rngSpeed', 'valSpeed', 'speed');
+      bindRange('rngScale', 'valScale', 'scale');
+      bindRange('rngContrast', 'valContrast', 'contrast');
+      document.getElementById('chkLights').addEventListener('change', e => { GLOBAL.lights = e.target.checked; });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        Object.assign(GLOBAL, { palette: 'ironFive', weight: 1.0, speed: 1.0, scale: 1.0, contrast: 1.0, lights: true });
+        selPalette.value = 'ironFive';
+        document.getElementById('rngWeight').value = 1.0; document.getElementById('valWeight').textContent = '1.00×';
+        document.getElementById('rngSpeed').value = 1.0; document.getElementById('valSpeed').textContent = '1.00×';
+        document.getElementById('rngScale').value = 1.0; document.getElementById('valScale').textContent = '1.00×';
+        document.getElementById('rngContrast').value = 1.0; document.getElementById('valContrast').textContent = '1.00×';
+        document.getElementById('chkLights').checked = true;
+        currentSeed = 5050;
+        seedDisplay.textContent = 'seed 5050';
+        panels.forEach(p => { p.dark = p.spec.defaultDark; p.updateThemeBtn(); p.engine = p.spec.factory(currentSeed); });
+        showToast('Reset variations 09–16');
+      });
+
+      document.getElementById('btnCopySummary').addEventListener('click', () => {
+        const txt = JSON.stringify({
+          round: 2,
+          seed: currentSeed,
+          global: GLOBAL,
+          themes: panels.map(p => ({ num: p.spec.num, id: p.spec.id, dark: p.dark })),
+        }, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Copied config JSON'));
+        }
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+        const k = e.key.toLowerCase();
+        if (k === ' ' || k === 'p') { e.preventDefault(); togglePause(); }
+        else if (k === 'n') randomizeSeed();
+        else if (k === 'c') toggleDrawer();
+        else if (k === 'escape' && soloIdx !== -1) toggleSolo(soloIdx);
+        else if (k >= '1' && k <= '8') toggleSolo(Number(k) - 1);
+      });
+
+      window.addEventListener('resize', resizeVisible);
+      resizeVisible();
+
+      let last = null;
+      function tick(stamp) {
+        if (last === null) last = stamp;
+        const dt = Math.min((stamp - last) / 1000, 0.05) * GLOBAL.speed;
+        last = stamp;
+
+        if (!paused) {
+          globalTime += dt;
+          for (const p of panels) {
+            if (p.isVisible() && p.w > 1 && p.h > 1) {
+              p.engine.draw(p.ctx, p.w, p.h, dt, globalTime, p.dark);
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
