@@ -1265,6 +1265,51 @@
       "palette": null,
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "fireflies-fall-into-step-along-the-mangrove-river": {
+      "title": "Fireflies Fall into Step Along the Mangrove River",
+      "page": "gallery/pieces/fireflies-fall-into-step-along-the-mangrove-river.html",
+      "patterns": [
+        "coupled oscillators"
+      ],
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 8,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var5",
+        "selection_rationale": "All eight share one engine and differ by a few config lines, and all eight rendered with no errors, a non blank canvas and live motion, so the choice is visual. var5 is the only one in which the light fills the air and not only the lattice points: the fireflies show a needle sharp flash while the haze under them cools with a 0.9 s half life, so every wavefront is a thin line of sparks in front of a wide mint wake. That gives the scene a second, softer depth plane behind the sparks and a full tonal range from pinpoint white to dim fog, where the other variations are bright dots on flat black. The wake also shows in a still frame which way each band travels, which reads as tidal and patient, and the reflection carries the haze too, so the water has body. Its dynamics are the baseline ones, so the bank still coarsens toward unison between gusts, as the mood asks, and it keeps the full palette of pale mint, sea glass and ember amber. It has the second highest motion (24.36) and near highest variance (37.8 early, 40.4 late) of the eight, and the haze keeps the bands readable at index thumbnail size. The grey masses of its early frame are the one risk against muddiness, but they are soft edged, stay darker than the sparks and resolve by 5 s into clear wakes behind bright fronts. One defect of the shared engine was fixed in the promoted copy: at a fractional pixel density a half cleared pixel row built up light into a dashed line on the waterline, so the waterline now sits on a whole device pixel.",
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "e64a3a13-c34b-41d2-964d-c314db9c0c87",
+            "completed_at": "2026-12-07T11:37:02.255Z"
+          },
+          "pass2_variations": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "69245b6a-1df0-422e-b038-ad3009556085",
+            "completed_at": "2026-12-07T12:09:28.231Z"
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "c688d342-6fb1-488e-92e6-073b646c96c7",
+            "completed_at": "2026-12-07T12:21:19.677Z"
+          }
+        }
+      },
+      "created_at": "2026-12-07T12:16:11.345Z",
+      "prompt": "Add a new piece to the gallery. Technique, lattice of locally coupled phase oscillators with phase lag, drawn as flashing lights over water. Mood, hushed, tidal, patient, slowly falling into unison. Palette, blue black night, pale mint and sea glass, ember amber. Give it the winning design from the eight close variations. Read brief3.md in the threepass folder, inspect the rendered images and code of all eight variations, choose the single most immersive art piece of the eight, promote only that winner into pieces and index.html and styles.css with data patterns set to coupled oscillators, delete the seven non winning variations, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-07T12:12:04.861Z",
+      "technique": "lattice of locally coupled phase oscillators with phase lag, drawn as flashing lights over water",
+      "mood": "hushed, tidal, patient, slowly falling into unison",
+      "palette": "blue black night, pale mint and sea glass, ember amber",
+      "session": "c688d342-6fb1-488e-92e6-073b646c96c7"
+    },
     "five-chambers-in-iron-ink": {
       "title": "Five Chambers in Iron Ink",
       "page": "gallery/pieces/five-chambers-in-iron-ink.html",

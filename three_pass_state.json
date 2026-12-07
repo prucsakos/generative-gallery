@@ -1,5 +1,5 @@
 {
-  "cycles_completed": 1,
+  "cycles_completed": 2,
   "history": [
     {
       "cycle": 1,
@@ -10,6 +10,16 @@
       "effort": "high",
       "workflow": "three-pass-visual-select",
       "rationale": "var1, Long Exposure at Slack Water, is the only sibling that fully answers the brief's mood of still, submerged, slow breathing and hypnotic. The water runs at 0.38 of the baseline tempo and the floor holds the light for 1.6 s, so each fold of the net drags a soft wake and the hard wire of the other seven becomes silk. That softness is what gives the depth: the lines read as light scattered through a volume of water, not as strokes on a flat plane, and the dark cells between them stay clean black teal. The long blend over time also averages out the ray lattice, so var1 shows no dotted gauze weave inside its wide ribbons, unlike var2, var5 and var8, where it is visible at full resolution. The palette is exactly as asked: black teal ground, aquamarine light, and a brass fringe that stays a thin edge. From 1.5 s to 5.0 s the net tightens and brightens without changing character, and it holds 60 frames per second at 1280 by 800 with no console errors, a clean resize and a clean card preview. Its one flaw is at the start: the ten sample pre roll shows as stepped ghost streaks behind the fastest folds for about the first 4 seconds, and is gone by 5 s. var8 was the close second for its real added depth plane and motes, but it moves at the livelier baseline tempo, its knots clip to white, and its weave does not go away."
+    },
+    {
+      "cycle": 2,
+      "slug": "fireflies-fall-into-step-along-the-mangrove-river",
+      "title": "Fireflies Fall into Step Along the Mangrove River",
+      "winner_id": "var5",
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "rationale": "All eight share one engine and differ by a few config lines, and all eight rendered with no errors, a non blank canvas and live motion, so the choice is visual. var5 is the only one in which the light fills the air and not only the lattice points: the fireflies show a needle sharp flash while the haze under them cools with a 0.9 s half life, so every wavefront is a thin line of sparks in front of a wide mint wake. That gives the scene a second, softer depth plane behind the sparks and a full tonal range from pinpoint white to dim fog, where the other variations are bright dots on flat black. The wake also shows in a still frame which way each band travels, which reads as tidal and patient, and the reflection carries the haze too, so the water has body. Its dynamics are the baseline ones, so the bank still coarsens toward unison between gusts, as the mood asks, and it keeps the full palette of pale mint, sea glass and ember amber. It has the second highest motion (24.36) and near highest variance (37.8 early, 40.4 late) of the eight, and the haze keeps the bands readable at index thumbnail size. The grey masses of its early frame are the one risk against muddiness, but they are soft edged, stay darker than the sparks and resolve by 5 s into clear wakes behind bright fronts. One defect of the shared engine was fixed in the promoted copy: at a fractional pixel density a half cleared pixel row built up light into a dashed line on the waterline, so the waterline now sits on a whole device pixel."
     }
   ]
 }

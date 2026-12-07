@@ -2143,3 +2143,16 @@ a {
     radial-gradient(ellipse at 50% 50%, rgba(11, 74, 82, 0.60), transparent 72%),
     #020b10;
 }
+
+.art-fireflies-fall-into-step-along-the-mangrove-river {
+  background:
+    radial-gradient(circle at 58% 30%, rgba(255, 168, 92, 0.75) 0 0.9%, transparent 2.2%),
+    radial-gradient(circle at 23% 47%, rgba(255, 168, 92, 0.6) 0 0.8%, transparent 2%),
+    radial-gradient(ellipse at 34% 34%, rgba(196, 244, 226, 0.42), transparent 24%),
+    radial-gradient(ellipse at 66% 46%, rgba(196, 244, 226, 0.36), transparent 26%),
+    radial-gradient(ellipse at 84% 24%, rgba(96, 206, 190, 0.24), transparent 20%),
+    radial-gradient(ellipse at 66% 80%, rgba(96, 206, 190, 0.12), transparent 24%),
+    radial-gradient(ellipse at 34% 88%, rgba(96, 206, 190, 0.08), transparent 22%),
+    linear-gradient(180deg, transparent 0 61.5%, rgba(120, 150, 170, 0.16) 62%, transparent 64%),
+    linear-gradient(180deg, #04070f, #060b15 62%, #070d18);
+}
