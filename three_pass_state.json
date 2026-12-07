@@ -1,5 +1,5 @@
 {
-  "cycles_completed": 2,
+  "cycles_completed": 3,
   "history": [
     {
       "cycle": 1,
@@ -20,6 +20,16 @@
       "effort": "high",
       "workflow": "three-pass-visual-select",
       "rationale": "All eight share one engine and differ by a few config lines, and all eight rendered with no errors, a non blank canvas and live motion, so the choice is visual. var5 is the only one in which the light fills the air and not only the lattice points: the fireflies show a needle sharp flash while the haze under them cools with a 0.9 s half life, so every wavefront is a thin line of sparks in front of a wide mint wake. That gives the scene a second, softer depth plane behind the sparks and a full tonal range from pinpoint white to dim fog, where the other variations are bright dots on flat black. The wake also shows in a still frame which way each band travels, which reads as tidal and patient, and the reflection carries the haze too, so the water has body. Its dynamics are the baseline ones, so the bank still coarsens toward unison between gusts, as the mood asks, and it keeps the full palette of pale mint, sea glass and ember amber. It has the second highest motion (24.36) and near highest variance (37.8 early, 40.4 late) of the eight, and the haze keeps the bands readable at index thumbnail size. The grey masses of its early frame are the one risk against muddiness, but they are soft edged, stay darker than the sparks and resolve by 5 s into clear wakes behind bright fronts. One defect of the shared engine was fixed in the promoted copy: at a fractional pixel density a half cleared pixel row built up light into a dashed line on the waterline, so the waterline now sits on a whole device pixel."
+    },
+    {
+      "cycle": 3,
+      "slug": "a-bowed-plate-sifts-its-salt-into-silent-lines",
+      "title": "A Bowed Plate Sifts Its Salt into Silent Lines",
+      "winner_id": "var4",
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "rationale": "var4 is the only variation in which the plate has air in it. The slow decay of the sand layer turns every migrating grain into a short comet tail, so while a figure gathers the bone white nodal lines sit inside a smoky verdigris fringe, instead of lying as flat white hairlines on black. That gives the piece its depth, and it also makes the technique itself visible: the viewer sees the salt travel to the still lines, not only the lines where it stopped. It has the richest colour of the eight in the first seconds of a hold and through each change of note; about ten seconds into a hold the fringe thins and the figure rests as bone lines, which suits the hushed mood. Its card sized preview frame at 6 s shows the verdigris and the ember fields clearly. It has the strongest change between the early and late frames (motion 9.18, the highest of the eight) and it stays alive between notes because fresh salt keeps falling. Checked beyond the two supplied frames: at 20.5 s, in the middle of the first change of note, the old figure dissolves into broad verdigris strokes while the bow passes, and at 33.5 s the new figure has gathered into soft luminous curves with a small cloud at the centre. No console errors, no clipping, no edge artefacts. Its one weakness is the first second and a half, where the haze is dim and even before the lines brighten. var5 has the most iconic composition but is monochrome between changes, and some of its chords settle into two plain rings. var2 is crisp and ornamental but flat, the heaviest to run and the least in motion. var7 and var6 show visible defects."
     }
   ]
 }

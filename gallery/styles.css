@@ -2156,3 +2156,13 @@ a {
     linear-gradient(180deg, transparent 0 61.5%, rgba(120, 150, 170, 0.16) 62%, transparent 64%),
     linear-gradient(180deg, #04070f, #060b15 62%, #070d18);
 }
+
+.art-a-bowed-plate-sifts-its-salt-into-silent-lines {
+  background:
+    radial-gradient(ellipse at 36% 38%, rgba(239, 230, 210, 0.36), transparent 20%),
+    radial-gradient(ellipse at 66% 64%, rgba(239, 230, 210, 0.22), transparent 18%),
+    radial-gradient(ellipse at 60% 40%, rgba(111, 183, 162, 0.30), transparent 32%),
+    radial-gradient(ellipse at 30% 70%, rgba(224, 98, 42, 0.18), transparent 28%),
+    radial-gradient(ellipse at 50% 50%, #17120b, transparent 72%),
+    #0a0908;
+}

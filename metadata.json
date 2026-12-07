@@ -1,5 +1,51 @@
 {
   "pieces": {
+    "a-bowed-plate-sifts-its-salt-into-silent-lines": {
+      "title": "A Bowed Plate Sifts Its Salt into Silent Lines",
+      "page": "gallery/pieces/a-bowed-plate-sifts-its-salt-into-silent-lines.html",
+      "patterns": [
+        "chladni figures",
+        "wave interference"
+      ],
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 8,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var4",
+        "selection_rationale": "var4 is the only variation in which the plate has air in it. The slow decay of the sand layer turns every migrating grain into a short comet tail, so while a figure gathers the bone white nodal lines sit inside a smoky verdigris fringe, instead of lying as flat white hairlines on black. That gives the piece its depth, and it also makes the technique itself visible: the viewer sees the salt travel to the still lines, not only the lines where it stopped. It has the richest colour of the eight in the first seconds of a hold and through each change of note; about ten seconds into a hold the fringe thins and the figure rests as bone lines, which suits the hushed mood. Its card sized preview frame at 6 s shows the verdigris and the ember fields clearly. It has the strongest change between the early and late frames (motion 9.18, the highest of the eight) and it stays alive between notes because fresh salt keeps falling. Checked beyond the two supplied frames: at 20.5 s, in the middle of the first change of note, the old figure dissolves into broad verdigris strokes while the bow passes, and at 33.5 s the new figure has gathered into soft luminous curves with a small cloud at the centre. No console errors, no clipping, no edge artefacts. Its one weakness is the first second and a half, where the haze is dim and even before the lines brighten. var5 has the most iconic composition but is monochrome between changes, and some of its chords settle into two plain rings. var2 is crisp and ornamental but flat, the heaviest to run and the least in motion. var7 and var6 show visible defects.",
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "0843d472-21b2-4406-8d68-dbd9775b90f3",
+            "completed_at": "2026-12-07T13:23:52.111Z"
+          },
+          "pass2_variations": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "71790c69-0cc1-40f9-84ec-3c72235c6902",
+            "completed_at": "2026-12-07T13:53:59.841Z"
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "d5842089-c2ee-4c08-b6d9-d8c97b904bdf",
+            "completed_at": "2026-12-07T14:08:47.277Z"
+          }
+        }
+      },
+      "created_at": "2026-12-07T14:03:49.357Z",
+      "prompt": "Add a new piece to the gallery. Technique, salt grains migrate to the still nodal lines of standing plate waves as the bowed modes change. Mood, hushed and resonant, sound made visible as a slow ritual. Palette, bone white salt on blackened brass, verdigris and ember. Give it the winning design from the eight close variations. Read brief3.md in the threepass folder, inspect the rendered images and code of all eight variations, choose the single most immersive art piece of the eight, promote only that winner into pieces and index.html and styles.css with data patterns set to chladni figures, wave interference, delete the seven non winning variations, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-07T13:56:36.413Z",
+      "technique": "salt grains migrate to the still nodal lines of standing plate waves as the bowed modes change",
+      "mood": "hushed and resonant, sound made visible as a slow ritual",
+      "palette": "bone white salt on blackened brass, verdigris and ember",
+      "session": "d5842089-c2ee-4c08-b6d9-d8c97b904bdf"
+    },
     "a-candle-walks-the-hilbert-aisles-of-the-nave": {
       "title": "A Candle Walks the Hilbert Aisles of the Nave",
       "page": "gallery/pieces/a-candle-walks-the-hilbert-aisles-of-the-nave.html",
