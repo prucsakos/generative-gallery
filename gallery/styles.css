@@ -2270,3 +2270,12 @@ a {
     repeating-radial-gradient(ellipse 80% 50% at 62% 44%, transparent 0 11px, rgba(84, 104, 232, 0.24) 11px 12px),
     radial-gradient(ellipse at 50% 46%, #1a2260, #0a0d2c 55%, #05060b);
 }
+
+.art-the-horizon-hoards-a-mosaic-without-end {
+  background:
+    radial-gradient(circle closest-side at 50% 50%, transparent 0 89%, rgba(240, 200, 110, 0.9) 91% 92.5%, rgba(240, 200, 110, 0.28) 95%, transparent 104%),
+    radial-gradient(circle closest-side at 50% 50%, transparent 0 95%, #05060e 100%),
+    radial-gradient(circle closest-side at 50% 50%, transparent 0 33%, rgba(84, 214, 224, 0.7) 34% 35%, transparent 36% 61%, rgba(98, 185, 150, 0.6) 62% 63%, transparent 64% 77%, rgba(200, 196, 120, 0.55) 78% 78.8%, transparent 79.6% 85%, rgba(236, 205, 122, 0.5) 85.6% 86.2%, transparent 87%),
+    repeating-conic-gradient(from 13deg at 50% 50%, rgba(84, 214, 224, 0.22) 0deg 0.8deg, transparent 0.8deg 51.43deg),
+    radial-gradient(circle closest-side at 50% 50%, #1e6676, #163f52 40%, #2f5f4c 68%, #7d7443 88%, #05060e 96%);
+}

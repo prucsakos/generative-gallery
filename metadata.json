@@ -2994,6 +2994,56 @@
       "palette": "monochrome with fine grain",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-horizon-hoards-a-mosaic-without-end": {
+      "title": "The Horizon Hoards a Mosaic Without End",
+      "page": "gallery/pieces/the-horizon-hoards-a-mosaic-without-end.html",
+      "patterns": [
+        "hyperbolic tiling"
+      ],
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 3,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var1",
+        "selection_rationale": "var1 is the only one of the 3 that reads as endlessly receding: its {7,3} heptagons shrink through many legible rings into a dense pale gold rim, with a clean teal to verdigris to gold depth gradient, crisp edges and the highest motion (14.16). Trade-off: it has no ember cells, so it shows four of the five palette colours; var3 has ember but renders it as large blown-out salmon panels with a muddy ghost layer and only about two rings of depth, and var2 is smeared by long trails.",
+        "render_seconds": 8.87,
+        "cycle_seconds": 1092.2,
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "af309beb-51b7-4e0e-a459-43649f8c01fd",
+            "completed_at": "2026-12-08T16:12:18.775Z",
+            "elapsed_seconds": 242.2
+          },
+          "pass2_variations": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "session": "e4c69c71-32a0-45df-adb5-368750d2b4b7",
+            "completed_at": "2026-12-08T16:19:04.537Z",
+            "elapsed_seconds": 404.9
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "a4573661-758b-4d95-ba2a-3817e1865bb4",
+            "completed_at": "2026-12-08T16:26:25.498Z",
+            "elapsed_seconds": 431.7
+          }
+        }
+      },
+      "created_at": "2026-12-08T16:24:11.765Z",
+      "prompt": "Add a new piece to the gallery. Technique, poincare disk tessellation drifting under mobius transforms with depth pulsed glow. Mood, vertiginous, devotional, endlessly receding. Palette, peacock teal, verdigris, pale gold, ember on indigo. Give it the winning design from the three close variations. Read brief3.md in the threepass folder, inspect the rendered screenshots of all three variations, promote the single most immersive winner into pieces, index.html, and styles.css with data patterns set to hyperbolic tiling, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-08T16:20:52.281Z",
+      "technique": "poincare disk tessellation drifting under mobius transforms with depth pulsed glow",
+      "mood": "vertiginous, devotional, endlessly receding",
+      "palette": "peacock teal, verdigris, pale gold, ember on indigo",
+      "session": "a4573661-758b-4d95-ba2a-3817e1865bb4"
+    },
     "the-lake-remembers-each-falling-drop": {
       "title": "The Lake Remembers Each Falling Drop",
       "page": "gallery/pieces/the-lake-remembers-each-falling-drop.html",
