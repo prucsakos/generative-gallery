@@ -1,0 +1,8 @@
+- generic [active]:
+  - banner:
+    - link "← Gallery" [ref=f123e1] [cursor=pointer]:
+      - /url: ../index.html
+    - heading "An Even Rake of Smoke Is Wound onto Spindles of Air" [level=1] [ref=f123e2]
+  - paragraph: An even rake of smoke lines rides a slow stream past spindles of air that are never drawn. Smoke wound clockwise comes away cinnabar, smoke wound the other way comes away blue, and both fade back to chalk downstream.
+  - generic "Dozens of fine chalk white smoke lines cross a soot black ground from left to right and are wound into spirals, cinnabar red where they turn clockwise and blue where they turn the other way" [ref=f123e3]
+  - generic: seed 2317 · N new seed · S save PNG · P pause

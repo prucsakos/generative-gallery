@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Behavioral test suite for the 3-pass Fable 5.2 (high) pipeline and sync.py hardening.
+"""Behavioral test suite for the fast 3-pass (Fable/Opus/Fable high, 3 variations) pipeline and sync.py.
 
 Run:
     C:\\Python314\\python.exe -m unittest tests/test_three_pass.py
@@ -39,7 +39,7 @@ def _make_valid_idea(slug: str = "luminous-tidal-loom") -> dict:
                 "focus": f"Variation axis {i}",
                 "parameters": f"harmonics={i + 2}, drift={0.1 * i:.2f}",
             }
-            for i in range(1, 9)
+            for i in range(1, tp.VARIATION_COUNT + 1)
         ],
     }
 
@@ -90,12 +90,40 @@ def _animated_canvas_html(title: str, hue_offset: int, animated: bool = True, br
 
 
 class PromptAndModelTests(unittest.TestCase):
-    def test_claude_command_pins_fable_high_and_session(self) -> None:
-        cmd = tp.claude_command("11111111-2222-3333-4444-555555555555")
-        self.assertIn("--model fable", cmd)
-        self.assertIn("--effort high", cmd)
-        self.assertIn("--session-id 11111111-2222-3333-4444-555555555555", cmd)
-        self.assertIn("--dangerously-skip-permissions", cmd)
+    def test_pass_config_and_claude_command_pin_models_tools_and_mcp_isolation(self) -> None:
+        self.assertEqual(tp.VARIATION_COUNT, 3)
+        self.assertEqual(tp.VARIATION_IDS, ("var1", "var2", "var3"))
+
+        # Pass 1 & Pass 3 run Fable high; Pass 2 runs Opus high.
+        self.assertEqual(tp.PASS_CONFIG["pass1"]["model"], "fable")
+        self.assertEqual(tp.PASS_CONFIG["pass1"]["effort"], "high")
+        self.assertEqual(tp.PASS_CONFIG["pass2"]["model"], "opus")
+        self.assertEqual(tp.PASS_CONFIG["pass2"]["effort"], "high")
+        self.assertEqual(tp.PASS_CONFIG["pass3"]["model"], "fable")
+        self.assertEqual(tp.PASS_CONFIG["pass3"]["effort"], "high")
+
+        # Typing cadence is intentionally preserved.
+        self.assertEqual(tp.KEY_DELAY_MEAN_SECONDS, 0.09)
+        self.assertEqual(tp.KEY_DELAY_NOISE_SECONDS, 0.04)
+        self.assertEqual(tp.KEY_DELAY_MIN_SECONDS, 0.02)
+
+        sid = "11111111-2222-3333-4444-555555555555"
+        for pass_name, cfg in tp.PASS_CONFIG.items():
+            cmd = tp.claude_command(
+                sid,
+                model=cfg["model"],
+                effort=cfg["effort"],
+                tools=cfg["tools"],
+            )
+            self.assertIsNotNone(tp.SAFE_COMMAND_PATTERN.fullmatch(cmd), cmd)
+            self.assertIn(f"--model {cfg['model']}", cmd)
+            self.assertIn("--effort high", cmd)
+            self.assertIn("--strict-mcp-config", cmd)
+            self.assertIn("--disable-slash-commands", cmd)
+            self.assertIn(f"--tools {cfg['tools']}", cmd)
+            self.assertIn(f"--session-id {sid}", cmd)
+            self.assertIn("--dangerously-skip-permissions", cmd)
+            self.assertNotIn("Bash", cfg["tools"], pass_name)
 
     def test_all_typed_prompts_are_layout_safe_and_sync_compatible(self) -> None:
         p1 = tp.build_pass1_prompt()
@@ -110,6 +138,10 @@ class PromptAndModelTests(unittest.TestCase):
         for prompt in (p1, p2, p3, pr):
             self.assertIsNotNone(tp.SAFE_PROMPT_PATTERN.fullmatch(prompt), prompt)
 
+        self.assertIn("three close variations", p1)
+        self.assertIn("var3.html", p2)
+        self.assertIn("three close variations", p3)
+
         self.assertIsNotNone(gallery_sync.PIECE_PROMPT_PATTERN.search(p3))
         parts = gallery_sync.PROMPT_PARTS_PATTERN.search(p3)
         self.assertIsNotNone(parts)
@@ -117,6 +149,10 @@ class PromptAndModelTests(unittest.TestCase):
         self.assertIn("op art moir", parts.group("technique"))
         self.assertIn("deep ocean", parts.group("mood"))
         self.assertIn("blue gold", parts.group("palette"))
+        self.assertEqual(
+            gallery_sync.infer_workflow({}, {}, {}, p3, None),
+            "three-pass-visual-select",
+        )
 
     def test_assert_safe_prompt_rejects_unsafe_characters(self) -> None:
         for bad in ("path/to/file", "non-ascii é", "say 'hello'", "a: b", "flag --x"):
@@ -134,7 +170,7 @@ class ValidationContractTests(unittest.TestCase):
             idea_path = root / "idea.json"
             idea_path.write_text(json.dumps(_make_valid_idea()), encoding="utf-8")
             parsed = tp.validate_idea(idea_path, root)
-            self.assertEqual(len(parsed["variations"]), 8)
+            self.assertEqual(len(parsed["variations"]), 3)
 
             # Collision with existing piece slug must fail
             colliding = _make_valid_idea(slug="existing-piece")
@@ -142,9 +178,9 @@ class ValidationContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 tp.validate_idea(idea_path, root)
 
-            # Wrong variation count (7 instead of 8) must fail
+            # Wrong variation count (2 instead of 3) must fail
             short = _make_valid_idea()
-            short["variations"] = short["variations"][:7]
+            short["variations"] = short["variations"][:2]
             idea_path.write_text(json.dumps(short), encoding="utf-8")
             with self.assertRaises(ValueError):
                 tp.validate_idea(idea_path, root)
@@ -156,19 +192,28 @@ class ValidationContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 tp.validate_idea(idea_path, root)
 
-    def test_validate_manifest_requires_all_eight_files(self) -> None:
+    def test_validate_manifest_requires_all_three_files_and_supports_shared_engine(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             staging = Path(tmp)
+            (staging / "engine.js").write_text("// shared canvas engine\n" + ("x = 1;\n" * 10), encoding="utf-8")
             entries = []
-            for i in range(1, 9):
-                (staging / f"var{i}.html").write_text(_animated_canvas_html(f"V{i}", i * 30), encoding="utf-8")
+            for i in range(1, 4):
+                (staging / f"var{i}.html").write_text(_animated_canvas_html(f"V{i}", i * 60), encoding="utf-8")
                 entries.append({"id": f"var{i}", "html": f"var{i}.html", "js": None, "subtitle": f"S{i}"})
             manifest_path = staging / "manifest.json"
-            manifest_path.write_text(json.dumps({"variations": entries}), encoding="utf-8")
-            self.assertEqual(len(tp.validate_manifest(manifest_path, staging)["variations"]), 8)
+            manifest_path.write_text(
+                json.dumps({"shared_js": "engine.js", "variations": entries}), encoding="utf-8"
+            )
+            self.assertEqual(len(tp.validate_manifest(manifest_path, staging)["variations"]), 3)
 
-            # Missing var8.html must fail
-            (staging / "var8.html").unlink()
+            # Missing shared_js must fail
+            (staging / "engine.js").unlink()
+            with self.assertRaises(ValueError):
+                tp.validate_manifest(manifest_path, staging)
+
+            # Missing var3.html must fail
+            (staging / "engine.js").write_text("// shared canvas engine\n" + ("x = 1;\n" * 10), encoding="utf-8")
+            (staging / "var3.html").unlink()
             with self.assertRaises(ValueError):
                 tp.validate_manifest(manifest_path, staging)
 
@@ -196,7 +241,7 @@ class ValidationContractTests(unittest.TestCase):
             )
             sel_path = root / "selection.json"
             sel = {
-                "winner_id": "var4",
+                "winner_id": "var2",
                 "slug": "tidal-loom",
                 "title": "Tidal Loom",
                 "html_path": "pieces/tidal-loom.html",
@@ -206,7 +251,7 @@ class ValidationContractTests(unittest.TestCase):
             }
             sel_path.write_text(json.dumps(sel), encoding="utf-8")
             validated = tp.validate_selection(sel_path, root, existing_slugs={"old-piece"})
-            self.assertEqual(validated["winner_id"], "var4")
+            self.assertEqual(validated["winner_id"], "var2")
 
             # Static iframe in card must be rejected
             (root / "index.html").write_text(
@@ -223,7 +268,7 @@ class ValidationContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 tp.validate_selection(sel_path, root, existing_slugs={"old-piece"})
 
-            # Stale reference to var4.js inside promoted HTML must be rejected
+            # Stale reference to var2.js or engine.js inside promoted HTML must be rejected
             (root / "index.html").write_text(
                 """<ul class="grid">
                   <li data-patterns="flow field">
@@ -235,12 +280,45 @@ class ValidationContractTests(unittest.TestCase):
                 </ul>""",
                 encoding="utf-8",
             )
-            (root / "pieces" / "tidal-loom.html").write_text(
-                '<!doctype html><html><body><canvas></canvas><script src="var4.js"></script></body></html>' + (" " * 80),
+            for bad_script in ("var2.js", "engine.js"):
+                (root / "pieces" / "tidal-loom.html").write_text(
+                    f'<!doctype html><html><body><canvas></canvas><script src="{bad_script}"></script></body></html>'
+                    + (" " * 80),
+                    encoding="utf-8",
+                )
+                with self.assertRaises(ValueError):
+                    tp.validate_selection(sel_path, root, existing_slugs={"old-piece"})
+
+    def test_brief_helpers_embed_full_gallery_and_exact_edit_anchors(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / tp.STAGING_DIR_NAME
+            staging.mkdir(parents=True)
+            (root / "pieces").mkdir()
+            (root / "index.html").write_text(
+                '<ul class="grid">\n'
+                '  <li data-patterns="flow field">\n'
+                '    <a class="card" href="pieces/old-piece.html">'
+                '<h2 class="card-title">Old Piece</h2></a>\n'
+                '  </li>\n'
+                '</ul>\n',
                 encoding="utf-8",
             )
-            with self.assertRaises(ValueError):
-                tp.validate_selection(sel_path, root, existing_slugs={"old-piece"})
+            (root / "styles.css").write_text(
+                "body { color: #fff; }\n.art-old-piece { background: #111; }\n",
+                encoding="utf-8",
+            )
+            b1 = tp.write_pass1_brief(staging, root).read_text(encoding="utf-8")
+            self.assertIn("Old Piece", b1)
+            self.assertIn("3 close variations", b1)
+
+            b2 = tp.write_pass2_brief(staging).read_text(encoding="utf-8")
+            self.assertIn("Gallery.animate", b2)
+            self.assertIn("threepass/engine.js", b2)
+
+            anchors = tp.find_gallery_edit_anchors(root)
+            self.assertIn("line 5", anchors["index_hint"])
+            self.assertIn("line 2", anchors["styles_hint"])
 
 
 class TranscriptWatcherTests(unittest.TestCase):
@@ -298,12 +376,12 @@ class PlaywrightVisualRenderTests(unittest.TestCase):
             (root / "pieces").mkdir()
 
             entries = []
-            for i in range(1, 9):
+            for i in range(1, 4):
                 html_content = _animated_canvas_html(
                     f"Variation {i}",
-                    hue_offset=i * 35,
-                    animated=(i != 7),
-                    broken=(i == 8),
+                    hue_offset=i * 75,
+                    animated=(i != 2),
+                    broken=(i == 3),
                 )
                 (staging / f"var{i}.html").write_text(html_content, encoding="utf-8")
                 entries.append(
@@ -314,26 +392,26 @@ class PlaywrightVisualRenderTests(unittest.TestCase):
             report = tp.render_candidates(
                 root, staging, manifest, early_seconds=0.35, late_seconds=0.95
             )
-            self.assertEqual(len(report["variations"]), 8)
+            self.assertEqual(len(report["variations"]), 3)
+            self.assertGreater(report["render_seconds"], 0.0)
             self.assertTrue((staging / "renders" / "sheet.png").exists())
             self.assertTrue((staging / "renders" / "report.json").exists())
 
             by_id = {item["id"]: item for item in report["variations"]}
-            for i in range(1, 7):
-                item = by_id[f"var{i}"]
-                self.assertEqual(item["errors"], [], f"var{i} had unexpected errors")
-                self.assertFalse(item["canvas_blank"])
-                self.assertTrue(item["animated"])
-                self.assertTrue((staging / "renders" / f"var{i}early.png").exists())
-                self.assertTrue((staging / "renders" / f"var{i}late.png").exists())
+            # var1 is animated and healthy
+            self.assertEqual(by_id["var1"]["errors"], [])
+            self.assertFalse(by_id["var1"]["canvas_blank"])
+            self.assertTrue(by_id["var1"]["animated"])
+            self.assertTrue((staging / "renders" / "var1early.png").exists())
+            self.assertTrue((staging / "renders" / "var1late.png").exists())
 
-            # var7 is drawn once and frozen -> non-blank, zero errors, animated=False
-            self.assertEqual(by_id["var7"]["errors"], [])
-            self.assertFalse(by_id["var7"]["canvas_blank"])
-            self.assertFalse(by_id["var7"]["animated"])
+            # var2 is drawn once and frozen -> non-blank, zero errors, animated=False
+            self.assertEqual(by_id["var2"]["errors"], [])
+            self.assertFalse(by_id["var2"]["canvas_blank"])
+            self.assertFalse(by_id["var2"]["animated"])
 
-            # var8 throws a JS ReferenceError -> captured in errors
-            self.assertTrue(by_id["var8"]["errors"])
+            # var3 throws a JS ReferenceError -> captured in errors
+            self.assertTrue(by_id["var3"]["errors"])
 
             # Smoke test promoted winner: healthy passes, broken fails
             (root / "pieces" / "winner-piece.html").write_text(
@@ -347,7 +425,7 @@ class PlaywrightVisualRenderTests(unittest.TestCase):
             with self.assertRaises(tp.PassValidationError):
                 tp.smoke_test_promoted_piece(root, "broken-piece")
 
-            # Cleanup removes staging + all 7 non-winning variations completely
+            # Cleanup removes staging + all non-winning variations completely
             tp.cleanup_staging(staging)
             self.assertFalse(staging.exists())
 
@@ -513,9 +591,9 @@ class SyncHardeningTests(unittest.TestCase):
                     "workflow_details": {
                         "script": "claude_three_pass.py",
                         "passes": 3,
-                        "variations_implemented": 8,
+                        "variations_implemented": 3,
                         "visual_evaluation": "playwright-chromium-1280x800",
-                        "winner_id": "var5",
+                        "winner_id": "var2",
                         "selection_rationale": "Richest depth & 'specular' motion",
                     },
                     "created_at": extracted["completed_at"],
@@ -552,8 +630,8 @@ class SyncHardeningTests(unittest.TestCase):
             self.assertEqual(rec["effort"], "high")
             self.assertEqual(rec["workflow"], "three-pass-visual-select")
             self.assertEqual(rec["workflow_details"]["passes"], 3)
-            self.assertEqual(rec["workflow_details"]["variations_implemented"], 8)
-            self.assertEqual(rec["workflow_details"]["winner_id"], "var5")
+            self.assertEqual(rec["workflow_details"]["variations_implemented"], 3)
+            self.assertEqual(rec["workflow_details"]["winner_id"], "var2")
 
             # First stamp modifies the HTML; second stamp is strictly idempotent
             self.assertTrue(gallery_sync.stamp_piece_metadata_html(piece_html, rec))
@@ -563,8 +641,8 @@ class SyncHardeningTests(unittest.TestCase):
             self.assertIn('<meta name="art:effort" content="high">', stamped_text)
             self.assertIn('<meta name="art:workflow" content="three-pass-visual-select">', stamped_text)
             self.assertIn('<meta name="art:passes" content="3">', stamped_text)
-            self.assertIn('<meta name="art:variations" content="8">', stamped_text)
-            self.assertIn('<meta name="art:winner-id" content="var5">', stamped_text)
+            self.assertIn('<meta name="art:variations" content="3">', stamped_text)
+            self.assertIn('<meta name="art:winner-id" content="var2">', stamped_text)
             self.assertEqual(stamped_text.count("art-metadata:start"), 1)
 
     def test_copy_gallery_excludes_threepass_staging(self) -> None:

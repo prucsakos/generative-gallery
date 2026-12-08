@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>sheet</title>
+<style>html,body{margin:0;background:#000;height:100%}body{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:4px}iframe{border:0;width:100%;height:100%}</style>
+</head><body>
+<script>
+for (let n = 1; n <= 8; n++) { const f = document.createElement('iframe'); f.src = '../threepass/var' + n + '.html?preview'; document.body.appendChild(f); }
+</script>
+</body></html>

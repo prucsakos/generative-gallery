@@ -1,28 +1,31 @@
-"""Three-pass generative art launcher driven via pyautogui and Claude Code.
+"""Fast three-pass generative art launcher driven via pyautogui and Claude Code.
 
-Leaves claude.py untouched and uses the same interactive console + noisy typing
-concept, running Claude Fable 5.2 at high effort (--model fable --effort high)
-across three dedicated passes for every gallery piece:
+Leaves claude.py untouched and keeps the same interactive console + noisy typing
+concept, running three focused high-effort passes for every gallery piece:
 
-  Pass 1 (Idea):
-      One Fable 5.2 high call designs an original gallery concept and 8 close
-      variations in threepass/idea.json.
-  Pass 2 (8 Close Variations):
-      One Fable 5.2 high call implements all 8 variations as
-      threepass/var1.html .. threepass/var8.html and writes threepass/manifest.json.
-  Visual Render (Headless Playwright):
-      Renders all 8 variations in Chromium, records console/page errors and
-      canvas motion/non-blank checks, and saves early/late screenshots plus an
-      8-up labeled contact sheet (threepass/renders/sheet.png).
-  Pass 3 (Select & Promote):
-      One Fable 5.2 high call inspects the rendered screenshots, diagnostics,
-      and code, selects the single most immersive variation of the 8, promotes
-      only that winner into pieces/, index.html, and styles.css, deletes the 7
-      non-winning variations, and writes threepass/selection.json.
+  Pass 1 (Quick Idea — Claude Fable 5.2 high):
+      One Fable 5.2 high call (`--model fable --effort high --tools Read,Write
+      --strict-mcp-config`) reads the self-contained gallery brief and designs
+      one original concept plus 3 close variations in threepass/idea.json.
+  Pass 2 (3 Close Variations — Claude Opus 5.5 high):
+      One Opus 5.5 high call (`--model opus --effort high --tools Read,Write,Edit
+      --strict-mcp-config`) implements all 3 close variations as
+      threepass/var1.html .. threepass/var3.html (optionally sharing
+      threepass/engine.js) and writes threepass/manifest.json.
+  Visual Render (Parallel Headless Playwright):
+      Renders all 3 variations concurrently in Chromium, records console/page
+      errors and canvas motion/non-blank checks, and saves early/late
+      screenshots plus a 3-up labeled contact sheet (threepass/renders/sheet.png).
+  Pass 3 (Screenshot Evaluation & Promotion — Claude Fable 5.2 high):
+      One Fable 5.2 high call (`--model fable --effort high --tools Read,Write,Edit
+      --strict-mcp-config`) inspects the rendered screenshots, diagnostics, and
+      winning code, selects the single most immersive variation of the 3,
+      promotes only that winner into pieces/, index.html, and styles.css, and
+      writes threepass/selection.json.
 
-After verifying the promoted piece with Playwright, the staging folder is
-deleted completely and sync.py mirrors ~/coorp-project into gallery/, refreshes
-metadata.json, commits, and pushes.
+After verifying the promoted piece with Playwright, the staging folder (including
+non-winning variations) is deleted completely and sync.py mirrors ~/coorp-project
+into gallery/, refreshes metadata.json, commits, and pushes.
 
 Run:
     C:\\Python314\\python.exe C:\\Users\\akos.prucs\\claude\\claude_three_pass.py
@@ -66,14 +69,45 @@ from sync import (
     sync,
 )
 
-# All 3 passes run Claude Fable 5.2 at high effort.
-MODEL = "fable"
-CANONICAL_MODEL_FALLBACK = "claude-fable-5-2"
+# Pass 1 (Idea) & Pass 3 (Visual Eval) run Fable 5.2 high; Pass 2 (3 Variations) runs Opus 5.5 high.
+FABLE_MODEL = "fable"
+FABLE_CANONICAL_FALLBACK = "claude-fable-5-2"
+OPUS_MODEL = "opus"
+OPUS_CANONICAL_FALLBACK = "claude-opus-5-5"
 EFFORT = "high"
+
+# Backward-compatible aliases kept for callers/tests inspecting module defaults.
+MODEL = FABLE_MODEL
+CANONICAL_MODEL_FALLBACK = FABLE_CANONICAL_FALLBACK
+
+PASS_CONFIG: dict[str, dict[str, str]] = {
+    "pass1": {
+        "model": FABLE_MODEL,
+        "canonical_fallback": FABLE_CANONICAL_FALLBACK,
+        "effort": EFFORT,
+        "tools": "Read,Write",
+        "label": "Fable 5.2 (high)",
+    },
+    "pass2": {
+        "model": OPUS_MODEL,
+        "canonical_fallback": OPUS_CANONICAL_FALLBACK,
+        "effort": EFFORT,
+        "tools": "Read,Write,Edit",
+        "label": "Opus 5.5 (high)",
+    },
+    "pass3": {
+        "model": FABLE_MODEL,
+        "canonical_fallback": FABLE_CANONICAL_FALLBACK,
+        "effort": EFFORT,
+        "tools": "Read,Write,Edit",
+        "label": "Fable 5.2 (high)",
+    },
+}
+
 WORKFLOW_NAME = "three-pass-visual-select"
 
 STAGING_DIR_NAME = "threepass"
-VARIATION_COUNT = 8
+VARIATION_COUNT = 3
 VARIATION_IDS = tuple(f"var{i}" for i in range(1, VARIATION_COUNT + 1))
 
 STATE_FILE = Path(__file__).with_name("three_pass_state.json")
@@ -81,10 +115,33 @@ STATE_FILE = Path(__file__).with_name("three_pass_state.json")
 # All typed prompts use only letters, digits, spaces, commas, and periods so
 # pyautogui never mistypes AltGr / layout-dependent characters on non-US keyboards.
 SAFE_PROMPT_PATTERN = re.compile(r"[A-Za-z0-9 ,.]+")
+SAFE_COMMAND_PATTERN = re.compile(r"[A-Za-z0-9 ,.-]+")
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PATTERN_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?: [a-z0-9]+)*$")
 CARD_TITLE_PATTERN = re.compile(r'<h2 class="card-title">(.*?)</h2>', re.DOTALL)
 HTML_SCRIPT_SRC_PATTERN = re.compile(r'<script[^>]+src="([^"]+)"', re.IGNORECASE)
+TEMP_SCRIPT_NAME_PATTERN = re.compile(r"^(?:var\d+|engine|shared_engine)\.js$", re.IGNORECASE)
+
+KNOWN_PATTERNS = (
+    "boids",
+    "cellular automaton",
+    "circle packing",
+    "differential growth",
+    "falling sand",
+    "flow field",
+    "fractal branching",
+    "gravity wells",
+    "l system",
+    "lissajous",
+    "marching squares",
+    "phyllotaxis",
+    "reaction diffusion",
+    "spirograph",
+    "strange attractor",
+    "truchet tiles",
+    "voronoi",
+    "wave interference",
+)
 
 INDEX_LOCK_REMINDER = (
     " Do not change the design, layout, search or scripts of index.html, "
@@ -94,26 +151,27 @@ INDEX_LOCK_REMINDER = (
 WINDOW_OPEN_WAIT_SECONDS = 1.5
 CLAUDE_START_WAIT_SECONDS = 15.0
 FOCUS_SETTLE_SECONDS = 0.3
-POLL_INTERVAL_SECONDS = 1.0
-ARTIFACT_FLUSH_GRACE_SECONDS = 2.5
+POLL_INTERVAL_SECONDS = 0.5
+ARTIFACT_FLUSH_GRACE_SECONDS = 1.5
 
+# Typing cadence intentionally preserved.
 KEY_DELAY_MEAN_SECONDS = 0.09
 KEY_DELAY_NOISE_SECONDS = 0.04
 KEY_DELAY_MIN_SECONDS = 0.02
 
-CYCLE_PAUSE_MEAN_SECONDS = 60.0
-CYCLE_PAUSE_NOISE_SECONDS = 15.0
-CYCLE_PAUSE_MIN_SECONDS = 30.0
+CYCLE_PAUSE_MEAN_SECONDS = 10.0
+CYCLE_PAUSE_NOISE_SECONDS = 3.0
+CYCLE_PAUSE_MIN_SECONDS = 5.0
 
 PASS_TIMEOUT_SECONDS = {
-    "pass1": 900,
-    "pass2": 2400,
-    "pass3": 1200,
+    "pass1": 480,
+    "pass2": 900,
+    "pass3": 600,
 }
 
 RENDER_VIEWPORT = {"width": 1280, "height": 800}
-EARLY_CAPTURE_SECONDS = 1.5
-LATE_CAPTURE_SECONDS = 5.0
+EARLY_CAPTURE_SECONDS = 1.2
+LATE_CAPTURE_SECONDS = 3.8
 MIN_CANVAS_VARIANCE = 1.0
 MIN_MOTION_DELTA = 0.25
 
@@ -201,12 +259,29 @@ def assert_safe_prompt(prompt: str) -> str:
     return prompt
 
 
-def claude_command(session_id: str) -> str:
-    """Interactive Claude Code launch command for Fable 5.2 high with a fixed session ID."""
-    return (
-        f"claude --dangerously-skip-permissions "
-        f"--model {MODEL} --effort {EFFORT} --session-id {session_id}"
-    )
+def claude_command(
+    session_id: str,
+    model: str = MODEL,
+    effort: str = EFFORT,
+    tools: str | None = None,
+) -> str:
+    """Interactive Claude Code launch command with strict MCP isolation and scoped tools."""
+    parts = [
+        "claude",
+        "--dangerously-skip-permissions",
+        "--strict-mcp-config",
+        "--disable-slash-commands",
+        f"--model {model}",
+        f"--effort {effort}",
+    ]
+    if tools:
+        parts.append(f"--tools {tools}")
+    parts.append(f"--session-id {session_id}")
+    command = " ".join(parts)
+    if SAFE_COMMAND_PATTERN.fullmatch(command) is None:
+        bad = sorted({ch for ch in command if not SAFE_COMMAND_PATTERN.fullmatch(ch)})
+        raise ValueError(f"Unsafe characters in claude command: {bad!r}")
+    return command
 
 
 def wait_for_new_console_window(
@@ -327,13 +402,15 @@ def transcript_turn_status(transcript_path: Path) -> tuple[int, bool]:
 
 
 def summarize_existing_gallery(project_dir: Path) -> dict[str, Any]:
-    """Read existing titles and pattern counts from `index.html` for Pass 1 freshness."""
+    """Read existing titles, slugs, and pattern counts from `index.html` for Pass 1 freshness."""
     index_path = project_dir / "index.html"
     if not index_path.exists():
-        return {"piece_count": 0, "patterns": {}, "recent_titles": []}
+        return {"piece_count": 0, "patterns": {}, "titles": [], "slugs": []}
     text = index_path.read_text(encoding="utf-8", errors="replace")
     pattern_counts: dict[str, int] = {}
-    for raw_patterns, _slug in CARD_PATTERN.findall(text):
+    slugs: list[str] = []
+    for raw_patterns, slug in CARD_PATTERN.findall(text):
+        slugs.append(slug)
         for pat in raw_patterns.split(","):
             name = pat.strip().lower()
             if name:
@@ -342,11 +419,50 @@ def summarize_existing_gallery(project_dir: Path) -> dict[str, Any]:
         html.unescape(re.sub(r"\s+", " ", raw).strip())
         for raw in CARD_TITLE_PATTERN.findall(text)
     ]
+    pieces_dir = project_dir / "pieces"
+    if pieces_dir.exists():
+        file_slugs = {p.stem for p in pieces_dir.glob("*.html")}
+        slugs = sorted(set(slugs) | file_slugs)
+    else:
+        slugs = sorted(set(slugs))
     return {
         "piece_count": len(titles),
         "patterns": dict(sorted(pattern_counts.items(), key=lambda kv: (-kv[1], kv[0]))),
-        "recent_titles": titles[-30:],
+        "titles": titles,
+        "slugs": slugs,
     }
+
+
+def find_gallery_edit_anchors(project_dir: Path) -> dict[str, str]:
+    """Locate the exact line ranges in `index.html` and `styles.css` so Pass 3 avoids full scans."""
+    index_hint = "Read the end of `<ul class=\"grid\">` in `index.html`."
+    index_path = project_dir / "index.html"
+    if index_path.exists():
+        lines = index_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        for idx, line in enumerate(lines, 1):
+            if "</ul>" in line:
+                start = max(1, idx - 12)
+                end = min(len(lines), idx + 3)
+                index_hint = f"Read ONLY lines {start}-{end} of `index.html` (closing `</ul>` is at line {idx})."
+                break
+
+    styles_hint = "Read the last `.art-*` rule near the end of `styles.css`."
+    styles_path = project_dir / "styles.css"
+    if styles_path.exists():
+        lines = styles_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        last_art_line = None
+        for idx, line in enumerate(lines, 1):
+            if line.lstrip().startswith(".art-"):
+                last_art_line = idx
+        if last_art_line is not None:
+            start = max(1, last_art_line - 4)
+            end = min(len(lines), last_art_line + 14)
+            styles_hint = (
+                f"Read ONLY lines {start}-{end} of `styles.css` "
+                f"(last `.art-*` rule starts at line {last_art_line})."
+            )
+
+    return {"index_hint": index_hint, "styles_hint": styles_hint}
 
 
 def validate_idea(path: Path, project_dir: Path | None = None) -> dict[str, Any]:
@@ -392,10 +508,17 @@ def validate_idea(path: Path, project_dir: Path | None = None) -> dict[str, Any]
 
 
 def validate_manifest(path: Path, staging_dir: Path) -> dict[str, Any]:
-    """Validate `threepass/manifest.json` and verify all 8 variation HTML files exist."""
+    """Validate `threepass/manifest.json` and verify all 3 variation HTML files exist."""
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("manifest.json must be a JSON object")
+    shared_js = data.get("shared_js")
+    if shared_js:
+        if not isinstance(shared_js, str) or "/" in shared_js or "\\" in shared_js:
+            raise ValueError(f"Invalid shared_js filename: {shared_js!r}")
+        shared_file = staging_dir / shared_js
+        if not shared_file.exists() or shared_file.stat().st_size < 50:
+            raise ValueError(f"Missing or empty shared_js: {shared_file.name}")
     variations = data.get("variations")
     if not isinstance(variations, list) or len(variations) != VARIATION_COUNT:
         raise ValueError(f"manifest.json must list exactly {VARIATION_COUNT} variations")
@@ -449,14 +572,15 @@ def validate_selection(
     if STAGING_DIR_NAME in html_text:
         raise ValueError(f"pieces/{slug}.html must not reference '{STAGING_DIR_NAME}'")
     for src in HTML_SCRIPT_SRC_PATTERN.findall(html_text):
-        if re.fullmatch(r"var[1-8]\.js", src.strip()):
+        cleaned_src = src.strip()
+        if TEMP_SCRIPT_NAME_PATTERN.fullmatch(cleaned_src):
             raise ValueError(
                 f"pieces/{slug}.html still references temporary candidate script {src!r}"
             )
-        if not src.startswith(("http://", "https://", "../")):
-            script_path = piece_html.parent / src
+        if not cleaned_src.startswith(("http://", "https://", "../")):
+            script_path = piece_html.parent / cleaned_src
             if not script_path.exists():
-                raise ValueError(f"Referenced local script missing: pieces/{src}")
+                raise ValueError(f"Referenced local script missing: pieces/{cleaned_src}")
 
     index_text = (project_dir / "index.html").read_text(encoding="utf-8", errors="replace")
     card_slugs = {card_slug for _patterns, card_slug in CARD_PATTERN.findall(index_text)}
@@ -486,38 +610,51 @@ def validate_selection(
 
 
 def write_pass1_brief(staging_dir: Path, project_dir: Path) -> Path:
-    """Write detailed Pass 1 instructions + existing gallery summary to `threepass/brief1.md`."""
+    """Write a self-contained, fast Pass 1 brief to `threepass/brief1.md`."""
     summary = summarize_existing_gallery(project_dir)
-    pattern_lines = "\n".join(
-        f"- {name}: {count}" for name, count in list(summary["patterns"].items())[:30]
-    ) or "- (none yet)"
-    recent_lines = "\n".join(f"- {title}" for title in summary["recent_titles"]) or "- (none yet)"
-    brief = f"""# Pass 1 — Original Concept & 8 Close Variations
+    pattern_lines = ", ".join(
+        f"{name} ({count})" for name, count in summary["patterns"].items()
+    ) or "(none yet)"
+    known_patterns = ", ".join(KNOWN_PATTERNS)
+    titles_block = " | ".join(summary["titles"]) or "(none yet)"
+    recent_titles = "\n".join(f"- {title}" for title in summary["titles"][-20:]) or "- (none yet)"
+    brief = f"""# Pass 1 — Quick Original Concept & 3 Close Variations
 
-You are designing ONE extraordinary, museum-grade 2D HTML5 Canvas generative art piece
-for this gallery, planned as **8 close variations** of the exact same visual universe.
+> **FAST-PASS RULE:** Everything about the existing gallery is included below.
+> Do **NOT** inspect other files or browse the repository. Read this brief, design
+> the concept + 3 close variations, write `threepass/idea.json` in a single `Write`
+> call, and stop immediately.
+
+You are designing ONE extraordinary, museum-grade 2D HTML5 Canvas generative art
+piece for this gallery, planned as **3 close variations** (`var1`, `var2`, `var3`)
+of the exact same visual universe.
 
 ## Existing Gallery Snapshot ({summary["piece_count"]} pieces)
-Current pattern counts (prefer under-explored ideas or surprising new syntheses):
+**Standard pattern names (reuse when applicable, or introduce a clean 1-3 word lowercase name):**
+{known_patterns}
+
+**Current pattern counts (favor under-explored techniques or surprising syntheses):**
 {pattern_lines}
 
-Recent titles (do NOT repeat these concepts or phrasings):
-{recent_lines}
+**Most recent 20 titles (do NOT echo these concepts or phrasings):**
+{recent_titles}
+
+**All existing titles (do NOT duplicate any concept or slug):**
+{titles_block}
 
 ## Creative Direction
-1. Invent ONE bold, deeply immersive visual system that feels hypnotic, atmospheric,
-   wall-worthy, and genuinely alive in motion on a dark gallery ground (with optional
-   subtle light-ground toggle if it enhances the concept).
-2. The 8 variations MUST be **close variations** — clearly siblings from the exact same
-   core mathematical/physical mechanism and cohesive palette family, NOT 8 unrelated ideas.
-3. Give each of the 8 variations (`var1` through `var8`) one deliberate, meaningful
-   parameter/structural shift that changes the feeling of immersion, such as:
-   - spatial composition / symmetry order / focal breathing room
-   - filament density, stroke weight, trail persistence, or luminous layering
-   - harmonic frequency ratio, phase coupling, or drift tempo
-   - depth cues (parallax, mist/vignette, specular crests, subtle micro-grain)
-   - palette emphasis (restrained monochrome vs mineral/ember accents)
-4. Do NOT edit `pieces/`, `index.html`, or `styles.css` in this pass.
+1. Invent ONE bold, deeply immersive, hypnotic 2D Canvas visual system on a dark
+   gallery ground that looks vivid by `t = {EARLY_CAPTURE_SECONDS:.1f}s` and richly
+   developed by `t = {LATE_CAPTURE_SECONDS:.1f}s`.
+2. The 3 variations (`var1`, `var2`, `var3`) MUST be **close variations** sharing ONE
+   core mathematical/physical engine and cohesive palette family — NOT 3 unrelated ideas.
+3. Make each of the 3 variations shift a bold, immediately visible axis so they read
+   as unmistakable siblings side by side in a 3-up screenshot sheet:
+   - `var1`: balanced baseline composition & luminous atmosphere
+   - `var2`: bolder structural geometry / density / trail persistence shift
+   - `var3`: distinct harmonic rhythm, depth layering, or mineral/ember accent emphasis
+4. Keep `shared_architecture` crisp and implementable in ~220–320 lines of fast 2D Canvas JS.
+5. Do NOT edit `pieces/`, `index.html`, or `styles.css` in this pass.
 
 ## Required Output: `threepass/idea.json`
 Write ONLY valid JSON to `threepass/idea.json` with this exact structure:
@@ -530,31 +667,26 @@ Write ONLY valid JSON to `threepass/idea.json` with this exact structure:
   "technique": "plain ascii technique phrase under 100 chars no hyphens or quotes",
   "mood": "plain ascii mood phrase under 60 chars no hyphens or quotes",
   "palette": "plain ascii palette phrase under 60 chars no hyphens or quotes",
-  "concept_summary": "2 to 4 sentences describing the core visual world and why it is immersive.",
-  "shared_architecture": "Concrete math, simulation, layering, color, and animation design shared across all 8 variations.",
+  "concept_summary": "2 to 3 sentences describing the visual world and why it is immersive.",
+  "shared_architecture": "Concrete math, simulation, layering, color, and animation loop shared by all 3 variations.",
   "variations": [
     {{
       "id": "var1",
       "subtitle": "Short evocative variation subtitle",
-      "focus": "The exact visual/rhythmic axis this variation explores",
+      "focus": "Exact visual/rhythmic axis var1 explores",
       "parameters": "Concrete numeric/structural parameters distinguishing var1"
     }},
     {{ "id": "var2", "subtitle": "...", "focus": "...", "parameters": "..." }},
-    {{ "id": "var3", "subtitle": "...", "focus": "...", "parameters": "..." }},
-    {{ "id": "var4", "subtitle": "...", "focus": "...", "parameters": "..." }},
-    {{ "id": "var5", "subtitle": "...", "focus": "...", "parameters": "..." }},
-    {{ "id": "var6", "subtitle": "...", "focus": "...", "parameters": "..." }},
-    {{ "id": "var7", "subtitle": "...", "focus": "...", "parameters": "..." }},
-    {{ "id": "var8", "subtitle": "...", "focus": "...", "parameters": "..." }}
+    {{ "id": "var3", "subtitle": "...", "focus": "...", "parameters": "..." }}
   ]
 }}
 ```
 
 Rules for JSON fields:
-- `slug`: lowercase ASCII letters, digits, and single hyphens only (`a-z0-9-`), must not duplicate any existing file in `pieces/`.
-- `patterns`: 1 or 2 lowercase pattern names (`a-z0-9` and spaces only, no hyphens). Reuse `CLAUDE.md` pattern names when applicable, or introduce a clean 1-3 word lowercase name if truly novel.
-- `technique`, `mood`, `palette`: plain English using only letters, digits, spaces, and commas (no hyphens, colons, apostrophes, or quotes).
-- `variations`: MUST have **exactly 8** entries with ids `var1` through `var8` in order.
+- `slug`: lowercase ASCII letters, digits, and single hyphens only (`a-z0-9-`), must not match any existing piece.
+- `patterns`: 1 or 2 lowercase pattern names (`a-z0-9` and spaces only, no hyphens).
+- `technique`, `mood`, `palette`: plain English using ONLY letters, digits, spaces, and commas (no hyphens, colons, apostrophes, or quotes).
+- `variations`: MUST have **exactly 3** entries with ids `var1`, `var2`, `var3` in order.
 """
     brief_path = staging_dir / "brief1.md"
     brief_path.write_text(brief, encoding="utf-8", newline="\n")
@@ -562,64 +694,100 @@ Rules for JSON fields:
 
 
 def write_pass2_brief(staging_dir: Path) -> Path:
-    """Write detailed Pass 2 instructions to `threepass/brief2.md`."""
-    brief = """# Pass 2 — Implement All 8 Close Variations
+    """Write a self-contained, fast Pass 2 implementation brief for Opus high."""
+    brief = f"""# Pass 2 — Fast Implementation of 3 Close Variations (Opus High)
 
-Read `threepass/idea.json` and inspect `CLAUDE.md`, `styles.css`, `shared.js`, and 1-2
-recent pieces in `pieces/` (for example `pieces/moire-echo-waves.html` and
-`pieces/moire-echo-waves.js`) to match the gallery's exact conventions.
+> **FAST-PASS RULE:** Everything you need about the gallery HTML structure, CSS
+> classes, and `shared.js` API is included below. Do **NOT** read `shared.js`,
+> `styles.css`, `index.html`, or other files in `pieces/`. Read ONLY
+> `threepass/idea.json`, then write the 3 variations directly and finish immediately.
+> Headless Chromium will automatically render and verify all 3 right after this pass.
 
-## What to Build
-Implement ALL 8 close variations (`var1` through `var8`) inside the `threepass/` folder:
-- `threepass/var1.html` through `threepass/var8.html`
-- Optional companion scripts `threepass/var1.js` through `threepass/var8.js`
-  (or inline `<script>` inside each HTML file — keep each variation completely
-  self-contained aside from `../styles.css` and `../shared.js` so any single
-  variation can be cleanly promoted later).
+## Recommended Fast Architecture (Shared Engine + 3 Thin Wrappers)
+Write **4 code files + `manifest.json`** inside `threepass/`:
+1. `threepass/engine.js` — ONE clean, fast (~220–350 line) 2D Canvas engine that reads
+   `window.VARIATION_CONFIG` and runs via `Gallery.animate(...)`.
+2. `threepass/var1.html`, `threepass/var2.html`, `threepass/var3.html` — THREE thin
+   HTML pages, each setting its own `window.VARIATION_CONFIG = {{ ... }}` inline and
+   loading `<script src="../shared.js"></script>` + `<script src="engine.js"></script>`.
+3. `threepass/manifest.json` — written **LAST**.
 
-Because `threepass/varN.html` is at the exact same folder depth as `pieces/<slug>.html`,
-use the exact same relative paths:
-- `<link rel="stylesheet" href="../styles.css">`
-- `<script src="../shared.js"></script>`
-- `<a class="back" href="../index.html">&larr; Gallery</a>`
+(You may alternatively write self-contained `var1.html`..`var3.html` with inline JS or
+`var1.js`..`var3.js`, as long as every file lives inside `threepass/`.)
 
-## Craft & Technical Requirements (Every Variation)
+## Exact Gallery HTML Skeleton (same depth as `pieces/<slug>.html`)
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title of the Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="piece-page">
+  <header class="piece-header">
+    <a class="back" href="../index.html">&larr; Gallery</a>
+    <h1>Title of the Work</h1>
+  </header>
+  <p class="piece-statement">One or two concise sentences describing the piece and pointer interaction.</p>
+
+  <canvas class="piece-canvas" aria-label="Short visual description of the canvas"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <script src="../shared.js"></script>
+  <script>
+    window.VARIATION_CONFIG = {{ /* variation-specific numeric & palette parameters */ }};
+  </script>
+  <script src="engine.js"></script>
+</body>
+</html>
+```
+
+## Compact `../shared.js` (`window.Gallery`) API Cheatsheet
+- `Gallery.animate({{ canvas, setup(ctx, size), draw(ctx, size, dt, time), cycle: 0 }})`:
+  Handles HiDPI `devicePixelRatio` scaling (drawing is in CSS pixels `size.width x size.height`),
+  resize, fade-in, pause (`Space`), and `?preview` / `is-preview` / `is-thumb` modes automatically.
+  Set `cycle: 0` for endless pieces, or a positive seconds number / `done()` function for pieces
+  that gently restart.
+- `Gallery.createRandom(seed)` -> `{{ next(), range(min, max), pick(arr) }}` (seeded mulberry32 PRNG).
+- `Gallery.seedFromUrl(defaultSeed)` -> integer seed from `?seed=...` or default.
+- `Gallery.createNoise(seed)` / `Gallery.createLayeredNoise(seed, octaves)` -> smooth 2D value/fBm noise.
+- `Gallery.trackWindowPointer(canvas)` -> `{{ x, y, active, down }}` in CSS pixels.
+- `Gallery.fillBackground(ctx, size, color)`, `Gallery.fillRadialGlow(ctx, x, y, r, inner, outer)`.
+- `Gallery.createPixelBuffer(w, h)` / `Gallery.drawStretched(ctx, buf, size)` for fast offscreen fields.
+- `Gallery.TAU` (`Math.PI * 2`), `Gallery.mix(a, b, t)`, `Gallery.wrap(v, max)`.
+- Keyboard shortcuts: `shared.js` handles `Space` pause; optional `R` (reseed) / `S` (save PNG) welcome.
+
+## Craft & Speed Requirements
 1. **Plain HTML, CSS, and 2D Canvas API** — zero external JS libraries, no build step.
-2. **True immersion & visual craft** — rich atmospheric depth, layered composition,
-   nuanced light/luminosity, smooth 60fps-friendly animation that looks captivating both
-   at `t = 1.5s` and `t = 5.0s` and sustains indefinitely without freezing, clipping,
-   or blowing out to solid white/black.
-3. **Close-variation discipline** — all 8 must clearly belong to the single concept in
-   `threepass/idea.json`, yet show unmistakable visual/rhythmic differences when viewed
-   side by side in a 4x2 contact sheet.
-4. **Gallery standards**:
-   - Crisp `devicePixelRatio` scaling and clean window resize handling.
-   - Respects `?preview` mode cleanly (remember `shared.js` adds `is-preview` to `<html>`).
-   - Seeded randomness (`Gallery.createRandom` or deterministic PRNG) so renders are
-     reproducible, plus subtle pointer interaction and `R` (new seed) / `S` (save PNG)
-     / `Space` (pause) where natural.
-   - **Zero console errors and zero uncaught exceptions.**
+2. **Immediate visual richness**: pre-warm/pre-roll the simulation in `setup()` if needed so the
+   canvas is already luminous, structured, and unmistakably alive at `t = {EARLY_CAPTURE_SECONDS:.1f}s`
+   and evolves clearly by `t = {LATE_CAPTURE_SECONDS:.1f}s` (smooth 60fps, never blank, never clipped to white/black).
+3. **Unmistakable close-variation contrast**: all 3 must visibly differ in the 3-up contact sheet
+   (composition/density, trail/glow depth, rhythm/accent) while clearly sharing one artistic universe.
+4. **Zero console errors, zero uncaught exceptions, clean `?preview` support.**
 5. **Do NOT touch `pieces/`, `index.html`, `styles.css`, or `shared.js` in Pass 2.**
 
 ## Required Final File: `threepass/manifest.json`
-Write `threepass/manifest.json` **LAST**, after all 8 variations are completely saved:
+Write `threepass/manifest.json` **LAST**, after all 3 variations are saved:
 
 ```json
-{
+{{
+  "shared_js": "engine.js",
   "variations": [
-    {
-      "id": "var1",
-      "html": "var1.html",
-      "js": "var1.js",
-      "subtitle": "Short variation subtitle",
-      "notes": "Key visual and parameter traits of var1"
-    }
+    {{ "id": "var1", "html": "var1.html", "js": null, "subtitle": "Short subtitle", "notes": "Key traits" }},
+    {{ "id": "var2", "html": "var2.html", "js": null, "subtitle": "Short subtitle", "notes": "Key traits" }},
+    {{ "id": "var3", "html": "var3.html", "js": null, "subtitle": "Short subtitle", "notes": "Key traits" }}
   ]
-}
+}}
 ```
 
-- List all 8 variations in order `var1` through `var8`.
-- Set `"js": null` if a variation's script is inline in its `.html` file, or `"varN.js"` if external.
+- List all 3 variations in order `var1`, `var2`, `var3`.
+- Set `"shared_js": null` if not using `engine.js`, and `"js": "varN.js"` if using per-variation JS files.
 """
     brief_path = staging_dir / "brief2.md"
     brief_path.write_text(brief, encoding="utf-8", newline="\n")
@@ -627,9 +795,13 @@ Write `threepass/manifest.json` **LAST**, after all 8 variations are completely 
 
 
 def write_pass3_brief(
-    staging_dir: Path, idea: dict[str, Any], render_report: dict[str, Any]
+    staging_dir: Path,
+    project_dir: Path,
+    idea: dict[str, Any],
+    render_report: dict[str, Any],
+    manifest: dict[str, Any] | None = None,
 ) -> Path:
-    """Write detailed Pass 3 visual judging & promotion instructions to `threepass/brief3.md`."""
+    """Write focused Pass 3 visual judging & promotion instructions to `threepass/brief3.md`."""
     rows = []
     for item in render_report.get("variations", []):
         status = "OK"
@@ -648,45 +820,69 @@ def write_pass3_brief(
         )
     table = "\n".join(rows)
     patterns_attr = ", ".join(idea["patterns"])
-    brief = f"""# Pass 3 — Visual Selection & Promotion of the Single Most Immersive Piece
+    anchors = find_gallery_edit_anchors(project_dir)
+    shared_js_note = ""
+    if manifest and manifest.get("shared_js"):
+        shared_js_note = (
+            f"\n- Note: Pass 2 used shared script `threepass/{manifest['shared_js']}`. "
+            f"Combine the winning variation's config and `threepass/{manifest['shared_js']}` "
+            "into ONE self-contained `pieces/<slug>.js` (no reference to `engine.js` or `threepass/`)."
+        )
+    brief = f"""# Pass 3 — Visual Screenshot Evaluation & Promotion (3 Variations)
 
-All 8 close variations have been rendered in headless Chromium at `1280x800` at
-`t = {EARLY_CAPTURE_SECONDS:.1f}s` (early) and `t = {LATE_CAPTURE_SECONDS:.1f}s` (developed).
+> **FAST-PASS RULE:** All 3 variations have already been rendered below, and the
+> runner will smoke-test the promoted piece and delete `threepass/` automatically
+> after this pass. Do **NOT** delete files in `threepass/` yourself, and do **NOT**
+> scan unrelated files in the repo. Follow Steps 1–4 directly and finish quickly.
+
+All 3 close variations were rendered in headless Chromium at `1280x800` at
+`t = {render_report.get('early_seconds', EARLY_CAPTURE_SECONDS):.1f}s` (early) and
+`t = {render_report.get('late_seconds', LATE_CAPTURE_SECONDS):.1f}s` (developed).
 
 ## Render Diagnostics (`threepass/renders/report.json`)
 | ID | Subtitle | Status | Metrics | Full-Res Frames |
 |---|---|---|---|---|
 {table}
 
-## Step 1 — Visually Inspect the Artworks
-1. Use the `Read` tool to inspect `threepass/renders/sheet.png` first (all 8 variations side by side).
+## Step 1 — Visually Inspect the Screenshots
+1. Use `Read` on `threepass/renders/sheet.png` (all 3 variations side by side).
 2. Disqualify any variation with runtime errors, blank canvas, or frozen motion (unless all failed).
-3. Use the `Read` tool to inspect the full-resolution `early` and `late` PNGs of your top
-   3 to 4 finalists, and read their source files in `threepass/` to verify motion smoothness,
-   code cleanliness, and `?preview` compatibility.
+3. Use `Read` on the full-resolution `late.png` (and `early.png` where helpful) of the
+   candidates to compare depth, composition, luminosity, and motion evolution.
 
-## Step 2 — Choose the SINGLE Most Immersive Art Piece of the 8
+## Step 2 — Choose the SINGLE Most Immersive Art Piece of the 3
 Evaluate on:
-- **Spatial depth & immersion**: does it pull the viewer into a living world you want to stare at?
-- **Motion evolution**: does the shift from early (`1.5s`) to late (`5.0s`) feel alive, balanced, and hypnotic?
-- **Composition & luminosity**: wall-worthy framing, refined contrast, zero muddiness or visual clutter.
-- **Technical perfection**: zero console errors, crisp HiDPI rendering, smooth resize and `?preview` support.
+- **Spatial depth & immersion**: pulls the viewer into a living world worth staring at.
+- **Motion evolution**: alive, balanced, and hypnotic from early to late frame.
+- **Composition & luminosity**: wall-worthy framing, refined contrast, zero muddiness.
+- **Technical cleanliness**: zero errors, crisp HiDPI rendering, smooth `?preview` support.
 
 ## Step 3 — Promote ONLY the Single Winner into the Gallery
-Follow `CLAUDE.md` strictly:
-1. Choose a clean slug (default `{idea["slug"]}`, or refine it if another slug fits the winner better,
-   must be lowercase `a-z0-9-` and not collide with an existing file in `pieces/`).
-2. **Use the `Write` tool** to create `pieces/<slug>.html` (and `pieces/<slug>.js` if using a separate
-   script). If the winner used `varN.js`, copy/adapt it to `pieces/<slug>.js` and update `<script src="<slug>.js">`
-   in `pieces/<slug>.html`. Never leave any reference to `threepass/` or `var1`..`var8`.
-3. Append ONE card as the last item of `<ul class="grid">` in `index.html` using the EXACT format
-   from `CLAUDE.md` (NO static `<iframe>` inside `.card-art`, and set `data-patterns="{patterns_attr}"`).
-4. Add ONE `.art-<slug>` preview gradient rule to `styles.css` in the card-art section.
-5. Do NOT change any other part of `index.html` or `styles.css`.
+1. Choose slug `{idea["slug"]}` (or refine if needed; lowercase `a-z0-9-`, no collision in `pieces/`).
+2. `Read` the winning variation's source file(s) in `threepass/` and use `Write` to create
+   `pieces/<slug>.html` and `pieces/<slug>.js` (or inline script).{shared_js_note}
+   - Never leave any reference to `threepass/`, `engine.js`, or `var1`..`var3` in `pieces/<slug>.html`.
+   - Fix any tiny visual or resize defect you spotted during inspection if warranted.
+3. Append ONE card right before `</ul>` in `index.html`:
+   - {anchors["index_hint"]}
+   - Use this exact card format (NO static `<iframe>` inside `.card-art`, NO other edits):
+```html
+      <li data-patterns="{patterns_attr}">
+        <a class="card" href="pieces/<slug>.html">
+          <div class="card-art art-<slug>"></div>
+          <div class="card-body">
+            <h2 class="card-title">{idea["title"]}</h2>
+            <p class="card-meta">One concise line describing the piece</p>
+          </div>
+        </a>
+      </li>
+```
+4. Add ONE `.art-<slug>` preview gradient rule to `styles.css`:
+   - {anchors["styles_hint"]}
+   - Do NOT change any other rule in `styles.css` or `index.html`.
 
-## Step 4 — Delete the 7 Non-Winning Variations & Write `threepass/selection.json`
-1. Delete the 7 non-winning `varN.html` (and any `varN.js`) files from `threepass/`.
-2. Write `threepass/selection.json` **LAST** with this exact JSON schema:
+## Step 4 — Write `threepass/selection.json` LAST
+Write `threepass/selection.json` with this exact JSON schema and stop immediately:
 
 ```json
 {{
@@ -696,9 +892,11 @@ Follow `CLAUDE.md` strictly:
   "html_path": "pieces/{idea["slug"]}.html",
   "js_path": "pieces/{idea["slug"]}.js",
   "patterns": {json.dumps(idea["patterns"])},
-  "rationale": "Clear visual critique explaining why this variation is the single most immersive of the 8.",
+  "rationale": "Concise visual critique explaining why this variation is the single most immersive of the 3.",
   "rankings": [
-    {{"id": "var1", "score": 9.4, "note": "brief visual note"}}
+    {{"id": "var1", "score": 9.2, "note": "brief visual note"}},
+    {{"id": "var2", "score": 8.6, "note": "brief visual note"}},
+    {{"id": "var3", "score": 8.1, "note": "brief visual note"}}
   ]
 }}
 ```
@@ -712,10 +910,9 @@ Set `"js_path": null` if the promoted piece has an inline `<script>`.
 def build_pass1_prompt() -> str:
     """Keyboard-layout-safe Pass 1 prompt typed via pyautogui."""
     prompt = (
-        "Read brief1.md in the threepass folder and design one original generative "
-        "art concept with eight close variations for the gallery. Write your "
-        "complete plan to idea.json in the threepass folder following the schema "
-        "in brief1.md."
+        "Read brief1.md in the threepass folder and quickly design one original "
+        "generative art concept with three close variations. Write idea.json in "
+        "the threepass folder following brief1.md and stop."
     )
     return assert_safe_prompt(prompt)
 
@@ -723,10 +920,10 @@ def build_pass1_prompt() -> str:
 def build_pass2_prompt() -> str:
     """Keyboard-layout-safe Pass 2 prompt typed via pyautogui."""
     prompt = (
-        "Read brief2.md and idea.json in the threepass folder. Implement all eight "
-        "close variations as var1.html through var8.html in the threepass folder "
-        "using plain HTML, CSS, and 2D canvas with shared.js, then write "
-        "manifest.json in the threepass folder."
+        "Read brief2.md and idea.json in the threepass folder. Quickly implement "
+        "all three close variations as var1.html through var3.html in the "
+        "threepass folder using plain HTML, CSS, and 2D canvas with shared.js, "
+        "then write manifest.json in the threepass folder and stop."
     )
     return assert_safe_prompt(prompt)
 
@@ -740,12 +937,11 @@ def build_pass3_prompt(idea: dict[str, Any]) -> str:
     prompt = (
         f"Add a new piece to the gallery. Technique, {technique}. "
         f"Mood, {mood}. Palette, {palette}. "
-        "Give it the winning design from the eight close variations. "
-        "Read brief3.md in the threepass folder, inspect the rendered images and "
-        "code of all eight variations, choose the single most immersive art piece "
-        "of the eight, promote only that winner into pieces and index.html and "
-        f"styles.css with data patterns set to {patterns}, delete the seven non "
-        "winning variations, and write selection.json in the threepass folder."
+        "Give it the winning design from the three close variations. "
+        "Read brief3.md in the threepass folder, inspect the rendered screenshots "
+        "of all three variations, promote the single most immersive winner into "
+        f"pieces, index.html, and styles.css with data patterns set to {patterns}, "
+        "and write selection.json in the threepass folder."
         + INDEX_LOCK_REMINDER
     )
     return assert_safe_prompt(prompt)
@@ -877,7 +1073,7 @@ def _contact_sheet_html(items: list[dict[str, Any]]) -> str:
 <html lang="en"><head><meta charset="utf-8"><style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{ background: #0c0e14; color: #eef1f7; font-family: Segoe UI, Inter, sans-serif; padding: 16px; }}
-  .grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }}
   .cell {{ background: #151924; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; overflow: hidden; }}
   .head {{ display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.08); }}
   .vid {{ font-weight: 700; color: #f4c675; letter-spacing: 0.04em; }}
@@ -901,7 +1097,8 @@ def render_candidates(
     early_seconds: float = EARLY_CAPTURE_SECONDS,
     late_seconds: float = LATE_CAPTURE_SECONDS,
 ) -> dict[str, Any]:
-    """Render all 8 variations in headless Playwright and build `renders/sheet.png` + `report.json`."""
+    """Render all 3 variations concurrently in headless Playwright and build `sheet.png` + `report.json`."""
+    render_started = time.monotonic()
     renders_dir = staging_dir / "renders"
     renders_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
@@ -909,7 +1106,9 @@ def render_candidates(
     with LocalStaticServer(project_dir) as base_url:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
+            slots: list[dict[str, Any]] = []
             try:
+                # Open and navigate all 3 variations concurrently inside separate contexts.
                 for entry in manifest["variations"]:
                     vid = entry["id"]
                     url = f"{base_url}/{STAGING_DIR_NAME}/{entry['html']}?preview"
@@ -934,24 +1133,67 @@ def render_candidates(
                         if resp.url.startswith(root) and resp.status >= 400
                         else None,
                     )
+                    slot: dict[str, Any] = {
+                        "entry": entry,
+                        "vid": vid,
+                        "context": context,
+                        "page": page,
+                        "errors": errors,
+                        "loaded_at": None,
+                        "early_sample": {},
+                        "late_sample": {},
+                        "failed": False,
+                    }
                     try:
                         page.goto(url, wait_until="domcontentloaded", timeout=20000)
-                        page.wait_for_timeout(int(early_seconds * 1000))
-                        early_path = renders_dir / f"{vid}early.png"
-                        page.screenshot(path=str(early_path))
-                        early_sample = page.evaluate(_CANVAS_SAMPLE_JS)
+                        slot["loaded_at"] = time.monotonic()
+                    except Exception as exc:
+                        errors.append(f"render exception: {exc}")
+                        slot["failed"] = True
+                    slots.append(slot)
 
-                        remaining_ms = max(100, int((late_seconds - early_seconds) * 1000))
-                        page.wait_for_timeout(remaining_ms)
-                        late_path = renders_dir / f"{vid}late.png"
-                        page.screenshot(path=str(late_path))
-                        late_sample = page.evaluate(_CANVAS_SAMPLE_JS)
+                # Capture early frames across all 3 pages with one shared elapsed window.
+                for slot in slots:
+                    if slot["failed"]:
+                        continue
+                    try:
+                        elapsed = time.monotonic() - slot["loaded_at"]
+                        remaining_ms = max(0, int((early_seconds - elapsed) * 1000))
+                        if remaining_ms > 0:
+                            slot["page"].wait_for_timeout(remaining_ms)
+                        early_path = renders_dir / f"{slot['vid']}early.png"
+                        slot["page"].screenshot(path=str(early_path))
+                        slot["early_sample"] = slot["page"].evaluate(_CANVAS_SAMPLE_JS)
+                    except Exception as exc:
+                        slot["errors"].append(f"render exception: {exc}")
+                        slot["failed"] = True
 
+                # Capture developed late frames across all 3 pages in parallel.
+                for slot in slots:
+                    if slot["failed"]:
+                        continue
+                    try:
+                        elapsed = time.monotonic() - slot["loaded_at"]
+                        remaining_ms = max(100, int((late_seconds - elapsed) * 1000))
+                        slot["page"].wait_for_timeout(remaining_ms)
+                        late_path = renders_dir / f"{slot['vid']}late.png"
+                        slot["page"].screenshot(path=str(late_path))
+                        slot["late_sample"] = slot["page"].evaluate(_CANVAS_SAMPLE_JS)
+                    except Exception as exc:
+                        slot["errors"].append(f"render exception: {exc}")
+                        slot["failed"] = True
+
+                for slot in slots:
+                    entry = slot["entry"]
+                    vid = slot["vid"]
+                    errors = slot["errors"]
+                    if not slot["failed"]:
+                        early_sample = slot["early_sample"]
+                        late_sample = slot["late_sample"]
                         if not early_sample.get("ok"):
                             errors.append(f"early canvas check: {early_sample.get('reason')}")
                         if not late_sample.get("ok"):
                             errors.append(f"late canvas check: {late_sample.get('reason')}")
-
                         early_var = float(early_sample.get("variance", 0.0))
                         late_var = float(late_sample.get("variance", 0.0))
                         motion_delta = _mean_rgb_delta(
@@ -963,15 +1205,12 @@ def render_candidates(
                             or (early_var < MIN_CANVAS_VARIANCE and late_var < MIN_CANVAS_VARIANCE)
                         )
                         animated = motion_delta >= MIN_MOTION_DELTA
-                    except Exception as exc:
-                        errors.append(f"render exception: {exc}")
+                    else:
                         early_var = 0.0
                         late_var = 0.0
                         motion_delta = 0.0
                         canvas_blank = True
                         animated = False
-                    finally:
-                        context.close()
 
                     results.append(
                         {
@@ -990,10 +1229,17 @@ def render_candidates(
                         }
                     )
 
-                # Build the 4x2 visual contact sheet using Playwright (zero extra deps).
+                for slot in slots:
+                    try:
+                        slot["context"].close()
+                    except Exception:
+                        pass
+                slots.clear()
+
+                # Build the 3-up visual contact sheet using Playwright (zero extra deps).
                 sheet_html_path = renders_dir / "sheet.html"
                 sheet_html_path.write_text(_contact_sheet_html(results), encoding="utf-8")
-                sheet_ctx = browser.new_context(viewport={"width": 1920, "height": 840})
+                sheet_ctx = browser.new_context(viewport={"width": 1800, "height": 520})
                 try:
                     sheet_page = sheet_ctx.new_page()
                     sheet_page.goto(
@@ -1007,12 +1253,19 @@ def render_candidates(
                 finally:
                     sheet_ctx.close()
             finally:
+                for slot in slots:
+                    try:
+                        slot["context"].close()
+                    except Exception:
+                        pass
                 browser.close()
 
+    render_seconds = round(time.monotonic() - render_started, 2)
     report = {
         "viewport": RENDER_VIEWPORT,
         "early_seconds": early_seconds,
         "late_seconds": late_seconds,
+        "render_seconds": render_seconds,
         "sheet_image": f"{STAGING_DIR_NAME}/renders/sheet.png",
         "variations": results,
     }
@@ -1023,10 +1276,11 @@ def render_candidates(
 
 
 def smoke_test_promoted_piece(project_dir: Path, slug: str) -> None:
-    """Verify the promoted piece loads cleanly in headless Chromium with zero runtime errors."""
+    """Verify the promoted piece loads cleanly in headless Chromium (full + ?preview) concurrently."""
     with LocalStaticServer(project_dir) as base_url:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
+            checks: list[dict[str, Any]] = []
             try:
                 for suffix in ("", "?preview"):
                     context = browser.new_context(viewport=RENDER_VIEWPORT)
@@ -1050,28 +1304,50 @@ def smoke_test_promoted_piece(project_dir: Path, slug: str) -> None:
                         if resp.url.startswith(root) and resp.status >= 400
                         else None,
                     )
-                    try:
-                        page.goto(
-                            f"{base_url}/pieces/{slug}.html{suffix}",
-                            wait_until="domcontentloaded",
-                            timeout=20000,
-                        )
-                        page.wait_for_timeout(1200)
-                        sample = page.evaluate(_CANVAS_SAMPLE_JS)
-                        if not sample.get("ok"):
-                            errors.append(f"canvas check failed: {sample.get('reason')}")
-                    finally:
-                        context.close()
-                    if errors:
+                    page.goto(
+                        f"{base_url}/pieces/{slug}.html{suffix}",
+                        wait_until="domcontentloaded",
+                        timeout=20000,
+                    )
+                    checks.append(
+                        {
+                            "suffix": suffix,
+                            "context": context,
+                            "page": page,
+                            "errors": errors,
+                            "loaded_at": time.monotonic(),
+                        }
+                    )
+
+                for item in checks:
+                    elapsed = time.monotonic() - item["loaded_at"]
+                    remaining_ms = max(0, int((1.0 - elapsed) * 1000))
+                    if remaining_ms > 0:
+                        item["page"].wait_for_timeout(remaining_ms)
+                    sample = item["page"].evaluate(_CANVAS_SAMPLE_JS)
+                    if not sample.get("ok"):
+                        item["errors"].append(f"canvas check failed: {sample.get('reason')}")
+                    if item["errors"]:
                         raise PassValidationError(
-                            f"Promoted piece pieces/{slug}.html{suffix} failed smoke check: "
-                            + "; ".join(errors)
+                            f"Promoted piece pieces/{slug}.html{item['suffix']} failed smoke check: "
+                            + "; ".join(item["errors"])
                         )
             finally:
+                for item in checks:
+                    try:
+                        item["context"].close()
+                    except Exception:
+                        pass
                 browser.close()
 
 
-def extract_session_metadata(transcript_path: Path, session_id: str) -> dict[str, Any]:
+def extract_session_metadata(
+    transcript_path: Path,
+    session_id: str,
+    canonical_fallback: str = CANONICAL_MODEL_FALLBACK,
+    default_effort: str = EFFORT,
+    elapsed_seconds: float | None = None,
+) -> dict[str, Any]:
     """Read the canonical model, effort, and timestamp recorded in a pass transcript."""
     model = None
     effort = None
@@ -1096,13 +1372,16 @@ def extract_session_metadata(transcript_path: Path, session_id: str) -> dict[str
                             completed_at = entry["timestamp"]
         except OSError:
             pass
-    return {
-        "model": model or CANONICAL_MODEL_FALLBACK,
-        "effort": effort or EFFORT,
+    meta: dict[str, Any] = {
+        "model": model or canonical_fallback,
+        "effort": effort or default_effort,
         "session": session_id,
         "completed_at": completed_at
         or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     }
+    if elapsed_seconds is not None:
+        meta["elapsed_seconds"] = round(elapsed_seconds, 1)
+    return meta
 
 
 def run_interactive_pass(
@@ -1114,12 +1393,17 @@ def run_interactive_pass(
     project_dir: Path = PROJECT_DIR,
     transcript_dir: Path = TRANSCRIPT_DIR,
 ) -> tuple[Any, dict[str, Any]]:
-    """Launch one fresh Fable 5.2 high console session via pyautogui and wait for completion."""
+    """Launch one fresh console session via pyautogui using per-pass model/tools and wait."""
     assert_safe_prompt(prompt)
+    cfg = PASS_CONFIG[pass_name]
     session_id = str(uuid.uuid4())
     transcript_path = transcript_dir / f"{session_id}.jsonl"
+    started_at = time.monotonic()
 
-    print(f"[{pass_name}] Opening Claude Fable 5.2 (high) console (session {session_id[:8]})...")
+    print(
+        f"[{pass_name}] Opening Claude {cfg['label']} console "
+        f"(tools={cfg['tools']}, session {session_id[:8]})..."
+    )
     before_hwnd = user32.GetForegroundWindow() if user32 is not None else 0
     proc = subprocess.Popen(
         "cmd.exe", cwd=project_dir, creationflags=subprocess.CREATE_NEW_CONSOLE
@@ -1130,7 +1414,14 @@ def run_interactive_pass(
     try:
         if not focus_window(claude_window):
             raise ThreePassError(f"[{pass_name}] Could not focus newly opened console window.")
-        type_line(claude_command(session_id))
+        type_line(
+            claude_command(
+                session_id,
+                model=cfg["model"],
+                effort=cfg["effort"],
+                tools=cfg["tools"],
+            )
+        )
         time.sleep(CLAUDE_START_WAIT_SECONDS)
         # Accept folder trust dialog if shown; ignored otherwise.
         if focus_window(claude_window):
@@ -1155,7 +1446,14 @@ def run_interactive_pass(
                 if expected_artifact.exists():
                     try:
                         validated = validator(expected_artifact)
-                        return validated, extract_session_metadata(transcript_path, session_id)
+                        elapsed = time.monotonic() - started_at
+                        return validated, extract_session_metadata(
+                            transcript_path,
+                            session_id,
+                            canonical_fallback=cfg["canonical_fallback"],
+                            default_effort=cfg["effort"],
+                            elapsed_seconds=elapsed,
+                        )
                     except Exception as val_err:
                         if turn_done_since is None:
                             turn_done_since = time.monotonic()
@@ -1239,7 +1537,7 @@ def save_state(state: dict[str, Any], state_file: Path = STATE_FILE) -> None:
 
 
 def cleanup_staging(staging_dir: Path) -> None:
-    """Remove the entire staging directory (including all 7 non-winning variations)."""
+    """Remove the entire staging directory (including all non-winning variations)."""
     if staging_dir.exists():
         shutil.rmtree(staging_dir)
 
@@ -1251,7 +1549,8 @@ def run_cycle(
     state_file: Path = STATE_FILE,
     provenance_file: Path = PROVENANCE_FILE,
 ) -> dict[str, Any]:
-    """Execute one full 3-pass cycle: Idea -> 8 Variations -> Render -> Select -> Cleanup -> Sync."""
+    """Execute one fast 3-pass cycle: Fable Idea -> Opus 3 Variations -> Render -> Fable Eval -> Sync."""
+    cycle_started = time.monotonic()
     project_dir.mkdir(exist_ok=True)
     staging_dir = project_dir / STAGING_DIR_NAME
     cleanup_staging(staging_dir)
@@ -1261,7 +1560,7 @@ def run_cycle(
     existing_index = index_path.read_text(encoding="utf-8", errors="replace") if index_path.exists() else ""
     existing_slugs = {slug for _patterns, slug in CARD_PATTERN.findall(existing_index)}
 
-    # Pass 1: Idea + 8 close variation briefs
+    # Pass 1: Quick Idea + 3 close variation briefs (Fable 5.2 high)
     write_pass1_brief(staging_dir, project_dir)
     idea, pass1_meta = run_interactive_pass(
         pass_name="pass1",
@@ -1272,9 +1571,12 @@ def run_cycle(
         project_dir=project_dir,
         transcript_dir=transcript_dir,
     )
-    print(f"[pass1] Idea ready: {idea['title']} ({idea['slug']})")
+    print(
+        f"[pass1] Idea ready in {pass1_meta.get('elapsed_seconds', 0):.1f}s: "
+        f"{idea['title']} ({idea['slug']})"
+    )
 
-    # Pass 2: Implement 8 close variations
+    # Pass 2: Implement 3 close variations fast (Opus 5.5 high)
     write_pass2_brief(staging_dir)
     manifest, pass2_meta = run_interactive_pass(
         pass_name="pass2",
@@ -1285,20 +1587,26 @@ def run_cycle(
         project_dir=project_dir,
         transcript_dir=transcript_dir,
     )
-    print("[pass2] Implemented all 8 close variations.")
+    print(
+        f"[pass2] Implemented {VARIATION_COUNT} close variations in "
+        f"{pass2_meta.get('elapsed_seconds', 0):.1f}s ({pass2_meta['model']})."
+    )
 
-    # Render all 8 variations in headless Playwright for Pass 3 visual inspection
-    print("[render] Rendering all 8 variations in headless Chromium...")
+    # Render all 3 variations concurrently in headless Playwright for Pass 3 screenshot evaluation
+    print(f"[render] Rendering {VARIATION_COUNT} variations in parallel in headless Chromium...")
     report = render_candidates(project_dir, staging_dir, manifest)
     ok_count = sum(
         1
         for item in report["variations"]
         if not item["errors"] and not item["canvas_blank"]
     )
-    print(f"[render] Rendered 8 variations ({ok_count}/8 clean) -> threepass/renders/sheet.png")
+    print(
+        f"[render] Rendered {VARIATION_COUNT} variations ({ok_count}/{VARIATION_COUNT} clean) "
+        f"in {report.get('render_seconds', 0):.1f}s -> threepass/renders/sheet.png"
+    )
 
-    # Pass 3: Visually judge all 8, promote the single most immersive piece, delete the other 7
-    write_pass3_brief(staging_dir, idea, report)
+    # Pass 3: Visually evaluate screenshots, promote the single winner (Fable 5.2 high)
+    write_pass3_brief(staging_dir, project_dir, idea, report, manifest=manifest)
     pass3_prompt = build_pass3_prompt(idea)
     selection, pass3_meta = run_interactive_pass(
         pass_name="pass3",
@@ -1310,12 +1618,14 @@ def run_cycle(
         transcript_dir=transcript_dir,
     )
     print(
-        f"[pass3] Selected {selection['winner_id']} -> pieces/{selection['slug']}.html "
-        f"({selection['title']})"
+        f"[pass3] Selected {selection['winner_id']} in {pass3_meta.get('elapsed_seconds', 0):.1f}s "
+        f"-> pieces/{selection['slug']}.html ({selection['title']})"
     )
 
     # Verify the promoted winner renders cleanly in Playwright before deleting staging
     smoke_test_promoted_piece(project_dir, selection["slug"])
+
+    cycle_seconds = round(time.monotonic() - cycle_started, 1)
 
     # Record rich model/workflow provenance and stamp <meta name="art:..."> onto the piece HTML
     provenance_entry = {
@@ -1331,6 +1641,8 @@ def run_cycle(
             ),
             "winner_id": selection["winner_id"],
             "selection_rationale": selection["rationale"],
+            "render_seconds": report.get("render_seconds"),
+            "cycle_seconds": cycle_seconds,
             "pass_sessions": {
                 "pass1_idea": pass1_meta,
                 "pass2_variations": pass2_meta,
@@ -1363,7 +1675,10 @@ def run_cycle(
             "title": selection["title"],
             "winner_id": selection["winner_id"],
             "model": pass3_meta["model"],
+            "implementation_model": pass2_meta["model"],
             "effort": pass3_meta["effort"],
+            "variations": VARIATION_COUNT,
+            "cycle_seconds": cycle_seconds,
             "workflow": WORKFLOW_NAME,
             "rationale": selection["rationale"],
         }
@@ -1371,7 +1686,10 @@ def run_cycle(
     save_state(state, state_file)
 
     if do_sync:
-        print(f"[sync] Mirroring gallery and syncing after 3-pass cycle {state['cycles_completed']}...")
+        print(
+            f"[sync] Mirroring gallery and syncing after 3-pass cycle "
+            f"{state['cycles_completed']} ({cycle_seconds:.1f}s total)..."
+        )
         sync(state["cycles_completed"])
 
     return selection
@@ -1379,7 +1697,10 @@ def run_cycle(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Three-pass Fable 5.2 (high) generative art gallery builder via pyautogui."
+        description=(
+            "Fast three-pass generative art builder via pyautogui "
+            "(Pass 1 Fable high -> Pass 2 Opus high x3 variations -> Pass 3 Fable high visual eval)."
+        )
     )
     parser.add_argument(
         "--cycles",

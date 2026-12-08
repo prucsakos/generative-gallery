@@ -244,7 +244,11 @@ def infer_workflow(origin: dict, prov: dict, prior: dict, prompt: str | None, mo
     if isinstance(prior.get("workflow"), str) and prior["workflow"].strip():
         return prior["workflow"].strip()
     prompt_text = prompt or ""
-    if "eight close variations" in prompt_text.lower() or "brief3.md" in prompt_text.lower():
+    if (
+        "eight close variations" in prompt_text.lower()
+        or "three close variations" in prompt_text.lower()
+        or "brief3.md" in prompt_text.lower()
+    ):
         return "three-pass-visual-select"
     if origin:
         return "single-pass-pyautogui"

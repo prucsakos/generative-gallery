@@ -1,5 +1,5 @@
 {
-  "cycles_completed": 3,
+  "cycles_completed": 4,
   "history": [
     {
       "cycle": 1,
@@ -30,6 +30,19 @@
       "effort": "high",
       "workflow": "three-pass-visual-select",
       "rationale": "var4 is the only variation in which the plate has air in it. The slow decay of the sand layer turns every migrating grain into a short comet tail, so while a figure gathers the bone white nodal lines sit inside a smoky verdigris fringe, instead of lying as flat white hairlines on black. That gives the piece its depth, and it also makes the technique itself visible: the viewer sees the salt travel to the still lines, not only the lines where it stopped. It has the richest colour of the eight in the first seconds of a hold and through each change of note; about ten seconds into a hold the fringe thins and the figure rests as bone lines, which suits the hushed mood. Its card sized preview frame at 6 s shows the verdigris and the ember fields clearly. It has the strongest change between the early and late frames (motion 9.18, the highest of the eight) and it stays alive between notes because fresh salt keeps falling. Checked beyond the two supplied frames: at 20.5 s, in the middle of the first change of note, the old figure dissolves into broad verdigris strokes while the bow passes, and at 33.5 s the new figure has gathered into soft luminous curves with a small cloud at the centre. No console errors, no clipping, no edge artefacts. Its one weakness is the first second and a half, where the haze is dim and even before the lines brighten. var5 has the most iconic composition but is monochrome between changes, and some of its chords settle into two plain rings. var2 is crisp and ornamental but flat, the heaviest to run and the least in motion. var7 and var6 show visible defects."
+    },
+    {
+      "cycle": 4,
+      "slug": "one-swing-frays-into-a-fan-of-trapezes-above-the-ring",
+      "title": "One Swing Frays into a Fan of Trapezes Above the Ring",
+      "winner_id": "var1",
+      "model": "claude-fable-5-2",
+      "implementation_model": "claude-opus-5-5",
+      "effort": "high",
+      "variations": 3,
+      "cycle_seconds": 1388.8,
+      "workflow": "three-pass-visual-select",
+      "rationale": "var1 is the only variation that reads as one ribbon: a single white-hot blade leaves one hinge in the early frame and by the late frame has frayed into a luminous cyan to orchid sphere with a bright core, hovering over the faint ring on a deep midnight ground. It has the highest late variance (43.8) and near-top motion (21.0), and its short fade keeps it shimmering instead of filling up. var2 is silky and clean but has no embers, the lowest motion (14.9), and keeps engraving toward a dense pale disc. var3 splits the idea across three hinges and its right fan is cut by the top and right edges. One change after judging, unrendered: embers were invisible in the var1 render at emberGain 0.25, emberSize 2, so the promoted file uses emberGain 0.65, emberSize 2.5."
     }
   ]
 }

@@ -1,0 +1,8 @@
+- generic [active]:
+  - banner:
+    - link "← Gallery" [ref=f1e1] [cursor=pointer]:
+      - /url: ../index.html
+    - heading "A Skin of Water Thins Through Its Colours to Black" [level=1] [ref=f1e2]
+  - paragraph: "A soap film stands in the dark, and the only thing drawn is its thickness: every colour is computed from light interfering between the front and the back of the film. It drains toward a black shore at the top while slow vortices fold silver, straw gold, bronze, plum and cobalt into marbled bands."
+  - 'generic "A draining soap film in the dark: a black shore across the top, then silver, straw gold, bronze, plum and cobalt interference bands folded into slow marbled curls, with a pale lemon foot" [ref=f1e3]'
+  - generic: seed 2718 · N new seed · S save PNG · P pause
