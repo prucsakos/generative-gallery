@@ -1838,6 +1838,57 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "lodestones-wander-under-a-sheet-of-iron-dust": {
+      "title": "Lodestones Wander Under a Sheet of Iron Dust",
+      "page": "gallery/pieces/lodestones-wander-under-a-sheet-of-iron-dust.html",
+      "patterns": [
+        "magnetic dipoles",
+        "flow field"
+      ],
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 3,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var2",
+        "selection_rationale": "var2 is the only variation that fills the 1280x800 frame: a dense sheet of long steel and silver filings combed into five bright whorls on a blue black ground, with dark saddle pools between them that give real depth, and slow brushed trails that visibly develop from the early to the late frame (variance 45.2 to 53.2, motion 32.97 against about 6.5 for the others). It is also the only one whose small preview stays legible, which is what the index card shows. Cost of this choice: var2 draws no traced field lines (lines: 0) and has no ember copper accent, so it covers the dipole needle technique and the blue black, steel and silver palette but not those two requested elements. var3 has both, and var1 has the field lines with gold rather than copper accents, but both are sparse and dim with most of the frame near black. The design was promoted unchanged.",
+        "render_seconds": 7.93,
+        "cycle_seconds": 910.0,
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "24a6c89c-b2cf-42c6-b3f4-98887a2a5141",
+            "completed_at": "2026-12-08T14:58:44.528Z",
+            "elapsed_seconds": 212.8
+          },
+          "pass2_variations": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "session": "59d4c489-42b8-4edf-80b0-9ff7741433a8",
+            "completed_at": "2026-12-08T15:03:13.070Z",
+            "elapsed_seconds": 268.0
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "c83fef72-944d-4da3-9934-a11daabc35ee",
+            "completed_at": "2026-12-08T15:10:14.727Z",
+            "elapsed_seconds": 413.3
+          }
+        }
+      },
+      "created_at": "2026-12-08T15:08:07.487Z",
+      "prompt": "Add a new piece to the gallery. Technique, iron filing needles relax toward the summed field of rotating dipole pairs with traced field lines. Mood, hushed, magnetic, slowly combing. Palette, blue black ground, steel and silver filings, ember copper. Give it the winning design from the three close variations. Read brief3.md in the threepass folder, inspect the rendered screenshots of all three variations, promote the single most immersive winner into pieces, index.html, and styles.css with data patterns set to magnetic dipoles, flow field, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-08T15:05:01.765Z",
+      "technique": "iron filing needles relax toward the summed field of rotating dipole pairs with traced field lines",
+      "mood": "hushed, magnetic, slowly combing",
+      "palette": "blue black ground, steel and silver filings, ember copper",
+      "session": "c83fef72-944d-4da3-9934-a11daabc35ee"
+    },
     "moire-echo-waves": {
       "title": "Moiré Echo Waves",
       "page": "gallery/pieces/moire-echo-waves.html",

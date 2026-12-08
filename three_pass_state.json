@@ -1,5 +1,5 @@
 {
-  "cycles_completed": 8,
+  "cycles_completed": 9,
   "history": [
     {
       "cycle": 1,
@@ -95,6 +95,19 @@
       "cycle_seconds": 1053.2,
       "workflow": "three-pass-visual-select",
       "rationale": "var3 is the only variation with real depth: three ranks of weights on the one rail, the far two dimmed, blurred and tinted indigo behind a sharp near rank, so the braids cross at different depths instead of lying on one plane. It is also the only one where all four palette colours read (rust ember leads and their thin vertical trails on the near rank), it changes most between the early and late frame (motion 7.35, the highest of the three), and its lace stays translucent, with no filled or muddy areas."
+    },
+    {
+      "cycle": 9,
+      "slug": "lodestones-wander-under-a-sheet-of-iron-dust",
+      "title": "Lodestones Wander Under a Sheet of Iron Dust",
+      "winner_id": "var2",
+      "model": "claude-fable-5-2",
+      "implementation_model": "claude-opus-5-5",
+      "effort": "high",
+      "variations": 3,
+      "cycle_seconds": 910.0,
+      "workflow": "three-pass-visual-select",
+      "rationale": "var2 is the only variation that fills the 1280x800 frame: a dense sheet of long steel and silver filings combed into five bright whorls on a blue black ground, with dark saddle pools between them that give real depth, and slow brushed trails that visibly develop from the early to the late frame (variance 45.2 to 53.2, motion 32.97 against about 6.5 for the others). It is also the only one whose small preview stays legible, which is what the index card shows. Cost of this choice: var2 draws no traced field lines (lines: 0) and has no ember copper accent, so it covers the dipole needle technique and the blue black, steel and silver palette but not those two requested elements. var3 has both, and var1 has the field lines with gold rather than copper accents, but both are sparse and dim with most of the frame near black. The design was promoted unchanged."
     }
   ]
 }

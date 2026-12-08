@@ -2223,3 +2223,15 @@ a {
     radial-gradient(ellipse at 50% 50%, rgba(38, 44, 110, 0.28), transparent 70%),
     linear-gradient(180deg, #05070d, #0a1622);
 }
+
+.art-lodestones-wander-under-a-sheet-of-iron-dust {
+  background:
+    radial-gradient(circle at 51% 17%, rgba(255, 255, 255, 0.85) 0 0.8%, rgba(31, 42, 64, 0.75) 3%, rgba(142, 163, 194, 0.6) 7%, rgba(142, 163, 194, 0.18) 12%, transparent 17%),
+    radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.85) 0 0.8%, rgba(31, 42, 64, 0.75) 3%, rgba(142, 163, 194, 0.6) 7%, rgba(142, 163, 194, 0.18) 12%, transparent 17%),
+    radial-gradient(circle at 62% 76%, rgba(255, 255, 255, 0.85) 0 0.8%, rgba(31, 42, 64, 0.75) 3%, rgba(142, 163, 194, 0.6) 7%, rgba(142, 163, 194, 0.18) 12%, transparent 17%),
+    radial-gradient(circle at 36% 76%, rgba(255, 255, 255, 0.85) 0 0.8%, rgba(31, 42, 64, 0.75) 3%, rgba(142, 163, 194, 0.6) 7%, rgba(142, 163, 194, 0.18) 12%, transparent 17%),
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.85) 0 0.8%, rgba(31, 42, 64, 0.75) 3%, rgba(142, 163, 194, 0.6) 7%, rgba(142, 163, 194, 0.18) 12%, transparent 17%),
+    radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(6, 7, 11, 0.88) 84%),
+    repeating-linear-gradient(58deg, rgba(142, 163, 194, 0.2) 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 50% 50%, #131a2e, #06070b);
+}
