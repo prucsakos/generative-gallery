@@ -2178,3 +2178,14 @@ a {
     radial-gradient(ellipse 38% 5.5% at 50% 90%, transparent 0 90%, rgba(199, 125, 255, 0.28) 94% 97%, transparent 100%),
     #070912;
 }
+
+.art-the-oar-sheds-paired-whirlpools-of-cold-light-across-the-fjord {
+  background:
+    radial-gradient(circle at 56% 44%, rgba(196, 251, 240, 0.75) 0 1.2%, rgba(47, 208, 192, 0.30) 4%, transparent 11%),
+    radial-gradient(circle at 37% 60%, rgba(255, 213, 149, 0.70) 0 1.2%, rgba(217, 115, 31, 0.30) 4.5%, transparent 12%),
+    radial-gradient(circle at 45% 12%, transparent 0 5%, rgba(127, 234, 216, 0.34) 6.5%, transparent 9%),
+    radial-gradient(circle at 46% 92%, transparent 0 5%, rgba(255, 176, 87, 0.32) 6.5%, transparent 9%),
+    radial-gradient(circle at 72% 46%, transparent 0 6%, rgba(255, 176, 87, 0.22) 7.5%, transparent 10%),
+    radial-gradient(ellipse at 50% 50%, rgba(18, 128, 138, 0.22), transparent 58%),
+    radial-gradient(ellipse at 50% 50%, #07131f, #03070c 72%);
+}

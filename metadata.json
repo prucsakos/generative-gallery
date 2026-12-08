@@ -2769,6 +2769,57 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-oar-sheds-paired-whirlpools-of-cold-light-across-the-fjord": {
+      "title": "The Oar Sheds Paired Whirlpools of Cold Light Across the Fjord",
+      "page": "gallery/pieces/the-oar-sheds-paired-whirlpools-of-cold-light-across-the-fjord.html",
+      "patterns": [
+        "point vortices",
+        "flow field"
+      ],
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 3,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var3",
+        "selection_rationale": "var3 is the only variation that shows the whole palette: counter-rotating whirlpools read as ember amber against phosphor teal and pale cyan on black fjord blue, so each shed pair is legible as a pair. Its two tracer layers (a slower, wider, dimmer deep layer under a crisp surface layer) give real depth, and the two blades circling in opposite directions spread whirlpools across the frame from early to late instead of clustering in one corner. The motion is slow rotation rather than a fast stream, which matches the hypnotic, slowly turning mood. var2 is brighter and fills the frame but is a single-hue left-to-right torrent with grey smudges where streaks pile up, and var1 leaves more than half the frame empty.",
+        "render_seconds": 10.24,
+        "cycle_seconds": 1116.1,
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "8918d8c7-5818-4103-bcf2-8b97c7a2f20f",
+            "completed_at": "2026-12-08T13:45:30.682Z",
+            "elapsed_seconds": 217.2
+          },
+          "pass2_variations": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "session": "2ebf1971-1f4e-478d-a837-962b98ba2938",
+            "completed_at": "2026-12-08T13:54:40.070Z",
+            "elapsed_seconds": 548.5
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "4730d3ae-9a6e-4e53-9959-efac2a9ae549",
+            "completed_at": "2026-12-08T14:00:25.716Z",
+            "elapsed_seconds": 334.7
+          }
+        }
+      },
+      "created_at": "2026-12-08T13:58:56.430Z",
+      "prompt": "Add a new piece to the gallery. Technique, regularized point vortex dynamics advecting thousands of tracer streaks colored by speed. Mood, hypnotic, cold, phosphorescent, slowly turning. Palette, black fjord blue, phosphor teal, pale cyan, ember amber. Give it the winning design from the three close variations. Read brief3.md in the threepass folder, inspect the rendered screenshots of all three variations, promote the single most immersive winner into pieces, index.html, and styles.css with data patterns set to point vortices, flow field, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-08T13:56:30.786Z",
+      "technique": "regularized point vortex dynamics advecting thousands of tracer streaks colored by speed",
+      "mood": "hypnotic, cold, phosphorescent, slowly turning",
+      "palette": "black fjord blue, phosphor teal, pale cyan, ember amber",
+      "session": "4730d3ae-9a6e-4e53-9959-efac2a9ae549"
+    },
     "the-ochre-orchard-sways-its-looping-blossom-by-night": {
       "title": "The Ochre Orchard Sways Its Looping Blossom by Night",
       "page": "gallery/pieces/the-ochre-orchard-sways-its-looping-blossom-by-night.html",
