@@ -180,6 +180,53 @@
       "prompt": "Add a new piece to the gallery. Technique, iron filing needles relax toward the summed field of rotating dipole pairs with traced field lines. Mood, hushed, magnetic, slowly combing. Palette, blue black ground, steel and silver filings, ember copper. Give it the winning design from the three close variations. Read brief3.md in the threepass folder, inspect the rendered screenshots of all three variations, promote the single most immersive winner into pieces, index.html, and styles.css with data patterns set to magnetic dipoles, flow field, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
       "session": "c83fef72-944d-4da3-9934-a11daabc35ee"
     },
+    "mercury-beads-swell-and-dwindle-between-curved-mirrors": {
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 3,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var3",
+        "selection_rationale": "var3 is the only variation that carries the full palette: its tangency points burn cinnabar ember (accent hue 12) against quicksilver and cold cyan beads on blue black, where var1 and var2 are cyan only. Its three stacked chambers at falling opacity put ghost beads behind the sharp front chain, so the frame reads as a deep liquid volume instead of a flat diagram, and the white-hot rosette core gives the eye a centre to fall into. It also develops most between frames (variance 55.8 at 1.2s to 60.0 at 3.8s, motion 20.79, no runtime errors). Known flaws, promoted as rendered: the rosette core clips to white, and the back layers overlap the front chain in places.",
+        "render_seconds": 9.62,
+        "cycle_seconds": 1145.9,
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "51809498-09a8-4509-9006-c1179d70991c",
+            "completed_at": "2026-12-08T15:14:10.270Z",
+            "elapsed_seconds": 211.0
+          },
+          "pass2_variations": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "session": "dbfa4bd8-3543-4489-b35f-821a98593c6b",
+            "completed_at": "2026-12-08T15:23:54.134Z",
+            "elapsed_seconds": 583.0
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "1c9ab16c-6b8a-44d0-9837-37eff84f7a82",
+            "completed_at": "2026-12-08T15:29:42.521Z",
+            "elapsed_seconds": 338.3
+          }
+        }
+      },
+      "created_at": "2026-12-08T15:29:42.521Z",
+      "patterns": [
+        "circle inversion"
+      ],
+      "technique": "Steiner chains of tangent discs carried through a moving circle inversion",
+      "mood": "hypnotic, liquid, weightless, alchemical",
+      "palette": "quicksilver, cold cyan, blue black, cinnabar ember",
+      "prompt": "Add a new piece to the gallery. Technique, Steiner chains of tangent discs carried through a moving circle inversion. Mood, hypnotic, liquid, weightless, alchemical. Palette, quicksilver, cold cyan, blue black, cinnabar ember. Give it the winning design from the three close variations. Read brief3.md in the threepass folder, inspect the rendered screenshots of all three variations, promote the single most immersive winner into pieces, index.html, and styles.css with data patterns set to circle inversion, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "session": "1c9ab16c-6b8a-44d0-9837-37eff84f7a82"
+    },
     "noon-knits-a-bright-net-on-the-cistern-floor": {
       "model": "claude-fable-5-2",
       "effort": "high",
