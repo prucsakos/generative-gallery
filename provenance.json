@@ -43,6 +43,53 @@
       "prompt": "Add a new piece to the gallery. Technique, salt grains migrate to the still nodal lines of standing plate waves as the bowed modes change. Mood, hushed and resonant, sound made visible as a slow ritual. Palette, bone white salt on blackened brass, verdigris and ember. Give it the winning design from the eight close variations. Read brief3.md in the threepass folder, inspect the rendered images and code of all eight variations, choose the single most immersive art piece of the eight, promote only that winner into pieces and index.html and styles.css with data patterns set to chladni figures, wave interference, delete the seven non winning variations, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
       "session": "d5842089-c2ee-4c08-b6d9-d8c97b904bdf"
     },
+    "a-white-beam-comes-apart-among-the-turning-prisms": {
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "workflow": "three-pass-visual-select",
+      "workflow_details": {
+        "script": "claude_three_pass.py",
+        "passes": 3,
+        "variations_implemented": 3,
+        "visual_evaluation": "playwright-chromium-1280x800",
+        "winner_id": "var2",
+        "selection_rationale": "var2 is the only variation that delivers the brief's palette and technique together: three crisp white beams enter a lattice of triangles and hexagons and visibly come apart into full red-to-violet fans that cross at several depths, so the frame reads as a lit volume of glass rather than a diagram. It fills the canvas edge to edge, has the slowest prism spin of the three (0.05 to 0.12 rad/s) with the longest trails, and evolves clearly between the early and late frames (highest variance 46.7 to 48.3 and motion 21.48, zero errors). var1 stays almost monochrome with two thirds of the frame empty, and var3 is warm-biased to amber and copper, which is off the full-spectrum palette.",
+        "render_seconds": 10.71,
+        "cycle_seconds": 1068.7,
+        "pass_sessions": {
+          "pass1_idea": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "9b7050c7-e244-4e23-8808-a3bef7e085f9",
+            "completed_at": "2026-12-08T14:03:55.897Z",
+            "elapsed_seconds": 191.3
+          },
+          "pass2_variations": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "session": "f7f54754-6b8a-4dd2-89ec-eba7ddd27724",
+            "completed_at": "2026-12-08T14:10:35.559Z",
+            "elapsed_seconds": 398.8
+          },
+          "pass3_selection": {
+            "model": "claude-fable-5-2",
+            "effort": "high",
+            "session": "d048d9ba-522d-4426-82d2-0b6e7c35d1f3",
+            "completed_at": "2026-12-08T14:18:25.541Z",
+            "elapsed_seconds": 458.8
+          }
+        }
+      },
+      "created_at": "2026-12-08T14:18:25.541Z",
+      "patterns": [
+        "ray refraction"
+      ],
+      "technique": "ray traced white beams split by rotating glass prisms using wavelength dependent refraction",
+      "mood": "hushed, prismatic, slow turning radiance",
+      "palette": "full spectrum light on blue black with pale glass edges",
+      "prompt": "Add a new piece to the gallery. Technique, ray traced white beams split by rotating glass prisms using wavelength dependent refraction. Mood, hushed, prismatic, slow turning radiance. Palette, full spectrum light on blue black with pale glass edges. Give it the winning design from the three close variations. Read brief3.md in the threepass folder, inspect the rendered screenshots of all three variations, promote the single most immersive winner into pieces, index.html, and styles.css with data patterns set to ray refraction, and write selection.json in the threepass folder. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "session": "d048d9ba-522d-4426-82d2-0b6e7c35d1f3"
+    },
     "fireflies-fall-into-step-along-the-mangrove-river": {
       "model": "claude-fable-5-2",
       "effort": "high",

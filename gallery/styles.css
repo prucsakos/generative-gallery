@@ -2189,3 +2189,14 @@ a {
     radial-gradient(ellipse at 50% 50%, rgba(18, 128, 138, 0.22), transparent 58%),
     radial-gradient(ellipse at 50% 50%, #07131f, #03070c 72%);
 }
+
+.art-a-white-beam-comes-apart-among-the-turning-prisms {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0 1%, rgba(215, 230, 255, 0.3) 3.5%, transparent 10%),
+    linear-gradient(187deg, transparent 49.3%, rgba(255, 255, 255, 0.85) 49.7% 50.3%, transparent 50.7%) 0 0 / 50% 92% no-repeat,
+    linear-gradient(102deg, transparent 49.3%, rgba(255, 255, 255, 0.85) 49.7% 50.3%, transparent 50.7%) 100% 0 / 92% 50% no-repeat,
+    linear-gradient(37deg, transparent 49.3%, rgba(255, 255, 255, 0.85) 49.7% 50.3%, transparent 50.7%) 100% 100% / 50% 50% no-repeat,
+    radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(3, 4, 9, 0.85) 82%),
+    conic-gradient(from 20deg at 50% 50%, transparent 0deg 24deg, rgba(255, 50, 40, 0.42) 28deg, rgba(255, 190, 20, 0.42) 32deg, rgba(60, 255, 110, 0.36) 36deg, rgba(60, 120, 255, 0.42) 40deg, rgba(140, 70, 255, 0.36) 44deg, transparent 49deg 138deg, rgba(255, 50, 40, 0.34) 142deg, rgba(255, 190, 20, 0.34) 146deg, rgba(60, 255, 110, 0.3) 150deg, rgba(60, 120, 255, 0.34) 154deg, transparent 159deg 236deg, rgba(140, 70, 255, 0.3) 240deg, rgba(60, 120, 255, 0.34) 244deg, rgba(60, 255, 110, 0.3) 248deg, rgba(255, 190, 20, 0.34) 252deg, rgba(255, 50, 40, 0.34) 256deg, transparent 261deg 360deg),
+    #05060b;
+}
