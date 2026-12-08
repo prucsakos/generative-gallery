@@ -2279,3 +2279,17 @@ a {
     repeating-conic-gradient(from 13deg at 50% 50%, rgba(84, 214, 224, 0.22) 0deg 0.8deg, transparent 0.8deg 51.43deg),
     radial-gradient(circle closest-side at 50% 50%, #1e6676, #163f52 40%, #2f5f4c 68%, #7d7443 88%, #05060e 96%);
 }
+
+.art-outrunning-the-sound-of-their-own-bells {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(2, 3, 8, 0.8) 100%),
+    radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.95) 0 1.2%, rgba(111, 227, 255, 0.4) 2.4%, transparent 6%),
+    radial-gradient(circle at 72% 50%, rgba(255, 255, 255, 0.95) 0 1.2%, rgba(111, 227, 255, 0.4) 2.4%, transparent 6%),
+    radial-gradient(circle at 34% 50%, transparent 0 5.4%, rgba(255, 90, 42, 0.9) 6% 6.8%, transparent 7.4%),
+    radial-gradient(circle at 42% 50%, transparent 0 15.4%, rgba(255, 90, 42, 0.6) 16% 16.7%, transparent 17.3%),
+    radial-gradient(circle at 68% 50%, transparent 0 5.4%, rgba(255, 90, 42, 0.9) 6% 6.8%, transparent 7.4%),
+    radial-gradient(circle at 60% 50%, transparent 0 15.4%, rgba(255, 90, 42, 0.6) 16% 16.7%, transparent 17.3%),
+    repeating-radial-gradient(circle at 44% 50%, transparent 0 7px, rgba(223, 230, 240, 0.2) 7px 8px),
+    repeating-radial-gradient(circle at 58% 50%, transparent 0 9px, rgba(255, 179, 71, 0.16) 9px 10px),
+    #05060d;
+}
