@@ -161,7 +161,14 @@
     return path;
   }
 
+  // The soft glow under the lines is drawn into its own layer at half the resolution, then laid
+  // over the background: a 6 pixel glow loses nothing at half resolution, and stroking it at
+  // full size was most of the cost on a 2560x1440 screen (30 instead of 60 frames a second).
+  let glow = null;
+
   function setup(ctx, size) {
+    glow = Gallery.createPixelBuffer(Math.max(1, Math.ceil(size.width / 2)), Math.max(1, Math.ceil(size.height / 2)));
+    glow.ctx.setTransform(0.5, 0, 0, 0.5, 0, 0);
     cell = Math.min(size.width, size.height) / CELLS_ACROSS;
     cols = Math.ceil(size.width / cell);
     rows = Math.ceil(size.height / cell);
@@ -185,24 +192,32 @@
     Gallery.fillBackground(ctx, size, BACKGROUND);
     sampleField(time);
 
+    const g = glow.ctx;
+    g.clearRect(0, 0, size.width, size.height);
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
+    const paths = [];
     for (let k = 0; k < LEVEL_COUNT; k++) {
       const level = LEVEL_START + k * LEVEL_STEP;
-      const colour = NEON[k % NEON.length];
-
-      // A soft glow beneath every other line, twice as strong to make up, then the line itself.
-      const path = contourPath(corners, cols, rows, cell, level);
-      ctx.strokeStyle = colour;
+      paths.push(contourPath(corners, cols, rows, cell, level));
+      // A soft glow beneath every other line, twice as strong to make up.
       if (k % 2 === 0) {
-        ctx.globalAlpha = 0.3;
-        ctx.lineWidth = 6;
-        ctx.stroke(path);
+        g.strokeStyle = NEON[k % NEON.length];
+        g.globalAlpha = 0.3;
+        g.lineWidth = 6;
+        g.stroke(paths[k]);
       }
+    }
+    ctx.drawImage(glow.canvas, 0, 0, size.width, size.height);
 
-      ctx.globalAlpha = 0.85;
-      ctx.lineWidth = 1.3;
-      ctx.stroke(path);
+    // Then the lines themselves, at full resolution, over the glow.
+    ctx.globalAlpha = 0.85;
+    ctx.lineWidth = 1.3;
+    for (let k = 0; k < LEVEL_COUNT; k++) {
+      ctx.strokeStyle = NEON[k % NEON.length];
+      ctx.stroke(paths[k]);
     }
     ctx.globalAlpha = 1;
   }

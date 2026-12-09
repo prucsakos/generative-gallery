@@ -250,16 +250,21 @@
     ctx.globalCompositeOperation = 'source-over';
     Gallery.drawStretched(ctx, layer.canvas, size, smooth);
 
-    // The newest points glint on top, multiply-blended like ink.
+    // The newest points glint on top, multiply-blended like ink. Each colour's glints are one
+    // path filled once: a multiply blend on a graphics card reads back what lies beneath every
+    // separate fill, so thousands of single squares ran at 15 frames a second at 2560x1440.
     ctx.globalCompositeOperation = 'multiply';
     ctx.globalAlpha = GLINT_ALPHA;
     const half = GLINT_SIZE / 2;
     for (let c = 0; c < PALETTE.length; c++) {
       const list = batches[c];
+      if (batchLengths[c] === 0) continue;
       ctx.fillStyle = PALETTE[c];
+      ctx.beginPath();
       for (let n = 0; n < batchLengths[c]; n += 2) {
-        ctx.fillRect(list[n] - half, list[n + 1] - half, GLINT_SIZE, GLINT_SIZE);
+        ctx.rect(list[n] - half, list[n + 1] - half, GLINT_SIZE, GLINT_SIZE);
       }
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
