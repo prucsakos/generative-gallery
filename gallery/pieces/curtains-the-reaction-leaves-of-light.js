@@ -8,7 +8,10 @@
 
   const DEFAULT_SEED = 3141;
   const GRID_WIDTH = 200; // cells across; the height follows the window's shape
-  const STEPS_PER_FRAME = 2; // slow evolution: few steps per frame
+  // Slow evolution: tuned as 2 steps per 60 Hz frame. The steps run on a fixed clock, so the
+  // curtains grow at the same pace at 60, 120 or 144 Hz.
+  const STEPS_PER_SECOND = 2 * 60;
+  const MAX_STEPS_PER_FRAME = 8; // a slow frame catches up at most this far, so it cannot spiral
   const SEED_COUNT = 30; // starting clusters of V
   const SEED_RADIUS_MIN = 2;
   const SEED_RADIUS_MAX = 5;
@@ -27,6 +30,11 @@
   let offscreen = null;
   let offscreenCtx = null;
   let image = null;
+  const stepTicker = Gallery.createTicker(STEPS_PER_SECOND);
+  // V as it was before the latest step, and V as shown: the picture is drawn between the two
+  // states at the clock's fraction to the next step, so a high refresh screen shows smooth change.
+  let before = null;
+  let shown = null;
 
   // The grid keeps about the same number of cells whatever the window's shape,
   // so a tall window gets a narrower grid rather than a slower one.
@@ -35,6 +43,9 @@
   function setup(ctx, size) {
     const { width, height } = Gallery.gridForBudgetBySides(CELL_BUDGET, size, 2);
     simulation.reset(width, height, Gallery.createRandom(seed), SEED_COUNT);
+    stepTicker.reset();
+    before = Float32Array.from(simulation.v);
+    shown = new Float32Array(width * height);
 
     const pixels = Gallery.createPixelBuffer(width, height);
     offscreen = pixels.canvas;
@@ -45,8 +56,7 @@
   // Black where V is absent, white where it is strong, and a single red for
   // the very brightest crests. Brightness falls off toward the bottom, so the
   // light seems to rise from the horizon.
-  function paint(width, height) {
-    const v = simulation.v;
+  function paint(width, height, v) {
     // The red follows the brightest light on the grid, so it always marks
     // the strongest crest, whatever the chemistry has reached.
     let brightest = 0;
@@ -82,12 +92,20 @@
   function draw(ctx, size, dt, time) {
     Gallery.fillBackground(ctx, size, '#000000');
 
-    for (let s = 0; s < STEPS_PER_FRAME; s++) {
+    const steps = Math.min(MAX_STEPS_PER_FRAME, stepTicker.ticks(dt));
+    for (let s = 0; s < steps; s++) {
+      if (s === steps - 1) before.set(simulation.v);
       simulation.step();
     }
 
+    const v = simulation.v;
+    const mixAt = Math.min(1, stepTicker.fraction());
+    for (let i = 0; i < shown.length; i++) {
+      shown[i] = before[i] + (v[i] - before[i]) * mixAt;
+    }
+
     const dims = simulation.size();
-    paint(dims.width, dims.height);
+    paint(dims.width, dims.height, shown);
 
     Gallery.drawStretched(ctx, offscreen, size, true);
   }

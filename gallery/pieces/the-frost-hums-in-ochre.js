@@ -38,27 +38,57 @@
     });
   }
 
-  // Traces one full period of a curve, centred at (cx, cy).
-  function strokeCurve(ctx, curve, cx, cy, radius, phaseX, phaseY, lineWidth, alpha, colour) {
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = colour;
-    ctx.lineWidth = lineWidth;
-    ctx.beginPath();
+  // Traces one full period of a curve, centred at (cx, cy). The halo and the
+  // core share this path, so it is traced once a frame and stroked twice.
+  function tracePath(curve, cx, cy, radius, phaseX, phaseY) {
+    const path = new Path2D();
     for (let i = 0; i <= SAMPLES; i++) {
       const t = (TAU * i) / SAMPLES;
       const x = cx + radius * Math.sin(curve.a * t + phaseX);
       const y = cy + radius * Math.sin(curve.b * t + phaseY);
       if (i === 0) {
-        ctx.moveTo(x, y);
+        path.moveTo(x, y);
       } else {
-        ctx.lineTo(x, y);
+        path.lineTo(x, y);
       }
     }
-    ctx.stroke();
+    return path;
+  }
+
+  function strokePath(ctx, path, lineWidth, alpha, colour) {
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke(path);
+  }
+
+  // The ground never changes, so it is painted once, at the canvas's own
+  // pixel size, and copied pixel for pixel each frame. A plain copy costs far
+  // less than filling a radial gradient over the whole window every frame.
+  let ground = null;
+
+  function paintGround(ctx, size) {
+    ground = document.createElement('canvas');
+    ground.width = ctx.canvas.width;
+    ground.height = ctx.canvas.height;
+    const groundCtx = ground.getContext('2d');
+    groundCtx.setTransform(ctx.getTransform());
+    Gallery.fillRadialGlow(groundCtx, size, GROUND_CENTRE, GROUND_EDGE);
+  }
+
+  function setup(ctx, size) {
+    paintGround(ctx, size);
   }
 
   function draw(ctx, size, dt, time) {
-    Gallery.fillRadialGlow(ctx, size, GROUND_CENTRE, GROUND_EDGE);
+    if (ground.width !== ctx.canvas.width || ground.height !== ctx.canvas.height) {
+      paintGround(ctx, size);
+    }
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(ground, 0, 0);
+    ctx.restore();
 
     const cx = size.width / 2;
     const cy = size.height / 2;
@@ -73,15 +103,16 @@
       const radius = maxRadius * curve.scale * breath;
 
       // Frost halo, then the warm core on top.
-      strokeCurve(ctx, curve, cx, cy, radius, phaseX, phaseY, 9, 0.12, FROST);
-      strokeCurve(ctx, curve, cx, cy, radius, phaseX, phaseY, 2.2, 0.7, curve.colour);
+      const path = tracePath(curve, cx, cy, radius, phaseX, phaseY);
+      strokePath(ctx, path, 9, 0.12, FROST);
+      strokePath(ctx, path, 2.2, 0.7, curve.colour);
     }
     ctx.globalAlpha = 1;
   }
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
-    setup: function () {},
+    setup: setup,
     draw: draw,
   });
 })();

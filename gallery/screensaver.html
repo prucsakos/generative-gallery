@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gallery screensaver</title>
+  <!--
+    Host page for the Windows screensaver in the repository's screensaver folder. One copy runs on
+    each display. The screensaver posts a message for every change of piece:
+      { "piece": "name", "id": 24, "role": "piece" | "ambient", "ambient": "#rrggbb", "seed": 123 }
+    "piece" shows pieces/name.html full screen; "ambient" shows only the piece's background colour,
+    for the displays beside the one that shows a piece with a single main element.
+    For a check in a browser: screensaver.html?piece=name&role=ambient&ambient=%23102030
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+    .layer {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+      opacity: 0; transition: opacity 2s ease;
+    }
+    .layer.is-shown { opacity: 1; }
+    .ambient {
+      /* The piece's ground, a touch lighter in the middle, so the display reads as a lit wall. */
+      background: radial-gradient(ellipse at 50% 45%, var(--glow), var(--ground) 70%);
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      'use strict';
+      const FADE_MS = 2000; // must match the transition above
+      let current = null;
+
+      // A colour 6% of the way to white or black, whichever is further, for the ambient glow.
+      function glowOf(hex) {
+        const n = parseInt(hex.replace('#', ''), 16);
+        const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        const light = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722 > 128;
+        return 'rgb(' + rgb.map(function (c) {
+          return Math.round(light ? c * 0.94 : c + (255 - c) * 0.06);
+        }).join(',') + ')';
+      }
+
+      function show(message) {
+        let layer;
+        const ground = /^#[0-9a-f]{6}$/i.test(message.ambient || '') ? message.ambient : '#000000';
+        if (message.role === 'ambient') {
+          layer = document.createElement('div');
+          layer.className = 'layer ambient';
+          layer.style.setProperty('--ground', ground);
+          layer.style.setProperty('--glow', glowOf(ground));
+        } else {
+          layer = document.createElement('iframe');
+          layer.className = 'layer';
+          layer.style.background = ground;
+          let src = 'pieces/' + encodeURIComponent(message.piece) + '.html?preview';
+          if (message.seed) src += '&seed=' + Number(message.seed);
+          layer.src = src;
+        }
+        document.body.appendChild(layer);
+        const previous = current;
+        current = layer;
+        // Fade in on the next frame, then remove the old layer once it has faded out.
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            layer.classList.add('is-shown');
+            if (previous) {
+              previous.classList.remove('is-shown');
+              setTimeout(function () { previous.remove(); }, FADE_MS + 100);
+            }
+          });
+        });
+      }
+
+      if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.addEventListener('message', function (event) {
+          show(event.data);
+        });
+      }
+      const params = new URLSearchParams(location.search);
+      if (params.has('piece')) {
+        show({ piece: params.get('piece'), role: params.get('role') || 'piece',
+          ambient: params.get('ambient') || '#000000', seed: params.get('seed') });
+      }
+    })();
+  </script>
+</body>
+</html>

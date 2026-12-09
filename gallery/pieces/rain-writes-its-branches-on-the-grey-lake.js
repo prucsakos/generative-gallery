@@ -1,11 +1,16 @@
 // Rain Writes Its Branches on the Grey Lake: an L-system that grows over time, read as
 // rain on a lake, in monochrome with fine grain. An L-system is a rule that rewrites
 // a short string again and again; read as turtle moves, the string becomes a
-// branching plant. Three bare trees grow one level of branching at a time along the
-// far shore, each starting at its own moment, while a soft rain falls. Each drop
-// lands on the lake and opens a thin ring, and the trees are reflected in the water,
-// the reflection broken into shimmering bands by the rain. When the trees are fully
-// grown they stand a while, then the piece fades and the trees grow again.
+// branching plant. A forest of bare trees grows one level of branching at a time
+// along the far shore, each starting at its own moment, while a soft rain falls.
+// The trees stand in rows: the far rows are small and pale in the haze over a misty
+// bank, the near row stands tall at the water's edge. Each drop lands on the lake
+// and opens a thin ring, and the trees are reflected in the water, the reflection
+// broken into shimmering bands by the rain. When the trees are fully grown they
+// stand a while, then the piece fades and the trees grow again.
+// Grown segments never move, so they are drawn once into an offscreen layer with
+// the sky and water; each frame shows that layer and draws only the newest
+// stretch of each growing tree, then the bands, rain and rings.
 (function () {
   'use strict';
 
@@ -15,14 +20,21 @@
   const SKY_HAZE = '#42464a';
   const WATER_TOP = '#2c2f32';
   const WATER_BOTTOM = '#060707';
-  const BRANCH = [232, 232, 228];
+  const BANK_TOP = 'rgba(66, 70, 74, 0)'; // the far bank fades up into the haze
+  const BANK_FOOT = '#1d1f21'; // and darkens toward the shore
+  const BRANCH = 'rgb(232, 232, 228)';
   const ITERATIONS = 4;
-  const ANGLE = (24 * Math.PI) / 180;
+  const LEVELS = ITERATIONS + 1;
+  const ANGLES = [21, 24, 27]; // branching angles in degrees; each tree takes one
   const SHRINK = 0.6;
-  const TREES = 3;
-  const GROW = 80; // seconds a tree takes to grow fully
+  const ROWS = 4;
+  const BANK = 0.05; // how far the far row stands above the shore, as a fraction of the height
+  const FAR_STRENGTH = 0.3; // the far row's strength, against 1 for the near row
+  const GROW_MIN = 60; // seconds a tree takes to grow fully, at least
+  const GROW = 80; // and at most
   const START_SPREAD = 30; // trees start growing at times spread over this many seconds
   const HOLD = 25; // seconds the grown trees stand before the piece fades and starts again
+  const CHUNK = 8; // growing segments are moved into the layer this many at a time
   const RAIN_COUNT = 90; // drops in the air at once
   const RAIN_SPEED = 240; // pixels per second
   const RING_LIFE = 3.6; // seconds a ring takes to open and fade
@@ -33,22 +45,29 @@
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
 
-  // One tree in unit space, growing upward from the origin.
-  const levels = Gallery.buildLSystemLevels({
-    axiom: 'F',
-    rule: 'F[+F]F[-F]F',
-    iterations: ITERATIONS,
-    angle: ANGLE,
-    shrink: SHRINK,
-    startAngle: -Math.PI / 2,
+  // One tree per branching angle in unit space, growing upward from the origin,
+  // with its height and width so it can be scaled and spaced.
+  const variants = ANGLES.map(function (degrees) {
+    const levels = Gallery.buildLSystemLevels({
+      axiom: 'F',
+      rule: 'F[+F]F[-F]F',
+      iterations: ITERATIONS,
+      angle: (degrees * Math.PI) / 180,
+      shrink: SHRINK,
+      startAngle: -Math.PI / 2,
+    });
+    let height = 0;
+    let minX = 0;
+    let maxX = 0;
+    for (const level of levels) {
+      for (const s of level) {
+        height = Math.max(height, -s.y1, -s.y2);
+        minX = Math.min(minX, s.x1, s.x2);
+        maxX = Math.max(maxX, s.x1, s.x2);
+      }
+    }
+    return { levels: levels, height: height, width: maxX - minX };
   });
-
-  // How tall the unit tree stands, and how far it leans to either side, so a tree can
-  // be scaled to a height.
-  let unitHeight = 0;
-  for (const level of levels) {
-    for (const s of level) unitHeight = Math.max(unitHeight, -s.y1, -s.y2);
-  }
 
   let trees = [];
   let drops = [];
@@ -56,42 +75,117 @@
   let horizonY = 0;
   let endTime = 1;
   let now = 0;
+  let layer = null; // sky, bank, water and every grown segment
+  let layerCtx = null;
+  let layerFresh = false; // false until the layer holds the empty scene
+  let rowStarts = []; // index of each row's first tree in trees, and the count at the end
 
   function setup(ctx, size) {
     const rng = Gallery.createRandom(seed);
     horizonY = size.height * HORIZON;
+    const unit = Math.min(size.height, size.width * 1.2);
     trees = [];
     endTime = 0;
-    for (let i = 0; i < TREES; i++) {
-      const x = size.width * (0.2 + 0.3 * i + rng.range(-0.04, 0.04));
-      const scale = (size.height * rng.range(0.3, 0.44)) / unitHeight;
-      const lean = rng.range(-0.08, 0.08);
-      const place = function (px, py, flip) {
-        // Lean the tree a little, then stand it on the shore; the reflection flips about the shore.
-        const sx = x + (px - py * lean) * scale;
-        const sy = horizonY + py * scale;
-        return { x: sx, y: flip ? 2 * horizonY - sy : sy };
-      };
-      const make = function (flip) {
-        return levels.map(function (level) {
-          return level.map(function (s) {
-            const a = place(s.x1, s.y1, flip);
-            const b = place(s.x2, s.y2, flip);
-            return { x1: a.x, y1: a.y, x2: b.x, y2: b.y };
-          });
+    rowStarts = [];
+    for (let row = 0; row < ROWS; row++) {
+      rowStarts.push(trees.length);
+      const near = row / (ROWS - 1); // 0 for the far row, 1 for the near row
+      const height = unit * (0.1 + 0.26 * Math.pow(near, 1.6));
+      const spacing = height * (0.85 + 0.4 * near);
+      const count = Math.max(2, Math.ceil(size.width / spacing) + 1);
+      const step = (size.width + spacing) / count;
+      const offset = rng.range(-0.5, 0) * step;
+      const baseY = horizonY - size.height * BANK * Math.pow(1 - near, 1.3);
+      for (let i = 0; i < count; i++) {
+        const variant = variants[Math.floor(rng.range(0, variants.length))];
+        const x = offset + (i + 0.5 + rng.range(-0.3, 0.3)) * step;
+        const scale = (height * rng.range(0.75, 1.25)) / variant.height;
+        const lean = rng.range(-0.08, 0.08);
+        const mirror = rng.next() < 0.5 ? -1 : 1;
+        const strength = FAR_STRENGTH + (1 - FAR_STRENGTH) * near;
+        const thin = 0.45 + 0.55 * near;
+        const start = rng.range(0, START_SPREAD);
+        const grow = rng.range(GROW_MIN, GROW);
+        endTime = Math.max(endTime, start + grow);
+        const widthsUp = [];
+        const widthsDown = [];
+        const alphasUp = [];
+        const alphasDown = [];
+        for (let d = 0; d < LEVELS; d++) {
+          widthsUp.push(Math.max(0.6 + 0.3 * near, (3.4 - d * 0.7) * thin));
+          widthsDown.push(Math.max(0.6 + 0.3 * near, (3 - d * 0.6) * thin));
+          alphasUp.push(strength * (0.95 - 0.12 * d));
+          alphasDown.push(strength * (0.32 - 0.04 * d));
+        }
+        // Unit point (u, v) to window: mirror, scale, lean the tree a little, then
+        // stand it on its base; the reflection flips about the shore.
+        trees.push({
+          start: start,
+          grow: grow,
+          levels: variant.levels,
+          baked: new Int32Array(LEVELS),
+          live: -1,
+          liveTo: 0,
+          livePartial: 0,
+          up: { a: scale * mirror, c: -lean * scale, d: scale, tx: x, ty: baseY, widths: widthsUp, alphas: alphasUp },
+          down: { a: scale * mirror, c: -lean * scale, d: -scale, tx: x, ty: 2 * horizonY - baseY, widths: widthsDown, alphas: alphasDown },
         });
-      };
-      const start = rng.range(0, START_SPREAD);
-      endTime = Math.max(endTime, start + GROW);
-      trees.push({ start: start, up: make(false), down: make(true) });
+      }
     }
+    rowStarts.push(trees.length);
     endTime += HOLD;
+
+    // The layer matches the canvas pixel for pixel, and is reused across resizes.
+    if (!layer) {
+      layer = document.createElement('canvas');
+      layerCtx = layer.getContext('2d');
+    }
+    layer.width = ctx.canvas.width;
+    layer.height = ctx.canvas.height;
+    const density = ctx.canvas.width / size.width;
+    layerCtx.setTransform(density, 0, 0, density, 0, 0);
+    layerFresh = false;
 
     rings = [];
     drops = [];
     for (let i = 0; i < RAIN_COUNT; i++) {
       drops.push(newDrop(size, true));
     }
+  }
+
+  // The empty scene: sky glowing toward the haze at the shore, a misty bank under
+  // the far rows, and the water below with the bank's darker reflection.
+  function paintScene(size) {
+    const c = layerCtx;
+    const bankTop = horizonY - size.height * BANK * 1.6;
+    const sky = c.createLinearGradient(0, 0, 0, horizonY);
+    sky.addColorStop(0, SKY_TOP);
+    sky.addColorStop(1, SKY_HAZE);
+    c.fillStyle = sky;
+    c.fillRect(0, 0, size.width, horizonY);
+    const bank = c.createLinearGradient(0, bankTop, 0, horizonY);
+    bank.addColorStop(0, BANK_TOP);
+    bank.addColorStop(1, BANK_FOOT);
+    c.fillStyle = bank;
+    c.fillRect(0, bankTop, size.width, horizonY - bankTop);
+
+    const water = c.createLinearGradient(0, horizonY, 0, size.height);
+    water.addColorStop(0, WATER_TOP);
+    water.addColorStop(1, WATER_BOTTOM);
+    c.fillStyle = water;
+    c.fillRect(0, horizonY, size.width, size.height - horizonY);
+    const mirrored = c.createLinearGradient(0, horizonY, 0, 2 * horizonY - bankTop);
+    mirrored.addColorStop(0, 'rgba(14, 15, 16, 0.5)');
+    mirrored.addColorStop(1, 'rgba(14, 15, 16, 0)');
+    c.fillStyle = mirrored;
+    c.fillRect(0, horizonY, size.width, horizonY - bankTop);
+
+    c.strokeStyle = BRANCH;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.globalAlpha = 1;
+    for (const tree of trees) tree.baked.fill(0);
+    layerFresh = true;
   }
 
   // A raindrop that will land at a random place on the water.
@@ -105,38 +199,105 @@
     };
   }
 
+  // Adds segments [from, to) of a level to the current path, plus the first
+  // `partial` of segment `to`, placed by view (the tree or its reflection).
+  function addSegments(c, view, segments, from, to, partial) {
+    for (let i = from; i < to; i++) {
+      const s = segments[i];
+      c.moveTo(view.tx + view.a * s.x1 + view.c * s.y1, view.ty + view.d * s.y1);
+      c.lineTo(view.tx + view.a * s.x2 + view.c * s.y2, view.ty + view.d * s.y2);
+    }
+    if (partial > 0) {
+      const s = segments[to];
+      const x1 = view.tx + view.a * s.x1 + view.c * s.y1;
+      const y1 = view.ty + view.d * s.y1;
+      c.moveTo(x1, y1);
+      c.lineTo(
+        x1 + (view.tx + view.a * s.x2 + view.c * s.y2 - x1) * partial,
+        y1 + (view.ty + view.d * s.y2 - y1) * partial
+      );
+    }
+  }
+
+  // Strokes segments [from, to) of a level for one view into the layer.
+  function bakeLevel(view, depth, segments, from, to) {
+    layerCtx.globalAlpha = view.alphas[depth];
+    layerCtx.lineWidth = view.widths[depth];
+    layerCtx.beginPath();
+    addSegments(layerCtx, view, segments, from, to, 0);
+    layerCtx.stroke();
+  }
+
+  // Grows one tree and its reflection to time t. Whole segments go into the layer
+  // in fixed chunks of CHUNK, so the layer is the same at any frame rate. Only one
+  // level grows at a time; what of it is not in the layer yet is noted on the tree
+  // (live, liveTo, livePartial) to be drawn on the canvas.
+  function growTree(tree, time) {
+    tree.live = -1;
+    const progress = Math.min(1, Math.max(0, (time - tree.start) / tree.grow));
+    if (progress <= 0) return;
+    const reach = progress * LEVELS;
+    for (let depth = 0; depth < LEVELS; depth++) {
+      const amount = Math.min(1, Math.max(0, reach - depth));
+      if (amount <= 0) break;
+      const segments = tree.levels[depth];
+      const baked = tree.baked[depth];
+      if (baked >= segments.length) continue;
+      const visible = amount * segments.length;
+      const whole = Math.floor(visible);
+      const bakeTo = whole >= segments.length ? segments.length : whole - (whole % CHUNK);
+      if (bakeTo > baked) {
+        bakeLevel(tree.down, depth, segments, baked, bakeTo);
+        bakeLevel(tree.up, depth, segments, baked, bakeTo);
+        tree.baked[depth] = bakeTo;
+        if (bakeTo >= segments.length) continue;
+      }
+      tree.live = depth;
+      tree.liveTo = whole;
+      tree.livePartial = visible - whole;
+      return;
+    }
+  }
+
+  // Draws the growing levels not yet in the layer: one path per row, level and
+  // view, since a row shares its widths and strengths.
+  function drawLive(ctx, viewName) {
+    for (let r = 0; r < rowStarts.length - 1; r++) {
+      for (let depth = 0; depth < LEVELS; depth++) {
+        let any = null;
+        for (let i = rowStarts[r]; i < rowStarts[r + 1]; i++) {
+          const tree = trees[i];
+          if (tree.live !== depth) continue;
+          const view = tree[viewName];
+          if (!any) {
+            any = view;
+            ctx.globalAlpha = view.alphas[depth];
+            ctx.lineWidth = view.widths[depth];
+            ctx.beginPath();
+          }
+          addSegments(ctx, view, tree.levels[depth], tree.baked[depth], tree.liveTo, tree.livePartial);
+        }
+        if (any) ctx.stroke();
+      }
+    }
+  }
+
   function draw(ctx, size, dt, time) {
     now = time;
-
-    // Sky, glowing toward the haze at the shore, and the water below.
-    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-    sky.addColorStop(0, SKY_TOP);
-    sky.addColorStop(1, SKY_HAZE);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, horizonY);
-    const water = ctx.createLinearGradient(0, horizonY, 0, size.height);
-    water.addColorStop(0, WATER_TOP);
-    water.addColorStop(1, WATER_BOTTOM);
-    ctx.fillStyle = water;
-    ctx.fillRect(0, horizonY, size.width, size.height - horizonY);
-
-    // The trees and then their reflections, both growing together.
-    const rgb = 'rgb(' + BRANCH[0] + ', ' + BRANCH[1] + ', ' + BRANCH[2] + ')';
-    ctx.strokeStyle = rgb;
-    ctx.lineJoin = 'round';
+    if (!layerFresh) paintScene(size);
     for (const tree of trees) {
-      const progress = Math.min(1, Math.max(0, (time - tree.start) / GROW));
-      if (progress <= 0) continue;
-      const reach = progress * levels.length;
-      Gallery.drawLSystemGrowth(ctx, tree.down, reach, {
-        widthAt: function (depth) { return Math.max(0.9, 3 - depth * 0.6); },
-        alphaAt: function (depth) { return 0.32 - 0.04 * depth; },
-      });
-      Gallery.drawLSystemGrowth(ctx, tree.up, reach, {
-        widthAt: function (depth) { return Math.max(0.9, 3.4 - depth * 0.7); },
-        alphaAt: function (depth) { return 0.95 - 0.12 * depth; },
-      });
+      growTree(tree, time);
     }
+    ctx.drawImage(layer, 0, 0, size.width, size.height);
+
+    // The trees and then their reflections, both growing together. All are drawn in
+    // one colour with only their strength changing, so trees can be laid down in any
+    // order and still overlap the same way.
+    ctx.strokeStyle = BRANCH;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    drawLive(ctx, 'down');
+    drawLive(ctx, 'up');
     ctx.globalAlpha = 1;
 
     // The lake breaks the reflection into thin bands, moving slowly with the rain.

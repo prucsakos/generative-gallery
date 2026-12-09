@@ -3,12 +3,17 @@
 // catches fire when a neighbour burns, and a rare strike of lightning sets one
 // alight. Fire leaves bare ground behind and the forest grows back. The palette
 // is black ground, white trees that brighten with age, and one red for fire.
+//
+// The automaton steps on a fixed 60 Hz clock, so it keeps its pace at any refresh
+// rate. Each frame shows growing and ageing trees part way from their last
+// colour to their new one, so the forest grows smoothly rather than in jumps.
+// Fire still flares and goes out on the step, so its red stays full.
 (function () {
   'use strict';
 
   const DEFAULT_SEED = 1717;
   const GRID_WIDTH = 200; // cells across; the height follows the window's shape
-  const STEP_EVERY = 9; // frames between automaton steps, so the forest changes slowly
+  const STEP_EVERY = 9; // ticks of a 60 Hz clock between automaton steps, so the forest changes slowly
   const GROW = 0.06; // chance per step that bare ground next to a tree becomes a tree, so forests clump
   const SPREAD = 0.55; // chance per step that a tree next to a burning cell catches fire, so fronts stay round
   const LIGHTNING = 0.000002; // chance per cell per step that lightning sets a tree alight
@@ -34,7 +39,10 @@
   let offscreen = null;
   let offscreenCtx = null;
   let image = null;
-  let frame = 0;
+  let frame = 0; // ticks of the 60 Hz clock since setup
+  const ticker = Gallery.createTicker(60);
+  const from = [0, 0, 0];
+  const to = [0, 0, 0];
 
   // A forest that is already partly grown, so the first frames are not bare.
   function seedForest() {
@@ -54,7 +62,10 @@
     ages = new Uint8Array(w * h);
     nextAges = new Uint8Array(w * h);
     frame = 0;
+    ticker.reset();
     seedForest();
+    // The first step happens at once, as it did on the first frame before.
+    step();
 
     const pixels = Gallery.createPixelBuffer(w, h);
     offscreen = pixels.canvas;
@@ -63,6 +74,7 @@
   }
 
   // One step over every cell. Edges wrap, so fire can cross the window's edge.
+  // After the swap, nextCells and nextAges hold the step before, for blending.
   function step() {
     for (let y = 0; y < h; y++) {
       const up = Gallery.wrap(y - 1, h) * w;
@@ -116,29 +128,44 @@
     nextAges = swapAges;
   }
 
-  // Colour for a cell: black ground, a white tree that brightens as it ages, or
-  // the one red of fire.
-  function colourOf(state, age) {
-    if (state === BURNING) return FIRE;
-    if (state === TREE) {
+  // Colour for a cell, written into `out`: black ground, a white tree that
+  // brightens as it ages, or the one red of fire.
+  function colourInto(out, state, age) {
+    if (state === BURNING) {
+      out[0] = FIRE[0];
+      out[1] = FIRE[1];
+      out[2] = FIRE[2];
+    } else if (state === TREE) {
       const level = Math.min(TREE_HIGH, TREE_LOW + age * TREE_AGE_RISE);
-      return [level, level, level];
+      out[0] = level;
+      out[1] = level;
+      out[2] = level;
+    } else {
+      out[0] = GROUND[0];
+      out[1] = GROUND[1];
+      out[2] = GROUND[2];
     }
-    return GROUND;
   }
 
   function draw(ctx, size, dt, time) {
-    if (frame % STEP_EVERY === 0) {
-      step();
+    // One step every STEP_EVERY ticks of the 60 Hz clock, whatever the refresh rate.
+    for (let n = ticker.ticks(dt); n > 0; n--) {
+      frame++;
+      if (frame % STEP_EVERY === 0) step();
     }
-    frame++;
+    // How far the clock is from the last step to the next, from 0 to 1.
+    const mixAt = Math.min(1, ((frame % STEP_EVERY) + ticker.fraction()) / STEP_EVERY);
 
     const data = image.data;
     for (let i = 0; i < w * h; i++) {
-      const colour = colourOf(cells[i], ages[i]);
-      data[i * 4] = colour[0];
-      data[i * 4 + 1] = colour[1];
-      data[i * 4 + 2] = colour[2];
+      colourInto(to, cells[i], ages[i]);
+      // Fire is never blended: a burning cell lives one step, and blended it would
+      // only ever show a dull part of the one red. It flares and goes out at once.
+      const mix = cells[i] === BURNING || nextCells[i] === BURNING ? 1 : mixAt;
+      colourInto(from, nextCells[i], nextAges[i]);
+      data[i * 4] = from[0] + (to[0] - from[0]) * mix;
+      data[i * 4 + 1] = from[1] + (to[1] - from[1]) * mix;
+      data[i * 4 + 2] = from[2] + (to[2] - from[2]) * mix;
       data[i * 4 + 3] = 255;
     }
     offscreenCtx.putImageData(image, 0, 0);

@@ -60,6 +60,9 @@
     indigo: ['#16304f', '#1f4068', '#2a5485', '#3c6e9f', '#5b8bb8'],
     forest: ['#e8b56b', '#d9a25f', '#c8674a', '#8c4a32', '#6b5a3a'],
     sunset: ['#4e2a80', '#9a4a8c', '#e0607a', '#ffa050'],
+    // Kept from a removed piece (#44, The Branches Release Their Birds): solid off-white ink and
+    // one vivid red on near black, no greys between them. Light ink, accent, ground.
+    signal: ['#f2f2f0', '#d72620', '#050505'],
   };
 
   // Runs `setup(ctx, size)` once and again after every resize, then
@@ -444,6 +447,43 @@
   global.addEventListener('load', installPieceChrome);
 
   // Paints the whole canvas one colour.
+  // Fluid motion at any refresh rate. A piece tuned frame by frame on a 60 Hz screen runs 2.4 times
+  // too fast on a 144 Hz one, and its veils fade too fast. A ticker turns each frame's dt into a
+  // whole number of fixed ticks and carries the remainder, so work that must stay in fixed steps (a
+  // veil on an 8-bit canvas, a simulation step) keeps the pace it was tuned at. `fraction()` is how
+  // far the clock is between the last tick and the next, from 0 to 1, for drawing between two states.
+  // `count(perSecond, dt)` is the same for a rate: it returns the whole number of items due this
+  // frame, such as points of an attractor, and carries the rest to the next frame.
+  // Example: const ticker = Gallery.createTicker(60); in draw, for (let n = ticker.ticks(dt); n > 0; n--) step();
+  function createTicker(hz) {
+    const stepSeconds = 1 / (hz || 60);
+    let carry = 0;
+    let rateCarry = 0;
+    return {
+      ticks: function (dt) {
+        carry += dt;
+        // The small tolerance keeps a frame of exactly one step from rounding down to none
+        // (and the next to two), which would stutter at the very rate the piece was tuned at.
+        const n = Math.floor(carry / stepSeconds + 1e-6);
+        carry = Math.max(0, carry - n * stepSeconds);
+        return n;
+      },
+      fraction: function () {
+        return carry / stepSeconds;
+      },
+      count: function (perSecond, dt) {
+        rateCarry += perSecond * dt;
+        const n = Math.floor(rateCarry);
+        rateCarry -= n;
+        return n;
+      },
+      reset: function () {
+        carry = 0;
+        rateCarry = 0;
+      },
+    };
+  }
+
   function fillBackground(ctx, size, color) {
     ctx.fillStyle = color;
     ctx.fillRect(0, 0, size.width, size.height);
@@ -502,6 +542,11 @@
       : options.veil;
     let particles = [];
     let frame = 0;
+    // With `fluid: true` the veil is laid on a 60 Hz clock rather than once a frame, and each
+    // stroke's opacity follows the frame's share of a 60 Hz frame, so trails keep the same length and
+    // brightness at 60, 120 or 144 Hz while the particles move on every frame.
+    const fluid = !!options.fluid;
+    const veilTicker = createTicker(60 / veilEvery);
 
     function spawn(p, size) {
       p.x = rng.range(0, size.width);
@@ -513,6 +558,7 @@
 
     function setup(ctx, size) {
       fillBackground(ctx, size, options.background);
+      veilTicker.reset();
 
       const count = Math.round(size.width * size.height * options.density);
       particles = [];
@@ -524,7 +570,10 @@
     }
 
     function draw(ctx, size, dt, time) {
-      if (veilEvery === 1) {
+      if (fluid) {
+        ctx.fillStyle = veilStrong;
+        for (let n = veilTicker.ticks(dt); n > 0; n--) ctx.fillRect(0, 0, size.width, size.height);
+      } else if (veilEvery === 1) {
         ctx.fillStyle = options.veil;
         ctx.fillRect(0, 0, size.width, size.height);
       } else if (frame % veilEvery === 0) {
@@ -539,6 +588,7 @@
       ctx.lineCap = 'round';
 
       frame++;
+      const share = fluid ? Math.min(1, dt * 60) : 1; // this frame's share of a 60 Hz frame
       for (let index = 0; index < particles.length; index++) {
         const p = particles[index];
         const outside = p.x < 0 || p.y < 0 || p.x > size.width || p.y > size.height;
@@ -558,7 +608,7 @@
         const envelope = Math.sin((Math.PI * p.age) / p.life);
         if (options.glowWidth && (glowEvery === 1 || (index + frame) % glowEvery === 0)) {
           // A wider, fainter stroke under the core gives the glow.
-          ctx.globalAlpha = options.glowAlpha * glowEvery * envelope;
+          ctx.globalAlpha = options.glowAlpha * glowEvery * envelope * share;
           ctx.strokeStyle = p.color;
           ctx.lineWidth = options.glowWidth;
           ctx.beginPath();
@@ -567,7 +617,7 @@
           ctx.stroke();
           ctx.lineWidth = options.lineWidth;
         }
-        ctx.globalAlpha = options.alpha * envelope;
+        ctx.globalAlpha = options.alpha * envelope * share;
         ctx.strokeStyle = p.color;
         ctx.beginPath();
         ctx.moveTo(fromX, fromY);
@@ -1374,6 +1424,12 @@
     let hubField = null;
     let hubFrame = 0;
     let awake = []; // the hubs that have woken, in grid cells
+    // With `fluid: true` the simulation steps on a fixed clock of `stepsPerSecond` (60 by default)
+    // instead of once a frame, and each frame is painted between the last two steps, so the trails
+    // glide at the same pace at 60, 120 or 144 Hz.
+    const fluid = !!options.fluid;
+    const stepTicker = createTicker(options.stepsPerSecond || 60);
+    let before = null; // the trail before the last step, for painting between steps
 
     function setup(ctx, size) {
       const grid = gridForBudget(options.cellBudget, size, 40);
@@ -1381,6 +1437,8 @@
       h = grid.height;
       trail = new Float32Array(w * h);
       spread = new Float32Array(w * h);
+      before = fluid ? new Float32Array(w * h) : null;
+      stepTicker.reset();
       hubField = options.hubs && options.hubReach ? new Float32Array(w * h) : null;
       hubFrame = 0;
       agents = new Float32Array(options.agents * 3);
@@ -1542,16 +1600,31 @@
     }
 
     function draw(ctx, size, dt, time) {
-      if (options.dropEvery) {
-        rain(time);
-        scentRings(time);
+      let mixAt = 1;
+      if (fluid) {
+        // Scent is laid once a step, like the agents' trail, so it too keeps its pace.
+        if (options.dropEvery) rain(time);
+        const steps = Math.min(stepTicker.ticks(dt), 6);
+        for (let n = 0; n < steps; n++) {
+          if (options.dropEvery) scentRings(time);
+          if (options.hubs) scentHubs(time);
+          if (n === steps - 1) before.set(trail);
+          step();
+        }
+        mixAt = stepTicker.fraction();
+      } else {
+        if (options.dropEvery) {
+          rain(time);
+          scentRings(time);
+        }
+        if (options.hubs) scentHubs(time);
+        step();
       }
-      if (options.hubs) scentHubs(time);
-      step();
 
       const data = image.data;
       for (let i = 0; i < w * h; i++) {
-        const c = lut[Math.floor(Math.min(1, trail[i] * options.brightness) * 255)];
+        const value = fluid ? before[i] + (trail[i] - before[i]) * mixAt : trail[i];
+        const c = lut[Math.floor(Math.min(1, value * options.brightness) * 255)];
         data[i * 4] = c[0];
         data[i * 4 + 1] = c[1];
         data[i * 4 + 2] = c[2];
@@ -1965,6 +2038,7 @@
     createNoise: createNoise,
     createLayeredNoise: createLayeredNoise,
     createTrailField: createTrailField,
+    createTicker: createTicker,
     fillBackground: fillBackground,
     seedFromUrl: seedFromUrl,
     hypotrochoidPoint: hypotrochoidPoint,

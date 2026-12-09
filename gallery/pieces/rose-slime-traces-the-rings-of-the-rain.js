@@ -5,7 +5,8 @@
 // fades. Now and then a raindrop lands somewhere on the lake and sends out a ring, and the ring
 // gives off scent as it widens, so the agents are drawn to it and ride it outward, reinforcing
 // it into a glowing arc that fades into the dark behind. Colour runs from black through rose to
-// amber as the trail grows stronger.
+// amber as the trail grows stronger. The simulation steps on a fixed 60 Hz clock and each frame
+// is painted between the last two steps, so the rings glide at the same pace at any refresh rate.
 (function () {
   'use strict';
 
@@ -16,6 +17,8 @@
 
   const slime = Gallery.createRainSlime({
     rng: Gallery.createRandom(seed),
+    fluid: true, // steps on a fixed clock, so the pace does not follow the refresh rate
+    stepsPerSecond: 60, // the pace the piece was tuned at: one step per 60 Hz frame
     cellBudget: 22000, // grid cells, shared across the window's shape
     agents: 1700,
     speed: 0.85, // cells an agent moves per step

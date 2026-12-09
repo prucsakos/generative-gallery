@@ -15,6 +15,7 @@ script that feeds it prompts.
 | `state.json` | Number of tasks typed so far. |
 | `gallery/` | Snapshot of the gallery from `~/coorp-project`. Open `gallery/index.html`. |
 | `BENCHMARKS.md` | Creativity benchmark comparison of Claude and Gemini 4 models. |
+| `screensaver/` | Windows screensavers: `GenerativeGallery.scr` plays the whole gallery on every display; `MoireEchoWaves.scr` is a native port of one piece. |
 
 ## Run
 
@@ -109,3 +110,47 @@ provenance standalone. A record in `metadata.json` looks like this:
 refinement task, such as one that combines two pieces. When prompts were queued
 and several were waiting, a piece is matched to the prompt whose technique,
 mood and palette words its page uses most.
+
+## Gallery screensaver
+
+`screensaver/GenerativeGallery.scr` shows the gallery's pieces full screen on every display, one
+piece at a time, cross-fading to the next after the hold time (300 s by default, 900 s for the
+slow ink pieces). It hosts the pages in WebView2, the Edge engine built into Windows, from the
+`gallery/` folder next to it, so it needs no web server and follows every sync.
+
+Which display shows what is set per piece in `gallery/screensaver.json` (edited in
+`~/coorp-project/screensaver.json`, like the rest of the gallery):
+
+- `"layout": "main"`: the piece has one main element, such as an attractor or a spirograph. Only
+  the widest display plays it (here DISPLAY2, 2560x1440); the others show the piece's `ambient`
+  background colour with a soft glow.
+- `"layout": "all"`: the piece has no main element, such as a flow field or a tiling. Every
+  display plays it; the widest keeps the piece's own seed and the others get random seeds.
+
+A piece missing from the file plays on all displays. `"mainDisplay": "\\\\.\\DISPLAY2"` forces the
+main display; empty means the widest. `"skip": true` on a piece leaves it out.
+
+Install: right-click `screensaver\GenerativeGallery.scr`, Install. Keep the three WebView2 DLLs
+next to it. The Settings button in the Windows dialog opens `screensaver.json`.
+
+Check run, which logs, saves what each display shows after 15 s and quits:
+
+```
+screensaver\GenerativeGallery.scr /s /debug a-plume-of-colour-in-still-water
+```
+
+The log and `DISPLAYn.png` files land in `%LOCALAPPDATA%\GenerativeGallerySaver`.
+
+After adding or changing pieces, refresh the ambient colours (layouts and hold times are kept;
+new pieces get `"all"`):
+
+```
+C:\Python314\python.exe C:\Users\akos.prucs\claude\screensaver\make_config.py
+```
+
+Build, from `screensaver\` in PowerShell (C# 5 compiler that ships with Windows; WebView2 SDK
+1.0.4370.26 DLLs from NuGet, already in the folder):
+
+```
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /platform:x64 /out:GenerativeGallery.scr /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.WinForms.dll /r:System.Web.Extensions.dll GenerativeGallery.cs
+```

@@ -45,7 +45,13 @@
   });
 
   let scaledLevels = [];
-  let skyGradient = null;
+  // The sky with its clouds, painted once at calm and once at full darkness,
+  // at the canvas's own pixel size. Each frame blends the two by darkness,
+  // which costs two plain copies rather than nine large gradient fills. The
+  // blend differs from painting the clouds at that strength by about one
+  // colour level at most, where several clouds overlap.
+  let calmSky = null;
+  let darkSky = null;
 
   // Fits the bolt to the window: its root under the cloud line, its length
   // as tall as the window allows.
@@ -81,9 +87,57 @@
       });
     });
 
-    skyGradient = ctx.createLinearGradient(0, 0, 0, size.height);
+    calmSky = paintSky(ctx, size, 0);
+    darkSky = paintSky(ctx, size, 1);
+  }
+
+  // Paints the sky gradient and its clouds on a new canvas the size of the
+  // piece's canvas. Each cloud is a soft glow that fades to nothing at its
+  // edge, so the clouds read as banks of cloud rather than discs.
+  function paintSky(target, size, darkness) {
+    const canvas = document.createElement('canvas');
+    canvas.width = target.canvas.width;
+    canvas.height = target.canvas.height;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(target.getTransform());
+
+    const skyGradient = ctx.createLinearGradient(0, 0, 0, size.height);
     skyGradient.addColorStop(0, SKY_TOP);
     skyGradient.addColorStop(1, SKY_BOTTOM);
+    ctx.fillStyle = skyGradient;
+    ctx.fillRect(0, 0, size.width, size.height);
+
+    for (const cloud of clouds) {
+      const x = cloud.u * size.width;
+      const y = cloud.v * size.height;
+      const radius = cloud.radius * size.height;
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      glow.addColorStop(0, 'rgba(242, 242, 238, 1)');
+      glow.addColorStop(1, 'rgba(242, 242, 238, 0)');
+      ctx.globalAlpha = 0.05 + 0.07 * darkness;
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return canvas;
+  }
+
+  // Copies the sky for this darkness onto the canvas, pixel for pixel.
+  function drawSky(ctx, size, darkness) {
+    if (calmSky.width !== ctx.canvas.width || calmSky.height !== ctx.canvas.height) {
+      calmSky = paintSky(ctx, size, 0);
+      darkSky = paintSky(ctx, size, 1);
+    }
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    if (darkness < 1) ctx.drawImage(calmSky, 0, 0);
+    if (darkness > 0) {
+      ctx.globalAlpha = darkness;
+      ctx.drawImage(darkSky, 0, 0);
+    }
+    ctx.restore();
   }
 
   // How much the bolt has grown: 0 at the start, 1 once every level is out.
@@ -107,32 +161,12 @@
     return Math.max(MIN_WIDTH, TRUNK_WIDTH * Math.pow(SHRINK, depth * 1.5));
   }
 
-  // Each cloud is a soft glow that fades to nothing at its edge, so the
-  // clouds read as banks of cloud rather than discs.
-  function drawClouds(ctx, size, darkness) {
-    for (const cloud of clouds) {
-      const x = cloud.u * size.width;
-      const y = cloud.v * size.height;
-      const radius = cloud.radius * size.height;
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      glow.addColorStop(0, 'rgba(242, 242, 238, 1)');
-      glow.addColorStop(1, 'rgba(242, 242, 238, 0)');
-      ctx.globalAlpha = 0.05 + 0.07 * darkness;
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
   function draw(ctx, size, dt, time) {
     const t = time % CYCLE;
     // Darkness builds through the cycle, then clears after the flash.
     const darkness = Math.min(1, t / GROW);
 
-    ctx.fillStyle = skyGradient;
-    ctx.fillRect(0, 0, size.width, size.height);
-    drawClouds(ctx, size, darkness);
+    drawSky(ctx, size, darkness);
 
     const bolt = boltAlphaAt(t);
     const tip = Gallery.drawLSystemGrowth(ctx, scaledLevels, growthAt(t) * levels.length, {

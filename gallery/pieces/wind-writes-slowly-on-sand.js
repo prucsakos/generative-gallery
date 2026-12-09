@@ -27,6 +27,9 @@
     lifeMax: 16,
     alpha: 0.9,
     lineWidth: 1.8,
+    // The veil is laid on a 60 Hz clock and each stroke's opacity follows the frame's share of a
+    // 60 Hz frame, so streaks keep their length and strength at 60, 120 or 144 Hz.
+    fluid: true,
     angleAt: function (x, y, time) {
       const gust = layeredNoise(x * GUST_SCALE, y * GUST_SCALE + time * GUST_DRIFT);
       return WIND_FROM_EAST + (gust - 0.5) * WIND_SPREAD;

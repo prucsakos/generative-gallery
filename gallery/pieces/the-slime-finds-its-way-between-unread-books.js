@@ -7,6 +7,8 @@
 // shelves and give off a steady scent, so the agents are drawn to them and the
 // strong paths grow into veins that join one book to the next, like readers who
 // never open them. The trail is shaded from umber to ochre to cream.
+// The simulation steps on a fixed 60 Hz clock, and each frame is painted between the
+// last two steps, so the veins grow at the same pace and glide at any refresh rate.
 (function () {
   'use strict';
 
@@ -19,6 +21,8 @@
   const TURN = 0.5; // radians an agent turns toward the stronger trail
   const JITTER = 0.14; // random wobble in an agent's heading, in radians
   const DEPOSIT = 0.4; // trail an agent lays down each step
+  const STEPS_PER_SECOND = 60; // the pace the piece was tuned at: one step per 60 Hz frame
+  const MAX_STEPS = 6; // most steps in one frame, so a slow frame cannot spiral
   const DECAY = 0.9; // share of the trail left after each step; a longer memory collapses the web into bands
   const SCENT = 0.08; // trail a book adds each step to the cells it covers; more makes the books glow in blobs
   const SHELF_COUNT = 5;
@@ -36,6 +40,8 @@
   let h = 0;
   let trail = null;
   let spread = null;
+  let before = null; // the trail before the last step, for painting between steps
+  const stepTicker = Gallery.createTicker(STEPS_PER_SECOND);
   let scent = null; // 1 in the cells a book covers
   let agents = null; // x, y, heading for each agent, three numbers each
   let books = []; // { u0, u1, v0, v1, colour }, as fractions of the window
@@ -74,6 +80,8 @@
     h = grid.height;
     trail = new Float32Array(w * h);
     spread = new Float32Array(w * h);
+    before = new Float32Array(w * h);
+    stepTicker.reset();
     scent = new Uint8Array(w * h);
     placeBooks();
     for (const b of books) {
@@ -181,12 +189,18 @@
   }
 
   function draw(ctx, size, dt, time) {
-    step();
+    const steps = Math.min(stepTicker.ticks(dt), MAX_STEPS);
+    for (let n = 0; n < steps; n++) {
+      if (n === steps - 1) before.set(trail);
+      step();
+    }
+    const mix = stepTicker.fraction();
 
-    // The trail, shaded from umber through ochre to cream.
+    // The trail, shaded from umber through ochre to cream, painted between the last two steps.
     const data = image.data;
     for (let i = 0; i < w * h; i++) {
-      const strength = Math.min(1, trail[i] * 0.5);
+      const value = before[i] + (trail[i] - before[i]) * mix;
+      const strength = Math.min(1, value * 0.5);
       const c = lut[Math.floor(strength * 255)];
       data[i * 4] = c[0];
       data[i * 4 + 1] = c[1];

@@ -32,7 +32,20 @@ CARD_PATTERN = re.compile(
     r'<li data-patterns="([^"]*)">\s*<a class="card" href="pieces/([^"]+)\.html"'
 )
 
-EXPECTED_CARD_COUNT = 181
+# The cards on the index page. Each card's ID is fixed in data-id on its link, so removing a piece
+# does not renumber the others; a card without data-id follows the card before it.
+def _card_ids() -> list:
+    ids, last = [], 0
+    for match in re.finditer(r'<a class="card" href="pieces/[^"]+\.html"(?: data-id="(\d+)")?', INDEX_HTML.read_text(encoding="utf-8")):
+        last = int(match.group(1)) if match.group(1) else last + 1
+        ids.append(last)
+    return ids
+
+
+CARD_IDS = _card_ids()
+EXPECTED_CARD_COUNT = len(CARD_IDS)
+LOWEST_ID = min(CARD_IDS)
+HIGHEST_ID = max(CARD_IDS)
 MAX_BOUNDED_IFRAMES = 20
 
 
@@ -223,8 +236,9 @@ class GalleryPerformanceTests(unittest.TestCase):
             self.assertTrue(ids["hasClass"])
             self.assertEqual(ids["firstDisplay"], "inline")
             self.assertEqual(len(ids["badges"]), EXPECTED_CARD_COUNT)
-            self.assertIn("#1", ids["badges"])
-            self.assertIn(f"#{EXPECTED_CARD_COUNT}", ids["badges"])
+            self.assertEqual(sorted(int(b[1:]) for b in ids["badges"]), sorted(CARD_IDS))
+            self.assertIn(f"#{LOWEST_ID}", ids["badges"])
+            self.assertIn(f"#{HIGHEST_ID}", ids["badges"])
             self.assertEqual(errors, [])
         finally:
             context.close()
@@ -311,7 +325,7 @@ class GalleryPerformanceTests(unittest.TestCase):
                   };
                 }"""
             )
-            self.assertEqual(state_on["firstId"], f"#{EXPECTED_CARD_COUNT}")
+            self.assertEqual(state_on["firstId"], f"#{HIGHEST_ID}")
             self.assertTrue(state_on["navHidden"])
             self.assertGreaterEqual(state_on["mounted"], 1)
             self.assertLessEqual(state_on["mounted"], MAX_BOUNDED_IFRAMES)
@@ -386,12 +400,12 @@ class GalleryPerformanceTests(unittest.TestCase):
             self.assertLess(ink_data["shownCards"], EXPECTED_CARD_COUNT)
             self.assertIn(f"of {EXPECTED_CARD_COUNT} pieces", ink_data["status"])
 
-            # 2) Piece ID search: "#24" (matches #24 itself + its 4 variations mentioning #24)
+            # 2) Piece ID search: "#24" (matches #24 itself + the variations whose text mentions #24)
             search_input.fill("#24")
             self.wait_for_loaded_card_frames(page, min_count=1)
             id_data = assert_no_hidden_iframes()
             self.assertGreaterEqual(id_data["shownCards"], 1)
-            self.assertEqual(id_data["shownCards"], 5)
+            self.assertEqual(id_data["shownCards"], 1 + INDEX_HTML.read_text(encoding="utf-8").count("A variation of #24"))
             self.assertGreaterEqual(id_data["mounted"], 1)
             shown_titles = page.evaluate(
                 """() => Array.from(document.querySelectorAll('.grid > li'))
@@ -424,6 +438,9 @@ class GalleryPerformanceTests(unittest.TestCase):
             # Pattern chip filter (hilbert curve — includes candle piece with .grain-overlay)
             page.locator(".search-toggle").click()
             page.locator(".pattern-chip", has_text="hilbert curve").click()
+            # The open pattern panel pushes the filtered cards below an 800 px fold; previews
+            # mount only for cards in view, so bring the first one in.
+            page.locator(".grid > li:not([hidden])").first.scroll_into_view_if_needed()
             self.wait_for_loaded_card_frames(page, min_count=1)
             chip_data = assert_no_hidden_iframes()
             self.assertGreater(chip_data["shownCards"], 0)
@@ -615,9 +632,9 @@ class GalleryPerformanceTests(unittest.TestCase):
         try:
             # Simulate a card appended per gallery/CLAUDE.md with a static <iframe class="card-preview">.
             legacy_html = INDEX_HTML.read_text(encoding="utf-8").replace(
-                '<div class="card-art art-flow-field"></div>',
-                '<div class="card-art art-flow-field">'
-                '<iframe class="card-preview" src="pieces/flow-field.html?preview" '
+                '<div class="card-art art-wind-writes-slowly-on-sand"></div>',
+                '<div class="card-art art-wind-writes-slowly-on-sand">'
+                '<iframe class="card-preview" src="pieces/wind-writes-slowly-on-sand.html?preview" '
                 'title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>'
                 "</div>",
                 1,
@@ -639,7 +656,7 @@ class GalleryPerformanceTests(unittest.TestCase):
             self.wait_for_loaded_card_frames(page, min_count=1)
             adopted = page.evaluate(
                 """() => {
-                  const card = document.querySelector('a.card[href="pieces/flow-field.html"]');
+                  const card = document.querySelector('a.card[href="pieces/wind-writes-slowly-on-sand.html"]');
                   const frames = card ? card.querySelectorAll('iframe.card-preview') : [];
                   const f = frames[0];
                   return {
@@ -668,7 +685,7 @@ class GalleryPerformanceTests(unittest.TestCase):
 
     def test_10_tall_viewport_filter_mounts_previously_cap_excluded_card(self) -> None:
         context, page, _, errors = self.open_page(
-            dpr=2, viewport={"width": 1280, "height": 3000}
+            dpr=2, viewport={"width": 1280, "height": 4200}
         )
         try:
             page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
@@ -709,7 +726,7 @@ class GalleryPerformanceTests(unittest.TestCase):
             self.assertGreaterEqual(
                 len(cap_state["intersectingUnmounted"]),
                 1,
-                "Expected at least one intersecting cap-excluded card on 1280x3000 viewport",
+                "Expected at least one intersecting cap-excluded card on 1280x4200 viewport",
             )
 
             # Filter directly to a previously cap-excluded intersecting card;
@@ -799,7 +816,7 @@ class GalleryPerformanceTests(unittest.TestCase):
             )
 
             page.goto(
-                f"{self.base_url}/pieces/flow-field.html?run=0.1",
+                f"{self.base_url}/pieces/wind-writes-slowly-on-sand.html?run=0.1",
                 wait_until="domcontentloaded",
             )
             # Wait until fade-in finishes and fade-out starts.
@@ -893,7 +910,7 @@ class GalleryPerformanceTests(unittest.TestCase):
                 })();"""
             )
             page.goto(
-                f"{self.base_url}/pieces/flow-field.html?preview&thumb",
+                f"{self.base_url}/pieces/wind-writes-slowly-on-sand.html?preview&thumb",
                 wait_until="domcontentloaded",
             )
             page.wait_for_selector(".piece-canvas", state="attached")
@@ -926,7 +943,7 @@ class GalleryPerformanceTests(unittest.TestCase):
             # Sub-case B: non-zero load, then resized to 0x0.
             page2 = context.new_page()
             page2.goto(
-                f"{self.base_url}/pieces/flow-field.html?preview&thumb",
+                f"{self.base_url}/pieces/wind-writes-slowly-on-sand.html?preview&thumb",
                 wait_until="domcontentloaded",
             )
             page2.wait_for_function(

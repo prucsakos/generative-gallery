@@ -5,15 +5,19 @@
 // too steep, and comes to rest, so the grains build soft mounds in coloured layers,
 // the way moss and lichen creep over a rock. A few dark ledges and boulders of stone
 // catch the grains, and the mounds climb over them. When the heaps reach the top, the
-// piece fades and the sand falls again onto bare stone.
+// piece fades and the sand falls again onto bare stone. The sand steps on a fixed 60 Hz
+// clock, and each frame is painted between the last two steps, so the grains fall at the
+// same pace at any refresh rate and slide softly from cell to cell rather than jumping.
 (function () {
   'use strict';
 
   const DEFAULT_SEED = 4409;
   const COLUMNS = 280; // grid cells across the window
-  const FALL_CHANCE = 0.6; // chance per frame that a grain moves, so the sand falls softly
+  const STEPS_PER_SECOND = 60; // the pace the piece was tuned at: one step per 60 Hz frame
+  const MAX_STEPS = 6; // most steps in one frame, so a slow frame cannot spiral
+  const FALL_CHANCE = 0.6; // chance per step that a grain moves, so the sand falls softly
   const HOPPERS = 4;
-  const SPAWN_CHANCE = 0.5; // chance per frame that a hopper lets fall a grain
+  const SPAWN_CHANCE = 0.5; // chance per step that a hopper lets fall a grain
   const SWAY = 0.38; // how far a hopper sways, as a fraction of the width
   const SWAY_SPEED = 0.05; // radians per second
   const FULL_SHARE = 0.3; // the piece is complete when sand fills this share of the free cells
@@ -38,6 +42,9 @@
   let offscreen = null;
   let offscreenCtx = null;
   let image = null;
+  let shown = null; // the colours before the last step
+  let next = null; // the colours after it
+  const stepTicker = Gallery.createTicker(STEPS_PER_SECOND);
   let hoppers = [];
   let full = false;
   let grains = 0; // grains let fall so far
@@ -54,6 +61,9 @@
     offscreen = pixels.canvas;
     offscreenCtx = pixels.ctx;
     image = pixels.image;
+    shown = new Uint8ClampedArray(cols * rows * 3);
+    next = new Uint8ClampedArray(cols * rows * 3);
+    stepTicker.reset();
 
     const rng = Gallery.createRandom(seed);
     hoppers = [];
@@ -69,6 +79,8 @@
     layStone(rng);
     freeCells = 0;
     for (let i = 0; i < kind.length; i++) if (kind[i] === 0) freeCells++;
+    paint(shown);
+    paint(next);
   }
 
   function setStone(x, y, rng) {
@@ -127,10 +139,10 @@
     if (grains > freeCells * FULL_SHARE) full = true;
   }
 
-  function paint() {
-    const data = image.data;
+  // Works out the colour of every cell into `out`, three numbers each.
+  function paint(out) {
     for (let i = 0; i < kind.length; i++) {
-      const o = i * 4;
+      const o = i * 3;
       const k = kind[i];
       let c = GROUND;
       let f = 1;
@@ -141,19 +153,35 @@
         c = NEON[k - 2];
         f = 0.55 + (tone[i] / 255) * 0.45;
       }
-      data[o] = c[0] * f;
-      data[o + 1] = c[1] * f;
-      data[o + 2] = c[2] * f;
-      data[o + 3] = 255;
+      out[o] = c[0] * f;
+      out[o + 1] = c[1] * f;
+      out[o + 2] = c[2] * f;
     }
-    offscreenCtx.putImageData(image, 0, 0);
   }
 
   function draw(ctx, size, dt, time) {
-    feed(time);
-    sand.step();
-    checkFull();
-    paint();
+    const steps = Math.min(stepTicker.ticks(dt), MAX_STEPS);
+    for (let n = 0; n < steps; n++) {
+      if (n === steps - 1) paint(shown);
+      feed(time);
+      sand.step();
+      checkFull();
+    }
+    if (steps > 0) paint(next);
+
+    // Each cell's colour between the last two steps, so a grain fades from one cell into the next.
+    // At about one step a frame or slower, the nearer step is drawn instead: a screen a little off
+    // 60 Hz would otherwise sit between steps for seconds and draw each grain as two dim cells.
+    let mix = stepTicker.fraction();
+    if (dt * STEPS_PER_SECOND >= 0.9) mix = Math.round(mix);
+    const data = image.data;
+    for (let i = 0, o = 0; o < next.length; i += 4, o += 3) {
+      data[i] = shown[o] + (next[o] - shown[o]) * mix;
+      data[i + 1] = shown[o + 1] + (next[o + 1] - shown[o + 1]) * mix;
+      data[i + 2] = shown[o + 2] + (next[o + 2] - shown[o + 2]) * mix;
+      data[i + 3] = 255;
+    }
+    offscreenCtx.putImageData(image, 0, 0);
     Gallery.drawStretched(ctx, offscreen, size, false);
   }
 

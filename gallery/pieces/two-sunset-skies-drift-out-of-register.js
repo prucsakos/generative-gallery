@@ -8,7 +8,9 @@
 //
 // Each grid is drawn once, as a small tile of hairlines with a little variation in
 // strength, and the tile is repeated over the window under a slow rotation. Stroking
-// every hairline on every frame is far too slow at this fineness.
+// every hairline on every frame is far too slow at this fineness. The sky is painted
+// once per size and copied each frame, which costs far less than filling its gradient.
+// The motion is driven by the time alone, so it keeps its pace at any refresh rate.
 (function () {
   'use strict';
 
@@ -40,6 +42,7 @@
   let patternB = null;
   let patternScale = 1; // tile pixels per unit, so the tile can be drawn at one pixel per pixel
   let reach = 1;
+  let sky = null; // the sunset, painted once per size
 
   // Draws one grid's tile: a horizontal and a vertical family of hairlines, each with its
   // own strength. The tile is made at the screen's pixel density so the hairlines stay
@@ -72,11 +75,32 @@
     return ctx.createPattern(tile, 'repeat');
   }
 
+  // Paints `paint` once into a canvas the size of the window's pixels. Copying that canvas
+  // each frame costs far less than filling a gradient over the whole window every frame.
+  function paintOnce(ctx, size, paint) {
+    const canvas = document.createElement('canvas');
+    canvas.width = ctx.canvas.width;
+    canvas.height = ctx.canvas.height;
+    const c = canvas.getContext('2d');
+    c.setTransform(ctx.getTransform());
+    paint(c, size);
+    return canvas;
+  }
+
   function setup(ctx, size) {
     reach = Math.hypot(size.width, size.height) / 2 + SPACING * 2;
     const rng = Gallery.createRandom(seed + 7);
     patternA = makePattern(ctx, rng, LINE_A);
     patternB = makePattern(ctx, rng, LINE_B);
+    // The sky: violet at the top, through plum and rose, to orange at the bottom.
+    sky = paintOnce(ctx, size, function (c) {
+      const gradient = c.createLinearGradient(0, 0, 0, size.height);
+      gradient.addColorStop(0, SKY[0]);
+      gradient.addColorStop(0.4, SKY[1]);
+      gradient.addColorStop(0.75, SKY[2]);
+      gradient.addColorStop(1, SKY[3]);
+      Gallery.fillBackground(c, size, gradient);
+    });
   }
 
   // Fills the window with one grid, turned by `angle` about the window's centre.
@@ -127,14 +151,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    // The sky: violet at the top, through plum and rose, to orange at the bottom.
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, SKY[0]);
-    sky.addColorStop(0.4, SKY[1]);
-    sky.addColorStop(0.75, SKY[2]);
-    sky.addColorStop(1, SKY[3]);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    ctx.drawImage(sky, 0, 0, size.width, size.height);
 
     // The two grids add their light where they cross, which makes the moire.
     ctx.globalCompositeOperation = 'lighter';

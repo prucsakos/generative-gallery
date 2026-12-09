@@ -5,6 +5,9 @@
 // heat lifts the dust upward, so the particles stream up from the flames in soft
 // arches, like light climbing the ribs of a vault. Each particle leaves a short streak
 // coloured by its height in the sunset, and a faint veil lets the streaks linger.
+// The veil is laid on a fixed 60 Hz clock and each streak's strength follows the
+// frame's share of a 60 Hz frame, so the streaks keep their length and brightness at
+// any refresh rate.
 (function () {
   'use strict';
 
@@ -23,7 +26,7 @@
   const LIFT_WIDTH = 0.09; // how wide a flame's updraft is, as a fraction of the width
   const DAMPING = 0.5; // share of velocity kept each second
   const MAX_SPEED = 50; // pixels per second
-  const VEIL_ALPHA = 0.045;
+  const VEIL_ALPHA = 0.045; // laid 60 times a second, as tuned
 
   // Add ?seed=<number> to the URL for a different arrangement of candles and dust.
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
@@ -36,6 +39,8 @@
 
   let dust = [];
   let streakColours = [];
+  let veil = null; // the sky's gradient, made once per size
+  const veilTicker = Gallery.createTicker(60);
 
   // Where a flame is at a time, in pixels.
   function flameAt(f, size, time) {
@@ -58,6 +63,16 @@
       const y = random.range(0, size.height);
       dust.push({ x: x, y: y, px: x, py: y, vx: 0, vy: 0 });
     }
+    // The veil is the sky's own gradient at low strength, so streaks fade into it.
+    // It is filled as a gradient each time rather than copied from a painted canvas: the
+    // two round the faint veil differently, which changes how much of the streaks lingers.
+    veil = ctx.createLinearGradient(0, 0, 0, size.height);
+    veil.addColorStop(0, SUNSET[0]);
+    veil.addColorStop(0.45, SUNSET[1]);
+    veil.addColorStop(0.75, SUNSET[2]);
+    veil.addColorStop(1, SUNSET[3]);
+    veilTicker.reset();
+
     // A streak colour for each row of the window, so drawing does no colour maths.
     streakColours = [];
     for (let row = 0; row <= 100; row++) {
@@ -109,12 +124,14 @@
     }
   }
 
-  function drawFlames(ctx, size, time) {
+  // `share` is the frame's share of a 60 Hz frame: the faint halo builds up under the veil,
+  // so it is laid more weakly on a faster screen to settle at the same glow.
+  function drawFlames(ctx, size, time, share) {
     ctx.fillStyle = 'rgb(' + CREAM[0] + ', ' + CREAM[1] + ', ' + CREAM[2] + ')';
     for (let i = 0; i < flames.length; i++) {
       const c = flameAt(flames[i], size, time);
       const flicker = 0.75 + 0.25 * Math.sin(time * 1.6 + flames[i].phase * 3);
-      ctx.globalAlpha = 0.12 * flicker;
+      ctx.globalAlpha = 0.12 * flicker * share;
       ctx.beginPath();
       ctx.arc(c.x, c.y - 6, 20 * flicker, 0, Math.PI * 2);
       ctx.fill();
@@ -127,33 +144,31 @@
   }
 
   function draw(ctx, size, dt, time) {
-    // The veil is the sky's own gradient at low strength, so streaks fade into it.
-    const sky = ctx.createLinearGradient(0, 0, 0, size.height);
-    sky.addColorStop(0, SUNSET[0]);
-    sky.addColorStop(0.45, SUNSET[1]);
-    sky.addColorStop(0.75, SUNSET[2]);
-    sky.addColorStop(1, SUNSET[3]);
+    // The veil, on a 60 Hz clock: the same alpha each time, since a weaker veil laid
+    // more often would leave a haze on the 8-bit canvas.
     ctx.globalAlpha = VEIL_ALPHA;
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, size.width, size.height);
+    ctx.fillStyle = veil;
+    for (let n = veilTicker.ticks(dt); n > 0; n--) ctx.fillRect(0, 0, size.width, size.height);
     ctx.globalAlpha = 1;
 
     step(size, dt, time);
 
     ctx.lineCap = 'round';
     ctx.lineWidth = 1.3;
+    // This frame's share of a 60 Hz frame: shorter streaks laid more often build up the same light.
+    const share = Math.min(1, dt * 60);
     for (const d of dust) {
       const speed = Math.min(1, Math.hypot(d.vx, d.vy) / MAX_SPEED);
       const row = Math.max(0, Math.min(100, Math.round((d.y / size.height) * 100)));
       const c = streakColours[row];
-      ctx.strokeStyle = 'rgba(' + c[0] + ', ' + c[1] + ', ' + c[2] + ', ' + (0.3 + 0.6 * speed) + ')';
+      ctx.strokeStyle = 'rgba(' + c[0] + ', ' + c[1] + ', ' + c[2] + ', ' + (0.3 + 0.6 * speed) * share + ')';
       ctx.beginPath();
       ctx.moveTo(d.px, d.py);
       ctx.lineTo(d.x, d.y);
       ctx.stroke();
     }
 
-    drawFlames(ctx, size, time);
+    drawFlames(ctx, size, time, share);
   }
 
   Gallery.animate({

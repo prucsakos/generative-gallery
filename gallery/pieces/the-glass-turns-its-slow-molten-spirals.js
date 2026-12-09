@@ -4,6 +4,10 @@
 // roll through the grid and curl into slow spirals, like molten glass turning
 // as it cools. The palette runs through muted greens and into gold at the
 // hottest front.
+//
+// The automaton steps on a fixed 60 Hz clock, so it keeps its pace at any refresh
+// rate, and each frame shows the cells part way from their last state to their
+// new one, so the fronts roll smoothly rather than in jumps.
 (function () {
   'use strict';
 
@@ -11,7 +15,7 @@
   const GRID_WIDTH = 200; // cells across; the height follows the window's shape
   const STATES = 4; // states in the ring; four give coherent rolling fronts, more stay noisy
   const THRESHOLD = 2; // neighbours ahead of a cell needed to move it on
-  const STEP_EVERY = 9; // frames between automaton steps, so the spirals turn slowly
+  const STEP_EVERY = 9; // ticks of a 60 Hz clock between automaton steps, so the spirals turn slowly
   const PALETTE = ['#1f3b2c', '#2f5139', '#3d5a3e', '#6f8b4e', '#9a9a4e', '#c9a24a', '#e6c86a'];
 
   // Add ?seed=<number> to the URL for a different glass.
@@ -25,7 +29,8 @@
   let offscreen = null;
   let offscreenCtx = null;
   let image = null;
-  let frame = 0;
+  let frame = 0; // ticks of the 60 Hz clock since setup
+  const ticker = Gallery.createTicker(60);
 
   // Colour of each state, computed once from the palette.
   const stateColours = [];
@@ -43,6 +48,9 @@
       cells[i] = Math.floor(random.next() * STATES);
     }
     frame = 0;
+    ticker.reset();
+    // The first step happens at once, as it did on the first frame before.
+    step();
 
     const pixels = Gallery.createPixelBuffer(w, h);
     offscreen = pixels.canvas;
@@ -52,6 +60,7 @@
 
   // One step: a cell moves to the next state if enough of its eight neighbours
   // already hold that state. Edges wrap, so the spirals run across the window.
+  // After the swap, nextCells holds the step before, for blending.
   function step() {
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -75,17 +84,22 @@
   }
 
   function draw(ctx, size, dt, time) {
-    if (frame % STEP_EVERY === 0) {
-      step();
+    // One step every STEP_EVERY ticks of the 60 Hz clock, whatever the refresh rate.
+    for (let n = ticker.ticks(dt); n > 0; n--) {
+      frame++;
+      if (frame % STEP_EVERY === 0) step();
     }
-    frame++;
+    // How far the clock is from the last step to the next, from 0 to 1. Each cell
+    // blends straight from its old colour to its new one.
+    const mixAt = Math.min(1, ((frame % STEP_EVERY) + ticker.fraction()) / STEP_EVERY);
 
     const data = image.data;
     for (let i = 0; i < w * h; i++) {
-      const colour = stateColours[cells[i]];
-      data[i * 4] = colour[0];
-      data[i * 4 + 1] = colour[1];
-      data[i * 4 + 2] = colour[2];
+      const from = stateColours[nextCells[i]];
+      const to = stateColours[cells[i]];
+      data[i * 4] = from[0] + (to[0] - from[0]) * mixAt;
+      data[i * 4 + 1] = from[1] + (to[1] - from[1]) * mixAt;
+      data[i * 4 + 2] = from[2] + (to[2] - from[2]) * mixAt;
       data[i * 4 + 3] = 255;
     }
     offscreenCtx.putImageData(image, 0, 0);

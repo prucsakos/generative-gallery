@@ -36,6 +36,9 @@
     glowWidth: 6,
     glowEvery: 6, // each glow is drawn one frame in six, six times as strong
     glowAlpha: 0.14,
+    // The veil is laid on a fixed clock and each stroke's opacity follows the frame's share of a
+    // 60 Hz frame, so the light keeps its length and strength at 60, 120 or 144 Hz.
+    fluid: true,
     angleAt: function (x, y, time) {
       const current = layeredNoise(x * FLOW_SCALE, y * FLOW_SCALE + time * FLOW_DRIFT);
       return FLOW_DIRECTION + (current - 0.5) * FLOW_SPREAD;

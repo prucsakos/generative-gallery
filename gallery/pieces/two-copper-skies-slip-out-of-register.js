@@ -41,6 +41,7 @@
   let patternB = null;
   let patternScale = 1; // tile pixels per unit, so the tile can be drawn at one pixel per pixel
   let reach = 1;
+  let ground = null; // the plum-to-burgundy ground, made once per size rather than every frame
 
   // Draws one grid's tile: a horizontal and a vertical family of hairlines, each
   // with its own strength, so the copper looks brushed. The tile is made at the
@@ -78,6 +79,12 @@
     const rng = Gallery.createRandom(seed + 7);
     patternA = makePattern(ctx, rng, COPPER_A);
     patternB = makePattern(ctx, rng, COPPER_B);
+
+    // The ground: plum at the centre, burgundy toward the edges.
+    const radius = Math.hypot(size.width, size.height) / 2;
+    ground = ctx.createRadialGradient(size.width / 2, size.height / 2, 0, size.width / 2, size.height / 2, radius);
+    ground.addColorStop(0, GROUND_CENTRE);
+    ground.addColorStop(1, GROUND_EDGE);
   }
 
   // Fills the window with one grid, turned by `angle` about the window's centre.
@@ -128,11 +135,6 @@
   }
 
   function draw(ctx, size, dt, time) {
-    // The ground: plum at the centre, burgundy toward the edges.
-    const radius = Math.hypot(size.width, size.height) / 2;
-    const ground = ctx.createRadialGradient(size.width / 2, size.height / 2, 0, size.width / 2, size.height / 2, radius);
-    ground.addColorStop(0, GROUND_CENTRE);
-    ground.addColorStop(1, GROUND_EDGE);
     Gallery.fillBackground(ctx, size, ground);
 
     // The two grids add their light where they cross, which makes the moire.

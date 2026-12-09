@@ -1,0 +1,528 @@
+{
+  "holdSeconds": 300,
+  "mainDisplay": "",
+  "shuffle": true,
+  "pieces": {
+    "wind-writes-slowly-on-sand": {
+      "id": 4,
+      "layout": "all",
+      "ambient": "#f3ecdf"
+    },
+    "borders-the-wind-keeps-moving": {
+      "id": 5,
+      "layout": "all",
+      "ambient": "#0c0c0c"
+    },
+    "what-the-shuttle-carries-across": {
+      "id": 6,
+      "layout": "all",
+      "ambient": "#0b1a2e"
+    },
+    "the-storm-learns-to-turn": {
+      "id": 8,
+      "layout": "main",
+      "ambient": "#0c0c0c"
+    },
+    "slow-branches-charting-the-old-heavens": {
+      "id": 11,
+      "layout": "all",
+      "ambient": "#0b0b0c"
+    },
+    "a-thousand-wings-in-a-strange-current": {
+      "id": 14,
+      "layout": "main",
+      "ambient": "#0e0f11",
+      "holdSeconds": 900
+    },
+    "a-storm-writes-its-name-in-light": {
+      "id": 15,
+      "layout": "main",
+      "ambient": "#232429"
+    },
+    "lights-gather-over-the-sleeping-city": {
+      "id": 16,
+      "layout": "all",
+      "ambient": "#0e1f3e"
+    },
+    "light-slants-through-the-last-trees": {
+      "id": 19,
+      "layout": "all",
+      "ambient": "#1a1210"
+    },
+    "a-plume-of-colour-in-still-water": {
+      "id": 24,
+      "layout": "main",
+      "ambient": "#f5f2ec",
+      "holdSeconds": 900
+    },
+    "the-frost-hums-in-ochre": {
+      "id": 25,
+      "layout": "main",
+      "ambient": "#222125"
+    },
+    "curtains-of-light-turn-in-the-dark": {
+      "id": 34,
+      "layout": "all",
+      "ambient": "#05060c"
+    },
+    "curtains-the-reaction-leaves-of-light": {
+      "id": 42,
+      "layout": "all",
+      "ambient": "#1b1b1b"
+    },
+    "a-frost-of-neon-circles": {
+      "id": 46,
+      "layout": "all",
+      "ambient": "#06070b"
+    },
+    "birds-cross-the-contours-of-the-land": {
+      "id": 53,
+      "layout": "all",
+      "ambient": "#f1e7d2"
+    },
+    "the-forest-keeps-its-one-red-fire": {
+      "id": 56,
+      "layout": "all",
+      "ambient": "#d1cdcd"
+    },
+    "the-blue-stones-keep-one-warm-lichen": {
+      "id": 62,
+      "layout": "all",
+      "ambient": "#122a4a"
+    },
+    "a-hopalong-frost-forgets-its-pattern": {
+      "id": 66,
+      "layout": "main",
+      "ambient": "#eceeed",
+      "holdSeconds": 900
+    },
+    "the-glass-turns-its-slow-molten-spirals": {
+      "id": 67,
+      "layout": "all",
+      "ambient": "#6a7945"
+    },
+    "the-dunes-are-written-by-the-wind": {
+      "id": 68,
+      "layout": "all",
+      "ambient": "#07080c"
+    },
+    "a-silent-circle-frosts-as-it-folds": {
+      "id": 72,
+      "layout": "main",
+      "ambient": "#eceeed",
+      "holdSeconds": 900
+    },
+    "four-sources-draw-the-glass-into-its-bands": {
+      "id": 78,
+      "layout": "all",
+      "ambient": "#666666"
+    },
+    "a-chart-of-packed-stars-keeps-its-gold-rings": {
+      "id": 80,
+      "layout": "all",
+      "ambient": "#1a2b21"
+    },
+    "each-packed-star-draws-its-own-thread": {
+      "id": 81,
+      "layout": "all",
+      "ambient": "#192b21"
+    },
+    "neon-lights-climb-the-spiral-of-the-night": {
+      "id": 84,
+      "layout": "main",
+      "ambient": "#07080c"
+    },
+    "two-copper-skies-slip-out-of-register": {
+      "id": 88,
+      "layout": "all",
+      "ambient": "#572032"
+    },
+    "candles-light-the-nave-of-a-strange-attractor": {
+      "id": 91,
+      "layout": "main",
+      "ambient": "#07080c",
+      "holdSeconds": 900
+    },
+    "snow-falls-through-the-gold-of-the-pass": {
+      "id": 96,
+      "layout": "main",
+      "ambient": "#16281f",
+      "holdSeconds": 900
+    },
+    "a-rose-window-is-strung-in-gold-by-candlelight": {
+      "id": 98,
+      "layout": "main",
+      "ambient": "#15241c"
+    },
+    "the-orchard-keeps-its-copper-blossom-through-the-night": {
+      "id": 102,
+      "layout": "all",
+      "ambient": "#2a1030"
+    },
+    "the-slime-finds-its-way-between-unread-books": {
+      "id": 106,
+      "layout": "all",
+      "ambient": "#1a110c"
+    },
+    "a-lantern-drifts-through-the-deep-water-bands": {
+      "id": 109,
+      "layout": "all",
+      "ambient": "#152e4a"
+    },
+    "northern-lights-spin-their-slow-blue-orbits": {
+      "id": 110,
+      "layout": "main",
+      "ambient": "#091537"
+    },
+    "the-orchard-strings-its-blossom-in-blue-thread": {
+      "id": 111,
+      "layout": "all",
+      "ambient": "#08122e"
+    },
+    "pastel-glass-pours-through-slow-currents": {
+      "id": 114,
+      "layout": "all",
+      "ambient": "#f2e7e5"
+    },
+    "a-sheet-of-glass-swirls-around-its-bright-heart": {
+      "id": 115,
+      "layout": "main",
+      "ambient": "#0d0d0e"
+    },
+    "two-sunset-skies-drift-out-of-register": {
+      "id": 117,
+      "layout": "all",
+      "ambient": "#be5a76"
+    },
+    "candle-heat-lifts-the-dust-into-arches": {
+      "id": 118,
+      "layout": "all",
+      "ambient": "#944a63"
+    },
+    "neon-grains-settle-on-the-lichen-stone": {
+      "id": 125,
+      "layout": "all",
+      "ambient": "#060708"
+    },
+    "rain-writes-its-branches-on-the-grey-lake": {
+      "id": 128,
+      "layout": "all",
+      "ambient": "#080a0b"
+    },
+    "the-scarf-folds-its-copper-light-in-slow-air": {
+      "id": 129,
+      "layout": "all",
+      "ambient": "#250d1e"
+    },
+    "ivory-ridges-march-before-the-indigo-wind": {
+      "id": 136,
+      "layout": "all",
+      "ambient": "#150f42"
+    },
+    "rose-slime-traces-the-rings-of-the-rain": {
+      "id": 139,
+      "layout": "all",
+      "ambient": "#060204"
+    },
+    "a-spiral-of-small-gears-turns-in-pastel-hours": {
+      "id": 140,
+      "layout": "main",
+      "ambient": "#f6f1e8"
+    },
+    "the-last-embers-drift-up-and-go-grey": {
+      "id": 141,
+      "layout": "all",
+      "ambient": "#070707"
+    },
+    "a-green-rose-window-is-lit-by-a-thousand-gold-points": {
+      "id": 142,
+      "layout": "main",
+      "ambient": "#080d0a"
+    },
+    "a-silver-bloom-uncurls-in-the-dark-water": {
+      "id": 143,
+      "layout": "all",
+      "ambient": "#111618"
+    },
+    "the-butterfly-of-unread-pages-opens-on-the-shelf": {
+      "id": 144,
+      "layout": "main",
+      "ambient": "#120c40"
+    },
+    "the-deep-water-braids-its-copper-ribbons-in-the-dark": {
+      "id": 145,
+      "layout": "main",
+      "ambient": "#190918"
+    },
+    "teal-ink-spreads-its-pale-coral-through-the-dark": {
+      "id": 146,
+      "layout": "all",
+      "ambient": "#121618"
+    },
+    "blue-traffic-hums-through-the-sleeping-grid": {
+      "id": 147,
+      "layout": "all",
+      "ambient": "#040818"
+    },
+    "the-grey-train-of-wheels-turns-in-silver-thread": {
+      "id": 148,
+      "layout": "all",
+      "ambient": "#000000"
+    },
+    "the-old-sky-is-packed-with-silver-rings": {
+      "id": 149,
+      "layout": "all",
+      "ambient": "#070707"
+    },
+    "a-violet-silk-ripples-into-orange-in-slow-air": {
+      "id": 150,
+      "layout": "all",
+      "ambient": "#3b2032"
+    },
+    "the-round-loom-strings-its-copper-pins-with-plum-thread": {
+      "id": 151,
+      "layout": "main",
+      "ambient": "#190512"
+    },
+    "amber-ink-turns-the-tiles-of-the-dark-water": {
+      "id": 152,
+      "layout": "all",
+      "ambient": "#050203"
+    },
+    "gold-slime-gathers-the-green-rings-of-the-rain": {
+      "id": 153,
+      "layout": "all",
+      "ambient": "#0b140e"
+    },
+    "the-swifts-of-the-nave-turn-toward-the-candles": {
+      "id": 154,
+      "layout": "all",
+      "ambient": "#0a153e"
+    },
+    "five-silver-blossoms-turn-in-the-night-orchard": {
+      "id": 155,
+      "layout": "all",
+      "ambient": "#0b0f11"
+    },
+    "grey-lichen-creeps-along-the-currents-of-the-stone": {
+      "id": 156,
+      "layout": "all",
+      "ambient": "#393d3f"
+    },
+    "gold-snow-turns-the-green-tiles-of-the-pass": {
+      "id": 157,
+      "layout": "all",
+      "ambient": "#161f18"
+    },
+    "the-ochre-orchard-sways-its-looping-blossom-by-night": {
+      "id": 158,
+      "layout": "all",
+      "ambient": "#150d08"
+    },
+    "the-blue-storm-gathers-its-spirals-from-chance": {
+      "id": 159,
+      "layout": "all",
+      "ambient": "#355dad"
+    },
+    "gold-sand-banks-against-the-stars-of-the-chart": {
+      "id": 160,
+      "layout": "all",
+      "ambient": "#080d0a"
+    },
+    "a-candle-walks-the-hilbert-aisles-of-the-nave": {
+      "id": 161,
+      "layout": "all",
+      "ambient": "#04081a"
+    },
+    "three-pale-circles-draw-the-old-chart-star": {
+      "id": 162,
+      "layout": "main",
+      "ambient": "#f6f1e6"
+    },
+    "burgundy-ink-turns-the-tiles-and-leaves-a-copper-wake": {
+      "id": 163,
+      "layout": "all",
+      "ambient": "#0d0309"
+    },
+    "pastel-currents-sway-the-sea-fans-of-the-reef": {
+      "id": 164,
+      "layout": "all",
+      "ambient": "#f1ede5"
+    },
+    "six-green-storm-fronts-close-in-on-a-gold-eye": {
+      "id": 165,
+      "layout": "all",
+      "ambient": "#4e7444"
+    },
+    "the-gold-flocks-go-north-over-the-green-dusk": {
+      "id": 166,
+      "layout": "all",
+      "ambient": "#0b1510"
+    },
+    "violet-spines-fade-to-orange-along-the-unread-shelf": {
+      "id": 167,
+      "layout": "all",
+      "ambient": "#24101b"
+    },
+    "teal-avenues-light-the-night-city-point-by-point": {
+      "id": 168,
+      "layout": "main",
+      "ambient": "#0a0e0f"
+    },
+    "copper-snow-fills-the-plum-pass-grain-by-grain": {
+      "id": 169,
+      "layout": "all",
+      "ambient": "#3e1329"
+    },
+    "a-single-coral-thread-fills-the-reef-in-pastel": {
+      "id": 170,
+      "layout": "all",
+      "ambient": "#f6f1e8"
+    },
+    "nine-hundred-ochre-wings-turn-on-the-golden-angle": {
+      "id": 171,
+      "layout": "main",
+      "ambient": "#20150d"
+    },
+    "gold-frost-grows-fern-by-fern-on-the-green-pass": {
+      "id": 172,
+      "layout": "all",
+      "ambient": "#16241b"
+    },
+    "the-last-violet-light-bends-the-bare-tree-before-the-storm": {
+      "id": 173,
+      "layout": "main",
+      "ambient": "#1e0f3e"
+    },
+    "candlelight-drifts-through-the-leaded-nave": {
+      "id": 174,
+      "layout": "all",
+      "ambient": "#481726"
+    },
+    "brass-astrolabes-turn-out-of-phase-in-the-quiet-shop": {
+      "id": 175,
+      "layout": "main",
+      "ambient": "#0e0d10"
+    },
+    "moonlight-folds-a-silk-veil-above-the-orchard": {
+      "id": 176,
+      "layout": "main",
+      "ambient": "#080e1d"
+    },
+    "silver-dendrites-gather-in-the-charcoal-tide": {
+      "id": 177,
+      "layout": "all",
+      "ambient": "#0d1216"
+    },
+    "dark-ink-synapses": {
+      "id": 178,
+      "layout": "main",
+      "ambient": "#f4f2ee"
+    },
+    "ink-folds-through-quiet-fog": {
+      "id": 179,
+      "layout": "main",
+      "ambient": "#f4f2ee"
+    },
+    "five-chambers-in-iron-ink": {
+      "id": 180,
+      "layout": "main",
+      "ambient": "#f4f2ee"
+    },
+    "deep-haze-and-pen-tracts": {
+      "id": 181,
+      "layout": "main",
+      "ambient": "#f0eeea"
+    },
+    "orbit-chord-harp": {
+      "id": 182,
+      "layout": "main",
+      "ambient": "#0a0c11"
+    },
+    "crystalline-vault": {
+      "id": 183,
+      "layout": "main",
+      "ambient": "#0a0c11"
+    },
+    "geodesic-web": {
+      "id": 184,
+      "layout": "main",
+      "ambient": "#edeae4"
+    },
+    "moire-echo-waves": {
+      "id": 185,
+      "layout": "main",
+      "ambient": "#080a11"
+    },
+    "noon-knits-a-bright-net-on-the-cistern-floor": {
+      "id": 186,
+      "layout": "all",
+      "ambient": "#04151b"
+    },
+    "fireflies-fall-into-step-along-the-mangrove-river": {
+      "id": 187,
+      "layout": "all",
+      "ambient": "#050911"
+    },
+    "a-bowed-plate-sifts-its-salt-into-silent-lines": {
+      "id": 188,
+      "layout": "main",
+      "ambient": "#080604"
+    },
+    "one-swing-frays-into-a-fan-of-trapezes-above-the-ring": {
+      "id": 189,
+      "layout": "main",
+      "ambient": "#01010f"
+    },
+    "the-oar-sheds-paired-whirlpools-of-cold-light-across-the-fjord": {
+      "id": 190,
+      "layout": "all",
+      "ambient": "#000507"
+    },
+    "a-white-beam-comes-apart-among-the-turning-prisms": {
+      "id": 191,
+      "layout": "all",
+      "ambient": "#010203"
+    },
+    "struck-stones-engrave-their-rebounds-on-the-midnight-oval": {
+      "id": 192,
+      "layout": "main",
+      "ambient": "#060813"
+    },
+    "sounding-leads-drift-apart-and-gather-beneath-the-anchored-hull": {
+      "id": 193,
+      "layout": "main",
+      "ambient": "#050910"
+    },
+    "lodestones-wander-under-a-sheet-of-iron-dust": {
+      "id": 194,
+      "layout": "all",
+      "ambient": "#04040d"
+    },
+    "mercury-beads-swell-and-dwindle-between-curved-mirrors": {
+      "id": 195,
+      "layout": "main",
+      "ambient": "#04050b"
+    },
+    "a-lapidary-sets-garnet-lozenges-in-a-pavement-that-never-repeats": {
+      "id": 196,
+      "layout": "all",
+      "ambient": "#301b26"
+    },
+    "every-ring-passes-once-through-every-other": {
+      "id": 197,
+      "layout": "main",
+      "ambient": "#121822"
+    },
+    "the-horizon-hoards-a-mosaic-without-end": {
+      "id": 198,
+      "layout": "main",
+      "ambient": "#05050d"
+    },
+    "outrunning-the-sound-of-their-own-bells": {
+      "id": 199,
+      "layout": "all",
+      "ambient": "#100a0e"
+    }
+  }
+}

@@ -5,7 +5,9 @@
 // slowly, so the curve never settles but keeps folding into new curtains. The
 // pen's recent path is kept and drawn again every frame, the oldest stretch faintest
 // and the newest brightest, in glowing blues that add their light where they cross.
-// The pen itself is the single warm point of light.
+// The pen itself is the single warm point of light. Points are added at a fixed rate
+// rather than a fixed number per frame, and the pen is drawn between points, so it
+// travels at the same pace and glides smoothly at any refresh rate.
 (function () {
   'use strict';
 
@@ -18,7 +20,7 @@
   const RATES = [1, 3.4, -5.6]; // how many turns each circle makes while the first makes one
   const RATE_DRIFT = [0, 0.6, 0.9]; // how far each rate drifts, in turns
   const DRIFT_SPEED = 0.04; // radians per second the rates drift
-  const SUBSTEPS = 6; // points added to the path per frame
+  const POINTS_PER_SECOND = 6 * 60; // points added to the path: six per frame at 60 Hz, as tuned
   const STEP = 0.006; // how far the pen's angle moves per point, in radians
   const HISTORY = 5400; // points of the path that are kept and drawn
   const BUCKETS = 9; // the path is drawn in this many stretches, from faintest to brightest
@@ -38,6 +40,8 @@
   let cy = 0;
   let sx = 1;
   let sy = 1;
+  const pointTicker = Gallery.createTicker(POINTS_PER_SECOND);
+  let sky = null; // the night sky, painted once per size
 
   // Where the pen is for a given angle and time: the three circles stacked, each
   // turning at its own, slowly drifting rate.
@@ -52,6 +56,18 @@
     return { x: cx + x * sx, y: cy + y * sy };
   }
 
+  // Paints `paint` once into a canvas the size of the window's pixels. Copying that canvas
+  // each frame costs far less than filling a gradient over the whole window every frame.
+  function paintOnce(ctx, size, paint) {
+    const canvas = document.createElement('canvas');
+    canvas.width = ctx.canvas.width;
+    canvas.height = ctx.canvas.height;
+    const c = canvas.getContext('2d');
+    c.setTransform(ctx.getTransform());
+    paint(c, size);
+    return canvas;
+  }
+
   function setup(ctx, size) {
     cx = size.width / 2;
     cy = size.height / 2;
@@ -63,6 +79,10 @@
     head = 0;
     filled = 0;
     angle = 0;
+    pointTicker.reset();
+    sky = paintOnce(ctx, size, function (c) {
+      Gallery.fillLinearSky(c, size, SKY_TOP, SKY_BOTTOM);
+    });
   }
 
   // Strokes one stretch of the kept path: points from `from` to `to`, counted from
@@ -82,7 +102,8 @@
 
   function draw(ctx, size, dt, time) {
     // New points on the path.
-    for (let s = 0; s < SUBSTEPS; s++) {
+    const due = pointTicker.ticks(dt);
+    for (let s = 0; s < due; s++) {
       angle += STEP;
       const q = penAt(angle, time);
       xs[head] = q.x;
@@ -91,7 +112,7 @@
       if (filled < HISTORY) filled++;
     }
 
-    Gallery.fillLinearSky(ctx, size, SKY_TOP, SKY_BOTTOM);
+    ctx.drawImage(sky, 0, 0, size.width, size.height);
 
     // The path, oldest stretch faintest, each stretch joined to the next.
     const oldest = filled < HISTORY ? 0 : head;
@@ -112,12 +133,27 @@
       ctx.lineWidth = 1.5;
       strokeStretch(ctx, from, to, oldest);
     }
+
+    // The pen sits between the last point and the next one due, so it moves on every
+    // frame rather than in jumps. The newest line is drawn on to meet it.
+    const lead = pointTicker.fraction();
+    const pen = penAt(angle + lead * STEP, time);
+    const px = pen.x;
+    const py = pen.y;
+    if (lead > 0 && filled > 0) {
+      const last = (head - 1 + HISTORY) % HISTORY;
+      ctx.strokeStyle = BLUES[BLUES.length - 1];
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(xs[last], ys[last]);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+    }
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
 
     // The pen: the one warm point of light, with a soft halo.
-    const px = xs[(head - 1 + HISTORY) % HISTORY];
-    const py = ys[(head - 1 + HISTORY) % HISTORY];
     ctx.fillStyle = WARM;
     ctx.globalAlpha = 0.18;
     ctx.beginPath();

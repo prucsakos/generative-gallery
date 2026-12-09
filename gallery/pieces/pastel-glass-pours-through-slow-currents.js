@@ -5,6 +5,7 @@
 // several scales at once. Each particle leaves a soft pastel trail, and a faint veil
 // of the pale ground lets the trails fade slowly, so the colours pour and blend
 // like glass that has not yet set. The field itself drifts, so the currents change.
+// The veil is laid on a fixed 60 Hz clock, so the trails keep their length at any refresh rate.
 (function () {
   'use strict';
 
@@ -22,6 +23,7 @@
 
   const field = Gallery.createTrailField({
     rng: random,
+    fluid: true, // veil on a 60 Hz clock and strokes scaled to the frame, so trails match at any refresh rate
     background: '#f6f2ea',
     // A stronger veil than the dark flow fields use: on a pale ground a faint veil
     // cannot fade pastel trails back to the ground, and a tint of residue builds up.

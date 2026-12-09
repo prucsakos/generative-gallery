@@ -33,6 +33,20 @@
   let rx = 1;
   let ry = 1;
   let unit = 1;
+  let ground = null; // the glass, painted once per size
+  const LIGHT_STYLE = 'rgb(' + LIGHT[0] + ', ' + LIGHT[1] + ', ' + LIGHT[2] + ')';
+
+  // Paints `paint` once into a canvas the size of the window's pixels. Copying that canvas
+  // each frame costs far less than filling a gradient over the whole window every frame.
+  function paintOnce(ctx, size, paint) {
+    const canvas = document.createElement('canvas');
+    canvas.width = ctx.canvas.width;
+    canvas.height = ctx.canvas.height;
+    const c = canvas.getContext('2d');
+    c.setTransform(ctx.getTransform());
+    paint(c, size);
+    return canvas;
+  }
 
   function setup(ctx, size) {
     cx = size.width / 2;
@@ -41,15 +55,18 @@
     ry = size.height * REACH;
     // The point spacing follows the smaller reach, so the discs stay round.
     unit = Math.min(rx, ry) / Math.sqrt(POINT_COUNT);
+    // The glass: a dark sheet, a little lighter at the centre where it is hottest.
+    ground = paintOnce(ctx, size, function (c) {
+      const radius = Math.hypot(size.width, size.height) / 2;
+      const gradient = c.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      gradient.addColorStop(0, BACKGROUND_CENTRE);
+      gradient.addColorStop(1, BACKGROUND_EDGE);
+      Gallery.fillBackground(c, size, gradient);
+    });
   }
 
   function draw(ctx, size, dt, time) {
-    // The glass: a dark sheet, a little lighter at the centre where it is hottest.
-    const radius = Math.hypot(size.width, size.height) / 2;
-    const ground = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-    ground.addColorStop(0, BACKGROUND_CENTRE);
-    ground.addColorStop(1, BACKGROUND_EDGE);
-    Gallery.fillBackground(ctx, size, ground);
+    ctx.drawImage(ground, 0, 0, size.width, size.height);
 
     const t = time % (GROW + HOLD + FADE);
     const progress = Math.min(1, t / GROW);
@@ -58,6 +75,7 @@
     const turn = startTurn + TURN_SPEED * time;
 
     ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = LIGHT_STYLE;
     for (let n = 1; n < count; n++) {
       const fraction = Math.sqrt(n / POINT_COUNT); // 0 at the centre, 1 at the edge
       const angle = n * GOLDEN_ANGLE + turn;
@@ -71,7 +89,6 @@
       const brightness = (0.12 + 0.7 * Math.pow(1 - fraction, 1.4)) * wave * fade;
       const core = unit * (0.45 + 0.55 * (1 - fraction * 0.6));
 
-      ctx.fillStyle = 'rgb(' + LIGHT[0] + ', ' + LIGHT[1] + ', ' + LIGHT[2] + ')';
       ctx.globalAlpha = brightness * 0.22;
       ctx.beginPath();
       ctx.arc(x, y, core * SOFT, 0, Math.PI * 2);

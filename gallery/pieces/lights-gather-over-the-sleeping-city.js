@@ -8,7 +8,10 @@
 
   const DEFAULT_SEED = 2026;
   const GRID_WIDTH = 180; // cells across; the height follows the window's shape
-  const STEPS_PER_FRAME = 2; // slow evolution: few steps per frame
+  // Slow evolution: tuned as 2 steps per 60 Hz frame. The steps run on a fixed clock, so the city
+  // grows at the same pace at 60, 120 or 144 Hz.
+  const STEPS_PER_SECOND = 2 * 60;
+  const MAX_STEPS_PER_FRAME = 8; // a slow frame catches up at most this far, so it cannot spiral
   const SEED_COUNT = 40; // starting clusters of V
   const SEED_RADIUS_MIN = 1.5; // in cells
   const SEED_RADIUS_MAX = 3.5;
@@ -30,12 +33,18 @@
   let offscreen = null;
   let offscreenCtx = null;
   let image = null;
+  const stepTicker = Gallery.createTicker(STEPS_PER_SECOND);
+  // V as it was before the latest step. The picture is drawn between it and the current V, at the
+  // clock's fraction to the next step, so a high refresh screen shows smooth change, not steps.
+  let before = null;
 
   // Starts with U everywhere and V in a scatter of small clusters.
   function setup(ctx, size) {
     const width = GRID_WIDTH;
     const height = Math.max(2, Math.round((GRID_WIDTH * size.height) / size.width));
     simulation.reset(width, height, Gallery.createRandom(seed), SEED_COUNT);
+    stepTicker.reset();
+    before = Float32Array.from(simulation.v);
 
     const pixels = Gallery.createPixelBuffer(width, height);
     offscreen = pixels.canvas;
@@ -55,15 +64,18 @@
   }
 
   function draw(ctx, size, dt, time) {
-    for (let s = 0; s < STEPS_PER_FRAME; s++) {
+    const steps = Math.min(MAX_STEPS_PER_FRAME, stepTicker.ticks(dt));
+    for (let s = 0; s < steps; s++) {
+      if (s === steps - 1) before.set(simulation.v);
       simulation.step();
     }
 
     const v = simulation.v;
+    const mixAt = Math.min(1, stepTicker.fraction());
     const count = simulation.size().width * simulation.size().height;
     const data = image.data;
     for (let i = 0; i < count; i++) {
-      const colour = colourOf(v[i]);
+      const colour = colourOf(before[i] + (v[i] - before[i]) * mixAt);
       data[i * 4] = colour[0];
       data[i * 4 + 1] = colour[1];
       data[i * 4 + 2] = colour[2];
