@@ -1054,6 +1054,41 @@ class GalleryPerformanceTests(unittest.TestCase):
             "gallery/CLAUDE.md card template must match sync.py's CARD_PATTERN",
         )
 
+    def test_16_plume_piece_is_vivid_not_grey_haze(self) -> None:
+        # A faint veil painted over an 8-bit canvas stops fading short of the ground, so this piece
+        # once turned into a grey haze with barely visible pastel points. Of the pixels that differ
+        # from the ground, most were grey (low chroma); the fixed piece is mostly coloured ink.
+        context, page, _, errors = self.open_page(dpr=1, viewport={"width": 800, "height": 600})
+        try:
+            page.goto(f"{self.base_url}/pieces/a-plume-of-colour-in-still-water.html", wait_until="load")
+            page.wait_for_timeout(8000)
+            stats = page.evaluate(
+                """() => {
+                  const c = document.querySelector('canvas.piece-canvas');
+                  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+                  let inked = 0, vivid = 0;
+                  for (let i = 0; i < d.length; i += 4) {
+                    const r = d[i], g = d[i + 1], b = d[i + 2];
+                    const diff = Math.max(Math.abs(r - 245), Math.abs(g - 242), Math.abs(b - 236));
+                    if (diff > 12) {
+                      inked++;
+                      if (Math.max(r, g, b) - Math.min(r, g, b) > 40) vivid++;
+                    }
+                  }
+                  return { inked, vivid, total: d.length / 4, corner: [d[0], d[1], d[2]] };
+                }"""
+            )
+            self.assertEqual(stats["corner"], [245, 242, 236], "the ground must stay exactly #f5f2ec")
+            self.assertGreater(stats["inked"], stats["total"] * 0.05, "the figure must cover the canvas")
+            self.assertGreater(
+                stats["vivid"] / stats["inked"],
+                0.35,
+                f"most of the figure must be coloured ink, not grey haze: {stats}",
+            )
+            self.assertEqual(errors, [])
+        finally:
+            context.close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
