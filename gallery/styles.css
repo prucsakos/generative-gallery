@@ -1787,3 +1787,10 @@ a {
     linear-gradient(198deg, transparent 0 62%, #0a0305 62.4%),
     linear-gradient(180deg, #040203, #3a1218 55%, #b85a2c 72%, #1a0708);
 }
+
+.art-a-single-thread-of-amber-swells-into-the-gathering-storm {
+  background:
+    repeating-radial-gradient(ellipse 42% 38% at 50% 50%, transparent 0 5px, rgba(255, 170, 92, 0.55) 5.6px 6.8px, transparent 7.4px 11px),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 190, 100, 0.5) 0 8%, rgba(255, 112, 138, 0.28) 30%, transparent 62%),
+    radial-gradient(ellipse at 50% 50%, #1d0c0a, #030102);
+}
