@@ -1,7 +1,7 @@
 // The Butterfly of Unread Pages Opens on the Shelf: a strange attractor drawn point by point, read
 // as a library of unread books, in ivory lines on deep indigo. The Lorenz attractor is a
 // path that follows three simple formulas, never repeats and never settles, and it winds round
-// two lobes like a pair of open books. Six paths start almost together, and each is drawn
+// two lobes like a pair of open books. Thirty paths start almost together, and each is drawn
 // point by point as an ivory line, the newest end bright and the older stretch fading, so the
 // paths cling together at first and then part and wander differently. The whole figure turns
 // slowly about its upright axis, as if it were a pair of books on a lectern. Behind it, faint
@@ -13,8 +13,8 @@
   const SIGMA = 10; // the three constants of the Lorenz formulas
   const RHO = 28;
   const BETA = 8 / 3;
-  const PATHS = 6;
-  const TRAIL = 1100; // points kept in each path
+  const PATHS = 30;
+  const TRAIL = 900; // points kept in each path
   const STEPS_PER_FRAME = 3;
   const STEP = 0.0042; // time advanced by each step of the formulas
   const TURN_SPEED = 0.045; // radians per second the figure turns
@@ -39,7 +39,7 @@
     const sy = rng.range(-5, 5);
     const sz = rng.range(15, 25);
     for (let i = 0; i < PATHS; i++) {
-      const p = { x: sx + i * 0.002, y: sy, z: sz, trail: new Float32Array(TRAIL * 3), count: 0, head: 0 };
+      const p = { x: sx + i * 0.0012, y: sy, z: sz, trail: new Float32Array(TRAIL * 3), count: 0, head: 0 };
       // Run each path a while first, so it already lies on the attractor.
       for (let k = 0; k < 800; k++) advance(p);
       paths.push(p);
@@ -123,14 +123,15 @@
     const turn = time * TURN_SPEED;
     const cos = Math.cos(turn);
     const sin = Math.sin(turn);
-    const sy = (size.height * 0.84) / 50;
-    const sx = sy * 1.7;
+    const sy = (size.height * 0.9) / 50;
+    const sx = sy * 1.9;
     const cx = size.width / 2;
     const cy = size.height * 0.52;
 
+    // The paths add their light, so where they cling together the figure glows, and where they part it thins.
+    ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 1.15;
     for (const p of paths) {
       if (p.count < 2) continue;
       const first = (p.head - p.count + TRAIL) % TRAIL;
@@ -140,7 +141,9 @@
         const to = Math.min(p.count - 1, (b + 1) * per);
         if (from >= to) break;
         const age = (b + 1) / BANDS;
-        ctx.strokeStyle = ivory(0.03 + 0.52 * age * age);
+        ctx.strokeStyle = ivory(0.012 + 0.2 * age * age * age);
+        // The newest slices also get a soft wide halo.
+        ctx.lineWidth = b >= BANDS - 2 ? 1.5 : 1.1;
         ctx.beginPath();
         for (let i = from; i <= to; i++) {
           const j = ((first + i) % TRAIL) * 3;
@@ -153,8 +156,16 @@
           else ctx.lineTo(px, py);
         }
         ctx.stroke();
+        if (b >= BANDS - 2) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 214, 150, ' + (0.035 * age).toFixed(3) + ')';
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          ctx.restore();
+        }
       }
     }
+    ctx.globalCompositeOperation = 'source-over';
   }
 
   Gallery.animate({
