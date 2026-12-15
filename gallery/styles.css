@@ -1803,3 +1803,11 @@ a {
     radial-gradient(ellipse 40% 20% at 66% 80%, rgba(236, 196, 100, 0.75), transparent 70%),
     linear-gradient(180deg, #060b09, #152019 40%, #33412c 66%, #9a8236 78%, #0a0f0b 84%);
 }
+
+.art-rain-wakes-the-copper-lake-under-two-turning-grids {
+  background:
+    repeating-radial-gradient(circle at 38% 44%, transparent 0 7px, rgba(214, 132, 80, 0.32) 7.5px 9px, transparent 9.5px 16px),
+    repeating-linear-gradient(32deg, rgba(150, 26, 52, 0.7) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(26deg, rgba(226, 150, 92, 0.75) 0 1.5px, transparent 1.5px 5.2px),
+    linear-gradient(135deg, #2a0f26, #14060f);
+}
