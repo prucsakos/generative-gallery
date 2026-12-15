@@ -2050,6 +2050,24 @@
       "palette": "neon colors on near black",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-dusk-divides-the-blue-forest-and-keeps-one-lantern-lit": {
+      "title": "The Dusk Divides the Blue Forest and Keeps One Lantern Lit",
+      "page": "gallery/pieces/the-dusk-divides-the-blue-forest-and-keeps-one-lantern-lit.html",
+      "patterns": [
+        "voronoi"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:44:19.670Z",
+      "prompt": "Add a new piece to the gallery. Technique, a Voronoi diagram that slowly shifts. Mood, a forest at dusk. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to voronoi. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:43:34.336Z",
+      "technique": "a Voronoi diagram that slowly shifts",
+      "mood": "a forest at dusk",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-flyway-remembers-every-wing-that-warmed-it": {
       "title": "The Flyway Remembers Every Wing That Warmed It",
       "page": "gallery/pieces/the-flyway-remembers-every-wing-that-warmed-it.html",

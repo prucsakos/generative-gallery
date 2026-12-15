@@ -2029,3 +2029,10 @@ a {
     radial-gradient(ellipse at 50% 62%, rgba(214, 178, 96, 0.5), transparent 45%),
     linear-gradient(180deg, #1c2720 0%, #46513f 60%, #0c120d 64%, #040605 100%);
 }
+
+.art-the-dusk-divides-the-blue-forest-and-keeps-one-lantern-lit {
+  background:
+    radial-gradient(circle at 60% 62%, rgba(255, 170, 80, 0.75) 0 6%, rgba(200, 112, 44, 0.35) 16%, transparent 34%),
+    conic-gradient(from 20deg at 30% 40%, #0e1e4a, #142c60, #0c3252, #0e1e4a, #24286a, #0e1e4a),
+    #0a1840;
+}
