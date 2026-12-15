@@ -1846,3 +1846,12 @@ a {
     radial-gradient(ellipse at 50% 55%, rgba(40, 120, 120, 0.3), transparent 62%),
     linear-gradient(180deg, #171b1e, #0b0d0f);
 }
+
+.art-the-aurora-folds-its-amber-curtains-in-slow-turning-rings {
+  background:
+    linear-gradient(180deg, transparent 0 82%, #080504 82%),
+    repeating-linear-gradient(90deg, rgba(246, 214, 150, 0.2) 0 2px, transparent 2px 7px) 0 0 / 100% 60% no-repeat,
+    linear-gradient(0deg, rgba(244, 168, 72, 0.75), rgba(206, 92, 44, 0.35) 34%, transparent 66%),
+    radial-gradient(ellipse at 50% 70%, rgba(150, 80, 34, 0.45), transparent 62%),
+    linear-gradient(180deg, #0a0706, #241409);
+}
