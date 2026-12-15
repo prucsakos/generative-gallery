@@ -2165,3 +2165,10 @@ a {
     repeating-radial-gradient(ellipse at 50% 50%, transparent 0 13px, rgba(238, 232, 218, 0.4) 13px 14px, transparent 14px 22px),
     #050506;
 }
+
+.art-the-embers-cool-in-rings-of-copper-as-the-last-fire-sinks {
+  background:
+    repeating-radial-gradient(circle at 30% 40%, transparent 0 9px, rgba(196, 98, 52, 0.5) 10px 12px, rgba(150, 32, 44, 0.45) 13px 18px, transparent 19px 24px),
+    repeating-radial-gradient(circle at 72% 62%, transparent 0 11px, rgba(120, 24, 60, 0.6) 12px 20px, transparent 21px 28px),
+    #12050c;
+}
