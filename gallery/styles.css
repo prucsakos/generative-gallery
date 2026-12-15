@@ -2095,3 +2095,11 @@ a {
     repeating-linear-gradient(160deg, transparent 0 9px, rgba(255, 255, 255, 0.12) 9px 10px),
     #050505;
 }
+
+.art-neon-ink-blooms-into-a-packed-swarm-of-rings-in-the-black-water {
+  background:
+    radial-gradient(circle at 28% 40%, rgba(0, 229, 255, 0.55) 0 6%, transparent 18%),
+    radial-gradient(circle at 70% 60%, rgba(255, 40, 200, 0.5) 0 7%, transparent 20%),
+    radial-gradient(circle at 58% 22%, rgba(150, 255, 60, 0.4) 0 4%, transparent 14%),
+    #05060d;
+}
