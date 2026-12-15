@@ -2313,6 +2313,24 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-window-keeps-one-red-ember-under-its-slow-frost": {
+      "title": "The Window Keeps One Red Ember Under Its Slow Frost",
+      "page": "gallery/pieces/the-window-keeps-one-red-ember-under-its-slow-frost.html",
+      "patterns": [
+        "cellular automaton"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T10:13:25.381Z",
+      "prompt": "Add a new piece to the gallery. Technique, a cellular automaton. Mood, frost on a window. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cellular automaton. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T10:12:33.480Z",
+      "technique": "a cellular automaton",
+      "mood": "frost on a window",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "three-pale-circles-draw-the-old-chart-star": {
       "title": "Three Pale Circles Draw the Old Chart Star",
       "page": "gallery/pieces/three-pale-circles-draw-the-old-chart-star.html",
