@@ -1906,6 +1906,24 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-deep-keeps-its-amber-shoals-under-rose-dark": {
+      "title": "The Deep Keeps Its Amber Shoals Under Rose Dark",
+      "page": "gallery/pieces/the-deep-keeps-its-amber-shoals-under-rose-dark.html",
+      "patterns": [
+        "marching squares"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T11:00:53.064Z",
+      "prompt": "Add a new piece to the gallery. Technique, marching squares over a noise field. Mood, the deep ocean. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to marching squares. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T11:00:06.631Z",
+      "technique": "marching squares over a noise field",
+      "mood": "the deep ocean",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-deep-water-braids-its-copper-ribbons-in-the-dark": {
       "title": "The Deep Water Braids Its Copper Ribbons in the Dark",
       "page": "gallery/pieces/the-deep-water-braids-its-copper-ribbons-in-the-dark.html",

@@ -1855,3 +1855,11 @@ a {
     radial-gradient(ellipse at 50% 70%, rgba(150, 80, 34, 0.45), transparent 62%),
     linear-gradient(180deg, #0a0706, #241409);
 }
+
+.art-the-deep-keeps-its-amber-shoals-under-rose-dark {
+  background:
+    repeating-radial-gradient(ellipse at 66% 36%, transparent 0 11px, rgba(255, 190, 96, 0.6) 11.6px 12.8px, transparent 13.4px 26px),
+    repeating-radial-gradient(ellipse at 24% 70%, transparent 0 13px, rgba(196, 70, 96, 0.55) 13.6px 14.8px, transparent 15.4px 30px),
+    radial-gradient(ellipse at 66% 36%, rgba(244, 128, 120, 0.3), transparent 55%),
+    linear-gradient(180deg, #12060e, #07030a);
+}
