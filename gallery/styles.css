@@ -1982,3 +1982,11 @@ a {
     repeating-linear-gradient(90deg, rgba(80, 104, 200, 0.25) 0 1px, transparent 1px 6px),
     linear-gradient(180deg, #05071c, #101748);
 }
+
+.art-two-green-forests-lean-out-of-register-as-the-gold-dusk-comes-down {
+  background:
+    repeating-linear-gradient(94deg, rgba(122, 164, 118, 0.6) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(86deg, rgba(222, 184, 102, 0.55) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 90%, rgba(236, 190, 100, 0.45), transparent 60%),
+    linear-gradient(180deg, #040a07, #16291b);
+}
