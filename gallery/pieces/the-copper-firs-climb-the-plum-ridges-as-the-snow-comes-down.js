@@ -12,7 +12,7 @@
   'use strict';
 
   const DEFAULT_SEED = 2284;
-  const ITERATIONS = 4;
+  const ITERATIONS = 3;
   const GROW_SECONDS = 60; // time a tree takes to grow fully
   const START_SPREAD = 48; // trees begin at random moments within this many seconds
   const SNOWFLAKES = 460;
@@ -70,7 +70,7 @@
     const base = (50 * Math.PI) / 180;
     for (const c of text) {
       if (c === 'F') {
-        const length = Math.pow(0.5, depth);
+        const length = Math.pow(0.92, depth);
         const nx = x + Math.cos(heading) * length;
         const ny = y + Math.sin(heading) * length;
         segs.push({ x1: x, y1: y, x2: nx, y2: ny, depth: depth, birth: travelled, length: length });
