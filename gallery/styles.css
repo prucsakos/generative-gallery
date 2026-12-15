@@ -2128,3 +2128,10 @@ a {
     radial-gradient(ellipse 6% 14% at 62% 38%, rgba(255, 170, 70, 0.8), transparent 80%),
     linear-gradient(180deg, #02040e, #071231);
 }
+
+.art-the-copper-firs-climb-the-plum-ridges-as-the-snow-comes-down {
+  background:
+    radial-gradient(ellipse 40% 26% at 50% 64%, rgba(225, 140, 80, 0.6), transparent 80%),
+    linear-gradient(185deg, transparent 54%, #341440 55%, #150720 100%),
+    linear-gradient(180deg, #12071a, #7a2c3a);
+}
