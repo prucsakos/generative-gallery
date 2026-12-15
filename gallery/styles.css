@@ -1886,3 +1886,11 @@ a {
     repeating-radial-gradient(circle at 50% 50%, #c8783f 0 3px, #3a1232 3px 7px, #8a2447 7px 10px, #2a0e26 10px 14px),
     radial-gradient(circle, #2a0e26, #0d0510);
 }
+
+.art-the-hearth-lets-go-of-its-ivory-sparks-one-thread-at-a-time {
+  background:
+    repeating-linear-gradient(77deg, transparent 0 13px, rgba(246, 240, 222, 0.5) 13px 14.2px, transparent 14.2px 29px) 0 0 / 100% 72% no-repeat,
+    repeating-linear-gradient(104deg, transparent 0 21px, rgba(246, 240, 222, 0.32) 21px 22.2px, transparent 22.2px 44px) 0 0 / 100% 52% no-repeat,
+    radial-gradient(ellipse at 50% 106%, rgba(210, 214, 255, 0.5), transparent 58%),
+    linear-gradient(180deg, #0a0f30, #141a55);
+}
