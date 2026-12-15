@@ -2007,3 +2007,10 @@ a {
     repeating-linear-gradient(90deg, rgba(244, 238, 215, 0.35) 0 1px, transparent 1px 7px) 0 46% / 100% 22% no-repeat,
     linear-gradient(180deg, #04061a, #121a50);
 }
+
+.art-neon-seeds-ripple-down-a-silk-spiral-through-the-slow-dark {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(40, 236, 255, 0.5) 0 2deg, transparent 2deg 8deg),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 60, 200, 0.45) 0 1.5px, transparent 1.5px 9px),
+    radial-gradient(circle at 50% 50%, #1a1036, #030309 70%);
+}

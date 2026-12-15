@@ -1318,6 +1318,24 @@
       "palette": "neon colors on near black",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "neon-seeds-ripple-down-a-silk-spiral-through-the-slow-dark": {
+      "title": "Neon Seeds Ripple Down a Silk Spiral Through the Slow Dark",
+      "page": "gallery/pieces/neon-seeds-ripple-down-a-silk-spiral-through-the-slow-dark.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:26:58.237Z",
+      "prompt": "Add a new piece to the gallery. Technique, a phyllotaxis spiral. Mood, a silk scarf in slow air. Palette, neon colors on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to phyllotaxis. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:26:22.308Z",
+      "technique": "a phyllotaxis spiral",
+      "mood": "a silk scarf in slow air",
+      "palette": "neon colors on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "nine-hundred-ochre-wings-turn-on-the-golden-angle": {
       "title": "Nine Hundred Ochre Wings Turn on the Golden Angle",
       "page": "gallery/pieces/nine-hundred-ochre-wings-turn-on-the-golden-angle.html",
