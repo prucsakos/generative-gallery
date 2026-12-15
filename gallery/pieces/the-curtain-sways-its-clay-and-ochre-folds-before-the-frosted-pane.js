@@ -3,7 +3,7 @@
 // and wind; then every spring is pulled back toward its rest length, a few times over, and the
 // pull settles the cloth into folds. This is Verlet integration: a point's speed is not stored but
 // read from where it was a moment ago, and the springs are solved by moving points directly, so the
-// cloth stays stable however it is pushed. Here 44 by 28 points hang from pins along the top,
+// cloth stays stable however it is pushed. Here 80 by 44 points hang from pins along the top,
 // closer together than the cloth is wide, so the cloth is gathered and falls into deep folds. A soft
 // wind, a slow gust under a drifting wave, leans the whole curtain and sets the folds swaying in
 // and out of the page. Each small square of cloth is lit by how it faces the window behind, so the
@@ -17,7 +17,7 @@
   const TAU = Math.PI * 2;
   const DEFAULT_SEED = 4408;
   const COLS = 80;
-  const ROWS = 28;
+  const ROWS = 44;
   const SUBSTEPS = 2;
   const ITERATIONS = 7;
   const GRAVITY = 950; // pixels per second squared
@@ -77,14 +77,14 @@
     c.moveTo(x, y);
     c.lineTo(ex, ey);
     if (depth <= 0 || len < 4) return;
-    const count = Math.max(4, Math.floor(len / 9));
+    const count = Math.max(3, Math.floor(len / 15));
     for (let i = 1; i <= count; i++) {
       const t = i / (count + 1);
       const bx = x + (ex - x) * t;
       const by = y + (ey - y) * t;
-      const bl = len * 0.46 * (1 - 0.72 * t);
-      fern(c, bx, by, ang + 1.0, bl, depth - 1);
-      fern(c, bx, by, ang - 1.0, bl, depth - 1);
+      const bl = len * 0.4 * (1 - 0.7 * t);
+      fern(c, bx, by, ang + 0.72, bl, depth - 1);
+      fern(c, bx, by, ang - 0.72, bl, depth - 1);
     }
   }
 
@@ -116,7 +116,7 @@
         const k = j * COLS + i;
         X[k] = x0 + i * pinGap;
         Y[k] = y0 + j * restV;
-        Z[k] = 38 * Math.sin(i * 1.15) * Math.min(1, j * 0.25 + 0.2) + rng.range(-3, 3);
+        Z[k] = 46 * Math.sin(i * 0.66) * Math.min(1, j * 0.25 + 0.2) + rng.range(-3, 3);
         OX[k] = X[k];
         OY[k] = Y[k];
         OZ[k] = Z[k];
@@ -162,7 +162,7 @@
     for (let i = 0; i < COLS - 1; i++) {
       if (run <= 0) {
         ci = (ci + 1 + (rng.next() * (PALETTE.length - 1) | 0)) % PALETTE.length;
-        run = 2 + (rng.next() * 4 | 0);
+        run = 4 + (rng.next() * 7 | 0);
       }
       colColour.push(PALETTE[ci]);
       run--;
@@ -230,7 +230,7 @@
         c.lineWidth = 0.9 * unit;
         c.strokeStyle = 'rgba(246, 232, 206, 0.55)';
         c.beginPath();
-        for (const f of ferns) if (f.wave === wv) fern(c, f.x, f.y, f.ang, f.len, 3);
+        for (const f of ferns) if (f.wave === wv) fern(c, f.x, f.y, f.ang, f.len, 2);
         c.stroke();
         // A faint frosted haze along the same edges.
         c.strokeStyle = 'rgba(246, 232, 206, 0.12)';
@@ -343,6 +343,36 @@
         depth[j * (COLS - 1) + i] = Z[k] + Z[k + 1] + Z[k + COLS] + Z[k + COLS + 1];
       }
     }
+    // How each square faces the window, then averaged over the points so the lighting is smooth.
+    const F = new Float32Array((COLS - 1) * (ROWS - 1));
+    const V = new Float32Array(n);
+    const VC = new Float32Array(n);
+    for (let j = 0; j < ROWS - 1; j++) {
+      for (let i = 0; i < COLS - 1; i++) {
+        const k00 = j * COLS + i;
+        const ux = X[k00 + 1] - X[k00];
+        const uy = Y[k00 + 1] - Y[k00];
+        const uz = Z[k00 + 1] - Z[k00];
+        const vx = X[k00 + COLS] - X[k00];
+        const vy = Y[k00 + COLS] - Y[k00];
+        const vz = Z[k00 + COLS] - Z[k00];
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const nm = Math.hypot(nx, ny, nz) + 1e-6;
+        const f = Math.abs((nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]) / nm);
+        F[j * (COLS - 1) + i] = f;
+        V[k00] += f;
+        V[k00 + 1] += f;
+        V[k00 + COLS] += f;
+        V[k00 + COLS + 1] += f;
+        VC[k00]++;
+        VC[k00 + 1]++;
+        VC[k00 + COLS]++;
+        VC[k00 + COLS + 1]++;
+      }
+    }
+    for (let k = 0; k < n; k++) V[k] /= VC[k] || 1;
     quadOrder.sort(function (p, q) {
       return depth[p] - depth[q];
     });
@@ -356,22 +386,10 @@
       const k10 = k00 + 1;
       const k01 = k00 + COLS;
       const k11 = k01 + 1;
-      const ux = X[k10] - X[k00];
-      const uy = Y[k10] - Y[k00];
-      const uz = Z[k10] - Z[k00];
-      const vx = X[k01] - X[k00];
-      const vy = Y[k01] - Y[k00];
-      const vz = Z[k01] - Z[k00];
-      let nx = uy * vz - uz * vy;
-      let ny = uz * vx - ux * vz;
-      let nz = ux * vy - uy * vx;
-      const nm = Math.hypot(nx, ny, nz) + 1e-6;
-      nx /= nm;
-      ny /= nm;
-      nz /= nm;
-      const facing = Math.abs(nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+      const facing = (V[k00] + V[k10] + V[k01] + V[k11]) * 0.25;
       const top = 1 - 0.25 * (j / ROWS); // lighter near the top, where the window is brightest
-      const shade = (0.34 + 0.82 * Math.pow(facing, 0.85)) * top;
+      const weave = 0.95 + 0.05 * Math.sin(j * 2.1 + i * 0.35);
+      const shade = (0.18 + 1.05 * Math.pow(facing, 1.25)) * top * weave;
       const col = colColour[i];
       const r = Math.min(255, col[0] * shade);
       const g = Math.min(255, col[1] * shade);

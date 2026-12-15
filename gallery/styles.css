@@ -2057,3 +2057,10 @@ a {
     repeating-linear-gradient(90deg, rgba(178, 96, 54, 0.92) 0 9%, rgba(208, 152, 80, 0.92) 9% 15%, rgba(128, 70, 42, 0.92) 15% 24%, rgba(226, 196, 142, 0.92) 24% 29%, rgba(96, 56, 36, 0.92) 29% 38%) center / 76% 100% no-repeat,
     radial-gradient(ellipse at 50% 38%, #f0cf98 0%, #b8845a 35%, #3a2819 75%, #170e08 100%);
 }
+
+.art-one-plum-thread-folds-through-the-frost-brushed-with-copper {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 11px, rgba(236, 156, 94, 0.5) 11px 12px, transparent 12px 24px),
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(138, 28, 56, 0.7) 17px 19px, transparent 19px 38px),
+    radial-gradient(ellipse at 50% 50%, #5a1d4c 0%, #2a0f24 55%, #e2ccde 135%);
+}

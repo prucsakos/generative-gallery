@@ -1437,6 +1437,24 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "one-plum-thread-folds-through-the-frost-brushed-with-copper": {
+      "title": "One Plum Thread Folds Through the Frost, Brushed with Copper",
+      "page": "gallery/pieces/one-plum-thread-folds-through-the-frost-brushed-with-copper.html",
+      "patterns": [
+        "hilbert curve"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T13:00:04.669Z",
+      "prompt": "Add a new piece to the gallery. Technique, a space filling Hilbert curve traced slowly with color shifting along its length. Mood, frost on a window. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to hilbert curve. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:57:54.621Z",
+      "technique": "a space filling Hilbert curve traced slowly with color shifting along its length",
+      "mood": "frost on a window",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "one-seed-writes-its-ivory-rain-row-by-row-as-the-storm-gathers": {
       "title": "One Seed Writes Its Ivory Rain Row by Row as the Storm Gathers",
       "page": "gallery/pieces/one-seed-writes-its-ivory-rain-row-by-row-as-the-storm-gathers.html",
