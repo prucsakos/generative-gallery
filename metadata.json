@@ -725,6 +725,24 @@
       "palette": null,
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "every-branch-ends-in-a-star-the-cartographer-forgot-to-name": {
+      "title": "Every Branch Ends in a Star the Cartographer Forgot to Name",
+      "page": "gallery/pieces/every-branch-ends-in-a-star-the-cartographer-forgot-to-name.html",
+      "patterns": [
+        "fractal branching"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T09:41:42.774Z",
+      "prompt": "Add a new piece to the gallery. Technique, recursive fractal branching. Mood, old star charts. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to fractal branching. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T09:36:53.947Z",
+      "technique": "recursive fractal branching",
+      "mood": "old star charts",
+      "palette": "pastel colors on a pale background",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "every-ring-passes-once-through-every-other": {
       "title": "Every Ring Passes Once Through Every Other",
       "page": "gallery/pieces/every-ring-passes-once-through-every-other.html",
@@ -2096,6 +2114,24 @@
       "mood": "an orchard in bloom at night",
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
+    },
+    "the-reef-breathes-its-amber-out-into-the-dark": {
+      "title": "The Reef Breathes Its Amber Out into the Dark",
+      "page": "gallery/pieces/the-reef-breathes-its-amber-out-into-the-dark.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T09:42:57.472Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, a coral reef. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T09:40:31.352Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "a coral reef",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
     "the-round-loom-strings-its-copper-pins-with-plum-thread": {
       "title": "The Round Loom Strings Its Copper Pins with Plum Thread",

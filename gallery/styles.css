@@ -1672,3 +1672,29 @@ a {
     repeating-radial-gradient(circle at 58% 50%, transparent 0 9px, rgba(255, 179, 71, 0.16) 9px 10px),
     #05060d;
 }
+
+.art-every-branch-ends-in-a-star-the-cartographer-forgot-to-name {
+  background:
+    radial-gradient(circle at 50% 16%, rgba(229, 143, 176, 0.95) 0 1.8%, transparent 2.6%),
+    radial-gradient(circle at 30% 30%, rgba(243, 163, 127, 0.95) 0 1.4%, transparent 2.2%),
+    radial-gradient(circle at 70% 28%, rgba(143, 207, 159, 0.95) 0 1.4%, transparent 2.2%),
+    radial-gradient(circle at 18% 46%, rgba(111, 198, 204, 0.95) 0 1.1%, transparent 1.9%),
+    radial-gradient(circle at 82% 44%, rgba(182, 144, 220, 0.95) 0 1.1%, transparent 1.9%),
+    radial-gradient(circle at 50% 56%, transparent 0 40%, rgba(77, 70, 56, 0.2) 40.4% 41%, transparent 41.4% 60%, rgba(77, 70, 56, 0.12) 60.4% 61%, transparent 61.4%),
+    repeating-conic-gradient(from -52deg at 50% 100%, rgba(141, 155, 224, 0.55) 0deg 0.7deg, transparent 0.7deg 13deg),
+    radial-gradient(ellipse at 15% 85%, rgba(243, 163, 127, 0.28), transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(111, 198, 204, 0.25), transparent 55%),
+    #f6f1e6;
+}
+
+.art-the-reef-breathes-its-amber-out-into-the-dark {
+  background:
+    radial-gradient(ellipse 13% 11% at 14% 104%, #060307 0 92%, #5c2c24 96%, transparent 100%),
+    radial-gradient(ellipse 17% 15% at 42% 106%, #060307 0 92%, #5c2c24 96%, transparent 100%),
+    radial-gradient(ellipse 12% 9% at 68% 103%, #060307 0 92%, #5c2c24 96%, transparent 100%),
+    radial-gradient(ellipse 15% 12% at 90% 105%, #060307 0 92%, #5c2c24 96%, transparent 100%),
+    linear-gradient(180deg, #050206 0, rgba(5, 2, 6, 0.85) 30%, transparent 75%),
+    repeating-conic-gradient(from -50deg at 42% 100%, rgba(255, 157, 74, 0.55) 0deg 0.8deg, transparent 0.8deg 6deg),
+    repeating-conic-gradient(from -30deg at 14% 100%, rgba(242, 107, 120, 0.4) 0deg 0.7deg, transparent 0.7deg 7deg),
+    #050206;
+}
