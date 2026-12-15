@@ -2746,6 +2746,24 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-sand-draws-the-rings-of-an-old-sky-in-terracotta-and-ochre": {
+      "title": "The Sand Draws the Rings of an Old Sky in Terracotta and Ochre",
+      "page": "gallery/pieces/the-sand-draws-the-rings-of-an-old-sky-in-terracotta-and-ochre.html",
+      "patterns": [
+        "falling sand"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T13:18:13.737Z",
+      "prompt": "Add a new piece to the gallery. Technique, a sand drawing where grains fall and pile up. Mood, old star charts. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to falling sand. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T13:15:36.665Z",
+      "technique": "a sand drawing where grains fall and pile up",
+      "mood": "old star charts",
+      "palette": "warm earth tones",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-scarf-folds-its-copper-light-in-slow-air": {
       "title": "The Scarf Folds Its Copper Light in Slow Air",
       "page": "gallery/pieces/the-scarf-folds-its-copper-light-in-slow-air.html",

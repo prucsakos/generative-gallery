@@ -2080,3 +2080,11 @@ a {
     radial-gradient(ellipse at 50% 50%, transparent 0 22%, rgba(214, 20, 32, 0.6) 22.5% 23.5%, transparent 24%),
     radial-gradient(ellipse at 50% 50%, #1a1a1a 0%, #030303 70%);
 }
+
+.art-the-sand-draws-the-rings-of-an-old-sky-in-terracotta-and-ochre {
+  background:
+    radial-gradient(ellipse 46% 16% at 50% 52%, transparent 0 88%, rgba(232, 204, 150, 0.7) 90% 93%, transparent 95%),
+    radial-gradient(ellipse 12% 40% at 50% 50%, transparent 0 88%, rgba(232, 204, 150, 0.6) 90% 93%, transparent 95%),
+    radial-gradient(ellipse 80% 38% at 50% 100%, #b25c34 0%, #d4984e 40%, rgba(126, 70, 42, 0.9) 70%, transparent 100%),
+    #150d08;
+}

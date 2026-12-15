@@ -8,7 +8,7 @@
 
   var CFG = {
     SEED: 1101, ECC: 0.62, N: 180, N_BACK: 0, FAN_DEG: 360, AIM_P: 60, RATE: 40, LIFE: 60,
-    TAU: 2.4, LW: 0.7, ALPHA: 0.035, EX: 1.0, EY: 0.35, FY: 2, P: 16,
+    TAU: 2.4, LW: 0.7, ALPHA: 0.011, EX: 1.0, EY: 0.35, FY: 2, P: 16,
     HUB_R: 0, HUB_ORBIT: 0, HUB_P: 30, LAYERS: 1, PULSE: 0, SPARK: 0.25, EMBER: 0.12
   };
 
@@ -321,7 +321,7 @@
     S.bctx.clearRect(0, 0, S.bloom.width, S.bloom.height);
     S.bctx.drawImage(S.acc, 0, 0, S.acc.width, S.acc.height, 0, 0, S.bloom.width, S.bloom.height);
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.55;
+    ctx.globalAlpha = 0.4;
     ctx.drawImage(S.bloom, 0, 0, W, H);
 
     ctx.globalAlpha = 1;
