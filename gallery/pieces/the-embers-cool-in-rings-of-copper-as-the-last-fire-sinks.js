@@ -153,7 +153,7 @@
         // sum is about -n..n; map to 0..1, then sharpen the crests so they read as embers.
         let a = 0.5 + sum / (n * 0.9);
         a = clamp(a, 0, 1);
-        a = a * a * (1.6 - 0.6 * a); // sharpened, smooth
+        a = a * a * a * (1.9 - 0.9 * a); // sharpened, smooth: only the crests glow copper
         let heat = a * strength * flicker;
         // The grain shows in the bright part only.
         heat *= 1 + (gr - 1) * clamp((heat - 0.45) * 3, 0, 1);

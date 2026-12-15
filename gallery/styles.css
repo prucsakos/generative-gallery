@@ -2172,3 +2172,10 @@ a {
     repeating-radial-gradient(circle at 72% 62%, transparent 0 11px, rgba(120, 24, 60, 0.6) 12px 20px, transparent 21px 28px),
     #12050c;
 }
+
+.art-the-rain-writes-its-copper-rings-across-the-plum-dark-of-the-lake {
+  background:
+    repeating-radial-gradient(circle at 34% 38%, transparent 0 10px, rgba(206, 116, 62, 0.5) 11px 12px, transparent 13px 22px),
+    repeating-radial-gradient(circle at 68% 64%, transparent 0 12px, rgba(160, 52, 46, 0.55) 13px 14px, transparent 15px 26px),
+    #2a0d2e;
+}
