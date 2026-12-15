@@ -331,6 +331,24 @@
       "palette": "pastel colors on a pale background",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "a-single-red-thread-drifts-through-the-white-silk-of-slow-chords": {
+      "title": "A Single Red Thread Drifts Through the White Silk of Slow Chords",
+      "page": "gallery/pieces/a-single-red-thread-drifts-through-the-white-silk-of-slow-chords.html",
+      "patterns": [
+        "string art"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T13:08:54.537Z",
+      "prompt": "Add a new piece to the gallery. Technique, string art of straight chords around a circle with a slowly changing multiplier. Mood, a silk scarf in slow air. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to string art. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T13:08:18.895Z",
+      "technique": "string art of straight chords around a circle with a slowly changing multiplier",
+      "mood": "a silk scarf in slow air",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "a-single-thread-of-amber-swells-into-the-gathering-storm": {
       "title": "A Single Thread of Amber Swells Into the Gathering Storm",
       "page": "gallery/pieces/a-single-thread-of-amber-swells-into-the-gathering-storm.html",
