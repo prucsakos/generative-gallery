@@ -2230,3 +2230,11 @@ a {
     radial-gradient(circle at 12% 80%, #b05a34 0 6%, transparent 6.5%),
     #2a150f;
 }
+
+.art-the-neon-scarf-folds-its-glowing-threads-through-the-slow-dark {
+  background:
+    repeating-radial-gradient(ellipse at 28% 36%, transparent 0 8px, rgba(0, 230, 255, 0.55) 9px 10px, transparent 11px 16px),
+    repeating-radial-gradient(ellipse at 66% 60%, transparent 0 9px, rgba(255, 40, 200, 0.5) 10px 11px, transparent 12px 18px),
+    repeating-radial-gradient(ellipse at 84% 24%, transparent 0 10px, rgba(150, 80, 255, 0.45) 11px 12px, transparent 13px 20px),
+    #05030a;
+}
