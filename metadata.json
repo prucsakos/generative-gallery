@@ -3034,6 +3034,24 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-snow-lays-amber-contours-over-a-rose-dusk-above-the-pass": {
+      "title": "The Snow Lays Amber Contours Over a Rose Dusk Above the Pass",
+      "page": "gallery/pieces/the-snow-lays-amber-contours-over-a-rose-dusk-above-the-pass.html",
+      "patterns": [
+        "wave interference"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T14:29:11.048Z",
+      "prompt": "Add a new piece to the gallery. Technique, wave interference from several moving sources. Mood, snow falling on a mountain pass. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to wave interference. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T14:28:38.984Z",
+      "technique": "wave interference from several moving sources",
+      "mood": "snow falling on a mountain pass",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-starlings-gather-their-gold-before-the-green-storm": {
       "title": "The Starlings Gather Their Gold Before the Green Storm",
       "page": "gallery/pieces/the-starlings-gather-their-gold-before-the-green-storm.html",

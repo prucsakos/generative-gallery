@@ -2196,3 +2196,11 @@ a {
     repeating-linear-gradient(0deg, rgba(238, 232, 218, 0.4) 0 1px, transparent 1px 6px),
     #050506;
 }
+
+.art-the-snow-lays-amber-contours-over-a-rose-dusk-above-the-pass {
+  background:
+    linear-gradient(160deg, transparent 62%, #0e080c 63% 80%, #020103 81%),
+    linear-gradient(200deg, transparent 66%, #060306 67% 84%, #020103 85%),
+    repeating-radial-gradient(ellipse at 40% 90%, transparent 0 10px, rgba(240, 170, 90, 0.5) 11px 12px, transparent 13px 20px),
+    linear-gradient(0deg, #6a2a2e, #14070d 70%, #020103);
+}
