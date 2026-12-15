@@ -779,6 +779,25 @@
       "palette": null,
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "each-seed-of-the-sunflower-claims-its-own-cell-of-gold": {
+      "title": "Each Seed of the Sunflower Claims Its Own Cell of Gold",
+      "page": "gallery/pieces/each-seed-of-the-sunflower-claims-its-own-cell-of-gold.html",
+      "patterns": [
+        "phyllotaxis",
+        "voronoi"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:52:10.333Z",
+      "prompt": "Pick two existing pieces and create a new piece that combines their techniques into something neither does alone. Add it to the gallery, and list both patterns in the data patterns attribute of its card. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:51:12.647Z",
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "every-branch-ends-in-a-star-the-cartographer-forgot-to-name": {
       "title": "Every Branch Ends in a Star the Cartographer Forgot to Name",
       "page": "gallery/pieces/every-branch-ends-in-a-star-the-cartographer-forgot-to-name.html",
