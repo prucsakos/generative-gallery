@@ -344,7 +344,7 @@
   }
 
   if (Gal && typeof Gal.animate === 'function') {
-    Gal.animate({ canvas: canvas, setup: setup, draw: draw, cycle: 0 });
+    Gal.animate({ canvas: canvas, setup: setup, draw: draw, cycle: 300 });
   } else {
     // minimal fallback if shared.js is unavailable
     var ctx2 = canvas.getContext('2d');

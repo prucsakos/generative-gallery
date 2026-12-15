@@ -193,6 +193,6 @@
     canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
-    cycle: 0,
+    cycle: 300,
   });
 })();

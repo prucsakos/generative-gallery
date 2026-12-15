@@ -301,7 +301,7 @@
 
   G.animate({
     canvas: canvas,
-    cycle: 0,
+    cycle: 300,
     setup: function (ctx, size) {
       if (size.width >= 1 && size.height >= 1 && ctx.canvas.width >= 1 && ctx.canvas.height >= 1) rebuild(ctx, size);
     },

@@ -964,7 +964,7 @@
 
   Gallery.animate({
     canvas: canvas,
-    cycle: 0,
+    cycle: 300,
     setup: setup,
     draw: draw,
   });

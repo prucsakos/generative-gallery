@@ -298,7 +298,7 @@
 
   Gallery.animate({
     canvas: canvas,
-    cycle: 0,
+    cycle: 300,
     setup: function (ctx, size) {
       G.fillBackground(ctx, size, GROUND_CSS);
       if (size.width > 2 && size.height > 2) rebuild(size.width, size.height);

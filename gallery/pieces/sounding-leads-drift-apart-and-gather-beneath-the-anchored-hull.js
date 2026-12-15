@@ -381,6 +381,6 @@
       if (size && size.width > 0 && size.height > 0 && (size.width !== W || size.height !== H)) build(size);
     },
     draw: draw,
-    cycle: 0
+    cycle: 300
   });
 })();

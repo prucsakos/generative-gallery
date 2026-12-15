@@ -292,7 +292,7 @@
 
   Gallery.animate({
     canvas: canvas,
-    cycle: 0,
+    cycle: 300,
     setup: function (ctx, size) {
       ctx.save();
       ctx.globalCompositeOperation = 'source-over';

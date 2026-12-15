@@ -773,7 +773,7 @@
       canvas: canvas,
       setup: setup,
       draw: draw,
-      cycle: 0, // the score never ends
+      cycle: 300, // gentle fade and restart every five minutes
     });
   }
 

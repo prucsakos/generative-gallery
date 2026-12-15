@@ -676,17 +676,17 @@
       "patterns": [
         "strange attractor"
       ],
-      "model": "unknown",
-      "effort": "unknown",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
       "workflow": "interactive-variation-studio",
       "workflow_details": null,
-      "created_at": "2026-12-04T14:25:00.000Z",
-      "prompt": null,
-      "prompt_sent_at": null,
+      "created_at": "2026-12-15T10:45:52.069Z",
+      "prompt": "Give each piece a slow fade in when it starts and a gentle fade and restart when its drawing is complete, so no piece ever ends on a static or overfilled frame. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T10:45:24.920Z",
       "technique": "High-symmetry orthogonal lattice folded three times through a Clifford strange attractor around a hollow central vault",
       "mood": "architectural stained-glass rib vault with quiet traveling sparks (variation of #24)",
       "palette": "luminous mineral five-hue inks on obsidian (toggleable to warm paper with D)",
-      "session": null
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
     "curtains-of-light-turn-in-the-dark": {
       "title": "Curtains of Light Turn in the Dark",

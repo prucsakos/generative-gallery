@@ -375,6 +375,6 @@
       if (size && size.width >= 2 && size.height >= 2) ensureBuffers(size.width, size.height);
     },
     draw: function (ctx, size) { draw(ctx, size); },
-    cycle: 0
+    cycle: 300
   });
 })();

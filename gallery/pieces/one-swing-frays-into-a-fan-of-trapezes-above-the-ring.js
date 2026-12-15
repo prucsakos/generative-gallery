@@ -376,7 +376,7 @@
 
   Gallery.animate({
     canvas: canvas,
-    cycle: 0,
+    cycle: 300,
     setup: function (ctx, size) {
       init(ctx, size);
     },

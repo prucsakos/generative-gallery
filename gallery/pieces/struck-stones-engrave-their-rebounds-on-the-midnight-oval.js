@@ -375,7 +375,7 @@
   if (!canvas) return;
 
   if (G && typeof G.animate === 'function') {
-    G.animate({ canvas: canvas, setup: setup, draw: draw, cycle: 0 });
+    G.animate({ canvas: canvas, setup: setup, draw: draw, cycle: 300 });
   } else {
     var ctx = canvas.getContext('2d');
     var size = { width: 1, height: 1 };

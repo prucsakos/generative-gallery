@@ -898,6 +898,6 @@
     canvas: canvas,
     setup: setup,
     draw: draw,
-    cycle: 0, // the night never comes to an end, so the piece is never restarted
+    cycle: 300, // gentle fade and restart every five minutes
   });
 })();

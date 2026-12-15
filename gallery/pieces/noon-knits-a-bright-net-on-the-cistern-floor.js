@@ -857,6 +857,6 @@
     canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
-    cycle: 0, // the water never comes to an end
+    cycle: 300, // gentle fade and restart every five minutes
   });
 })();
