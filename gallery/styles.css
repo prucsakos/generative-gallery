@@ -2112,3 +2112,11 @@ a {
     radial-gradient(circle at 80% 62%, rgba(60, 200, 210, 0.4) 0 6%, transparent 7%),
     #05070d;
 }
+
+.art-the-neon-chart-plots-one-wandering-star-at-a-time-in-the-black {
+  background:
+    radial-gradient(ellipse 34% 40% at 38% 46%, rgba(255, 60, 200, 0.5), transparent 70%),
+    radial-gradient(ellipse 30% 36% at 62% 54%, rgba(40, 220, 255, 0.5), transparent 70%),
+    radial-gradient(ellipse 46% 48% at 50% 50%, transparent 86%, rgba(160, 205, 255, 0.5) 88%, transparent 90%),
+    #04040a;
+}
