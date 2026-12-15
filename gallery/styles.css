@@ -2014,3 +2014,11 @@ a {
     repeating-radial-gradient(circle at 50% 50%, rgba(255, 60, 200, 0.45) 0 1.5px, transparent 1.5px 9px),
     radial-gradient(circle at 50% 50%, #1a1036, #030309 70%);
 }
+
+.art-the-high-pass-folds-its-ochre-line-as-the-snow-comes-down {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(251, 243, 228, 0.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 35%, rgba(251, 243, 228, 0.45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 45% 12%, rgba(251, 243, 228, 0.5) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at 50% 55%, #c58a45 0%, #a6642f 28%, #6b3b21 50%, #241711 78%);
+}
