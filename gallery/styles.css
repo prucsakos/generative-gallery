@@ -1974,3 +1974,11 @@ a {
     repeating-conic-gradient(from 0deg at 50% 50%, rgba(76, 130, 240, 0.35) 0 3deg, transparent 3deg 15deg),
     radial-gradient(ellipse at 50% 50%, #0b1e4a, #02040d 75%);
 }
+
+.art-the-shuttle-weaves-its-ivory-cloth-row-by-row-out-of-the-indigo {
+  background:
+    repeating-linear-gradient(60deg, rgba(244, 236, 212, 0.55) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(120deg, rgba(244, 236, 212, 0.4) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(80, 104, 200, 0.25) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #05071c, #101748);
+}
