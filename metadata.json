@@ -2800,6 +2800,24 @@
       "palette": "deep blues with one warm accent",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-willow-lets-down-its-gold-branches-into-the-rain-pocked-lake": {
+      "title": "The Willow Lets Down Its Gold Branches into the Rain-Pocked Lake",
+      "page": "gallery/pieces/the-willow-lets-down-its-gold-branches-into-the-rain-pocked-lake.html",
+      "patterns": [
+        "fractal branching"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:38:51.003Z",
+      "prompt": "Add a new piece to the gallery. Technique, recursive fractal branching. Mood, rain on a lake. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to fractal branching. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:37:49.916Z",
+      "technique": "recursive fractal branching",
+      "mood": "rain on a lake",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-wind-combs-its-amber-ripples-across-a-rose-lit-dune": {
       "title": "The Wind Combs Its Amber Ripples Across a Rose-Lit Dune",
       "page": "gallery/pieces/the-wind-combs-its-amber-ripples-across-a-rose-lit-dune.html",
