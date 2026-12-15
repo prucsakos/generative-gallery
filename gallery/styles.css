@@ -2179,3 +2179,11 @@ a {
     repeating-radial-gradient(circle at 68% 64%, transparent 0 12px, rgba(160, 52, 46, 0.55) 13px 14px, transparent 15px 26px),
     #2a0d2e;
 }
+
+.art-the-pass-keeps-its-ochre-star-of-points-as-the-first-snow-falls {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(214, 150, 70, 0.75) 0 8%, rgba(170, 84, 44, 0.45) 9% 20%, transparent 32%),
+    linear-gradient(160deg, transparent 58%, #1e120c 59% 74%, #0c0705 75%),
+    linear-gradient(200deg, transparent 62%, #3a2418 63% 80%, #0c0705 81%),
+    linear-gradient(#0c0806, #3a2316);
+}

@@ -2818,6 +2818,24 @@
       "palette": "pastel colors on a pale background",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-pass-keeps-its-ochre-star-of-points-as-the-first-snow-falls": {
+      "title": "The Pass Keeps Its Ochre Star of Points as the First Snow Falls",
+      "page": "gallery/pieces/the-pass-keeps-its-ochre-star-of-points-as-the-first-snow-falls.html",
+      "patterns": [
+        "strange attractor"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T14:20:07.919Z",
+      "prompt": "Add a new piece to the gallery. Technique, a strange attractor drawn point by point. Mood, snow falling on a mountain pass. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to strange attractor. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T14:19:39.016Z",
+      "technique": "a strange attractor drawn point by point",
+      "mood": "snow falling on a mountain pass",
+      "palette": "warm earth tones",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-plum-orchard-seeds-its-copper-blossom-row-by-row": {
       "title": "The Plum Orchard Seeds Its Copper Blossom Row by Row",
       "page": "gallery/pieces/the-plum-orchard-seeds-its-copper-blossom-row-by-row.html",
