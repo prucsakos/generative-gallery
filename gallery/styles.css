@@ -2143,3 +2143,10 @@ a {
     repeating-radial-gradient(ellipse at 50% 50%, transparent 0 22px, rgba(239, 230, 210, 0.12) 22px 23px),
     #060507;
 }
+
+.art-the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand {
+  background:
+    conic-gradient(from 300deg at 50% 50%, transparent 0 6%, rgba(255, 176, 70, 0.7) 7% 9%, transparent 11% 100%),
+    repeating-radial-gradient(circle at 50% 50%, #0a1f55 0 7px, #153a8c 7px 10px, #060f2c 10px 16px),
+    #040a1c;
+}

@@ -2087,6 +2087,24 @@
       "palette": "ivory lines on deep indigo",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand": {
+      "title": "The Clockmaker Lets a Blue Dial Engrave Itself and Lights One Amber Hand",
+      "page": "gallery/pieces/the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T13:58:32.300Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, a clockmaker at work. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T13:57:35.506Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "a clockmaker at work",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-clockmaker-sets-each-plum-plate-against-the-next": {
       "title": "The Clockmaker Sets Each Plum Plate Against the Next",
       "page": "gallery/pieces/the-clockmaker-sets-each-plum-plate-against-the-next.html",
