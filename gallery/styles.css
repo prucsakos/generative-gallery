@@ -1710,3 +1710,18 @@ a {
     repeating-radial-gradient(circle at 86% 78%, transparent 0 9px, rgba(12, 12, 14, 0.25) 9px 11px),
     #f4f1ea;
 }
+
+.art-the-clockmaker-sets-each-plum-plate-against-the-next {
+  background:
+    radial-gradient(circle at 24% 30%, #e2a06a 0 1.6%, transparent 2.3%),
+    radial-gradient(circle at 70% 24%, #e2a06a 0 1.6%, transparent 2.3%),
+    radial-gradient(circle at 46% 66%, #e2a06a 0 1.6%, transparent 2.3%),
+    radial-gradient(circle at 84% 70%, #e2a06a 0 1.6%, transparent 2.3%),
+    radial-gradient(circle at 12% 78%, #e2a06a 0 1.6%, transparent 2.3%),
+    linear-gradient(72deg, transparent 0 38%, #b87333 38% 39.6%, transparent 39.6%),
+    linear-gradient(8deg, transparent 0 55%, #b87333 55% 56.6%, transparent 56.6%),
+    linear-gradient(130deg, transparent 0 60%, #b87333 60% 61.6%, transparent 61.6%),
+    linear-gradient(160deg, transparent 0 25%, #b87333 25% 26.6%, transparent 26.6%),
+    radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(20, 4, 10, 0.55) 100%),
+    conic-gradient(from 40deg at 40% 50%, #5a1424 0 90deg, #4a1630 90deg 180deg, #6b1a2e 180deg 270deg, #3f1530 270deg 360deg);
+}
