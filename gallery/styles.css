@@ -1794,3 +1794,12 @@ a {
     radial-gradient(ellipse at 50% 50%, rgba(255, 190, 100, 0.5) 0 8%, rgba(255, 112, 138, 0.28) 30%, transparent 62%),
     radial-gradient(ellipse at 50% 50%, #1d0c0a, #030102);
 }
+
+.art-the-starlings-gather-their-gold-before-the-green-storm {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 46%, rgba(224, 184, 84, 0.75) 0deg 1.6deg, transparent 1.6deg 9deg),
+    radial-gradient(ellipse 30% 30% at 50% 46%, #101a14 0 55%, transparent 56%),
+    radial-gradient(ellipse 60% 40% at 50% 46%, transparent 40%, rgba(118, 152, 112, 0.4) 64%, transparent 74%),
+    radial-gradient(ellipse 40% 20% at 66% 80%, rgba(236, 196, 100, 0.75), transparent 70%),
+    linear-gradient(180deg, #060b09, #152019 40%, #33412c 66%, #9a8236 78%, #0a0f0b 84%);
+}
