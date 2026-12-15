@@ -1735,6 +1735,24 @@
       "palette": "muted greens and gold",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "sixty-blue-threads-slip-out-of-step-as-the-loom-carries-one-amber-pick": {
+      "title": "Sixty Blue Threads Slip Out of Step as the Loom Carries One Amber Pick",
+      "page": "gallery/pieces/sixty-blue-threads-slip-out-of-step-as-the-loom-carries-one-amber-pick.html",
+      "patterns": [
+        "lissajous"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T13:02:16.864Z",
+      "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, a loom weaving cloth. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T13:01:21.487Z",
+      "technique": "Lissajous curves with drifting phases",
+      "mood": "a loom weaving cloth",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "slow-branches-charting-the-old-heavens": {
       "title": "Slow Branches Charting the Old Heavens",
       "page": "gallery/pieces/slow-branches-charting-the-old-heavens.html",

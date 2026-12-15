@@ -2064,3 +2064,12 @@ a {
     repeating-linear-gradient(90deg, transparent 0 17px, rgba(138, 28, 56, 0.7) 17px 19px, transparent 19px 38px),
     radial-gradient(ellipse at 50% 50%, #5a1d4c 0%, #2a0f24 55%, #e2ccde 135%);
 }
+
+.art-sixty-blue-threads-slip-out-of-step-as-the-loom-carries-one-amber-pick {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(90, 120, 210, 0.12) 6px 7px),
+    conic-gradient(from 40deg at 50% 50%, #0a1640, #2a52b4, #0a1640, #3c6ed0, #0a1640, #1c3a8c, #0a1640),
+    radial-gradient(circle at 50% 50%, rgba(255, 160, 70, 0.85) 0 2.5%, transparent 9%),
+    #060a1c;
+  background-blend-mode: normal, soft-light, normal, normal;
+}
