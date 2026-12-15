@@ -2135,3 +2135,11 @@ a {
     linear-gradient(185deg, transparent 54%, #341440 55%, #150720 100%),
     linear-gradient(180deg, #12071a, #7a2c3a);
 }
+
+.art-the-unread-library-draws-its-white-threads-round-one-red-bookmark {
+  background:
+    radial-gradient(ellipse 30% 40% at 50% 50%, rgba(239, 230, 210, 0.22), transparent 80%),
+    conic-gradient(from 200deg at 50% 50%, transparent 0 8%, rgba(255, 28, 44, 0.85) 8% 10%, transparent 10% 100%),
+    repeating-radial-gradient(ellipse at 50% 50%, transparent 0 22px, rgba(239, 230, 210, 0.12) 22px 23px),
+    #060507;
+}

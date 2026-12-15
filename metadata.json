@@ -3017,6 +3017,24 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-unread-library-draws-its-white-threads-round-one-red-bookmark": {
+      "title": "The Unread Library Draws Its White Threads Round One Red Bookmark",
+      "page": "gallery/pieces/the-unread-library-draws-its-white-threads-round-one-red-bookmark.html",
+      "patterns": [
+        "string art"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T13:50:48.691Z",
+      "prompt": "Add a new piece to the gallery. Technique, string art of straight chords around a circle with a slowly changing multiplier. Mood, a library of unread books. Palette, off white and one vivid red on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to string art. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T13:50:18.928Z",
+      "technique": "string art of straight chords around a circle with a slowly changing multiplier",
+      "mood": "a library of unread books",
+      "palette": "off white and one vivid red on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-warm-eye-holds-its-blue-dust-as-the-storm-draws-in": {
       "title": "The Warm Eye Holds Its Blue Dust as the Storm Draws In",
       "page": "gallery/pieces/the-warm-eye-holds-its-blue-dust-as-the-storm-draws-in.html",
