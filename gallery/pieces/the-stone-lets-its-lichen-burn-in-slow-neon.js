@@ -27,7 +27,7 @@
     });
   });
   const GROW_BASE = 4.6; // seconds the first fork takes; each level is 0.86 of the last
-  const STAGGER = 26; // colonies start within this many seconds of each other
+  const STAGGER = 20; // colonies start within this many seconds of each other
   const SWAY = 0.035; // radians of sway at the tips
   const CYCLE = 190; // seconds before the stone clears and the colonies start again
 
@@ -103,7 +103,7 @@
       g: new Float32Array(n),
       byDepth: [],
       scale: 1,
-      width: Math.max(1.6, radius * 0.0085),
+      width: Math.max(2, radius * 0.0115),
     };
     const buckets = [];
     for (let d = 0; d <= maxDepth; d++) buckets.push([]);
@@ -160,10 +160,10 @@
     const short = Math.min(w, h);
 
     // Colonies, largest first, each in the gap furthest from those already placed.
-    const wanted = thumb ? 6 : clamp(Math.round((w * h) / (0.1 * short * short)), 8, 14);
+    const wanted = thumb ? 6 : clamp(Math.round((w * h) / (0.075 * short * short)), 10, 17);
     const placed = [];
     for (let i = 0; i < wanted; i++) {
-      const radius = short * rng.range(0.22, 0.36) * (1 - 0.35 * (i / wanted));
+      const radius = short * rng.range(0.27, 0.42) * (1 - 0.35 * (i / wanted));
       let best = null;
       let bestGap = -Infinity;
       for (let tries = 0; tries < 40; tries++) {
@@ -179,7 +179,7 @@
       placed.push({ x: best.x, y: best.y, r: radius });
     }
     colonies = placed.map(function (p, i) {
-      return buildColony(rng, p.x, p.y, p.r, PAIRS[i % PAIRS.length], rng.range(0, STAGGER), 5 + Math.floor(rng.range(0, 3)), thumb ? 5 : p.r > short * 0.19 ? 6 : 5);
+      return buildColony(rng, p.x, p.y, p.r, PAIRS[i % PAIRS.length], rng.range(0, STAGGER), 6 + Math.floor(rng.range(0, 3)), thumb ? 5 : p.r > short * 0.19 ? 6 : 5);
     });
 
     // The stone: near-black, mottled, flecked and cracked. Painted once and copied each frame.
@@ -282,8 +282,8 @@
       // The glow pass is wide and faint, the core pass thin and bright.
       for (let pass = 0; pass < 2; pass++) {
         ctx.globalCompositeOperation = pass === 0 ? 'lighter' : 'source-over';
-        ctx.lineWidth = pass === 0 ? width * 4 : width;
-        ctx.strokeStyle = rgba(col, (pass === 0 ? 0.07 : 0.9) * fade);
+        ctx.lineWidth = pass === 0 ? width * 5 : width;
+        ctx.strokeStyle = rgba(col, (pass === 0 ? 0.12 : 0.92) * fade);
         ctx.beginPath();
         for (let k = 0; k < ids.length; k++) {
           const i = ids[k];
