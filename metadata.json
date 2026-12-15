@@ -1978,6 +1978,24 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-geese-draw-their-teal-loops-across-the-silver-sky": {
+      "title": "The Geese Draw Their Teal Loops Across the Silver Sky",
+      "page": "gallery/pieces/the-geese-draw-their-teal-loops-across-the-silver-sky.html",
+      "patterns": [
+        "spirograph"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T10:49:35.154Z",
+      "prompt": "Add a new piece to the gallery. Technique, a spirograph of nested rotating circles. Mood, migrating birds. Palette, charcoal with teal and pale silver. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to spirograph. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T10:48:41.915Z",
+      "technique": "a spirograph of nested rotating circles",
+      "mood": "migrating birds",
+      "palette": "charcoal with teal and pale silver",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-glass-turns-its-slow-molten-spirals": {
       "title": "The Glass Turns Its Slow Molten Spirals",
       "page": "gallery/pieces/the-glass-turns-its-slow-molten-spirals.html",

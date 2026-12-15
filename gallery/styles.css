@@ -1837,3 +1837,12 @@ a {
     radial-gradient(circle, #ecA468 0 1.6px, #d27a4a 2px, #962448 4.4px, rgba(92, 28, 76, 0.6) 6px, transparent 7px) 11px 9.5px / 22px 19px,
     linear-gradient(180deg, #281024, #0a0208);
 }
+
+.art-the-geese-draw-their-teal-loops-across-the-silver-sky {
+  background:
+    repeating-radial-gradient(circle at 50% 55%, transparent 0 9px, rgba(216, 226, 232, 0.2) 9.6px 10.6px, transparent 11.2px 22px),
+    repeating-conic-gradient(from 10deg at 50% 55%, rgba(52, 188, 178, 0.34) 0deg 2deg, transparent 2deg 15deg),
+    linear-gradient(160deg, transparent 0 38%, rgba(216, 226, 232, 0.8) 38% 39%, transparent 39% 46%, rgba(216, 226, 232, 0.6) 46% 47%, transparent 47%),
+    radial-gradient(ellipse at 50% 55%, rgba(40, 120, 120, 0.3), transparent 62%),
+    linear-gradient(180deg, #171b1e, #0b0d0f);
+}
