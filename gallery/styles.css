@@ -1772,3 +1772,18 @@ a {
     repeating-conic-gradient(from 14deg at 88% 14%, rgba(255, 255, 255, 0.6) 0deg 1deg, transparent 1deg 60deg),
     radial-gradient(ellipse at 50% 45%, #121214, #030304);
 }
+
+.art-snow-keeps-its-slow-lissajous-over-the-amber-pass {
+  background:
+    radial-gradient(ellipse 34% 22% at 50% 60%, rgba(255, 196, 110, 0.75), transparent 70%),
+    radial-gradient(ellipse 44% 30% at 36% 42%, transparent 58%, rgba(255, 150, 120, 0.6) 61%, transparent 65%),
+    radial-gradient(ellipse 30% 40% at 64% 44%, transparent 58%, rgba(255, 178, 84, 0.55) 61%, transparent 65%),
+    radial-gradient(circle at 18% 22%, #ffe2be 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 44% 14%, #ffe2be 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 72% 26%, #ffe2be 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 86% 40%, #ffe2be 0 0.8%, transparent 1.6%),
+    radial-gradient(circle at 30% 54%, #ffe2be 0 0.8%, transparent 1.6%),
+    linear-gradient(162deg, transparent 0 62%, #0a0305 62.4%),
+    linear-gradient(198deg, transparent 0 62%, #0a0305 62.4%),
+    linear-gradient(180deg, #040203, #3a1218 55%, #b85a2c 72%, #1a0708);
+}

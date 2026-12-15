@@ -1608,6 +1608,24 @@
       "palette": "muted greens and gold",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "snow-keeps-its-slow-lissajous-over-the-amber-pass": {
+      "title": "Snow Keeps Its Slow Lissajous Over the Amber Pass",
+      "page": "gallery/pieces/snow-keeps-its-slow-lissajous-over-the-amber-pass.html",
+      "patterns": [
+        "lissajous"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T10:16:59.195Z",
+      "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, snow falling on a mountain pass. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T10:15:59.212Z",
+      "technique": "Lissajous curves with drifting phases",
+      "mood": "snow falling on a mountain pass",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "sounding-leads-drift-apart-and-gather-beneath-the-anchored-hull": {
       "title": "Sounding Leads Drift Apart and Gather Beneath the Anchored Hull",
       "page": "gallery/pieces/sounding-leads-drift-apart-and-gather-beneath-the-anchored-hull.html",
