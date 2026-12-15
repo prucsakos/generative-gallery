@@ -2211,3 +2211,11 @@ a {
     repeating-radial-gradient(ellipse at 72% 40%, transparent 0 12px, rgba(40, 150, 150, 0.4) 13px 14px, rgba(214, 228, 232, 0.5) 15px 16px, transparent 17px 28px),
     linear-gradient(#0a0c0e, #14181b);
 }
+
+.art-the-last-sun-turns-its-golden-seeds-over-the-snowed-in-pass {
+  background:
+    linear-gradient(160deg, transparent 66%, #342016 67% 82%, #0a0604 83%),
+    linear-gradient(200deg, transparent 70%, #1a0f0a 71% 86%, #0a0604 87%),
+    radial-gradient(circle at 50% 46%, #f0d6a8 0 4%, #e2b262 5% 14%, #ce8a3e 15% 22%, #b85e34 23% 30%, #8c3e28 31% 34%, transparent 36%),
+    linear-gradient(#0b0705, #33201a);
+}
