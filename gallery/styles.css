@@ -1960,3 +1960,10 @@ a {
     repeating-linear-gradient(90deg, rgba(80, 170, 190, 0.12) 0 1px, transparent 1px 22px),
     #03040a;
 }
+
+.art-one-seed-writes-its-ivory-rain-row-by-row-as-the-storm-gathers {
+  background:
+    repeating-linear-gradient(90deg, rgba(242, 234, 208, 0.7) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, transparent 0 4px, #0b1036 4px 7px),
+    linear-gradient(180deg, #060820, #161c52);
+}
