@@ -1829,3 +1829,11 @@ a {
     linear-gradient(100deg, transparent 0 30%, rgba(150, 90, 255, 0.28) 50%, transparent 70%),
     radial-gradient(ellipse at 50% 50%, #0b0714, #030207);
 }
+
+.art-the-plum-orchard-seeds-its-copper-blossom-row-by-row {
+  background:
+    radial-gradient(circle at 80% 16%, rgba(255, 190, 170, 0.3), transparent 38%),
+    radial-gradient(circle, #ecA468 0 1.6px, #d27a4a 2px, #962448 4.4px, rgba(92, 28, 76, 0.6) 6px, transparent 7px) 0 0 / 22px 19px,
+    radial-gradient(circle, #ecA468 0 1.6px, #d27a4a 2px, #962448 4.4px, rgba(92, 28, 76, 0.6) 6px, transparent 7px) 11px 9.5px / 22px 19px,
+    linear-gradient(180deg, #281024, #0a0208);
+}
