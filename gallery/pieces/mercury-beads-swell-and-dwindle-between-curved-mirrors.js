@@ -16,6 +16,17 @@
   };
 
   var TAU = Math.PI * 2;
+
+  // Add ?seed=<number> for another chain: the inversion pole starts at a different angle and
+  // the shells of beads start at different turns. The default seed is the original.
+  var DEFAULT_SEED = 1;
+  var seed = G.seedFromUrl(DEFAULT_SEED);
+  var rng = G.createRandom(seed);
+  var shellOffset = 0;
+  if (seed !== DEFAULT_SEED) {
+    C.psi0 = rng.range(0, TAU);
+    shellOffset = rng.range(0, TAU);
+  }
   var MAX_BEADS = 900;
   var MAX_KISSES = 1400;
   var LOG_SPAN = 2 * Math.log(5);
@@ -37,7 +48,7 @@
 
   function shellPhase(j, t, sign) {
     var dir = (j % 2 === 0) ? 1 : -1;
-    return sign * dir * C.omega * ratchet(t * C.beatRate * (1 + 0.15 * j)) + j * Math.PI / C.N;
+    return sign * dir * C.omega * ratchet(t * C.beatRate * (1 + 0.15 * j)) + j * Math.PI / C.N + shellOffset;
   }
 
   // Inversion circle orthogonal to the unit circle: maps the unit disc onto itself.

@@ -21,6 +21,14 @@
   const SHIFT = 0.012; // how fast the colours slide along the curve, in curve lengths per second
   const BANDS = 128; // the curve is drawn in this many bands, each one colour
 
+  // Add ?seed=<number> for another nave: the curve is flipped or turned (one of eight ways) and
+  // the blues start at a different place along it. The default seed is the original.
+  const DEFAULT_SEED = 1;
+  const seed = Gallery.seedFromUrl(DEFAULT_SEED);
+  const random = Gallery.createRandom(seed);
+  const turn = seed === DEFAULT_SEED ? 0 : Math.floor(random.range(0, 8));
+  const colourStart = seed === DEFAULT_SEED ? 0 : random.next();
+
   const curve = Gallery.hilbertCells(ORDER);
   const N = curve.n;
   const POINTS = curve.count;
@@ -33,8 +41,17 @@
   function setup(ctx, size) {
     // The grid is stretched over the whole window, so the curve fills it.
     for (let d = 0; d < POINTS; d++) {
-      px[d] = ((xs[d] + 0.5) / N) * size.width;
-      py[d] = ((ys[d] + 0.5) / N) * size.height;
+      let x = xs[d];
+      let y = ys[d];
+      if (turn & 4) {
+        const swap = x;
+        x = y;
+        y = swap;
+      }
+      if (turn & 1) x = N - 1 - x;
+      if (turn & 2) y = N - 1 - y;
+      px[d] = ((x + 0.5) / N) * size.width;
+      py[d] = ((y + 0.5) / N) * size.height;
     }
   }
 
@@ -59,7 +76,7 @@
       const from = b * per;
       const to = Math.min(head, (b + 1) * per);
       const along = (from + to) / 2 / POINTS;
-      ctx.strokeStyle = Gallery.paletteAt(BLUES, (along + SHIFT * time) % 1);
+      ctx.strokeStyle = Gallery.paletteAt(BLUES, (along + colourStart + SHIFT * time) % 1);
       ctx.globalAlpha = 0.85;
       ctx.beginPath();
       ctx.moveTo(px[from], py[from]);
