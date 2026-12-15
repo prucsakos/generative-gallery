@@ -20,10 +20,10 @@
   const TRACE_SECONDS = 100;
   const HOLD_SECONDS = 28;
   const CHUNK = 64; // cells per colour chunk
-  const BURGUNDY = [138, 28, 56];
-  const PLUM = [104, 44, 116];
-  const COPPER_BRIGHT = [236, 156, 94];
-  const COPPER_DARK = [122, 66, 36];
+  const BURGUNDY = [150, 22, 58];
+  const PLUM = [112, 40, 140];
+  const COPPER_BRIGHT = [214, 134, 76];
+  const COPPER_DARK = [104, 56, 34];
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const curve = Gallery.hilbertCells(ORDER);
@@ -193,7 +193,7 @@
     ctx.strokeStyle = rgba(tone, 0.4);
     ctx.stroke(p.core);
     ctx.lineWidth = 1.6 * unit;
-    ctx.strokeStyle = rgba(mix(tone, [255, 220, 230], 0.18 * bright), 0.95);
+    ctx.strokeStyle = rgba(mix(tone, [255, 210, 226], 0.1 * bright), 0.95);
     ctx.stroke(p.core);
   }
 
@@ -220,9 +220,9 @@
     }
     // The brushed copper, across and up and down, over the coloured line.
     ctx.lineWidth = 0.7 * unit;
-    ctx.strokeStyle = rgba(COPPER_BRIGHT, 0.62);
+    ctx.strokeStyle = rgba(COPPER_BRIGHT, 0.34);
     for (const p of hot) ctx.stroke(p.across);
-    ctx.strokeStyle = rgba(COPPER_DARK, 0.62);
+    ctx.strokeStyle = rgba(COPPER_DARK, 0.5);
     for (const p of hot) ctx.stroke(p.upright);
 
     // The head: a small warm point where the thread is being laid.
