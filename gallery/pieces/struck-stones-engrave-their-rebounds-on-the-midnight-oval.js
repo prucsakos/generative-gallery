@@ -381,7 +381,7 @@
     var size = { width: 1, height: 1 };
     var resize = function () {
       var r = canvas.getBoundingClientRect();
-      var dpr = window.devicePixelRatio || 1;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       size.width = Math.max(1, r.width || window.innerWidth);
       size.height = Math.max(1, r.height || window.innerHeight);
       canvas.width = Math.round(size.width * dpr);
