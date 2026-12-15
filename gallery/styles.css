@@ -2088,3 +2088,10 @@ a {
     radial-gradient(ellipse 80% 38% at 50% 100%, #b25c34 0%, #d4984e 40%, rgba(126, 70, 42, 0.9) 70%, transparent 100%),
     #150d08;
 }
+
+.art-a-red-ribbon-lifts-through-the-white-silk-of-the-slow-dark {
+  background:
+    linear-gradient(165deg, transparent 38%, rgba(214, 24, 36, 0.75) 47%, transparent 56%),
+    repeating-linear-gradient(160deg, transparent 0 9px, rgba(255, 255, 255, 0.12) 9px 10px),
+    #050505;
+}
