@@ -2157,3 +2157,11 @@ a {
     linear-gradient(180deg, rgba(92, 38, 210, 0.05) 0%, rgba(196, 52, 178, 0.45) 45%, rgba(255, 104, 96, 0.7) 75%, rgba(255, 164, 54, 0.95) 100%),
     #05051a;
 }
+
+.art-the-nave-grows-one-white-line-and-lights-its-red-candles-one-by-one {
+  background:
+    radial-gradient(circle at 36% 42%, rgba(255, 24, 44, 0.9) 0 2.5%, rgba(255, 24, 44, 0.25) 3% 7%, transparent 8%),
+    radial-gradient(circle at 64% 58%, rgba(255, 24, 44, 0.9) 0 2.5%, rgba(255, 24, 44, 0.25) 3% 7%, transparent 8%),
+    repeating-radial-gradient(ellipse at 50% 50%, transparent 0 13px, rgba(238, 232, 218, 0.4) 13px 14px, transparent 14px 22px),
+    #050506;
+}
