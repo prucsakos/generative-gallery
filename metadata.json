@@ -1906,6 +1906,24 @@
       "palette": "neon colors on near black",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-flyway-remembers-every-wing-that-warmed-it": {
+      "title": "The Flyway Remembers Every Wing That Warmed It",
+      "page": "gallery/pieces/the-flyway-remembers-every-wing-that-warmed-it.html",
+      "patterns": [
+        "slime mold"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T10:31:50.120Z",
+      "prompt": "Add a new piece to the gallery. Technique, a slime mold simulation where agents follow and reinforce fading trails. Mood, migrating birds. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to slime mold. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T10:31:03.547Z",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails",
+      "mood": "migrating birds",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-forest-keeps-its-one-red-fire": {
       "title": "The Forest Keeps Its One Red Fire",
       "page": "gallery/pieces/the-forest-keeps-its-one-red-fire.html",
