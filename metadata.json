@@ -2262,6 +2262,24 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-ivory-flocks-hang-their-slow-curtains-across-the-indigo-night": {
+      "title": "The Ivory Flocks Hang Their Slow Curtains Across the Indigo Night",
+      "page": "gallery/pieces/the-ivory-flocks-hang-their-slow-curtains-across-the-indigo-night.html",
+      "patterns": [
+        "boids"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:21:00.941Z",
+      "prompt": "Add a new piece to the gallery. Technique, a boids flocking simulation. Mood, northern lights. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to boids. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:19:28.431Z",
+      "technique": "a boids flocking simulation",
+      "mood": "northern lights",
+      "palette": "ivory lines on deep indigo",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-kelp-writes-its-ivory-grammar-up-from-the-indigo-floor": {
       "title": "The Kelp Writes Its Ivory Grammar Up From the Indigo Floor",
       "page": "gallery/pieces/the-kelp-writes-its-ivory-grammar-up-from-the-indigo-floor.html",
