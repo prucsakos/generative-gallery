@@ -485,6 +485,6 @@
     canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
-    cycle: 0,
+    cycle: 150, // the tree is grown by about 25 s; it lives on for two more minutes, then fades and grows again
   });
 })();

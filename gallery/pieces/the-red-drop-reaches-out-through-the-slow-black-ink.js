@@ -126,7 +126,7 @@
 
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
-    cycle: 260, // seconds before the water clears and the ink starts again
+    cycle: 110, // seconds before the water clears and the ink starts again, once the sheet is nearly full
     setup: setup,
     draw: draw,
   });
