@@ -2238,3 +2238,11 @@ a {
     repeating-radial-gradient(ellipse at 84% 24%, transparent 0 10px, rgba(150, 80, 255, 0.45) 11px 12px, transparent 13px 20px),
     #05030a;
 }
+
+.art-the-flock-draws-its-ivory-migration-through-the-indigo-dusk {
+  background:
+    radial-gradient(ellipse at 30% 55%, transparent 0 30%, rgba(244, 236, 214, 0.5) 31% 31.6%, transparent 32.2%),
+    radial-gradient(ellipse at 70% 50%, transparent 0 24%, rgba(244, 236, 214, 0.5) 25% 25.6%, transparent 26.2%),
+    radial-gradient(ellipse at 50% 46%, transparent 0 38%, rgba(244, 236, 214, 0.35) 39% 39.6%, transparent 40.2%),
+    linear-gradient(#171049, #080530);
+}
