@@ -1863,3 +1863,10 @@ a {
     radial-gradient(ellipse at 66% 36%, rgba(244, 128, 120, 0.3), transparent 55%),
     linear-gradient(180deg, #12060e, #07030a);
 }
+
+.art-the-ink-unfolds-its-burgundy-silk-in-still-plum-water {
+  background:
+    radial-gradient(ellipse 38% 34% at 50% 48%, #1e0618 0 30%, #4a0f2c 60%, #8a1f40 86%, #c98a58 88%, transparent 91%),
+    radial-gradient(ellipse 52% 48% at 46% 52%, rgba(138, 30, 64, 0.5), transparent 78%),
+    radial-gradient(ellipse at 50% 45%, #3c1a3a, #1d0c20 55%, #0a0410);
+}
