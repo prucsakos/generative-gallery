@@ -1879,3 +1879,10 @@ a {
     linear-gradient(105deg, transparent 20%, rgba(150, 170, 240, 0.16) 32%, transparent 44%),
     linear-gradient(180deg, #16215a, #0d1642 45%, #050920);
 }
+
+.art-the-clockmaker-winds-his-copper-rings-out-of-the-plum-dark {
+  background:
+    conic-gradient(from 0deg at 50% 50%, rgba(246, 178, 118, 0.55) 0deg 4deg, transparent 4deg 30deg) 50% 50% / 76% 76% no-repeat,
+    repeating-radial-gradient(circle at 50% 50%, #c8783f 0 3px, #3a1232 3px 7px, #8a2447 7px 10px, #2a0e26 10px 14px),
+    radial-gradient(circle, #2a0e26, #0d0510);
+}
