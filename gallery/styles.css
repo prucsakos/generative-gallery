@@ -1698,3 +1698,15 @@ a {
     repeating-conic-gradient(from -30deg at 14% 100%, rgba(242, 107, 120, 0.4) 0deg 0.7deg, transparent 0.7deg 7deg),
     #050206;
 }
+
+.art-the-red-drop-reaches-out-through-the-slow-black-ink {
+  background:
+    radial-gradient(circle at 64% 40%, rgba(201, 36, 30, 0.95) 0 5%, rgba(201, 36, 30, 0.5) 9%, transparent 17%),
+    repeating-radial-gradient(circle at 64% 40%, transparent 0 7px, rgba(201, 36, 30, 0.35) 7px 9px),
+    radial-gradient(circle at 20% 70%, rgba(12, 12, 14, 0.9) 0 4%, rgba(12, 12, 14, 0.5) 8%, transparent 15%),
+    radial-gradient(circle at 30% 22%, rgba(12, 12, 14, 0.85) 0 3%, rgba(12, 12, 14, 0.4) 7%, transparent 13%),
+    radial-gradient(circle at 86% 78%, rgba(12, 12, 14, 0.85) 0 3.5%, rgba(12, 12, 14, 0.4) 8%, transparent 14%),
+    repeating-radial-gradient(circle at 20% 70%, transparent 0 8px, rgba(12, 12, 14, 0.3) 8px 10px),
+    repeating-radial-gradient(circle at 86% 78%, transparent 0 9px, rgba(12, 12, 14, 0.25) 9px 11px),
+    #f4f1ea;
+}
