@@ -24,7 +24,7 @@
   const START = 36;
   const GROW_SECONDS = 90;
   const ARMS = 21; // a Fibonacci number: the colour repeats every ARMS seeds
-  const CELL = 4; // pixels of the window per grid cell
+  const CELL = 3; // pixels of the window per grid cell
   const CYCLE_SECONDS = 210;
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
@@ -132,7 +132,7 @@
     const safe2 = 2 * gs * (2 * gs);
 
     const data = image.data;
-    const edgeW = 4.2 * unit;
+    const edgeW = 5.5 * unit;
     const dome = gs * 0.85;
     const tint = [0, 0, 0];
     // Colours per seed are looked up as needed; ramp() is cheap.
@@ -179,7 +179,7 @@
         const light = (0.62 + 0.5 * arm) * (1 - 0.42 * clamp(a / dome, 0, 1));
         const e = 1 - clamp((b - a) / edgeW, 0, 1);
         const et = e * e * (3 - 2 * e);
-        const keep = 1 - 0.88 * et; // the border is a dark thread between cells
+        const keep = 1 - 0.8 * et; // the border is a dark thread between cells
         const r = tint[0] * light * keep;
         const g = tint[1] * light * keep;
         const bl = tint[2] * light * keep;

@@ -2051,3 +2051,9 @@ a {
     repeating-radial-gradient(circle at 50% 50%, rgba(20, 8, 3, 0.5) 0 2px, transparent 2px 13px),
     radial-gradient(circle at 50% 50%, #401e0c 0%, #964618 30%, #e2a43a 62%, #f4d894 100%);
 }
+
+.art-the-curtain-sways-its-clay-and-ochre-folds-before-the-frosted-pane {
+  background:
+    repeating-linear-gradient(90deg, rgba(178, 96, 54, 0.92) 0 9%, rgba(208, 152, 80, 0.92) 9% 15%, rgba(128, 70, 42, 0.92) 15% 24%, rgba(226, 196, 142, 0.92) 24% 29%, rgba(96, 56, 36, 0.92) 29% 38%) center / 76% 100% no-repeat,
+    radial-gradient(ellipse at 50% 38%, #f0cf98 0%, #b8845a 35%, #3a2819 75%, #170e08 100%);
+}
