@@ -1749,3 +1749,15 @@ a {
     radial-gradient(circle at 50% 50%, transparent 0 36%, rgba(226, 190, 130, 0.3) 36.4% 37%, transparent 37.4% 58%, rgba(226, 190, 130, 0.18) 58.4% 59%, transparent 59.4%),
     radial-gradient(ellipse at 50% 45%, #24160d, #0e0906);
 }
+
+.art-the-stone-lets-its-lichen-burn-in-slow-neon {
+  background:
+    radial-gradient(circle at 26% 36%, rgba(57, 255, 156, 0.9) 0 1.2%, rgba(57, 255, 156, 0.3) 4%, transparent 12%),
+    radial-gradient(circle at 26% 36%, transparent 0 14%, rgba(46, 230, 255, 0.7) 14.4% 15.2%, transparent 15.6% 24%, rgba(57, 255, 156, 0.5) 24.4% 25.2%, transparent 25.6%),
+    radial-gradient(circle at 74% 30%, rgba(255, 61, 240, 0.9) 0 1.2%, rgba(255, 61, 240, 0.3) 4%, transparent 12%),
+    radial-gradient(circle at 74% 30%, transparent 0 12%, rgba(255, 138, 61, 0.7) 12.4% 13.2%, transparent 13.6% 21%, rgba(255, 61, 240, 0.5) 21.4% 22.2%, transparent 22.6%),
+    radial-gradient(circle at 52% 76%, rgba(46, 230, 255, 0.9) 0 1.2%, rgba(46, 230, 255, 0.3) 4%, transparent 12%),
+    radial-gradient(circle at 52% 76%, transparent 0 15%, rgba(180, 92, 255, 0.7) 15.4% 16.2%, transparent 16.6% 26%, rgba(46, 230, 255, 0.5) 26.4% 27.2%, transparent 27.6%),
+    repeating-conic-gradient(from 12deg at 26% 36%, rgba(57, 255, 156, 0.4) 0deg 1deg, transparent 1deg 40deg),
+    radial-gradient(ellipse at 50% 45%, #0d1014, #050608);
+}
