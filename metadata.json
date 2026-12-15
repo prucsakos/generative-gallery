@@ -2321,6 +2321,24 @@
       "palette": "warm earth tones",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-frost-weaves-two-white-gratings-round-one-clear-red-pane": {
+      "title": "The Frost Weaves Two White Gratings Round One Clear Red Pane",
+      "page": "gallery/pieces/the-frost-weaves-two-white-gratings-round-one-clear-red-pane.html",
+      "patterns": [
+        "moire"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T14:24:41.595Z",
+      "prompt": "Add a new piece to the gallery. Technique, moire patterns from two fine line grids that rotate slowly against each other. Mood, frost on a window. Palette, off white and one vivid red on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to moire. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T14:24:14.309Z",
+      "technique": "moire patterns from two fine line grids that rotate slowly against each other",
+      "mood": "frost on a window",
+      "palette": "off white and one vivid red on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-geese-draw-their-teal-loops-across-the-silver-sky": {
       "title": "The Geese Draw Their Teal Loops Across the Silver Sky",
       "page": "gallery/pieces/the-geese-draw-their-teal-loops-across-the-silver-sky.html",

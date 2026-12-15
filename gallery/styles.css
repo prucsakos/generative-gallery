@@ -2187,3 +2187,12 @@ a {
     linear-gradient(200deg, transparent 62%, #3a2418 63% 80%, #0c0705 81%),
     linear-gradient(#0c0806, #3a2316);
 }
+
+.art-the-frost-weaves-two-white-gratings-round-one-clear-red-pane {
+  background:
+    radial-gradient(circle at 62% 44%, #060305 0 14%, transparent 14.5%),
+    repeating-linear-gradient(8deg, rgba(255, 24, 44, 0.55) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-8deg, rgba(238, 232, 218, 0.4) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(238, 232, 218, 0.4) 0 1px, transparent 1px 6px),
+    #050506;
+}
