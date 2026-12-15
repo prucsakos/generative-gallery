@@ -1725,3 +1725,12 @@ a {
     radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(20, 4, 10, 0.55) 100%),
     conic-gradient(from 40deg at 40% 50%, #5a1424 0 90deg, #4a1630 90deg 180deg, #6b1a2e 180deg 270deg, #3f1530 270deg 360deg);
 }
+
+.art-the-loom-hums-as-two-warps-drift-out-of-step {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(6, 10, 7, 0.6) 100%),
+    repeating-linear-gradient(0deg, rgba(214, 190, 120, 0.07) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(86deg, rgba(212, 172, 82, 0.38) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(122, 156, 118, 0.42) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #16231c, #0f1813);
+}
