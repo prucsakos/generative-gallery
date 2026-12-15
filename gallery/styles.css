@@ -1870,3 +1870,12 @@ a {
     radial-gradient(ellipse 52% 48% at 46% 52%, rgba(138, 30, 64, 0.5), transparent 78%),
     radial-gradient(ellipse at 50% 45%, #3c1a3a, #1d0c20 55%, #0a0410);
 }
+
+.art-the-kelp-writes-its-ivory-grammar-up-from-the-indigo-floor {
+  background:
+    linear-gradient(180deg, transparent 0 90%, #04071a 90%),
+    repeating-linear-gradient(80deg, transparent 0 14px, rgba(242, 234, 214, 0.85) 14px 15.4px, transparent 15.4px 30px) 0 100% / 100% 70% no-repeat,
+    repeating-linear-gradient(100deg, transparent 0 19px, rgba(242, 234, 214, 0.55) 19px 20.2px, transparent 20.2px 38px) 0 100% / 100% 52% no-repeat,
+    linear-gradient(105deg, transparent 20%, rgba(150, 170, 240, 0.16) 32%, transparent 44%),
+    linear-gradient(180deg, #16215a, #0d1642 45%, #050920);
+}
