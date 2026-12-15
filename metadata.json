@@ -1432,6 +1432,24 @@
       "palette": "midnight ink, glacier cyan, orchid, ember sparks",
       "session": "9d0d405d-84d6-488a-a1bb-af48ed1fc62d"
     },
+    "one-tree-writes-its-black-grammar-as-the-storm-gathers": {
+      "title": "One Tree Writes Its Black Grammar as the Storm Gathers",
+      "page": "gallery/pieces/one-tree-writes-its-black-grammar-as-the-storm-gathers.html",
+      "patterns": [
+        "l system"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T11:26:10.999Z",
+      "prompt": "Add a new piece to the gallery. Technique, an L system that grows over time. Mood, a storm gathering. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to l system. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T11:24:46.941Z",
+      "technique": "an L system that grows over time",
+      "mood": "a storm gathering",
+      "palette": "monochrome with fine grain",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "orbit-chord-harp": {
       "title": "Orbit Chord Harp",
       "page": "gallery/pieces/orbit-chord-harp.html",
