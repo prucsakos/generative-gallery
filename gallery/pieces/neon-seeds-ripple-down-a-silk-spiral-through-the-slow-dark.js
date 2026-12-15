@@ -10,6 +10,9 @@
 // is enough to make the arms shimmer. The seeds are neon cyan, violet, magenta and lime on
 // near black. The spiral unfolds from its centre, and then goes on moving.
 //
+// A mouse or a finger is a breath of air on the cloth: the seeds near it are eased away and
+// catch more light, and the effect fades in and out so it never snaps.
+//
 // Each seed is one small glowing sprite, drawn with additive light. The piece fades and
 // restarts every 240 seconds, back to a single seed.
 (function () {
@@ -35,6 +38,13 @@
   const random = Gallery.createRandom(seed);
   const spin0 = random.range(0, TAU);
   const wave = [random.range(0, TAU), random.range(0, TAU), random.range(0, TAU)];
+
+  // The pointer, a mouse or a finger: its position over the canvas, or null while it is away.
+  // The canvas keeps touch-action: none, so a finger on the art does not scroll the page.
+  const pointer = Gallery.trackCanvasPointer(document.querySelector('.piece-canvas'), true);
+  let touch = 0; // how strongly the pointer is felt, eased between 0 and 1
+  let px = 0; // the pointer's eased position, so the cloth follows it softly
+  let py = 0;
 
   let w = 0;
   let h = 0;
@@ -113,6 +123,23 @@
     const spin = spin0 + time * 0.006;
     const t = time;
 
+    // The pointer is a breath of air: it fades in as it arrives and out as it leaves, and the
+    // spot it stirs follows it softly rather than jumping.
+    if (pointer.position) {
+      if (touch < 0.02) {
+        px = pointer.position.x;
+        py = pointer.position.y;
+      }
+      const follow = Math.min(1, dt * 4);
+      px += (pointer.position.x - px) * follow;
+      py += (pointer.position.y - py) * follow;
+      touch = Math.min(1, touch + dt * 2.2);
+    } else {
+      touch = Math.max(0, touch - dt * 1.4);
+    }
+    const reach = Math.min(w, h) * 0.26; // how far the breath reaches
+    const reach2 = reach * reach;
+
     ctx.globalCompositeOperation = 'lighter';
     for (let n = 1; n <= shown; n++) {
       const f = Math.sqrt(n / COUNT); // 0 at the middle, 1 at the rim
@@ -127,7 +154,21 @@
       y += dy;
       // The sheen: a band of light that travels across the cloth.
       const sheen = 0.5 + 0.5 * Math.sin(x * 0.0085 + y * 0.0062 - t * 0.34 + 2.0 * Math.sin(y * 0.003 + t * 0.09));
-      const sh = sheen * sheen;
+      let sh = sheen * sheen;
+      if (touch > 0) {
+        // Seeds near the pointer are eased away from it, and catch more light.
+        const ex = x - px;
+        const ey = y - py;
+        const d2 = ex * ex + ey * ey;
+        if (d2 < reach2 * 4) {
+          const fall = Math.exp(-d2 / reach2);
+          const d = Math.sqrt(d2) + 0.001;
+          const push = 46 * unit * fall * touch;
+          x += (ex / d) * push;
+          y += (ey / d) * push;
+          sh = Math.min(1, sh + 0.55 * fall * touch);
+        }
+      }
       const colour = Math.floor((f * 3.2 + sheen * 0.7 + t * 0.012) * 6) % 6;
       const s = (3.2 + 7.2 * f) * unit * (0.6 + 0.9 * sh);
       ctx.globalAlpha = 0.28 + 0.6 * sh;
