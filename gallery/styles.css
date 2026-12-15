@@ -2219,3 +2219,14 @@ a {
     radial-gradient(circle at 50% 46%, #f0d6a8 0 4%, #e2b262 5% 14%, #ce8a3e 15% 22%, #b85e34 23% 30%, #8c3e28 31% 34%, transparent 36%),
     linear-gradient(#0b0705, #33201a);
 }
+
+.art-the-silk-scarf-rolls-its-ochre-beads-through-the-slow-air {
+  background:
+    radial-gradient(circle at 24% 30%, #d49246 0 9%, transparent 9.5%),
+    radial-gradient(circle at 58% 24%, #b05a34 0 12%, transparent 12.5%),
+    radial-gradient(circle at 76% 62%, #f0d4a0 0 8%, transparent 8.5%),
+    radial-gradient(circle at 38% 68%, #70341f 0 13%, transparent 13.5%),
+    radial-gradient(circle at 88% 22%, #d49246 0 5%, transparent 5.5%),
+    radial-gradient(circle at 12% 80%, #b05a34 0 6%, transparent 6.5%),
+    #2a150f;
+}
