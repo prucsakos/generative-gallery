@@ -2619,6 +2619,24 @@
       "palette": "amber and rose fading into black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-reef-packs-its-silver-rounds-close-in-the-slow-grey-water": {
+      "title": "The Reef Packs Its Silver Rounds Close in the Slow Grey Water",
+      "page": "gallery/pieces/the-reef-packs-its-silver-rounds-close-in-the-slow-grey-water.html",
+      "patterns": [
+        "circle packing"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:48:25.153Z",
+      "prompt": "Add a new piece to the gallery. Technique, circle packing. Mood, a coral reef. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to circle packing. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:47:33.334Z",
+      "technique": "circle packing",
+      "mood": "a coral reef",
+      "palette": "monochrome with fine grain",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-round-loom-strings-its-copper-pins-with-plum-thread": {
       "title": "The Round Loom Strings Its Copper Pins with Plum Thread",
       "page": "gallery/pieces/the-round-loom-strings-its-copper-pins-with-plum-thread.html",

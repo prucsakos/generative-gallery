@@ -2036,3 +2036,11 @@ a {
     conic-gradient(from 20deg at 30% 40%, #0e1e4a, #142c60, #0c3252, #0e1e4a, #24286a, #0e1e4a),
     #0a1840;
 }
+
+.art-the-reef-packs-its-silver-rounds-close-in-the-slow-grey-water {
+  background:
+    radial-gradient(circle at 24% 30%, transparent 0 9%, rgba(220, 220, 222, 0.7) 9.5% 10.5%, transparent 11% 15%, rgba(220, 220, 222, 0.5) 15.5% 16.5%, transparent 17%),
+    radial-gradient(circle at 70% 36%, transparent 0 7%, rgba(220, 220, 222, 0.6) 7.5% 8.5%, transparent 9% 12%, rgba(220, 220, 222, 0.4) 12.5% 13.5%, transparent 14%),
+    radial-gradient(circle at 52% 74%, transparent 0 10%, rgba(220, 220, 222, 0.6) 10.5% 11.5%, transparent 12% 16%, rgba(220, 220, 222, 0.4) 16.5% 17.5%, transparent 18%),
+    linear-gradient(180deg, #1b1c1d, #050506);
+}
