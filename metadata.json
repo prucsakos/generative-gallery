@@ -2334,6 +2334,24 @@
       "palette": "muted greens and gold",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-nave-lets-one-white-mold-reach-for-every-red-candle": {
+      "title": "The Nave Lets One White Mold Reach for Every Red Candle",
+      "page": "gallery/pieces/the-nave-lets-one-white-mold-reach-for-every-red-candle.html",
+      "patterns": [
+        "slime mold"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-15T12:17:24.541Z",
+      "prompt": "Add a new piece to the gallery. Technique, a slime mold simulation where agents follow and reinforce fading trails. Mood, a cathedral lit by candles. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to slime mold. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-15T12:16:26.493Z",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails",
+      "mood": "a cathedral lit by candles",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-oar-sheds-paired-whirlpools-of-cold-light-across-the-fjord": {
       "title": "The Oar Sheds Paired Whirlpools of Cold Light Across the Fjord",
       "page": "gallery/pieces/the-oar-sheds-paired-whirlpools-of-cold-light-across-the-fjord.html",

@@ -1990,3 +1990,13 @@ a {
     radial-gradient(ellipse at 50% 90%, rgba(236, 190, 100, 0.45), transparent 60%),
     linear-gradient(180deg, #040a07, #16291b);
 }
+
+.art-the-nave-lets-one-white-mold-reach-for-every-red-candle {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(232, 28, 36, 0.9) 0 2%, rgba(232, 28, 36, 0.3) 6%, transparent 14%),
+    radial-gradient(circle at 30% 78%, rgba(232, 28, 36, 0.7) 0 2%, transparent 9%),
+    radial-gradient(circle at 70% 78%, rgba(232, 28, 36, 0.7) 0 2%, transparent 9%),
+    repeating-linear-gradient(78deg, transparent 0 9px, rgba(255, 255, 255, 0.5) 9px 10px),
+    repeating-linear-gradient(102deg, transparent 0 11px, rgba(255, 255, 255, 0.35) 11px 12px),
+    #000;
+}
