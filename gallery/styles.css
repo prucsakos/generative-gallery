@@ -1894,3 +1894,17 @@ a {
     radial-gradient(ellipse at 50% 106%, rgba(210, 214, 255, 0.5), transparent 58%),
     linear-gradient(180deg, #0a0f30, #141a55);
 }
+
+.art-the-pale-sky-lets-its-pastel-flocks-redraw-the-old-constellations {
+  background:
+    radial-gradient(circle at 22% 30%, #e08c9c 0 3px, transparent 3.6px),
+    radial-gradient(circle at 30% 38%, #e08c9c 0 2.4px, transparent 3px),
+    radial-gradient(circle at 36% 27%, #e08c9c 0 2.4px, transparent 3px),
+    radial-gradient(circle at 68% 62%, #7ea8da 0 3px, transparent 3.6px),
+    radial-gradient(circle at 76% 54%, #7ea8da 0 2.4px, transparent 3px),
+    radial-gradient(circle at 62% 70%, #84b896 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 52% 40%, #a892cc 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 84% 28%, #e8ac76 0 2.6px, transparent 3.2px),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 17px, rgba(112, 96, 84, 0.2) 17.6px 18.4px, transparent 19px 34px),
+    radial-gradient(circle at 50% 45%, #f8f3e6, #ebe1ca);
+}
