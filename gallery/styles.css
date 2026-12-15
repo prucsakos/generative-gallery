@@ -1967,3 +1967,10 @@ a {
     repeating-linear-gradient(0deg, transparent 0 4px, #0b1036 4px 7px),
     linear-gradient(180deg, #060820, #161c52);
 }
+
+.art-the-warm-eye-holds-its-blue-dust-as-the-storm-draws-in {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 176, 80, 0.85) 0 4%, rgba(255, 150, 60, 0.28) 10%, transparent 24%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(76, 130, 240, 0.35) 0 3deg, transparent 3deg 15deg),
+    radial-gradient(ellipse at 50% 50%, #0b1e4a, #02040d 75%);
+}
