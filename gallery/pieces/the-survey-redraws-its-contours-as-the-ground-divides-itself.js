@@ -1,0 +1,286 @@
+// The Survey Redraws Its Contours as the Ground Divides Itself: reaction diffusion read through
+// marching squares. Two earlier pieces of the gallery each hold half of this one. The Plum Orchard
+// runs a Gray-Scott reaction-diffusion simulation, two chemicals that feed and consume one another
+// until spots swell, pinch in two and fill the sheet; but it only shades the field. The Deep Keeps
+// Its Amber Shoals runs marching squares, which traces the contour lines of a field at chosen
+// levels; but its field is passive noise. Here the live chemical field is surveyed as if it were
+// ground. Every frame, marching squares walks the grid and traces six contour lines through the
+// concentration of the chemical, so the map is never fixed: hills of chemical swell into rings,
+// the rings pinch and divide as the spots do, and new drops open new nests of contours. Terracotta
+// and sand lines on deep umber, inside a surveyor's border with ticks.
+//
+// New drops of chemical fall at intervals; the piece fades and restarts every 170 seconds.
+(function () {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const DEFAULT_SEED = 9150;
+  const CELL_BUDGET = 90000;
+  const THUMB_BUDGET = 30000;
+  const STEPS_PER_FRAME = 2;
+  const FEED = 0.039; // the rates at which spots grow, pinch and divide
+  const KILL = 0.058;
+  const DROP_EVERY = 5; // seconds between new drops, on average
+  const LEVELS = [0.05, 0.1, 0.16, 0.22, 0.28, 0.34]; // the contour levels of the chemical
+
+  const seed = Gallery.seedFromUrl(DEFAULT_SEED);
+  const random = Gallery.createRandom(seed);
+  const thumb = document.documentElement.classList.contains('is-thumb');
+  const simulation = Gallery.createGrayScott({ feed: FEED, kill: KILL, seedRadiusMin: 2, seedRadiusMax: 4 });
+
+  let w = 0;
+  let h = 0;
+  let unit = 1;
+  let gw = 0;
+  let gh = 0;
+  let glow = null;
+  let glowCtx = null;
+  let glowImage = null;
+  let ground = null;
+  let frame = null;
+  let veil = null;
+  let nextDrop = 0;
+
+  function clamp(v, a, b) {
+    return v < a ? a : v > b ? b : v;
+  }
+  function mix(a, b, f) {
+    return a + (b - a) * f;
+  }
+  function smooth(a, b, v) {
+    const t = clamp((v - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function layer(ctx, paint) {
+    const canvas = document.createElement('canvas');
+    canvas.width = ctx.canvas.width;
+    canvas.height = ctx.canvas.height;
+    const c = canvas.getContext('2d');
+    c.setTransform(ctx.getTransform());
+    paint(c);
+    return canvas;
+  }
+
+  // Contour colour for a level: dark rust, terracotta, then sand.
+  const STOPS = [
+    [0.0, [128, 56, 40]],
+    [0.5, [204, 104, 64]],
+    [1.0, [242, 212, 156]],
+  ];
+  function levelColour(t) {
+    const k = t < 0.5 ? 0 : 1;
+    const a = STOPS[k];
+    const b = STOPS[k + 1];
+    const f = (t - a[0]) / (b[0] - a[0]);
+    return [mix(a[1][0], b[1][0], f), mix(a[1][1], b[1][1], f), mix(a[1][2], b[1][2], f)];
+  }
+
+  function dropChemical(cx, cy, radius) {
+    const dims = simulation.size();
+    const u = simulation.u;
+    const v = simulation.v;
+    for (let y = Math.floor(cy - radius); y <= Math.ceil(cy + radius); y++) {
+      for (let x = Math.floor(cx - radius); x <= Math.ceil(cx + radius); x++) {
+        const dx = x - cx;
+        const dy = y - cy;
+        if (dx * dx + dy * dy > radius * radius) continue;
+        const i = Gallery.wrap(y, dims.height) * dims.width + Gallery.wrap(x, dims.width);
+        v[i] = 1;
+        u[i] = 0.5;
+      }
+    }
+  }
+
+  function setup(ctx, size) {
+    w = size.width;
+    h = size.height;
+    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    const grid = Gallery.gridForBudgetBySides(thumb ? THUMB_BUDGET : CELL_BUDGET, size, 2);
+    gw = grid.width;
+    gh = grid.height;
+    const rng = Gallery.createRandom(seed);
+    simulation.reset(gw, gh, rng, 0);
+    for (let i = 0; i < 9; i++) {
+      dropChemical(gw * rng.range(0.08, 0.92), gh * rng.range(0.1, 0.9), rng.range(2.5, 4.5));
+    }
+    nextDrop = DROP_EVERY * 0.6;
+
+    const pix = Gallery.createPixelBuffer(gw, gh);
+    glow = pix.canvas;
+    glowCtx = pix.ctx;
+    glowImage = pix.image;
+
+    ground = layer(ctx, function (c) {
+      const g = c.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h / 2, Math.hypot(w, h) * 0.58);
+      g.addColorStop(0, '#2a1812');
+      g.addColorStop(0.6, '#170d0a');
+      g.addColorStop(1, '#0a0605');
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+    });
+
+    // The surveyor's border: a neat line with ticks, and crosses at the corners.
+    frame = layer(ctx, function (c) {
+      const m = 26 * unit;
+      c.strokeStyle = 'rgba(232, 196, 142, 0.55)';
+      c.lineWidth = 1.2 * unit;
+      c.strokeRect(m, m, w - 2 * m, h - 2 * m);
+      c.strokeRect(m - 6 * unit, m - 6 * unit, w - 2 * m + 12 * unit, h - 2 * m + 12 * unit);
+      c.lineWidth = 1 * unit;
+      const step = 40 * unit;
+      for (let x = m + step; x < w - m; x += step) {
+        const major = Math.round((x - m) / step) % 5 === 0;
+        const t = (major ? 12 : 6) * unit;
+        c.beginPath();
+        c.moveTo(x, m);
+        c.lineTo(x, m + t);
+        c.moveTo(x, h - m);
+        c.lineTo(x, h - m - t);
+        c.stroke();
+      }
+      for (let y = m + step; y < h - m; y += step) {
+        const major = Math.round((y - m) / step) % 5 === 0;
+        const t = (major ? 12 : 6) * unit;
+        c.beginPath();
+        c.moveTo(m, y);
+        c.lineTo(m + t, y);
+        c.moveTo(w - m, y);
+        c.lineTo(w - m - t, y);
+        c.stroke();
+      }
+      c.strokeStyle = 'rgba(232, 196, 142, 0.8)';
+      for (const [x, y] of [[m, m], [w - m, m], [m, h - m], [w - m, h - m]]) {
+        c.beginPath();
+        c.moveTo(x - 10 * unit, y);
+        c.lineTo(x + 10 * unit, y);
+        c.moveTo(x, y - 10 * unit);
+        c.lineTo(x, y + 10 * unit);
+        c.stroke();
+      }
+    });
+    veil = layer(ctx, function (c) {
+      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
+      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      v.addColorStop(1, 'rgba(6, 3, 2, 0.66)');
+      c.fillStyle = v;
+      c.fillRect(0, 0, w, h);
+    });
+  }
+
+  // Marching squares over the chemical field. Corners in cell order tl, tr, br, bl; edges are
+  // 0 top, 1 right, 2 bottom, 3 left. Points are in grid units.
+  const SEGMENTS = [
+    [], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], null, [[0, 2]], [[0, 3]],
+    [[0, 3]], [[0, 2]], null, [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], [],
+  ];
+  const pa = { x: 0, y: 0 };
+  const pb = { x: 0, y: 0 };
+
+  function edgePoint(edge, level, x0, y0, tl, tr, br, bl, out) {
+    let t;
+    if (edge === 0) {
+      t = (level - tl) / (tr - tl);
+      out.x = x0 + t;
+      out.y = y0;
+    } else if (edge === 1) {
+      t = (level - tr) / (br - tr);
+      out.x = x0 + 1;
+      out.y = y0 + t;
+    } else if (edge === 2) {
+      t = (level - bl) / (br - bl);
+      out.x = x0 + t;
+      out.y = y0 + 1;
+    } else {
+      t = (level - tl) / (bl - tl);
+      out.x = x0;
+      out.y = y0 + t;
+    }
+  }
+
+  function contour(path, field, level) {
+    for (let j = 0; j < gh - 1; j++) {
+      for (let i = 0; i < gw - 1; i++) {
+        const k = j * gw + i;
+        const tl = field[k];
+        const tr = field[k + 1];
+        const bl = field[k + gw];
+        const br = field[k + gw + 1];
+        const idx = (tl > level ? 8 : 0) | (tr > level ? 4 : 0) | (br > level ? 2 : 0) | (bl > level ? 1 : 0);
+        if (idx === 0 || idx === 15) continue;
+        let segs = SEGMENTS[idx];
+        if (segs === null) {
+          const centre = (tl + tr + br + bl) * 0.25 > level;
+          if (idx === 5) segs = centre ? [[0, 3], [1, 2]] : [[0, 1], [2, 3]];
+          else segs = centre ? [[0, 1], [2, 3]] : [[0, 3], [1, 2]];
+        }
+        for (let s = 0; s < segs.length; s++) {
+          edgePoint(segs[s][0], level, i, j, tl, tr, br, bl, pa);
+          edgePoint(segs[s][1], level, i, j, tl, tr, br, bl, pb);
+          path.moveTo(pa.x, pa.y);
+          path.lineTo(pb.x, pb.y);
+        }
+      }
+    }
+  }
+
+  function draw(ctx, size, dt, time) {
+    if (time >= nextDrop) {
+      dropChemical(random.range(0.06, 0.94) * gw, random.range(0.08, 0.92) * gh, random.range(2.5, 4.5));
+      nextDrop = time + random.range(0.6, 1.4) * DROP_EVERY;
+    }
+    for (let s = 0; s < STEPS_PER_FRAME; s++) simulation.step();
+    const v = simulation.v;
+
+    // The ground beneath: the field itself, as a faint warm wash.
+    const data = glowImage.data;
+    for (let k = 0; k < gw * gh; k++) {
+      const a = smooth(0.04, 0.4, v[k]) * 0.5;
+      const o = k * 4;
+      data[o] = mix(8, 112, a);
+      data[o + 1] = mix(4, 52, a);
+      data[o + 2] = mix(3, 34, a);
+      data[o + 3] = 255;
+    }
+    glowCtx.putImageData(glowImage, 0, 0);
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.drawImage(ground, 0, 0, size.width, size.height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(glow, 0, 0, size.width, size.height);
+
+    // The survey: six contour lines, traced fresh every frame.
+    const sx = size.width / gw;
+    const sy = size.height / gh;
+    ctx.save();
+    ctx.scale(sx, sy);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalCompositeOperation = 'lighter';
+    for (let L = 0; L < LEVELS.length; L++) {
+      const path = new Path2D();
+      contour(path, v, LEVELS[L]);
+      const c = levelColour(L / (LEVELS.length - 1));
+      const major = L % 2 === 1;
+      ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',0.1)';
+      ctx.lineWidth = (major ? 6 : 4.4) * unit / sx;
+      ctx.stroke(path);
+      ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (major ? 0.95 : 0.7) + ')';
+      ctx.lineWidth = (major ? 1.6 : 0.95) * unit / sx;
+      ctx.stroke(path);
+    }
+    ctx.restore();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(veil, 0, 0, size.width, size.height);
+    ctx.drawImage(frame, 0, 0, size.width, size.height);
+  }
+
+  Gallery.animate({
+    canvas: document.querySelector('.piece-canvas'),
+    setup: setup,
+    draw: draw,
+    cycle: 170, // seconds before the survey fades and the ground seeds itself again
+  });
+})();
