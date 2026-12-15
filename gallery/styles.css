@@ -1950,3 +1950,13 @@ a {
     repeating-conic-gradient(from 10deg at 50% 50%, rgba(214, 92, 120, 0.4) 0 2deg, transparent 2deg 12deg),
     radial-gradient(ellipse at 50% 50%, #5a2030, #050205 72%);
 }
+
+.art-five-neon-orbits-drift-out-of-step-across-the-old-star-chart {
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 50%, transparent 0 62%, rgba(64, 236, 255, 0.7) 64% 66%, transparent 68%),
+    radial-gradient(ellipse 30% 44% at 50% 50%, transparent 0 62%, rgba(255, 70, 202, 0.7) 64% 66%, transparent 68%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, transparent 0 62%, rgba(166, 255, 84, 0.6) 64% 66%, transparent 68%),
+    repeating-linear-gradient(0deg, rgba(80, 170, 190, 0.12) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(80, 170, 190, 0.12) 0 1px, transparent 1px 22px),
+    #03040a;
+}
