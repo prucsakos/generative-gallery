@@ -1918,3 +1918,12 @@ a {
     radial-gradient(ellipse at 70% 8%, rgba(20, 20, 20, 0.8), transparent 50%),
     linear-gradient(180deg, #5c5c5c, #c8c8c8 82%);
 }
+
+.art-the-green-pass-gathers-each-falling-grain-into-a-gold-crystal {
+  background:
+    linear-gradient(180deg, transparent 0 91%, #0d1612 91%),
+    repeating-linear-gradient(88deg, transparent 0 12px, rgba(128, 164, 122, 0.9) 12px 13.4px, transparent 13.4px 26px) 0 100% / 100% 64% no-repeat,
+    repeating-linear-gradient(64deg, transparent 0 16px, rgba(240, 202, 112, 0.75) 16px 17.2px, transparent 17.2px 33px) 0 100% / 100% 40% no-repeat,
+    radial-gradient(ellipse at 50% 84%, rgba(214, 178, 96, 0.35), transparent 58%),
+    linear-gradient(180deg, #0b1411, #1d3026);
+}
