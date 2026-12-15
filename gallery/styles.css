@@ -2204,3 +2204,10 @@ a {
     repeating-radial-gradient(ellipse at 40% 90%, transparent 0 10px, rgba(240, 170, 90, 0.5) 11px 12px, transparent 13px 20px),
     linear-gradient(0deg, #6a2a2e, #14070d 70%, #020103);
 }
+
+.art-the-aurora-draws-its-teal-contours-and-one-silver-ridge-in-the-dark {
+  background:
+    repeating-radial-gradient(ellipse at 30% 30%, transparent 0 9px, rgba(40, 180, 170, 0.5) 10px 11px, transparent 12px 20px),
+    repeating-radial-gradient(ellipse at 72% 40%, transparent 0 12px, rgba(40, 150, 150, 0.4) 13px 14px, rgba(214, 228, 232, 0.5) 15px 16px, transparent 17px 28px),
+    linear-gradient(#0a0c0e, #14181b);
+}
