@@ -1943,3 +1943,10 @@ a {
     radial-gradient(ellipse at 50% 110%, rgba(255, 140, 60, 0.6), transparent 60%),
     linear-gradient(180deg, #07040f, #150a26 50%, #6a2616);
 }
+
+.art-the-wind-combs-its-amber-ripples-across-a-rose-lit-dune {
+  background:
+    repeating-radial-gradient(ellipse at 50% 50%, rgba(255, 190, 92, 0.55) 0 1px, transparent 1px 7px),
+    repeating-conic-gradient(from 10deg at 50% 50%, rgba(214, 92, 120, 0.4) 0 2deg, transparent 2deg 12deg),
+    radial-gradient(ellipse at 50% 50%, #5a2030, #050205 72%);
+}
