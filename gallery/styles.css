@@ -2407,3 +2407,12 @@ a {
     repeating-radial-gradient(circle at 72% 62%, transparent 0 12px, rgba(60, 150, 150, 0.5) 13px 15px),
     linear-gradient(#071a22, #030b10);
 }
+
+.art-the-lichen-threads-its-violet-roads-across-the-stone-and-ripens-them-to-orange {
+  background:
+    radial-gradient(ellipse 40% 3% at 30% 45%, rgba(238, 104, 82, 0.85), transparent 80%),
+    radial-gradient(ellipse 3% 36% at 58% 50%, rgba(188, 56, 126, 0.8), transparent 80%),
+    radial-gradient(ellipse 34% 3% at 70% 70%, rgba(255, 160, 60, 0.8), transparent 80%),
+    radial-gradient(ellipse 30% 3% at 36% 24%, rgba(112, 36, 138, 0.9), transparent 80%),
+    #140e1e;
+}
