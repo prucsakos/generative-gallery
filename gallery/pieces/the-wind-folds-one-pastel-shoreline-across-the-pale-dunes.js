@@ -210,10 +210,10 @@
     // between its neighbours, the edges around it are too short, and they push the line outward and fold it.
     if (n < MAX_POINTS) {
       for (let i = n - 1; i >= 0; i--) {
-        if (Math.random() < GROWTH * dt) {
+        if (rng.next() < GROWTH * dt) {
           const q = (i + 1) % n;
-          const mx = (xs[i] + xs[q]) / 2 + (Math.random() - 0.5) * 0.6;
-          const my = (ys[i] + ys[q]) / 2 + (Math.random() - 0.5) * 0.6;
+          const mx = (xs[i] + xs[q]) / 2 + (rng.next() - 0.5) * 0.6;
+          const my = (ys[i] + ys[q]) / 2 + (rng.next() - 0.5) * 0.6;
           xs.splice(i + 1, 0, mx);
           ys.splice(i + 1, 0, my);
           if (xs.length >= MAX_POINTS) break;

@@ -129,8 +129,8 @@
         // keep straight on
       } else if (fl > fr) na -= TURN;
       else if (fr > fl) na += TURN;
-      else na += (Math.random() - 0.5) * TURN * 2;
-      na += (Math.random() - 0.5) * JITTER * 2;
+      else na += (rng.next() - 0.5) * TURN * 2;
+      na += (rng.next() - 0.5) * JITTER * 2;
       let nx = x + Math.cos(na) * SPEED;
       let ny = y + Math.sin(na) * SPEED;
       if (nx < 0) nx += gw;

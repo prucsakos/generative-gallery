@@ -147,11 +147,14 @@
     stepCloth(front, clock, 0.03 * unit);
   }
 
+  let drawRng = null; // a second stream of the seed for what is drawn each frame
+
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
     unit = Math.min(w, h) / 800;
     const rng = Gallery.createRandom(seed);
+    drawRng = Gallery.createRandom(seed + 31);
     clock = 0;
     back = makeCloth(34, 22, -w * 0.05, w * 1.1, -h * 0.04, h * 0.66, 34 * unit, 6, rng.range(0, 6));
     front = makeCloth(54, 30, -w * 0.03, w * 1.06, -h * 0.04, h * 0.78, 40 * unit, 9, rng.range(0, 6));
@@ -278,7 +281,7 @@
       p.y -= p.v * dt;
       if (p.y < -4) {
         p.y = size.height + 4;
-        p.x = Math.random() * size.width;
+        p.x = drawRng.next() * size.width;
       }
       ctx.beginPath();
       ctx.arc(p.x + Math.sin(time * 0.4 + p.ph) * 6, p.y, p.s * Math.max(1, unit), 0, Math.PI * 2);

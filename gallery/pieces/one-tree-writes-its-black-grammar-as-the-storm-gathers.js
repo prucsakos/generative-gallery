@@ -413,8 +413,8 @@
 
     // Film grain: a tile of noise, moved to a new place every third frame.
     if (frameNo % 3 === 0) {
-      grainX = Math.floor(Math.random() * 256);
-      grainY = Math.floor(Math.random() * 256);
+      grainX = Math.floor(rng.next() * 256);
+      grainY = Math.floor(rng.next() * 256);
     }
     ctx.save();
     ctx.globalCompositeOperation = 'overlay';

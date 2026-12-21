@@ -66,11 +66,14 @@
     c.fill();
   }
 
+  let drawRng = null; // a second stream of the seed for what is drawn each frame
+
   function setup(ctx, size) {
     const w = size.width;
     const h = size.height;
     unit = Math.min(w, h) / 800;
     const rng = Gallery.createRandom(seed);
+    drawRng = Gallery.createRandom(seed + 31);
     trail = document.createElement('canvas');
     trail.width = ctx.canvas.width;
     trail.height = ctx.canvas.height;
@@ -161,7 +164,7 @@
       f.x += Math.sin(time * 0.5 + f.ph) * 9 * dt + 4 * dt;
       if (f.y > size.height + 4) {
         f.y = -4;
-        f.x = Math.random() * size.width;
+        f.x = drawRng.next() * size.width;
       }
       if (f.x > size.width + 4) f.x = -4;
       ctx.globalAlpha = 0.25 + 0.5 * f.d;

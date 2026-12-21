@@ -112,11 +112,14 @@
     return segs;
   }
 
+  let drawRng = null; // a second stream of the seed for what is drawn each frame
+
   function setup(ctx, size) {
     const w = size.width;
     const h = size.height;
     unit = Math.min(w, h) / 800;
     const rng = Gallery.createRandom(seed);
+    drawRng = Gallery.createRandom(seed + 31);
     const noise = Gallery.createNoise(Gallery.createRandom(seed + 7));
 
     function ridgeY(i, fx) {
@@ -268,7 +271,7 @@
       f.y += f.speed * step;
       if (f.y > h + 4) {
         f.y = -4;
-        f.x = Math.random() * w;
+        f.x = drawRng.next() * w;
       }
       const x = f.x + Math.sin(time * 0.5 + f.phase) * f.sway;
       ctx.moveTo(x + f.size, f.y);
