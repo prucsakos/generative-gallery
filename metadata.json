@@ -3359,6 +3359,24 @@
       "palette": "black, white and a single red",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-reeds-unfurl-their-white-branches-over-the-rain-pocked-lake-and-one-burns-red": {
+      "title": "The Reeds Unfurl Their White Branches Over the Rain-Pocked Lake and One Burns Red",
+      "page": "gallery/pieces/the-reeds-unfurl-their-white-branches-over-the-rain-pocked-lake-and-one-burns-red.html",
+      "patterns": [
+        "l system"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T11:32:28.953Z",
+      "prompt": "Add a new piece to the gallery. Technique, an L system that grows over time. Mood, rain on a lake. Palette, off white and one vivid red on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to l system. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T11:31:44.097Z",
+      "technique": "an L system that grows over time",
+      "mood": "rain on a lake",
+      "palette": "off white and one vivid red on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-reef-breathes-its-amber-out-into-the-dark": {
       "title": "The Reef Breathes Its Amber Out into the Dark",
       "page": "gallery/pieces/the-reef-breathes-its-amber-out-into-the-dark.html",

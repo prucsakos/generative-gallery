@@ -2507,3 +2507,11 @@ a {
     repeating-radial-gradient(circle at 50% 50%, rgba(150, 190, 232, 0.7) 0 3px, transparent 3px 8px, rgba(60, 100, 160, 0.7) 8px 10px, transparent 10px 15px),
     radial-gradient(circle at 50% 50%, #0f2038, #040912);
 }
+
+.art-the-reeds-unfurl-their-white-branches-over-the-rain-pocked-lake-and-one-burns-red {
+  background:
+    repeating-linear-gradient(80deg, transparent 0 9px, rgba(236, 232, 220, 0.5) 9px 10px, transparent 10px 20px) 0 0 / 100% 58% no-repeat,
+    linear-gradient(100deg, transparent 52%, rgba(232, 33, 46, 0.9) 52.5% 54%, transparent 54.5%) 0 0 / 100% 58% no-repeat,
+    repeating-radial-gradient(ellipse 30% 8% at 50% 80%, transparent 0 7px, rgba(236, 232, 220, 0.4) 7px 8px),
+    linear-gradient(#08090c 58%, #030405 58%);
+}
