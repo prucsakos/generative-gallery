@@ -2822,6 +2822,24 @@
       "palette": "ivory lines on deep indigo",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-ink-is-drawn-through-four-slow-wells-and-one-amber-eddy-burns-in-the-blue-deep": {
+      "title": "The Ink Is Drawn Through Four Slow Wells and One Amber Eddy Burns in the Blue Deep",
+      "page": "gallery/pieces/the-ink-is-drawn-through-four-slow-wells-and-one-amber-eddy-burns-in-the-blue-deep.html",
+      "patterns": [
+        "gravity wells"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T11:47:49.719Z",
+      "prompt": "Add a new piece to the gallery. Technique, a particle system pulled by moving gravity wells. Mood, ink dropped in water. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to gravity wells. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T11:47:14.878Z",
+      "technique": "a particle system pulled by moving gravity wells",
+      "mood": "ink dropped in water",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-ink-unfolds-its-burgundy-silk-in-still-plum-water": {
       "title": "The Ink Unfolds Its Burgundy Silk in Still Plum Water",
       "page": "gallery/pieces/the-ink-unfolds-its-burgundy-silk-in-still-plum-water.html",
