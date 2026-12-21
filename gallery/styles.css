@@ -2484,3 +2484,12 @@ a {
     radial-gradient(ellipse 30% 10% at 48% 64%, rgba(255, 140, 70, 0.85), transparent 75%),
     linear-gradient(#0c0522, #2b0f2a);
 }
+
+.art-the-orchard-opens-its-copper-blossom-where-the-night-waves-agree {
+  background:
+    radial-gradient(circle at 32% 38%, rgba(250, 200, 170, 0.9) 0 3%, rgba(214, 128, 84, 0.8) 3% 6%, transparent 8%),
+    radial-gradient(circle at 62% 56%, rgba(250, 200, 170, 0.85) 0 3%, rgba(214, 128, 84, 0.75) 3% 6%, transparent 8%),
+    repeating-radial-gradient(circle at 30% 40%, transparent 0 14px, rgba(214, 128, 84, 0.35) 15px 16px),
+    repeating-radial-gradient(circle at 70% 60%, rgba(110, 24, 60, 0.5) 0 14px, transparent 15px 28px),
+    linear-gradient(#1a0820, #2a0c2a);
+}
