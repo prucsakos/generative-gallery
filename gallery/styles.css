@@ -2255,3 +2255,11 @@ a {
     radial-gradient(ellipse at 50% 40%, transparent 0 22%, rgba(110, 150, 240, 0.55) 23% 24%, transparent 25% 32%, rgba(70, 100, 200, 0.45) 33% 34%, transparent 35%),
     linear-gradient(#040719, #16224f);
 }
+
+.art-the-wind-combs-its-amber-dunes-into-the-rose-dark {
+  background:
+    repeating-linear-gradient(168deg, transparent 0 14px, rgba(242, 169, 59, 0.35) 15px 16px),
+    repeating-linear-gradient(175deg, transparent 0 22px, rgba(224, 96, 122, 0.35) 23px 24px),
+    radial-gradient(ellipse at 40% 35%, rgba(242, 150, 70, 0.55), transparent 65%),
+    linear-gradient(#1a0912, #050206);
+}
