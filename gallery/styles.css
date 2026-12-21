@@ -2739,3 +2739,12 @@ a {
     linear-gradient(165deg, #050510 70%, transparent 70%),
     #050510;
 }
+
+.art-the-frost-sets-its-slow-hexagon-ferns-on-the-brown-pane-and-ripens-them-to-rust {
+  background:
+    repeating-conic-gradient(from 0deg at 30% 40%, rgba(250, 226, 188, 0.8) 0 2deg, transparent 2deg 60deg),
+    repeating-conic-gradient(from 30deg at 68% 62%, rgba(214, 140, 74, 0.75) 0 2deg, transparent 2deg 60deg),
+    radial-gradient(circle at 30% 40%, rgba(230, 176, 92, 0.5), transparent 28%),
+    radial-gradient(circle at 68% 62%, rgba(196, 106, 58, 0.5), transparent 30%),
+    #1e130e;
+}
