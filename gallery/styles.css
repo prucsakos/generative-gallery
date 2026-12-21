@@ -2698,3 +2698,11 @@ a {
     repeating-linear-gradient(-30deg, transparent 0 27px, rgba(244, 236, 214, 0.45) 27px 28px),
     #100e34;
 }
+
+.art-the-dusk-wood-grows-its-ivory-boughs-fork-by-fork-until-the-last-light-is-caught-in-the-crowns {
+  background:
+    repeating-linear-gradient(80deg, transparent 0 16px, rgba(244, 236, 214, 0.5) 16px 17px, transparent 17px 30px),
+    repeating-linear-gradient(100deg, transparent 0 21px, rgba(244, 236, 214, 0.4) 21px 22px, transparent 22px 40px),
+    radial-gradient(ellipse at 55% 90%, rgba(240, 226, 196, 0.5), transparent 55%),
+    linear-gradient(180deg, #060524, #14104a 55%, #3a2c80);
+}
