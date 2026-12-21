@@ -2530,3 +2530,11 @@ a {
     repeating-linear-gradient(90deg, rgba(190, 112, 74, 0.4) 0 2px, transparent 2px 22px),
     linear-gradient(90deg, #2a0f2c, #6a1c3c 30%, #3a1536 55%, #7a2440 80%, #2a0f2c);
 }
+
+.art-the-forest-turns-its-mossy-boughs-in-slow-rings-as-the-last-gold-leaves-the-sky {
+  background:
+    radial-gradient(circle at 0 0, transparent 0 7px, rgba(104, 130, 76, 0.85) 7px 10px, transparent 10px) 0 0 / 32px 32px,
+    radial-gradient(circle at 100% 100%, transparent 0 7px, rgba(104, 130, 76, 0.85) 7px 10px, transparent 10px) 0 0 / 32px 32px,
+    radial-gradient(ellipse at 50% 110%, rgba(230, 170, 70, 0.55), transparent 65%),
+    linear-gradient(#040806, #1c1d0e);
+}

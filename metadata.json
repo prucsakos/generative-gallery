@@ -2501,6 +2501,24 @@
       "palette": "black, white and a single red",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-forest-turns-its-mossy-boughs-in-slow-rings-as-the-last-gold-leaves-the-sky": {
+      "title": "The Forest Turns Its Mossy Boughs in Slow Rings as the Last Gold Leaves the Sky",
+      "page": "gallery/pieces/the-forest-turns-its-mossy-boughs-in-slow-rings-as-the-last-gold-leaves-the-sky.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T11:43:49.950Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, a forest at dusk. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T11:43:05.252Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "a forest at dusk",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-frost-counts-its-silver-crystals-onto-the-charcoal-pane": {
       "title": "The Frost Counts Its Silver Crystals Onto the Charcoal Pane",
       "page": "gallery/pieces/the-frost-counts-its-silver-crystals-onto-the-charcoal-pane.html",
