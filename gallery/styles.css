@@ -2853,3 +2853,10 @@ a {
     radial-gradient(ellipse at 50% 50%, rgba(124, 52, 128, 0.55), transparent 62%),
     linear-gradient(135deg, #1c0814, #0c030a);
 }
+
+.art-the-unread-shelves-keep-one-grey-thread-folded-through-every-spine-and-the-dust-keeps-the-count {
+  background:
+    repeating-linear-gradient(90deg, rgba(235, 235, 235, 0.5) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(0deg, rgba(120, 120, 120, 0.5) 0 2px, transparent 2px 16px),
+    linear-gradient(180deg, #1d1d1d, #0b0b0b);
+}

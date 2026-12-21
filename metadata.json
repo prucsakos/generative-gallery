@@ -4532,6 +4532,24 @@
       "palette": "off white and one vivid red on near black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-unread-shelves-keep-one-grey-thread-folded-through-every-spine-and-the-dust-keeps-the-count": {
+      "title": "The Unread Shelves Keep One Grey Thread Folded Through Every Spine and the Dust Keeps the Count",
+      "page": "gallery/pieces/the-unread-shelves-keep-one-grey-thread-folded-through-every-spine-and-the-dust-keeps-the-count.html",
+      "patterns": [
+        "hilbert curve"
+      ],
+      "model": "unknown",
+      "effort": "unknown",
+      "workflow": "manual",
+      "workflow_details": null,
+      "created_at": null,
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": null
+    },
     "the-warm-eye-holds-its-blue-dust-as-the-storm-draws-in": {
       "title": "The Warm Eye Holds Its Blue Dust as the Storm Draws In",
       "page": "gallery/pieces/the-warm-eye-holds-its-blue-dust-as-the-storm-draws-in.html",

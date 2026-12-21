@@ -20,7 +20,7 @@
   const RING_EVERY = 5; // seconds between the rings left behind
   const CYCLE = 250;
   const SNOW = 56;
-  const STRAIGHTEN = 0.03; // share of the way each point is eased toward the middle of its neighbours, each step
+  const STRAIGHTEN = 0.035; // share of the way each point is eased toward the middle of its neighbours, each step
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const rng = Gallery.createRandom(seed);
@@ -125,8 +125,10 @@
     for (let i = 0; i < n; i++) {
       const a = pts[(i + n - 1) % n];
       const b = pts[(i + 1) % n];
-      nx[i] = (a.x + b.x) / 2;
-      ny[i] = (a.y + b.y) / 2;
+      const a2 = pts[(i + n - 2) % n];
+      const b2 = pts[(i + 2) % n];
+      nx[i] = (a.x + b.x) * 0.3 + (a2.x + b2.x) * 0.2;
+      ny[i] = (a.y + b.y) * 0.3 + (a2.y + b2.y) * 0.2;
     }
     for (let i = 0; i < n; i++) {
       pts[i].x += (nx[i] - pts[i].x) * STRAIGHTEN;
