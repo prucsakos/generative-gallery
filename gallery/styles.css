@@ -2416,3 +2416,10 @@ a {
     radial-gradient(ellipse 30% 3% at 36% 24%, rgba(112, 36, 138, 0.9), transparent 80%),
     #140e1e;
 }
+
+.art-the-chart-keeper-counts-the-pale-rings-of-the-sky-and-marks-one-red-meridian {
+  background:
+    conic-gradient(from 40deg at 50% 50%, transparent 0 8deg, rgba(232, 18, 36, 0.85) 8deg 14deg, transparent 14deg 360deg),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 5px, rgba(238, 232, 216, 0.55) 5px 8px, transparent 8px 12px, rgba(238, 232, 216, 0.3) 12px 14px),
+    #040405;
+}
