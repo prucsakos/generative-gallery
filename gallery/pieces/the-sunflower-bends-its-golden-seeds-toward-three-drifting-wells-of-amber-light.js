@@ -30,6 +30,10 @@
   let spacing = 1;
   let bg = null;
   let wells = [];
+  let touchX = 0;
+  let touchY = 0;
+  let touchA = 0;
+  const pointer = Gallery.trackCanvasPointer(document.querySelector('.piece-canvas'), true);
   const sx = new Float32Array(SEEDS);
   const sy = new Float32Array(SEEDS);
   const pull = new Float32Array(SEEDS);
@@ -91,6 +95,20 @@
     const placed = Math.min(SEEDS, Math.floor((time / UNFURL) * SEEDS) + 1);
     const turn = time * 0.012;
 
+    // The pointer acts as a fourth, gentle well: it fades in under the pointer and out when it leaves or lifts.
+    const step = Math.min(dt, 0.05);
+    const at = pointer.position;
+    if (at) {
+      if (touchA < 0.02) { touchX = at.x; touchY = at.y; }
+      touchX += (at.x - touchX) * (1 - Math.exp(-step * 6));
+      touchY += (at.y - touchY) * (1 - Math.exp(-step * 6));
+      touchA += (1 - touchA) * (1 - Math.exp(-step * 3));
+    } else {
+      touchA *= Math.exp(-step * 2);
+    }
+    const sigT2 = (short * 0.16) * (short * 0.16);
+    const strengthT = 0.55 * touchA;
+
     for (let n = 0; n < placed; n++) {
       const r = spacing * Math.sqrt(n + 0.5);
       const a = n * GOLDEN + turn;
@@ -102,6 +120,14 @@
         const dx = o.x - x;
         const dy = o.y - y;
         const f = o.a * Math.exp(-(dx * dx + dy * dy) / sig2);
+        x += dx * f;
+        y += dy * f;
+        total += f;
+      }
+      if (touchA > 0.01) {
+        const dx = touchX - x;
+        const dy = touchY - y;
+        const f = strengthT * Math.exp(-(dx * dx + dy * dy) / sigT2);
         x += dx * f;
         y += dy * f;
         total += f;
