@@ -2845,3 +2845,11 @@ a {
     radial-gradient(ellipse at 50% 50%, rgba(30, 90, 100, 0.35), transparent 60%),
     linear-gradient(180deg, #0e171c, #070c0f);
 }
+
+.art-the-glass-holds-its-burgundy-threads-taut-while-the-copper-runs-molten-through-them {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(176, 36, 70, 0.55) 0 0.8deg, transparent 0.8deg 8deg),
+    repeating-conic-gradient(from 4deg at 50% 50%, rgba(236, 156, 96, 0.5) 0 0.6deg, transparent 0.6deg 12deg),
+    radial-gradient(ellipse at 50% 50%, rgba(124, 52, 128, 0.55), transparent 62%),
+    linear-gradient(135deg, #1c0814, #0c030a);
+}

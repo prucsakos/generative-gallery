@@ -20,7 +20,7 @@
   const RING_EVERY = 5; // seconds between the rings left behind
   const CYCLE = 250;
   const SNOW = 56;
-  const STRAIGHTEN = 0.22; // share of the way each point is eased toward the middle of its neighbours, each step
+  const STRAIGHTEN = 0.07; // share of the way each point is eased toward the middle of its neighbours, each step
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const rng = Gallery.createRandom(seed);
@@ -32,7 +32,7 @@
     repelRange: 0.046,
     repelPush: 0.7,
     spring: 2.0,
-    growth: 0.000019,
+    growth: 0.00004,
     damping: 0.92,
     maxPoints: START_COUNT,
   };
