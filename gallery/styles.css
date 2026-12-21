@@ -2441,3 +2441,12 @@ a {
     linear-gradient(180deg, transparent 0 74%, #1c0a22 75% 100%),
     linear-gradient(#0b0511, #2a0f22);
 }
+
+.art-the-frost-counts-its-silver-crystals-onto-the-charcoal-pane {
+  background:
+    repeating-conic-gradient(from 0deg at 32% 50%, rgba(150, 204, 206, 0.8) 0 2deg, transparent 2deg 60deg),
+    repeating-conic-gradient(from 30deg at 70% 44%, rgba(226, 236, 238, 0.7) 0 2deg, transparent 2deg 60deg),
+    radial-gradient(circle at 32% 50%, rgba(48, 148, 150, 0.7) 0 6%, transparent 20%),
+    radial-gradient(circle at 70% 44%, rgba(48, 148, 150, 0.6) 0 5%, transparent 18%),
+    linear-gradient(135deg, #171c1f, #090c0e);
+}
