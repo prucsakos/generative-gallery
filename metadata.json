@@ -2249,6 +2249,24 @@
       "palette": "muted greens and gold",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-clockmaker-fits-one-wheel-against-the-next-until-the-whole-evening-turns": {
+      "title": "The Clockmaker Fits One Wheel Against the Next Until the Whole Evening Turns",
+      "page": "gallery/pieces/the-clockmaker-fits-one-wheel-against-the-next-until-the-whole-evening-turns.html",
+      "patterns": [
+        "circle packing"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T15:33:46.358Z",
+      "prompt": "Add a new piece to the gallery. Technique, circle packing. Mood, a clockmaker at work. Palette, a sunset gradient from violet to orange. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to circle packing. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T15:32:46.354Z",
+      "technique": "circle packing",
+      "mood": "a clockmaker at work",
+      "palette": "a sunset gradient from violet to orange",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand": {
       "title": "The Clockmaker Lets a Blue Dial Engrave Itself and Lights One Amber Hand",
       "page": "gallery/pieces/the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand.html",

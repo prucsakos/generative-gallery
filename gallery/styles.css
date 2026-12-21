@@ -2914,3 +2914,12 @@ a {
     repeating-linear-gradient(100deg, transparent 0 9px, rgba(64, 140, 150, 0.6) 9px 10px) 0 100% / 100% 35% no-repeat,
     linear-gradient(180deg, #0a0f12, #11222a 60%, #1b3a40);
 }
+
+.art-the-clockmaker-fits-one-wheel-against-the-next-until-the-whole-evening-turns {
+  background:
+    radial-gradient(circle at 24% 30%, transparent 0 14%, #8a4a9a 15% 22%, transparent 23%),
+    radial-gradient(circle at 52% 52%, transparent 0 18%, #e0607a 19% 28%, transparent 29%),
+    radial-gradient(circle at 78% 72%, transparent 0 12%, #ffa050 13% 21%, transparent 22%),
+    radial-gradient(circle at 72% 24%, transparent 0 8%, #b0508c 9% 14%, transparent 15%),
+    linear-gradient(135deg, #0f0820, #1d0d22);
+}
