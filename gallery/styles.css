@@ -2681,3 +2681,10 @@ a {
     radial-gradient(ellipse at 30% 60%, rgba(238, 232, 218, 0.15), transparent 55%),
     #050507;
 }
+
+.art-the-reef-grows-its-branching-coral-through-the-violet-water-and-the-sunset-lights-every-tip {
+  background:
+    repeating-linear-gradient(55deg, transparent 0 11px, rgba(255, 190, 120, 0.35) 11px 12px, transparent 12px 23px),
+    repeating-linear-gradient(130deg, transparent 0 15px, rgba(220, 110, 190, 0.35) 15px 16px, transparent 16px 31px),
+    linear-gradient(180deg, #5a2ca8, #b8469a 45%, #f26d5c 75%, #ff9f36);
+}
