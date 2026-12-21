@@ -4172,6 +4172,24 @@
       "palette": "deep blues with one warm accent",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-wells-draw-their-white-dust-into-one-red-eye-and-the-storm-closes-over-the-pass": {
+      "title": "The Wells Draw Their White Dust into One Red Eye and the Storm Closes Over the Pass",
+      "page": "gallery/pieces/the-wells-draw-their-white-dust-into-one-red-eye-and-the-storm-closes-over-the-pass.html",
+      "patterns": [
+        "gravity wells"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T13:10:11.159Z",
+      "prompt": "Add a new piece to the gallery. Technique, a particle system pulled by moving gravity wells. Mood, a storm gathering. Palette, off white and one vivid red on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to gravity wells. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T13:09:36.477Z",
+      "technique": "a particle system pulled by moving gravity wells",
+      "mood": "a storm gathering",
+      "palette": "off white and one vivid red on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-wild-geese-fold-one-amber-road-into-the-rose-dusk": {
       "title": "The Wild Geese Fold One Amber Road Into the Rose Dusk",
       "page": "gallery/pieces/the-wild-geese-fold-one-amber-road-into-the-rose-dusk.html",

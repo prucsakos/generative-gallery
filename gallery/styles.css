@@ -2673,3 +2673,11 @@ a {
     repeating-radial-gradient(circle at 58% 50%, transparent 0 6px, rgba(255, 56, 190, 0.5) 6px 7px),
     #04040a;
 }
+
+.art-the-wells-draw-their-white-dust-into-one-red-eye-and-the-storm-closes-over-the-pass {
+  background:
+    radial-gradient(circle at 60% 45%, rgba(244, 28, 48, 0.85) 0 4%, rgba(244, 28, 48, 0.25) 4% 12%, transparent 22%),
+    repeating-conic-gradient(from 20deg at 60% 45%, rgba(238, 232, 218, 0.28) 0 2deg, transparent 2deg 9deg),
+    radial-gradient(ellipse at 30% 60%, rgba(238, 232, 218, 0.15), transparent 55%),
+    #050507;
+}
