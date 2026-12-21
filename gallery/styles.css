@@ -2658,3 +2658,11 @@ a {
     radial-gradient(circle at 55% 25%, rgba(210, 164, 74, 0.6) 0 4%, rgba(56, 96, 62, 0.6) 4% 10%, transparent 17%),
     linear-gradient(160deg, #0e1812, #1c3324 60%, #0c1510);
 }
+
+.art-the-loom-throws-its-white-thread-over-the-black-warp-and-one-red-shuttle-runs-the-rows {
+  background:
+    radial-gradient(circle at 0 0, transparent 0 34%, rgba(226, 222, 212, 0.85) 35% 41%, transparent 42%) 0 0 / 40px 40px,
+    radial-gradient(circle at 100% 100%, transparent 0 34%, rgba(226, 222, 212, 0.85) 35% 41%, transparent 42%) 0 0 / 40px 40px,
+    radial-gradient(circle at 70% 40%, rgba(244, 26, 46, 0.55), transparent 40%),
+    #050506;
+}

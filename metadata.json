@@ -3200,6 +3200,24 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-loom-throws-its-white-thread-over-the-black-warp-and-one-red-shuttle-runs-the-rows": {
+      "title": "The Loom Throws Its White Thread Over the Black Warp and One Red Shuttle Runs the Rows",
+      "page": "gallery/pieces/the-loom-throws-its-white-thread-over-the-black-warp-and-one-red-shuttle-runs-the-rows.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T13:02:31.434Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, a loom weaving cloth. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T13:02:09.729Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "a loom weaving cloth",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-molten-glass-swells-three-pastel-lips-that-fold-and-never-quite-touch": {
       "title": "The Molten Glass Swells Three Pastel Lips That Fold and Never Quite Touch",
       "page": "gallery/pieces/the-molten-glass-swells-three-pastel-lips-that-fold-and-never-quite-touch.html",
