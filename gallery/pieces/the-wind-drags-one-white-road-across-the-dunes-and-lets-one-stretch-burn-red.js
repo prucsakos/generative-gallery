@@ -21,7 +21,11 @@
   const RED_SPEED = 38; // how fast the red stretch travels along the curve, in points a second
   const RED_WIDTH = 150; // how long the red stretch is, in points
 
-  Gallery.seedFromUrl(DEFAULT_SEED);
+  const seed = Gallery.seedFromUrl(DEFAULT_SEED);
+  const rng = Gallery.createRandom(seed);
+  // The seed picks which way the road is laid on the window (one of eight turns and flips of the curve) and where the red stretch begins.
+  const ORIENT = Math.floor(rng.next() * 8);
+  const RED_START = Math.floor(rng.next() * 4096);
 
   const xs = new Float32Array(TOTAL);
   const ys = new Float32Array(TOTAL);
@@ -53,8 +57,13 @@
   }
   for (let d = 0; d < TOTAL; d++) {
     const p = d2xy(d);
-    xs[d] = p[0];
-    ys[d] = p[1];
+    let x = p[0];
+    let y = p[1];
+    if (ORIENT & 4) { const t = x; x = y; y = t; }
+    if (ORIENT & 1) x = SIDE - 1 - x;
+    if (ORIENT & 2) y = SIDE - 1 - y;
+    xs[d] = x;
+    ys[d] = y;
   }
 
   let w = 0;
@@ -114,7 +123,7 @@
     }
 
     const traced = Math.min(TOTAL - 1, time * SPEED);
-    const redAt = (time * RED_SPEED) % TOTAL;
+    const redAt = (RED_START + time * RED_SPEED) % TOTAL;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     for (let b = 0; b < BANDS; b++) {

@@ -20,7 +20,12 @@
   const IVORY = '244, 236, 214';
   const ALPHA = [0.3, 0.5, 0.74, 0.96];
 
-  Gallery.seedFromUrl(DEFAULT_SEED);
+  const seed = Gallery.seedFromUrl(DEFAULT_SEED);
+  const rng = Gallery.createRandom(seed);
+  // The seed sets the flock's heading a little either side of south-east, where its spiral starts, and where its centre drifts from.
+  const HEAD = HEADING + rng.range(-0.22, 0.22);
+  const SPIN = rng.range(0, TAU);
+  const DRIFT = rng.range(0, TAU);
 
   let w = 0;
   let h = 0;
@@ -69,9 +74,9 @@
     ctx.drawImage(bg, 0, 0, size.width, size.height);
 
     // The flock's centre drifts, and the spiral turns slowly about it.
-    const cx = w / 2 + Math.sin(time * 0.05) * w * 0.06 + time * 0.0;
+    const cx = w / 2 + Math.sin(time * 0.05 + DRIFT) * w * 0.06 + time * 0.0;
     const cy = h / 2 + Math.sin(time * 0.037 + 1.0) * h * 0.05;
-    const turn = time * 0.022;
+    const turn = time * 0.022 + SPIN;
     const placed = Math.min(BIRDS, Math.floor(time * UNFURL) + 20);
 
     const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
@@ -89,7 +94,7 @@
       let level = Math.min(3, Math.floor((beat + 1) * 1.99));
       if (placed - n < 70) level = Math.min(level, 0); // the newest birds are faint
       // Heading: south-east, with a slow sway across the flock.
-      const head = HEADING + 0.16 * Math.sin(a + time * 0.12);
+      const head = HEAD + 0.16 * Math.sin(a + time * 0.12);
       // Wing length grows a little toward the edge of the flock, as nearer birds do.
       const s = spacing * (0.62 + 0.5 * (r / radius)) * 0.9;
       const spread = 0.62 + 0.42 * beat; // the angle of each wing back from the body

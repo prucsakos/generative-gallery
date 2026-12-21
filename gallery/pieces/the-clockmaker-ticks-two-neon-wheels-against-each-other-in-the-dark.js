@@ -17,7 +17,12 @@
   const TICK = 2; // ticks per second
   const STEP = 0.0023; // how far a wheel turns at each tick, in radians
 
-  Gallery.seedFromUrl(DEFAULT_SEED);
+  const seed = Gallery.seedFromUrl(DEFAULT_SEED);
+  const rng = Gallery.createRandom(seed);
+  // The seed sets how fast the second wheel turns against the first, and where the hubs start in their slow drift,
+  // so each seed draws a different set of fringes.
+  const RATIO = rng.range(0.8, 0.92);
+  const GAP_PHASE = rng.range(0, TAU);
 
   let w = 0;
   let h = 0;
@@ -79,9 +84,9 @@
 
     const t = ticked(time);
     const turnA = t * STEP;
-    const turnB = -t * STEP * 0.86;
+    const turnB = -t * STEP * RATIO;
     // The hubs drift very slowly apart and together, so the fringes keep changing shape.
-    const gap = w * (0.17 + 0.05 * Math.sin(time * 0.03));
+    const gap = w * (0.17 + 0.05 * Math.sin(time * 0.03 + GAP_PHASE));
     const ax = w / 2 - gap;
     const bx = w / 2 + gap;
     const cy = h / 2;

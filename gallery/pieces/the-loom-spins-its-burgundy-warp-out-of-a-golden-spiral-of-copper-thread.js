@@ -21,7 +21,11 @@
   const GROW = 34; // seeds woven per second
   const FRONT = 140; // how many seeds from the edge of the weaving are lit with copper
 
-  Gallery.seedFromUrl(DEFAULT_SEED);
+  const seed = Gallery.seedFromUrl(DEFAULT_SEED);
+  const rng = Gallery.createRandom(seed);
+  // The seed sets how the weave is turned on the window and where its slow drift of the golden angle begins.
+  const SPIN = rng.range(0, TAU);
+  const DRIFT = rng.range(0, TAU);
 
   let w = 0;
   let h = 0;
@@ -71,8 +75,8 @@
     ctx.drawImage(backdrop, 0, 0, size.width, size.height);
 
     // The golden angle drifts a hair, so the weave slowly turns on itself.
-    const angle = GOLDEN + 0.00012 * Math.sin(time * 0.045);
-    const turn = time * 0.012;
+    const angle = GOLDEN + 0.00012 * Math.sin(time * 0.045 + DRIFT);
+    const turn = time * 0.012 + SPIN;
     const woven = Math.min(SEEDS, Math.floor(time * GROW) + 30);
     for (let n = 0; n < woven; n++) {
       const r = scale * Math.sqrt(n + 0.5);
