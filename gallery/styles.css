@@ -2755,3 +2755,10 @@ a {
     repeating-linear-gradient(100deg, transparent 0 19px, rgba(232, 172, 96, 0.55) 19px 21px, transparent 21px 33px) 0 100% / 100% 45% no-repeat,
     linear-gradient(180deg, #1a100c, #2e1c14 70%, #6a4630);
 }
+
+.art-the-pane-draws-its-grey-frost-veins-inward-from-the-frame-and-forgets-the-old-ones {
+  background:
+    repeating-linear-gradient(35deg, transparent 0 9px, rgba(226, 230, 234, 0.55) 9px 10px, transparent 10px 21px),
+    repeating-linear-gradient(125deg, transparent 0 13px, rgba(200, 204, 208, 0.4) 13px 14px, transparent 14px 29px),
+    radial-gradient(ellipse at 50% 50%, #0c0d10 30%, #2a2c30);
+}

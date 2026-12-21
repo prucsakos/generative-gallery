@@ -3647,6 +3647,24 @@
       "palette": "pastel colors on a pale background",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-pane-draws-its-grey-frost-veins-inward-from-the-frame-and-forgets-the-old-ones": {
+      "title": "The Pane Draws Its Grey Frost Veins Inward from the Frame and Forgets the Old Ones",
+      "page": "gallery/pieces/the-pane-draws-its-grey-frost-veins-inward-from-the-frame-and-forgets-the-old-ones.html",
+      "patterns": [
+        "slime mold"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T13:56:43.167Z",
+      "prompt": "Add a new piece to the gallery. Technique, a slime mold simulation where agents follow and reinforce fading trails. Mood, frost on a window. Palette, monochrome with fine grain. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to slime mold. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T13:56:11.090Z",
+      "technique": "a slime mold simulation where agents follow and reinforce fading trails",
+      "mood": "frost on a window",
+      "palette": "monochrome with fine grain",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-pass-keeps-its-ochre-star-of-points-as-the-first-snow-falls": {
       "title": "The Pass Keeps Its Ochre Star of Points as the First Snow Falls",
       "page": "gallery/pieces/the-pass-keeps-its-ochre-star-of-points-as-the-first-snow-falls.html",
