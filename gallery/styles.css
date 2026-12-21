@@ -2828,3 +2828,11 @@ a {
     linear-gradient(180deg, rgba(58, 74, 84, 0.8), transparent 55%),
     linear-gradient(180deg, #0a0f13, #141d22);
 }
+
+.art-the-dying-fire-fans-its-teal-spokes-across-the-silver-lines-and-the-dark-closes-in {
+  background:
+    repeating-conic-gradient(from -50deg at 50% 112%, rgba(52, 164, 176, 0.7) 0 0.7deg, transparent 0.7deg 3.2deg),
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(214, 226, 232, 0.45) 7px 8px),
+    radial-gradient(ellipse at 50% 110%, rgba(60, 170, 180, 0.5), transparent 60%),
+    linear-gradient(180deg, #0a0e11, #162026);
+}
