@@ -2836,3 +2836,12 @@ a {
     radial-gradient(ellipse at 50% 110%, rgba(60, 170, 180, 0.5), transparent 60%),
     linear-gradient(180deg, #0a0e11, #162026);
 }
+
+.art-the-deep-folds-its-silver-membrane-ring-by-ring-and-the-dark-water-keeps-each-edge {
+  background:
+    radial-gradient(ellipse 22% 30% at 50% 50%, transparent 94%, rgba(224, 236, 240, 0.9) 96% 98%, transparent 100%),
+    radial-gradient(ellipse 34% 42% at 50% 50%, transparent 94%, rgba(52, 150, 162, 0.6) 96% 98%, transparent 100%),
+    radial-gradient(ellipse 46% 54% at 50% 50%, transparent 94%, rgba(52, 150, 162, 0.4) 96% 98%, transparent 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(30, 90, 100, 0.35), transparent 60%),
+    linear-gradient(180deg, #0e171c, #070c0f);
+}
