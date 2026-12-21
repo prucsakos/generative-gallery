@@ -2923,3 +2923,11 @@ a {
     radial-gradient(circle at 72% 24%, transparent 0 8%, #b0508c 9% 14%, transparent 15%),
     linear-gradient(135deg, #0f0820, #1d0d22);
 }
+
+.art-the-flock-hangs-its-amber-and-rose-curtains-in-the-dark-and-lets-them-fade {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 170, 70, 0.28) 0 1px, transparent 1px 7px) 0 30% / 100% 34% no-repeat,
+    radial-gradient(ellipse 60% 22% at 50% 38%, rgba(240, 90, 130, 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 14% at 40% 44%, rgba(255, 170, 70, 0.5), transparent 70%),
+    linear-gradient(180deg, #030204, #14080a);
+}
