@@ -2546,3 +2546,10 @@ a {
     repeating-radial-gradient(ellipse 40% 60% at 70% 36%, transparent 0 11px, rgba(60, 110, 210, 0.4) 12px 13px),
     radial-gradient(circle at 50% 50%, #0b1e42, #030813);
 }
+
+.art-the-sunflower-bends-its-golden-seeds-toward-three-drifting-wells-of-amber-light {
+  background:
+    radial-gradient(circle at 62% 46%, rgba(255, 190, 90, 0.95) 0 6%, rgba(255, 150, 60, 0.3) 14%, transparent 28%),
+    radial-gradient(circle at 50% 50%, rgba(90, 170, 160, 0.6) 0 1.5px, transparent 2px) 0 0 / 14px 14px,
+    radial-gradient(circle at 50% 50%, #0d1816, #030706);
+}
