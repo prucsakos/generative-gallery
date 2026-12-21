@@ -2553,3 +2553,11 @@ a {
     radial-gradient(circle at 50% 50%, rgba(90, 170, 160, 0.6) 0 1.5px, transparent 2px) 0 0 / 14px 14px,
     radial-gradient(circle at 50% 50%, #0d1816, #030706);
 }
+
+.art-the-molten-glass-swells-three-pastel-lips-that-fold-and-never-quite-touch {
+  background:
+    radial-gradient(ellipse 30% 26% at 34% 46%, rgba(250, 196, 172, 0.85), transparent 72%),
+    radial-gradient(ellipse 28% 28% at 64% 40%, rgba(178, 226, 204, 0.85), transparent 72%),
+    radial-gradient(ellipse 30% 24% at 50% 66%, rgba(204, 192, 242, 0.85), transparent 72%),
+    linear-gradient(#f8f3ec, #efe8df);
+}
