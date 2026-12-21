@@ -2620,3 +2620,12 @@ a {
     radial-gradient(ellipse 30% 30% at 28% 62%, rgba(206, 150, 56, 0.7), rgba(88, 120, 70, 0.6) 50%, transparent 78%),
     linear-gradient(135deg, #0c1812, #1e422e 50%, #0e1c14);
 }
+
+.art-the-city-lays-two-webs-of-white-streets-and-one-red-avenue-slips-between-them {
+  background:
+    linear-gradient(20deg, transparent 49%, rgba(240, 24, 44, 0.95) 49.5% 51%, transparent 51.5%),
+    repeating-linear-gradient(0deg, rgba(238, 232, 218, 0.4) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(238, 232, 218, 0.4) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(14deg, rgba(238, 232, 218, 0.35) 0 1px, transparent 1px 7px),
+    #050507;
+}
