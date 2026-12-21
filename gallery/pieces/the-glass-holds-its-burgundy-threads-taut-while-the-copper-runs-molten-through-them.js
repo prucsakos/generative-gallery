@@ -6,7 +6,8 @@
 // loops and lobes, and because the threads are drawn as translucent light that adds where they cross, the crowded places glow
 // like glass held in a furnace. Most threads are burgundy or plum. A second, sparser family of copper threads follows at a
 // slightly different multiplier, and runs through the first like a seam of molten metal. A fine brushed grain of light and dark
-// streaks is laid over everything, and the corners fall away into plum black.
+// streaks is laid over everything, and the corners fall away into plum black. The figure answers a mouse or a finger gently:
+// moving across the window leans the multiplier a little and warms the copper, and it eases back when the pointer leaves.
 (function () {
   'use strict';
 
@@ -34,6 +35,24 @@
   let brush = null;
   let pegX = null;
   let pegY = null;
+  // The pointer, mouse or finger: it nudges the multiplier and warms the copper, easing toward the pointer so the figure only leans.
+  let aimX = 0; // where the pointer is across the window, -0.5 to 0.5, eased
+  let aimY = 0;
+  let goalX = 0;
+  let goalY = 0;
+  let warm = 0; // 0 to 1: how much the pointer is on the window
+  let warmGoal = 0;
+
+  function point(e) {
+    goalX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+    goalY = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+    warmGoal = 1;
+  }
+  window.addEventListener('pointermove', point);
+  window.addEventListener('pointerdown', point);
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') warmGoal = 0; });
+  window.addEventListener('pointercancel', function () { warmGoal = 0; });
+  document.addEventListener('pointerleave', function () { warmGoal = 0; });
 
   function setup(ctx, size) {
     w = size.width;
@@ -88,7 +107,13 @@
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(backdrop, 0, 0, size.width, size.height);
 
-    const m = M_START + M_RATE * time;
+    const ease = 1 - Math.exp(-Math.min(dt, 0.1) * 2.5);
+    aimX += (goalX - aimX) * ease;
+    aimY += (goalY - aimY) * ease;
+    warm += (warmGoal - warm) * ease;
+    // Across the window the multiplier leans by up to a tenth; the copper family's lead shifts with height.
+    const m = M_START + M_RATE * time + aimX * 0.1 * warm;
+    const lead = M_COPPER + aimY * 0.06 * warm;
     const end = [0, 0];
     const paths = [];
     for (let b = 0; b < BUCKETS; b++) paths.push(new Path2D());
@@ -101,14 +126,14 @@
     }
     // The copper seam: every third peg, at a multiplier a little ahead.
     for (let i = 0; i < PEGS; i += 3) {
-      farEnd(i, m + M_COPPER, end);
+      farEnd(i, m + lead, end);
       paths[2].moveTo(pegX[i], pegY[i]);
       paths[2].lineTo(end[0], end[1]);
     }
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineWidth = Math.max(0.7, 0.9 * unit);
     const cols = [BURGUNDY, PLUM, COPPER];
-    const alphas = [0.34, 0.3, 0.3];
+    const alphas = [0.34, 0.3, 0.3 + 0.14 * warm];
     for (let b = 0; b < BUCKETS; b++) {
       const c = cols[b];
       ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + alphas[b] + ')';
