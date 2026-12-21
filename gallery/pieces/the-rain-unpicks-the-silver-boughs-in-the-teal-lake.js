@@ -5,7 +5,8 @@
 // each level a little smaller than the one before, and sways very slightly in the wind. Below the
 // shore line lies the lake, which holds the tree's reflection. Rain falls on the lake in slow rings, and
 // each ring shears the reflection sideways where it passes, so the branches break up and
-// mend again as the rings widen and fade. Faint silver rain falls through the charcoal sky.
+// mend again as the rings widen and fade. Faint silver rain falls through the charcoal sky. A mouse or a
+// finger over the water lets fall a drop of its own, so the lake answers a touch with a ring.
 (function () {
   'use strict';
 
@@ -140,12 +141,30 @@
     mirrorCtx.restore();
   }
 
-  function addRing() {
+  function addRing(x, y) {
     rings.push({
-      x: rng.range(0.05, 0.95) * w,
-      y: horizon + Math.pow(rng.next(), 0.8) * (h - horizon) * 0.95 + 6,
+      x: x === undefined ? rng.range(0.05, 0.95) * w : x,
+      y: y === undefined ? horizon + Math.pow(rng.next(), 0.8) * (h - horizon) * 0.95 + 6 : y,
       age: 0,
     });
+  }
+
+  // A touch or a mouse over the water lets fall a drop of its own: a ring where the pointer lands, and
+  // then one more each time it has travelled a little way or rested a moment, never faster than gently.
+  const pointer = Gallery.trackCanvasPointer(document.querySelector('.piece-canvas'), true);
+  let lastDrop = null; // where and when the last pointer drop fell
+  function pointerDrops(time) {
+    const p = pointer.position;
+    if (!p || p.y < horizon + 4 || p.y > h) {
+      lastDrop = p ? lastDrop : null; // leaving the canvas lets the next touch count as a fresh landing
+      return;
+    }
+    const moved = lastDrop ? Math.hypot(p.x - lastDrop.x, p.y - lastDrop.y) : Infinity;
+    const waited = lastDrop ? time - lastDrop.t : Infinity;
+    if (moved > 70 * unit && waited > 0.35) {
+      addRing(p.x, p.y);
+      lastDrop = { x: p.x, y: p.y, t: time };
+    }
   }
 
   function shear(y) {
@@ -183,6 +202,7 @@
       addRing();
       ringClock -= 1;
     }
+    pointerDrops(time);
     for (const r of rings) r.age += step;
     rings = rings.filter(function (r) { return r.age < RING_LIFE; });
 
