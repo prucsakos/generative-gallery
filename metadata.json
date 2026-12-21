@@ -2804,6 +2804,24 @@
       "palette": "muted greens and gold",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-loom-spins-its-burgundy-warp-out-of-a-golden-spiral-of-copper-thread": {
+      "title": "The Loom Spins Its Burgundy Warp Out of a Golden Spiral of Copper Thread",
+      "page": "gallery/pieces/the-loom-spins-its-burgundy-warp-out-of-a-golden-spiral-of-copper-thread.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T10:13:29.908Z",
+      "prompt": "Add a new piece to the gallery. Technique, a phyllotaxis spiral. Mood, a loom weaving cloth. Palette, burgundy and plum with brushed copper. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to phyllotaxis. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T10:12:47.241Z",
+      "technique": "a phyllotaxis spiral",
+      "mood": "a loom weaving cloth",
+      "palette": "burgundy and plum with brushed copper",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-nave-grows-one-white-line-and-lights-its-red-candles-one-by-one": {
       "title": "The Nave Grows One White Line and Lights Its Red Candles One by One",
       "page": "gallery/pieces/the-nave-grows-one-white-line-and-lights-its-red-candles-one-by-one.html",
@@ -3564,17 +3582,17 @@
       "patterns": [
         "hilbert curve"
       ],
-      "model": "unknown",
-      "effort": "unknown",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
       "workflow": "manual",
       "workflow_details": null,
-      "created_at": null,
-      "prompt": null,
-      "prompt_sent_at": null,
-      "technique": null,
-      "mood": null,
-      "palette": null,
-      "session": null
+      "created_at": "2026-12-21T10:11:49.945Z",
+      "prompt": "Add a new piece to the gallery. Technique, a space filling Hilbert curve traced slowly with color shifting along its length. Mood, desert dunes in the wind. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to hilbert curve. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T10:08:31.268Z",
+      "technique": "a space filling Hilbert curve traced slowly with color shifting along its length",
+      "mood": "desert dunes in the wind",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
     "the-wind-reads-itself-through-a-hundred-round-windows-of-glass": {
       "title": "The Wind Reads Itself Through a Hundred Round Windows of Glass",

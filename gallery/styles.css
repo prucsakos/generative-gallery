@@ -2357,3 +2357,11 @@ a {
     linear-gradient(100deg, transparent 52%, rgba(222, 22, 30, 0.85) 56% 60%, transparent 64%),
     linear-gradient(#030303, #0a0a0a);
 }
+
+.art-the-loom-spins-its-burgundy-warp-out-of-a-golden-spiral-of-copper-thread {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(176, 36, 74, 0.55) 0 2deg, transparent 2deg 11deg),
+    repeating-conic-gradient(from 5deg at 50% 50%, rgba(138, 62, 150, 0.45) 0 2deg, transparent 2deg 17deg),
+    radial-gradient(circle at 50% 50%, rgba(232, 160, 100, 0.8) 0 4%, transparent 22%),
+    radial-gradient(circle at 50% 50%, #2a0f22, #070308);
+}
