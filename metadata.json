@@ -3809,6 +3809,24 @@
       "palette": "a sunset gradient from violet to orange",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-reef-grows-its-terracotta-branches-grain-by-grain-from-the-sand-toward-the-light": {
+      "title": "The Reef Grows Its Terracotta Branches Grain by Grain from the Sand Toward the Light",
+      "page": "gallery/pieces/the-reef-grows-its-terracotta-branches-grain-by-grain-from-the-sand-toward-the-light.html",
+      "patterns": [
+        "diffusion aggregation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T13:53:41.770Z",
+      "prompt": "Add a new piece to the gallery. Technique, diffusion limited aggregation where wandering particles stick and grow a branching crystal. Mood, a coral reef. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to diffusion aggregation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T13:52:55.241Z",
+      "technique": "diffusion limited aggregation where wandering particles stick and grow a branching crystal",
+      "mood": "a coral reef",
+      "palette": "warm earth tones",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-reef-lets-down-its-violet-silk-and-lights-its-coral-hem": {
       "title": "The Reef Lets Down Its Violet Silk and Lights Its Coral Hem",
       "page": "gallery/pieces/the-reef-lets-down-its-violet-silk-and-lights-its-coral-hem.html",

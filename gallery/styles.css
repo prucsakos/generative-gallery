@@ -2748,3 +2748,10 @@ a {
     radial-gradient(circle at 68% 62%, rgba(196, 106, 58, 0.5), transparent 30%),
     #1e130e;
 }
+
+.art-the-reef-grows-its-terracotta-branches-grain-by-grain-from-the-sand-toward-the-light {
+  background:
+    repeating-linear-gradient(80deg, transparent 0 14px, rgba(200, 112, 62, 0.65) 14px 16px, transparent 16px 26px) 0 100% / 100% 60% no-repeat,
+    repeating-linear-gradient(100deg, transparent 0 19px, rgba(232, 172, 96, 0.55) 19px 21px, transparent 21px 33px) 0 100% / 100% 45% no-repeat,
+    linear-gradient(180deg, #1a100c, #2e1c14 70%, #6a4630);
+}
