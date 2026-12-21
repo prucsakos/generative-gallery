@@ -2939,3 +2939,11 @@ a {
     radial-gradient(circle at 50% 50%, #9a4a8c, #e0607a 55%, #ffa050 100%),
     linear-gradient(135deg, #150b2a, #25102a);
 }
+
+.art-the-wings-of-the-storm-keep-their-one-red-leader-and-the-white-flock-folds-behind {
+  background:
+    radial-gradient(circle at 66% 30%, #ff2030 0 2%, rgba(255, 32, 48, 0.4) 3%, transparent 8%),
+    radial-gradient(ellipse 22% 34% at 36% 52%, transparent 70%, rgba(244, 240, 230, 0.8) 76%, transparent 84%),
+    radial-gradient(ellipse 22% 34% at 64% 52%, transparent 70%, rgba(244, 240, 230, 0.8) 76%, transparent 84%),
+    linear-gradient(180deg, #050508, #0b0b10);
+}
