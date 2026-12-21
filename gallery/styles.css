@@ -2803,3 +2803,12 @@ a {
     repeating-linear-gradient(0deg, #f1f1ee 0 7px, transparent 7px 12px),
     #050505;
 }
+
+.art-the-snow-strings-its-blue-chords-across-the-moon-and-one-lamp-burns-in-the-pass {
+  background:
+    radial-gradient(circle at 50% 80%, rgba(255, 190, 96, 0.95) 0 1.5%, rgba(255, 150, 60, 0.35) 1.5% 5%, transparent 8%),
+    linear-gradient(168deg, transparent 0 74%, #030812 74% 100%),
+    repeating-conic-gradient(from 0deg at 50% 44%, rgba(150, 200, 255, 0.5) 0 0.8deg, transparent 0.8deg 9deg),
+    radial-gradient(circle at 50% 44%, rgba(70, 100, 200, 0.4), transparent 50%),
+    linear-gradient(180deg, #0a1a44, #030a1c);
+}
