@@ -2666,3 +2666,10 @@ a {
     radial-gradient(circle at 70% 40%, rgba(244, 26, 46, 0.55), transparent 40%),
     #050506;
 }
+
+.art-the-old-chart-turns-two-neon-spheres-against-each-other-and-the-fringes-drift-like-comets {
+  background:
+    repeating-radial-gradient(circle at 42% 50%, transparent 0 6px, rgba(40, 240, 232, 0.5) 6px 7px),
+    repeating-radial-gradient(circle at 58% 50%, transparent 0 6px, rgba(255, 56, 190, 0.5) 6px 7px),
+    #04040a;
+}
