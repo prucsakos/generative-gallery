@@ -33,6 +33,8 @@
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const rng = Gallery.createRandom(seed);
+  // The mouse, or a finger while it touches: `position` is where it is over the canvas, or null.
+  const pointer = Gallery.trackCanvasPointer(document.querySelector('.piece-canvas'), true);
 
   let w = 0;
   let h = 0;
@@ -184,6 +186,9 @@
 
   function simulate(dt, time) {
     const dt2 = dt * dt;
+    const touch = pointer.position;
+    const reach = 170 * unit;
+    const reach2 = reach * reach;
     for (let k = 0; k < n; k++) {
       if (pinned[k]) continue;
       const vx = (px[k] - ox[k]) * DAMPING;
@@ -192,9 +197,23 @@
       ox[k] = px[k];
       oy[k] = py[k];
       oz[k] = pz[k];
-      const ax = windX(px[k], py[k], time);
-      const ay = GRAVITY;
-      const az = windZ(px[k], py[k], time) - 0.5 * pz[k]; // the cloth also falls back toward its hanging place
+      let ax = windX(px[k], py[k], time);
+      let ay = GRAVITY;
+      let az = windZ(px[k], py[k], time) - 0.5 * pz[k]; // the cloth also falls back toward its hanging place
+      // A mouse or finger over the cloth presses gently into it, so the cloth dimples round the pointer and
+      // sways a little away from it. The push is strongest at the pointer and fades to nothing at its reach.
+      if (touch) {
+        const dx = sx(k) - touch.x;
+        const dy = py[k] - touch.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < reach2) {
+          const d = Math.sqrt(d2) || 1;
+          const f = (1 - d / reach) * (1 - d / reach);
+          az -= 1500 * f;
+          ax += (dx / d) * 520 * f;
+          ay += (dy / d) * 260 * f;
+        }
+      }
       px[k] += vx + ax * dt2;
       py[k] += vy + ay * dt2;
       pz[k] += vz + az * dt2;
@@ -350,6 +369,19 @@
       const f = flakes[i];
       f.y += f.v * dts;
       f.x += (windX(f.x, f.y, time) * 0.2 + 6 * Math.sin(time * 0.8 + f.ph)) * dts * unit * 0.25;
+      // Flakes near the pointer are swept gently aside.
+      if (pointer.position) {
+        const dx = f.x - pointer.position.x;
+        const dy = f.y - pointer.position.y;
+        const d2 = dx * dx + dy * dy;
+        const r = 120 * unit;
+        if (d2 < r * r) {
+          const d = Math.sqrt(d2) || 1;
+          const push = (1 - d / r) * 90 * unit * dts;
+          f.x += (dx / d) * push;
+          f.y += (dy / d) * push;
+        }
+      }
       if (f.y > h + 4) {
         f.y = -4;
         f.x = rng.range(0, w);
