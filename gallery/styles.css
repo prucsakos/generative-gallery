@@ -2867,3 +2867,11 @@ a {
     linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(3, 3, 4, 0.95) 85%),
     linear-gradient(180deg, #202224, #030304);
 }
+
+.art-the-loom-passes-its-amber-shuttle-through-the-blue-warp-and-the-cloth-writes-itself-row-by-row {
+  background:
+    repeating-linear-gradient(90deg, rgba(110, 160, 235, 0.55) 0 4px, transparent 4px 9px),
+    repeating-linear-gradient(0deg, rgba(10, 24, 58, 0.85) 0 4px, transparent 4px 7px),
+    linear-gradient(90deg, transparent 52%, rgba(255, 176, 70, 0.7) 52% 55%, transparent 55%),
+    linear-gradient(180deg, #040916, #12306a);
+}
