@@ -18,9 +18,9 @@
   const DV = 0.105;
   const F = 0.0367;
   const K_START = 0.0640;
-  const K_END = 0.0676; // the kill rate rises to this, and the spots can no longer live
+  const K_END = 0.0700; // the kill rate rises to this, and the spots can no longer live
   const DIE_START = 38; // seconds before the kill rate starts to rise
-  const DIE_SECONDS = 120; // seconds over which it rises
+  const DIE_SECONDS = 105; // seconds over which it rises
   const SPARKS = 36;
 
   // Colour from the concentration: green-black ash, moss, olive, gold, pale gold.

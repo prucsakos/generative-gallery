@@ -3917,6 +3917,24 @@
       "palette": "monochrome with fine grain",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-reef-sways-its-peach-and-lilac-currents-through-the-cream-water-and-the-light-lingers": {
+      "title": "The Reef Sways Its Peach and Lilac Currents Through the Cream Water and the Light Lingers",
+      "page": "gallery/pieces/the-reef-sways-its-peach-and-lilac-currents-through-the-cream-water-and-the-light-lingers.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T14:11:46.554Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, embers in a dying fire. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T14:06:39.838Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "embers in a dying fire",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-round-loom-strings-its-copper-pins-with-plum-thread": {
       "title": "The Round Loom Strings Its Copper Pins with Plum Thread",
       "page": "gallery/pieces/the-round-loom-strings-its-copper-pins-with-plum-thread.html",

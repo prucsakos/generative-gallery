@@ -2780,3 +2780,11 @@ a {
     radial-gradient(circle at 62% 50%, rgba(214, 164, 56, 0.7) 0 2%, rgba(86, 112, 54, 0.45) 2% 5%, transparent 7%),
     linear-gradient(180deg, #050a07, #0e1a12 90%);
 }
+
+.art-the-reef-sways-its-peach-and-lilac-currents-through-the-cream-water-and-the-light-lingers {
+  background:
+    repeating-linear-gradient(72deg, transparent 0 11px, rgba(246, 170, 158, 0.6) 11px 12px, transparent 12px 23px),
+    repeating-linear-gradient(108deg, transparent 0 15px, rgba(198, 178, 228, 0.6) 15px 16px, transparent 16px 31px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(148, 214, 204, 0.55) 19px 20px, transparent 20px 37px),
+    linear-gradient(180deg, #fcf8f0, #f6f0e8);
+}
