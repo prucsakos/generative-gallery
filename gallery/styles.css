@@ -2383,3 +2383,12 @@ a {
     repeating-linear-gradient(-8deg, transparent 0 5px, rgba(255, 255, 255, 0.32) 5px 6px),
     #030303;
 }
+
+.art-the-city-turns-its-green-streets-under-slow-rings-of-gold {
+  background:
+    radial-gradient(circle at 60% 45%, transparent 0 18%, rgba(236, 196, 96, 0.7) 19% 20.5%, transparent 22%),
+    radial-gradient(circle at 25% 70%, transparent 0 8%, rgba(96, 142, 84, 0.6) 9% 10.5%, transparent 12%),
+    repeating-radial-gradient(circle at 0 0, transparent 0 14px, rgba(60, 100, 70, 0.55) 15px 17px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgba(60, 100, 70, 0.55) 15px 17px),
+    #040805;
+}
