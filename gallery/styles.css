@@ -2964,3 +2964,11 @@ a {
     linear-gradient(95deg, transparent 47%, rgba(248, 226, 160, 0.9) 49% 51%, transparent 53%),
     linear-gradient(135deg, #07100e, #0d1a14);
 }
+
+.art-the-loom-shifts-its-amber-and-rose-threads-cell-by-cell-until-the-cloth-goes-dark {
+  background:
+    repeating-linear-gradient(90deg, rgba(226, 98, 130, 0.7) 0 2px, transparent 2px 6px) 0 100% / 50% 60% no-repeat,
+    repeating-linear-gradient(0deg, rgba(255, 170, 76, 0.7) 0 2px, transparent 2px 6px) 100% 100% / 50% 60% no-repeat,
+    radial-gradient(ellipse at 50% 100%, rgba(255, 170, 76, 0.3), transparent 70%),
+    linear-gradient(180deg, #060304, #1a0a10);
+}
