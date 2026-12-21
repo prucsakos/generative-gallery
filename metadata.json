@@ -3540,6 +3540,25 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-tides-turn-the-tiles-where-their-waves-cross-in-the-teal-dark": {
+      "title": "The Tides Turn the Tiles Where Their Waves Cross in the Teal Dark",
+      "page": "gallery/pieces/the-tides-turn-the-tiles-where-their-waves-cross-in-the-teal-dark.html",
+      "patterns": [
+        "truchet tiles",
+        "wave interference"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T10:31:52.123Z",
+      "prompt": "Pick two existing pieces and create a new piece that combines their techniques into something neither does alone. Add it to the gallery, and list both patterns in the data patterns attribute of its card. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T10:31:21.447Z",
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-unread-library-draws-its-white-threads-round-one-red-bookmark": {
       "title": "The Unread Library Draws Its White Threads Round One Red Bookmark",
       "page": "gallery/pieces/the-unread-library-draws-its-white-threads-round-one-red-bookmark.html",
