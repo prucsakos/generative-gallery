@@ -2515,3 +2515,10 @@ a {
     repeating-radial-gradient(ellipse 30% 8% at 50% 80%, transparent 0 7px, rgba(236, 232, 220, 0.4) 7px 8px),
     linear-gradient(#08090c 58%, #030405 58%);
 }
+
+.art-the-storm-gathers-its-lilac-rings-from-seven-quiet-centres-over-the-pale-sea {
+  background:
+    repeating-radial-gradient(circle at 24% 30%, transparent 0 12px, rgba(168, 168, 220, 0.6) 13px 20px, transparent 21px 30px),
+    repeating-radial-gradient(circle at 72% 68%, transparent 0 12px, rgba(232, 164, 182, 0.55) 13px 20px, transparent 21px 30px),
+    linear-gradient(#f8f4ec, #e6eef6);
+}
