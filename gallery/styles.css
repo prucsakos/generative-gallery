@@ -2476,3 +2476,11 @@ a {
     repeating-linear-gradient(0deg, transparent 0 13px, rgba(214, 134, 84, 0.55) 14px 16px, transparent 17px 30px),
     linear-gradient(#12060f, #1f0b1d);
 }
+
+.art-the-scarf-unwinds-its-violet-orbit-into-the-orange-evening-air {
+  background:
+    radial-gradient(ellipse 36% 12% at 40% 40%, rgba(112, 52, 214, 0.85), transparent 75%),
+    radial-gradient(ellipse 34% 11% at 56% 52%, rgba(244, 84, 150, 0.8), transparent 75%),
+    radial-gradient(ellipse 30% 10% at 48% 64%, rgba(255, 140, 70, 0.85), transparent 75%),
+    linear-gradient(#0c0522, #2b0f2a);
+}
