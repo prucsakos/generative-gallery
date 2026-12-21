@@ -2123,6 +2123,24 @@
       "palette": "ivory lines on deep indigo",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-candles-grow-their-blue-crystal-up-the-vaults-of-the-night-nave": {
+      "title": "The Candles Grow Their Blue Crystal Up the Vaults of the Night Nave",
+      "page": "gallery/pieces/the-candles-grow-their-blue-crystal-up-the-vaults-of-the-night-nave.html",
+      "patterns": [
+        "diffusion aggregation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T10:05:59.366Z",
+      "prompt": "Add a new piece to the gallery. Technique, diffusion limited aggregation where wandering particles stick and grow a branching crystal. Mood, a cathedral lit by candles. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to diffusion aggregation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T10:04:58.771Z",
+      "technique": "diffusion limited aggregation where wandering particles stick and grow a branching crystal",
+      "mood": "a cathedral lit by candles",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand": {
       "title": "The Clockmaker Lets a Blue Dial Engrave Itself and Lights One Amber Hand",
       "page": "gallery/pieces/the-clockmaker-lets-a-blue-dial-engrave-itself-and-lights-one-amber-hand.html",

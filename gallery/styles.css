@@ -2339,3 +2339,13 @@ a {
     repeating-conic-gradient(from 0deg at 50% 0%, #f2f0ea 0 6deg, #080809 6deg 12deg),
     linear-gradient(#040404, #040404);
 }
+
+.art-the-candles-grow-their-blue-crystal-up-the-vaults-of-the-night-nave {
+  background:
+    radial-gradient(circle at 14% 92%, rgba(255, 190, 100, 0.9) 0 2%, transparent 6%),
+    radial-gradient(circle at 50% 92%, rgba(255, 190, 100, 0.9) 0 2%, transparent 6%),
+    radial-gradient(circle at 86% 92%, rgba(255, 190, 100, 0.9) 0 2%, transparent 6%),
+    repeating-linear-gradient(80deg, transparent 0 11px, rgba(120, 160, 255, 0.5) 12px 13px, transparent 14px 26px),
+    repeating-linear-gradient(100deg, transparent 0 15px, rgba(90, 130, 230, 0.4) 16px 17px, transparent 18px 34px),
+    linear-gradient(#02030c, #0c1236);
+}
