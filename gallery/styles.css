@@ -2450,3 +2450,13 @@ a {
     radial-gradient(circle at 70% 44%, rgba(48, 148, 150, 0.6) 0 5%, transparent 18%),
     linear-gradient(135deg, #171c1f, #090c0e);
 }
+
+.art-the-wind-lifts-a-neon-curtain-along-the-black-pass-as-the-snow-goes-by {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(210, 255, 252, 0.9) 0 1%, transparent 1.6%),
+    radial-gradient(circle at 70% 36%, rgba(210, 255, 252, 0.8) 0 1%, transparent 1.6%),
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(255, 46, 188, 0.5) 10px 11px, transparent 12px 20px),
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(0, 255, 226, 0.45) 10px 11px, transparent 12px 20px),
+    linear-gradient(170deg, transparent 0 70%, #030308 71% 100%),
+    #060616;
+}
