@@ -2812,3 +2812,12 @@ a {
     radial-gradient(circle at 50% 44%, rgba(70, 100, 200, 0.4), transparent 50%),
     linear-gradient(180deg, #0a1a44, #030a1c);
 }
+
+.art-the-ink-drops-into-still-water-and-folds-its-pastel-thread-through-every-cell {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(240, 158, 156, 0.7) 9px 11px, transparent 11px 18px) 0 0 / 60% 100% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(158, 184, 232, 0.7) 9px 11px, transparent 11px 18px) 40% 0 / 60% 100% no-repeat,
+    radial-gradient(circle at 30% 60%, rgba(243, 226, 148, 0.55), transparent 40%),
+    radial-gradient(circle at 70% 40%, rgba(198, 168, 228, 0.5), transparent 40%),
+    linear-gradient(180deg, #fbf8f1, #f4efe5);
+}
