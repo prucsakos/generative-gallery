@@ -2467,3 +2467,12 @@ a {
     repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(244, 236, 214, 0.4) 9px 11px, transparent 11px 20px),
     linear-gradient(#171049, #080530);
 }
+
+.art-the-cartographer-threads-one-plum-road-through-every-copper-star-of-the-old-chart {
+  background:
+    radial-gradient(circle at 30% 34%, rgba(255, 214, 160, 0.95) 0 1.4%, transparent 4%),
+    radial-gradient(circle at 66% 62%, rgba(255, 214, 160, 0.9) 0 1.4%, transparent 4%),
+    repeating-linear-gradient(90deg, transparent 0 13px, rgba(152, 32, 64, 0.7) 14px 16px, transparent 17px 30px),
+    repeating-linear-gradient(0deg, transparent 0 13px, rgba(214, 134, 84, 0.55) 14px 16px, transparent 17px 30px),
+    linear-gradient(#12060f, #1f0b1d);
+}
