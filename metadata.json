@@ -2876,6 +2876,24 @@
       "palette": "monochrome with fine grain",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-last-embers-trace-their-gold-loops-through-the-moss-green-dark": {
+      "title": "The Last Embers Trace Their Gold Loops Through the Moss-Green Dark",
+      "page": "gallery/pieces/the-last-embers-trace-their-gold-loops-through-the-moss-green-dark.html",
+      "patterns": [
+        "lissajous"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T11:23:36.525Z",
+      "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, embers in a dying fire. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T11:23:17.191Z",
+      "technique": "Lissajous curves with drifting phases",
+      "mood": "embers in a dying fire",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-last-sun-turns-its-golden-seeds-over-the-snowed-in-pass": {
       "title": "The Last Sun Turns Its Golden Seeds Over the Snowed-In Pass",
       "page": "gallery/pieces/the-last-sun-turns-its-golden-seeds-over-the-snowed-in-pass.html",
