@@ -2246,3 +2246,12 @@ a {
     radial-gradient(ellipse at 50% 46%, transparent 0 38%, rgba(244, 236, 214, 0.35) 39% 39.6%, transparent 40.2%),
     linear-gradient(#171049, #080530);
 }
+
+.art-the-blue-knot-turns-its-slow-phases-above-the-snowed-pass-and-one-ember {
+  background:
+    linear-gradient(160deg, transparent 66%, #0e183e 67% 82%, #04071a 83%),
+    linear-gradient(200deg, transparent 70%, #080e28 71% 86%, #04071a 87%),
+    radial-gradient(ellipse at 52% 40%, transparent 0 30%, rgba(255, 180, 100, 0.8) 31% 32%, transparent 33%),
+    radial-gradient(ellipse at 50% 40%, transparent 0 22%, rgba(110, 150, 240, 0.55) 23% 24%, transparent 25% 32%, rgba(70, 100, 200, 0.45) 33% 34%, transparent 35%),
+    linear-gradient(#040719, #16224f);
+}
