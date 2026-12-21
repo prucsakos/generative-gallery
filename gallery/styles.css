@@ -2906,3 +2906,11 @@ a {
     repeating-linear-gradient(0deg, transparent 0 40px, rgba(238, 234, 224, 0.4) 40px 41px),
     linear-gradient(180deg, #050507, #0c0c10);
 }
+
+.art-the-dusk-forest-grows-its-silver-branches-up-through-the-teal-mist-one-rule-at-a-time {
+  background:
+    radial-gradient(circle at 70% 22%, rgba(226, 236, 240, 0.9) 0 3%, rgba(214, 228, 234, 0.25) 4%, transparent 22%),
+    repeating-linear-gradient(80deg, transparent 0 14px, rgba(218, 230, 236, 0.55) 14px 15px) 0 100% / 100% 55% no-repeat,
+    repeating-linear-gradient(100deg, transparent 0 9px, rgba(64, 140, 150, 0.6) 9px 10px) 0 100% / 100% 35% no-repeat,
+    linear-gradient(180deg, #0a0f12, #11222a 60%, #1b3a40);
+}
