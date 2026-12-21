@@ -2316,3 +2316,11 @@ a {
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 14px, transparent 15px 34px),
     linear-gradient(180deg, #6a2cc0 0%, #be389f 38%, #fa685c 70%, #ffa83a 100%);
 }
+
+.art-the-ivory-chords-weave-a-moon-above-the-indigo-pines {
+  background:
+    linear-gradient(0deg, #06061c 0 16%, transparent 17%),
+    repeating-conic-gradient(from 0deg at 50% 44%, rgba(244, 238, 220, 0.5) 0 1deg, transparent 1.5deg 9deg),
+    radial-gradient(circle at 50% 44%, rgba(120, 120, 220, 0.3), transparent 60%),
+    linear-gradient(#05072a, #2a1f5c);
+}
