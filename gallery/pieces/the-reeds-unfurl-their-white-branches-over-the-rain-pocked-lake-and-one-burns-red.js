@@ -35,15 +35,6 @@
   let spawn = 0;
   let clock = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function expand() {
     let s = 'X';
@@ -127,7 +118,7 @@
     drops = [];
     for (let k = 0; k < RAIN; k++) drops.push({ x: rng.range(0, w), y: rng.range(0, shore), v: rng.range(380, 620), l: rng.range(10, 26) });
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#08090c');
       g.addColorStop(0.6, '#0e1014');

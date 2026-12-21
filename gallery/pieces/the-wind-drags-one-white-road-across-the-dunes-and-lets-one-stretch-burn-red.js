@@ -73,21 +73,12 @@
   const py = new Float32Array(TOTAL);
   let backdrop = null;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
     unit = Math.max(0.8, Math.min(w, h) / 800);
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#030303';
       c.fillRect(0, 0, w, h);
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.6);

@@ -47,23 +47,11 @@
   let veil = null;
   let lastRule = 90;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function ruleAt(time) {
     let r = RULES[0].rule;
@@ -97,7 +85,7 @@
     history = [first];
     for (let i = 1; i < rows; i++) history.push(new Uint8Array(cols));
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#060820');
       g.addColorStop(0.6, '#0b1036');
@@ -105,7 +93,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    hills = layer(ctx, function (c) {
+    hills = Gallery.layer(ctx, function (c) {
       // A low dark ridge at the foot of the window, where the rain lands.
       for (let k = 0; k < 2; k++) {
         c.fillStyle = k === 0 ? '#0a0e2e' : '#04051a';
@@ -120,7 +108,7 @@
         c.fill();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 2, 12, 0.7)');

@@ -55,26 +55,11 @@
     return { x: 0, y: 0 };
   });
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function release(i) {
     px[i] = random.next() * w;
@@ -91,7 +76,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     px = new Float32Array(COUNT);
     py = new Float32Array(COUNT);
     vx = new Float32Array(COUNT);
@@ -102,7 +87,7 @@
     sinceRecord = 0;
     for (let i = 0; i < COUNT; i++) release(i);
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#02040d');
       g.addColorStop(0.55, '#061230');
@@ -122,7 +107,7 @@
         c.fillRect(0, 0, w, h);
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 1, 8, 0.72)');
@@ -132,7 +117,7 @@
   }
 
   function moveWells(time, storm) {
-    const tighten = mix(1, 0.5, storm);
+    const tighten = Gallery.lerp(1, 0.5, storm);
     for (let k = 0; k < WELLS.length; k++) {
       const wl = WELLS[k];
       const a = wellAngle[k] + wl.speed * time * (1 + 0.6 * storm);
@@ -145,8 +130,8 @@
   }
 
   function step(dt, storm) {
-    const strength = mix(1.5e6, 3.6e6, storm) * unit * unit * unit;
-    const swirl = mix(0.0, 0.5, storm);
+    const strength = Gallery.lerp(1.5e6, 3.6e6, storm) * unit * unit * unit;
+    const swirl = Gallery.lerp(0.0, 0.5, storm);
     const damp = Math.max(0, 1 - DRAG * dt);
     const soft2 = SOFT * unit * (SOFT * unit);
     const capture = 24 * unit;

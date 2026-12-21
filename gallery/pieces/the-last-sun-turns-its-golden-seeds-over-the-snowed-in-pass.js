@@ -35,15 +35,6 @@
   let ridges = null;
   let flakes = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A ridge across the width: a sum of sines, lowest in the middle so the ridges close in a pass.
   function ridge(c, base, height, rough, fill, rim) {
@@ -77,7 +68,7 @@
     w = size.width;
     h = size.height;
     unit = Math.max(0.8, Math.min(w, h) / 800);
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0b0705');
       g.addColorStop(0.6, '#1a100a');
@@ -85,7 +76,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    ridges = layer(ctx, function (c) {
+    ridges = Gallery.layer(ctx, function (c) {
       ridge(c, h * 0.84, h * 0.28, 0.5, 'rgba(52, 32, 22, 0.94)', 'rgba(226, 170, 110, 0.3)');
       ridge(c, h * 0.94, h * 0.26, 0.45, 'rgba(26, 15, 10, 0.97)', 'rgba(206, 140, 90, 0.2)');
       ridge(c, h * 1.05, h * 0.22, 0.4, 'rgb(10, 6, 4)', 'rgba(0,0,0,0)');

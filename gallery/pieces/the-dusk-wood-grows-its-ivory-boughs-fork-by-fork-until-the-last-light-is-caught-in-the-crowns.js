@@ -29,15 +29,6 @@
   let clock = 0;
   let lastBirth = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // The recursive rule: one bough makes two or three smaller ones.
   function buildTree(x, baseY, trunk, row, delay) {
@@ -70,7 +61,7 @@
     h = size.height;
     unit = Math.max(0.8, Math.min(w, h) / 800);
     clock = 0;
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#060524');
       g.addColorStop(0.55, '#14104a');
@@ -96,7 +87,7 @@
     for (let r = 0; r < rows.length; r++) {
       const ph = rng.range(0, TAU);
       const ph2 = rng.range(0, TAU);
-      hills.push(layer(ctx, function (c) {
+      hills.push(Gallery.layer(ctx, function (c) {
         c.fillStyle = rows[r].col;
         c.beginPath();
         c.moveTo(0, h);

@@ -33,27 +33,15 @@
   let laceCtx = null;
   let sDrawn = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function rgba(c, a) {
     return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
     const short = Math.min(w, h);
     const wide = w >= h;
@@ -112,7 +100,7 @@
       };
     });
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#191d20');
       g.addColorStop(1, '#0b0d0f');
@@ -124,7 +112,7 @@
       c.fillStyle = glow;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(2, 3, 4, 0.62)');
@@ -240,7 +228,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const s = clamp((time / DRAW_SECONDS) * TAU + TAU * 0.12, 0, TAU);
+    const s = Gallery.clamp((time / DRAW_SECONDS) * TAU + TAU * 0.12, 0, TAU);
     extendLace(s);
 
     ctx.globalCompositeOperation = 'source-over';

@@ -36,24 +36,12 @@
   let veil = null;
   let dots = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     gw = Math.ceil(w / CELL);
     gh = Math.ceil(h / CELL);
     buf = document.createElement('canvas');
@@ -132,7 +120,7 @@
     ax[0] *= 0.5;
     ay[0] *= 0.5;
 
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 3, 10, 0.72)');
@@ -172,14 +160,14 @@
         }
         const a = Math.sqrt(d1);
         const b = Math.sqrt(d2);
-        const shade = (1 - 0.55 * clamp(a / reach, 0, 1)) * dusk;
+        const shade = (1 - 0.55 * Gallery.clamp(a / reach, 0, 1)) * dusk;
         let r = cr[i1] * shade;
         let g = cg[i1] * shade;
         let bl = cb[i1] * shade;
         if (i1 === 0) {
-          r = 200 * breath * (1 - 0.35 * clamp(a / reach, 0, 1));
-          g = 112 * breath * (1 - 0.35 * clamp(a / reach, 0, 1));
-          bl = 44 * breath * (1 - 0.35 * clamp(a / reach, 0, 1));
+          r = 200 * breath * (1 - 0.35 * Gallery.clamp(a / reach, 0, 1));
+          g = 112 * breath * (1 - 0.35 * Gallery.clamp(a / reach, 0, 1));
+          bl = 44 * breath * (1 - 0.35 * Gallery.clamp(a / reach, 0, 1));
         }
         // The lantern's light, spilling into the cells around it.
         const lx2 = x - lx;
@@ -189,7 +177,7 @@
         g += 70 * lw;
         bl += 14 * lw;
         // The thread where two cells meet.
-        const e = 1 - clamp((b - a) / edgeW, 0, 1);
+        const e = 1 - Gallery.clamp((b - a) / edgeW, 0, 1);
         const et = e * e * (3 - 2 * e);
         r += (70 + 130 * lw) * et * 0.55;
         g += (110 + 60 * lw) * et * 0.55;

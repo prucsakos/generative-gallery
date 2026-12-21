@@ -59,15 +59,6 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A walker is released on a ring round a grain of the crystal, picked at random, and is let go if it
   // wanders too far from there. That is the same random walk, with the long empty journeys cut away.
@@ -157,7 +148,7 @@
     glow = gs.canvas;
     glowCtx = gs.ctx;
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#02030c');
       g.addColorStop(0.65, '#070b24');

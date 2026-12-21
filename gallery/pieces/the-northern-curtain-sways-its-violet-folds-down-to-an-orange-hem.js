@@ -34,15 +34,6 @@
   let h = 0;
   let clock = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function colour(t) {
     t = Math.min(1, Math.max(0, t));
@@ -171,7 +162,7 @@
       stepCloth(front, clock, 0.03 * unit);
     }
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#02030c');
       g.addColorStop(0.7, '#090622');
@@ -193,7 +184,7 @@
         c.fill();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(2, 1, 8, 0.6)');

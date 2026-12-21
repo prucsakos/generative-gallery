@@ -27,15 +27,6 @@
   let sky = null;
   let forest = null;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A pine: stacked triangles, each wider than the one above.
   function pine(c, x, base, height) {
@@ -63,7 +54,7 @@
     cy = h * 0.4;
     radius = Math.min(h * 0.36, w * 0.44);
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#05072a');
       g.addColorStop(0.6, '#11134a');
@@ -87,7 +78,7 @@
       }
     });
 
-    forest = layer(ctx, function (c) {
+    forest = Gallery.layer(ctx, function (c) {
       const rows = [
         { base: h * 0.78, fill: '#1b1b58', size: 0.2, gap: 0.028 },
         { base: h * 0.86, fill: '#0f0f38', size: 0.26, gap: 0.034 },

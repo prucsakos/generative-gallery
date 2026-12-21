@@ -58,15 +58,6 @@
     return (rngState >>> 0) / 4294967296;
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     const grid = Gallery.gridForBudgetBySides(thumb ? THUMB_BUDGET : CELL_BUDGET, size, 2);
@@ -117,7 +108,7 @@
     image = pixels.image;
     lut = Gallery.paletteTable(RAMP, 256);
 
-    glowLayer = layer(ctx, function (c) {
+    glowLayer = Gallery.layer(ctx, function (c) {
       const w = size.width;
       const h = size.height;
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.62);

@@ -35,15 +35,6 @@
   let lastLaidAt = 0;
   const history = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function blue(i) {
     const u = i / RINGS;
@@ -103,7 +94,7 @@
     dialCtx.setTransform(ctx.getTransform());
     dialCtx.lineCap = 'butt';
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.5);
       g.addColorStop(0, '#0f2038');
       g.addColorStop(1, '#040912');

@@ -26,15 +26,6 @@
   let flakes = [];
   let blues = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function ridge(c, base, height, rough, fill, rim) {
     const p1 = rng.range(0, TAU);
@@ -76,7 +67,7 @@
       const b = Math.round(150 + 90 * t);
       blues.push('rgba(' + r + ',' + g + ',' + b + ',' + (0.1 + 0.34 * t).toFixed(3) + ')');
     }
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#040719');
       g.addColorStop(0.6, '#0a1236');
@@ -84,7 +75,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    ridges = layer(ctx, function (c) {
+    ridges = Gallery.layer(ctx, function (c) {
       ridge(c, h * 0.84, h * 0.26, 0.5, 'rgba(14, 24, 62, 0.95)', 'rgba(150, 190, 255, 0.28)');
       ridge(c, h * 0.94, h * 0.26, 0.45, 'rgba(8, 14, 40, 0.97)', 'rgba(120, 160, 240, 0.2)');
       ridge(c, h * 1.05, h * 0.22, 0.4, 'rgb(4, 7, 22)', 'rgba(0,0,0,0)');

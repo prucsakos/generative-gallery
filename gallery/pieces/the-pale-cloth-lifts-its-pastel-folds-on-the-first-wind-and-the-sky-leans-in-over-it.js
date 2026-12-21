@@ -48,15 +48,6 @@
   let phase = 0;
   let rails = null;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -93,7 +84,7 @@
       pinY[i] = top;
       if (i % 3 === 0 || i === COLS - 1) pinned[i] = 1;
     }
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#f3f1f6');
       g.addColorStop(0.6, '#f7f4f4');
@@ -101,7 +92,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    cloud = layer(ctx, function (c) {
+    cloud = Gallery.layer(ctx, function (c) {
       // The storm mass: grey-lavender from the top, with soft rounded lobes along its lower edge.
       const g = c.createLinearGradient(0, 0, 0, h * 0.7);
       g.addColorStop(0, 'rgba(150, 146, 182, 0.85)');

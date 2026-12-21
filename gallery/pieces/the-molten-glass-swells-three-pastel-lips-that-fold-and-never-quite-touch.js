@@ -37,15 +37,6 @@
   let fullAt = null;
   let sim = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function makeRing(cx, cy, r, tint, phase) {
     const x = [];
@@ -72,7 +63,7 @@
       makeRing(w * rng.range(0.58, 0.68), h * rng.range(0.38, 0.5), 26 * unit, TINTS[1], rng.range(0, TAU)),
       makeRing(w * rng.range(0.46, 0.54), h * rng.range(0.58, 0.7), 26 * unit, TINTS[2], rng.range(0, TAU)),
     ];
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#f8f3ec');
       g.addColorStop(1, '#efe8df');

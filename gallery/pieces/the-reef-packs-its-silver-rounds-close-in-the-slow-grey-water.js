@@ -32,24 +32,12 @@
   let grainShift = { x: 0, y: 0, at: -1 };
   const grainRandom = Gallery.createRandom(seed + 77);
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
 
     const placed = Gallery.packCirclesDescending(rng, size, {
@@ -88,7 +76,7 @@
       return b.r - a.r; // large heads under small ones does not matter, they never overlap
     });
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#1b1c1d');
       g.addColorStop(0.5, '#0e0f10');
@@ -102,7 +90,7 @@
       c.fillStyle = s;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 0, 0, 0.7)');
@@ -113,7 +101,7 @@
   }
 
   function shade(v, alpha) {
-    const g = Math.round(clamp(v, 0, 1) * 255);
+    const g = Math.round(Gallery.clamp(v, 0, 1) * 255);
     return 'rgba(' + g + ',' + g + ',' + Math.min(255, g + 3) + ',' + alpha + ')';
   }
 
@@ -222,7 +210,7 @@
 
     for (let i = 0; i < heads.length; i++) {
       const c = heads[i];
-      const t = clamp((time - c.birth) / SWELL_SECONDS, 0, 1);
+      const t = Gallery.clamp((time - c.birth) / SWELL_SECONDS, 0, 1);
       if (t <= 0) continue;
       const e = t * t * (3 - 2 * t);
       const along = c.x * dirx + c.y * diry - Math.min(0, w * dirx) - Math.min(0, h * diry);

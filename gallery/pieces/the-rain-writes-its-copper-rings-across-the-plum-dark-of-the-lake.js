@@ -37,9 +37,6 @@
   let veil = null;
   let lut = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
   // Water height 0..1 to colour: near black, plum, burgundy, copper, bright copper.
   const STOPS = [
@@ -59,7 +56,7 @@
       while (k < STOPS.length - 2 && t > STOPS[k + 1][0]) k++;
       const a = STOPS[k];
       const b = STOPS[k + 1];
-      const f = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+      const f = Gallery.clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
       out[i] = 0xff000000 |
         (Math.round(a[1][2] + (b[1][2] - a[1][2]) * f) << 16) |
         (Math.round(a[1][1] + (b[1][1] - a[1][1]) * f) << 8) |
@@ -170,10 +167,10 @@
       const gr = grain[y];
       for (let x = 0; x < gw; x++) {
         const s = height[row + x];
-        let a = clamp(0.36 + s * 1.9, 0, 1);
+        let a = Gallery.clamp(0.36 + s * 1.9, 0, 1);
         // The grain shows in the lit crests only.
-        a *= 1 + (gr - 1) * clamp((a - 0.6) * 3, 0, 1);
-        pixels[row + x] = lut[clamp((a * 1023) | 0, 0, 1023)];
+        a *= 1 + (gr - 1) * Gallery.clamp((a - 0.6) * 3, 0, 1);
+        pixels[row + x] = lut[Gallery.clamp((a * 1023) | 0, 0, 1023)];
       }
     }
     wctx.putImageData(image, 0, 0);

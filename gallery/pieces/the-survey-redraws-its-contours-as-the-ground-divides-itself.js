@@ -41,26 +41,11 @@
   let veil = null;
   let nextDrop = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Contour colour for a level: dark rust, terracotta, then sand.
   const STOPS = [
@@ -73,7 +58,7 @@
     const a = STOPS[k];
     const b = STOPS[k + 1];
     const f = (t - a[0]) / (b[0] - a[0]);
-    return [mix(a[1][0], b[1][0], f), mix(a[1][1], b[1][1], f), mix(a[1][2], b[1][2], f)];
+    return [Gallery.lerp(a[1][0], b[1][0], f), Gallery.lerp(a[1][1], b[1][1], f), Gallery.lerp(a[1][2], b[1][2], f)];
   }
 
   function dropChemical(cx, cy, radius) {
@@ -95,7 +80,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const grid = Gallery.gridForBudgetBySides(thumb ? THUMB_BUDGET : CELL_BUDGET, size, 2);
     gw = grid.width;
     gh = grid.height;
@@ -111,7 +96,7 @@
     glowCtx = pix.ctx;
     glowImage = pix.image;
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h / 2, Math.hypot(w, h) * 0.58);
       g.addColorStop(0, '#2a1812');
       g.addColorStop(0.6, '#170d0a');
@@ -121,7 +106,7 @@
     });
 
     // The surveyor's border: a neat line with ticks, and crosses at the corners.
-    frame = layer(ctx, function (c) {
+    frame = Gallery.layer(ctx, function (c) {
       const m = 26 * unit;
       c.strokeStyle = 'rgba(232, 196, 142, 0.55)';
       c.lineWidth = 1.2 * unit;
@@ -159,7 +144,7 @@
         c.stroke();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(6, 3, 2, 0.66)');
@@ -237,9 +222,9 @@
     for (let k = 0; k < gw * gh; k++) {
       const a = smooth(0.04, 0.4, v[k]) * 0.5;
       const o = k * 4;
-      data[o] = mix(8, 112, a);
-      data[o + 1] = mix(4, 52, a);
-      data[o + 2] = mix(3, 34, a);
+      data[o] = Gallery.lerp(8, 112, a);
+      data[o + 1] = Gallery.lerp(4, 52, a);
+      data[o + 2] = Gallery.lerp(3, 34, a);
       data[o + 3] = 255;
     }
     glowCtx.putImageData(glowImage, 0, 0);

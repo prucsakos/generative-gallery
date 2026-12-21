@@ -43,15 +43,6 @@
   let petals = [];
   let cellW = 1;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -93,7 +84,7 @@
     simTime = 0;
     petals = [];
     for (let p = 0; p < PETALS; p++) petals.push({ x: rng.range(0, w), y: rng.range(0, h), s: rng.range(2, 4.5), v: rng.range(14, 40), ph: rng.range(0, TAU) });
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#120712');
       g.addColorStop(1, '#1d0a1a');

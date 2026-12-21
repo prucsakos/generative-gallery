@@ -45,26 +45,11 @@
   let grainX = 0;
   let grainY = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Smooth value noise in three dimensions, for the clouds.
   function lattice(x, y, z) {
@@ -80,9 +65,9 @@
     const u = fade(x - xi);
     const v = fade(y - yi);
     const t = fade(z - zi);
-    const a = mix(mix(lattice(xi, yi, zi), lattice(xi + 1, yi, zi), u), mix(lattice(xi, yi + 1, zi), lattice(xi + 1, yi + 1, zi), u), v);
-    const b = mix(mix(lattice(xi, yi, zi + 1), lattice(xi + 1, yi, zi + 1), u), mix(lattice(xi, yi + 1, zi + 1), lattice(xi + 1, yi + 1, zi + 1), u), v);
-    return mix(a, b, t);
+    const a = Gallery.lerp(Gallery.lerp(lattice(xi, yi, zi), lattice(xi + 1, yi, zi), u), Gallery.lerp(lattice(xi, yi + 1, zi), lattice(xi + 1, yi + 1, zi), u), v);
+    const b = Gallery.lerp(Gallery.lerp(lattice(xi, yi, zi + 1), lattice(xi + 1, yi, zi + 1), u), Gallery.lerp(lattice(xi, yi + 1, zi + 1), lattice(xi + 1, yi + 1, zi + 1), u), v);
+    return Gallery.lerp(a, b, t);
   }
 
   function rewrite(rule, iters) {
@@ -196,7 +181,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     rng = Gallery.createRandom(seed);
     perm = new Uint8Array(256);
     for (let i = 0; i < 256; i++) perm[i] = i;
@@ -246,7 +231,7 @@
     skyCtx = pix.ctx;
     skyImage = pix.image;
 
-    hills = layer(ctx, function (c) {
+    hills = Gallery.layer(ctx, function (c) {
       const ridge = function (base, amp, f1, f2, p) {
         return function (x) {
           return base + Math.sin(x / w * f1 + p) * amp + Math.sin(x / w * f2 + p * 2) * amp * 0.35;
@@ -267,7 +252,7 @@
       c.lineTo(w, h);
       c.fill();
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 0, 0, 0.62)');
@@ -303,13 +288,13 @@
     const data = skyImage.data;
     const z = time * 0.018;
     const drift = time * 0.012;
-    const thr = mix(0.7, 0.3, storm);
-    const top = mix(0.3, 0.06, storm);
-    const hor = mix(0.92, 0.62, Math.pow(storm, 1.4));
-    const cloudLum = mix(0.62, 0.1, storm);
+    const thr = Gallery.lerp(0.7, 0.3, storm);
+    const top = Gallery.lerp(0.3, 0.06, storm);
+    const hor = Gallery.lerp(0.92, 0.62, Math.pow(storm, 1.4));
+    const cloudLum = Gallery.lerp(0.62, 0.1, storm);
     for (let j = 0; j < gh; j++) {
       const v = j / (gh - 1);
-      const base = mix(top, hor, smooth(0.05, 0.85, v));
+      const base = Gallery.lerp(top, hor, smooth(0.05, 0.85, v));
       const clear = 1 - smooth(0.7, 0.9, v); // the horizon stays open, so the tree has a light behind it
       for (let i = 0; i < gw; i++) {
         const x = i * cell;
@@ -317,8 +302,8 @@
         const big = noise(x * 0.0017 + drift, y * 0.0034, z) * 0.62 + noise(x * 0.0046 + 31, y * 0.0082, z * 1.4) * 0.28 + noise(x * 0.012 + 7, y * 0.02, z * 2) * 0.1;
         const c = 0.5 + 0.5 * big;
         const amt = smooth(thr - 0.02, thr + 0.2, c) * clear;
-        const lum = mix(base, cloudLum * (0.78 + 0.5 * (c - thr)), amt);
-        const g = clamp(lum, 0, 1) * 255;
+        const lum = Gallery.lerp(base, cloudLum * (0.78 + 0.5 * (c - thr)), amt);
+        const g = Gallery.clamp(lum, 0, 1) * 255;
         const o = (j * gw + i) * 4;
         data[o] = g;
         data[o + 1] = g;
@@ -330,7 +315,7 @@
   }
 
   function drawTree(ctx, t, time, storm) {
-    const g = clamp((time - t.delay) / GROW_SECONDS, 0, 1);
+    const g = Gallery.clamp((time - t.delay) / GROW_SECONDS, 0, 1);
     if (g <= 0) return;
     const G = t.maxDist * Math.pow(g, 0.9) * 1.02;
     // The wind rises with the storm and comes in gusts.
@@ -340,7 +325,7 @@
     const paths = [];
     for (let d = 0; d < DEPTHS; d++) paths.push(new Path2D());
     for (let i = 0; i < t.n; i++) {
-      const f = clamp((G - t.dist0[i]) / t.len[i], 0, 1);
+      const f = Gallery.clamp((G - t.dist0[i]) / t.len[i], 0, 1);
       if (f <= 0) continue;
       const px = t.SX[i] + (t.EX[i] - t.SX[i]) * f;
       const py = t.SY[i] + (t.EY[i] - t.SY[i]) * f;
@@ -361,11 +346,11 @@
     const age = time - b.t0;
     if (age < 0 || age > 1.6) return 0;
     // The strike runs down the bolt in a tenth of a second, then it flickers and fades.
-    const reach = b.maxDist * clamp(age / 0.11, 0, 1);
+    const reach = b.maxDist * Gallery.clamp(age / 0.11, 0, 1);
     const flick = age < 0.11 ? 1 : (0.55 + 0.45 * Math.sin(age * 38)) * Math.exp(-(age - 0.11) * 3.2);
     const paths = [new Path2D(), new Path2D()];
     for (let i = 0; i < b.n; i++) {
-      const f = clamp((reach - b.dist0[i]) / b.len[i], 0, 1);
+      const f = Gallery.clamp((reach - b.dist0[i]) / b.len[i], 0, 1);
       if (f <= 0) continue;
       const k = b.depth[i] < 2 ? 0 : 1;
       paths[k].moveTo(b.SX[i], b.SY[i]);

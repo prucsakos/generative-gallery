@@ -42,31 +42,16 @@
   let styleA = null;
   let styleB = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     reach = Math.hypot(w, h) * 0.75;
     pivotX = w / 2;
     pivotY = h * 0.93;
@@ -83,7 +68,7 @@
     styleA = fade('122, 164, 118', 0.62); // muted green
     styleB = fade('222, 184, 102', 0.62); // gold
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#040a07');
       g.addColorStop(0.6, '#0b1a12');
@@ -93,7 +78,7 @@
     });
 
     // The treeline: two ranks of conifer silhouettes along the foot of the window.
-    trees = layer(ctx, function (c) {
+    trees = Gallery.layer(ctx, function (c) {
       const rng = Gallery.createRandom(seed + 9);
       const ranks = [
         { base: 0.9, tall: 0.1, width: 34, col: '#0a150f' },
@@ -126,7 +111,7 @@
         c.fill();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 4, 2, 0.72)');
@@ -151,7 +136,7 @@
 
   function draw(ctx, size, dt, time) {
     const dusk = smooth(0, DUSK_SECONDS, time);
-    const gap = mix(GAP_START, GAP_END, dusk);
+    const gap = Gallery.lerp(GAP_START, GAP_END, dusk);
     const a = baseAngle + TURN_A * time;
     const b = baseAngle + gap + TURN_B * time;
 
@@ -159,11 +144,11 @@
     ctx.drawImage(sky, 0, 0, size.width, size.height);
 
     // The low gold glow behind the trunks, sinking and dimming as the dusk comes down.
-    const gy = mix(0.78, 0.96, dusk) * size.height;
-    const gr = Math.max(size.width, size.height) * mix(0.62, 0.42, dusk);
+    const gy = Gallery.lerp(0.78, 0.96, dusk) * size.height;
+    const gr = Math.max(size.width, size.height) * Gallery.lerp(0.62, 0.42, dusk);
     const glow = ctx.createRadialGradient(size.width / 2, gy, 0, size.width / 2, gy, gr);
-    glow.addColorStop(0, 'rgba(236, 190, 100, ' + mix(0.5, 0.2, dusk) + ')');
-    glow.addColorStop(0.5, 'rgba(120, 140, 70, ' + mix(0.16, 0.06, dusk) + ')');
+    glow.addColorStop(0, 'rgba(236, 190, 100, ' + Gallery.lerp(0.5, 0.2, dusk) + ')');
+    glow.addColorStop(0.5, 'rgba(120, 140, 70, ' + Gallery.lerp(0.16, 0.06, dusk) + ')');
     glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, size.width, size.height);

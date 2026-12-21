@@ -46,32 +46,20 @@
   let cache = null;
   const order = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     const w = size.width;
     const h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.5);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.5);
     const rng = Gallery.createRandom(seed);
 
     // A jittered hex layout: stones even in size but never regular. It runs past the window.
-    const count = clamp(Math.round((w * h) / AREA_PER_STONE), 14, 60);
+    const count = Gallery.clamp(Math.round((w * h) / AREA_PER_STONE), 14, 60);
     spacing = Math.sqrt((w * h) / count);
     const rowGap = spacing * 0.866;
     sites = [];
@@ -120,7 +108,7 @@
     }
     rosettes = {};
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, MORTAR_TOP);
       g.addColorStop(1, MORTAR_BOTTOM);
@@ -130,7 +118,7 @@
 
     // The grain over the wall: soft mottling, speckle, hairline cracks and flecks of mica.
     const grng = Gallery.createRandom(seed + 91);
-    grain = layer(ctx, function (c) {
+    grain = Gallery.layer(ctx, function (c) {
       for (let i = 0; i < 80; i++) {
         const x = grng.next() * w;
         const y = grng.next() * h;
@@ -142,7 +130,7 @@
         c.fillStyle = g;
         c.fillRect(0, 0, w, h);
       }
-      const specks = Math.round(clamp((w * h) / 700, 500, 3000));
+      const specks = Math.round(Gallery.clamp((w * h) / 700, 500, 3000));
       for (let i = 0; i < specks; i++) {
         c.fillStyle = grng.next() < 0.55 ? 'rgba(186, 208, 244,' + grng.range(0.03, 0.12) + ')' : 'rgba(0, 3, 12,' + grng.range(0.15, 0.4) + ')';
         c.fillRect(grng.next() * w, grng.next() * h, grng.range(0.6, 1.8), grng.range(0.6, 1.8));
@@ -182,7 +170,7 @@
     });
 
     // The cold light over everything, and the vignette.
-    finish = layer(ctx, function (c) {
+    finish = Gallery.layer(ctx, function (c) {
       const sheen = c.createLinearGradient(0, 0, w, h);
       sheen.addColorStop(0, 'rgba(170, 200, 255, 0.1)');
       sheen.addColorStop(0.5, 'rgba(170, 200, 255, 0)');
@@ -311,7 +299,7 @@
       const base = BLUES[s.shade];
       const r = s.nn * 0.55;
       const g = ctx.createLinearGradient(s.x - r, s.y - r, s.x + r, s.y + r);
-      g.addColorStop(0, 'rgb(' + clamp(Math.round(base[0] * lit * 1.18), 0, 255) + ',' + clamp(Math.round(base[1] * lit * 1.18), 0, 255) + ',' + clamp(Math.round(base[2] * lit * 1.14), 0, 255) + ')');
+      g.addColorStop(0, 'rgb(' + Gallery.clamp(Math.round(base[0] * lit * 1.18), 0, 255) + ',' + Gallery.clamp(Math.round(base[1] * lit * 1.18), 0, 255) + ',' + Gallery.clamp(Math.round(base[2] * lit * 1.14), 0, 255) + ')');
       g.addColorStop(1, 'rgb(' + Math.round(base[0] * lit * 0.74) + ',' + Math.round(base[1] * lit * 0.74) + ',' + Math.round(base[2] * lit * 0.8) + ')');
       ctx.beginPath();
       tracePath(ctx, ins);
@@ -370,7 +358,7 @@
       if (q.d > reach) continue;
       const x = s.x + Math.cos(q.a) * q.d;
       const y = s.y + Math.sin(q.a) * q.d;
-      const rr = q.r * 2.2 * clamp((reach - q.d) / soft, 0, 1);
+      const rr = q.r * 2.2 * Gallery.clamp((reach - q.d) / soft, 0, 1);
       ctx.moveTo(x + rr, y);
       ctx.arc(x, y, rr, 0, TAU);
     }
@@ -379,7 +367,7 @@
 
     for (const q of list) {
       if (q.d > reach) continue;
-      const grow = clamp((reach - q.d) / soft, 0, 1);
+      const grow = Gallery.clamp((reach - q.d) / soft, 0, 1);
       const x = s.x + Math.cos(q.a) * q.d;
       const y = s.y + Math.sin(q.a) * q.d;
       const r = q.r * grow;

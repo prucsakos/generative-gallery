@@ -28,15 +28,6 @@
   let trailCtx = null;
   let debt = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -62,7 +53,7 @@
     trailCtx = trail.getContext('2d');
     trailCtx.setTransform(ctx.getTransform());
     debt = 0;
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h * 0.6, 0, w / 2, h * 0.6, Math.hypot(w, h) * 0.6);
       g.addColorStop(0, '#1c1a0c');
       g.addColorStop(0.55, '#0e1209');

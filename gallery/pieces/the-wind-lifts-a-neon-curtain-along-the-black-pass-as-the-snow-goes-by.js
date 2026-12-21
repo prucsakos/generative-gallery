@@ -57,15 +57,6 @@
   let clock = 0;
   let accumulator = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A rough mountain skyline by midpoint displacement, one height for each column, as a share of the height.
   function skyline() {
@@ -165,7 +156,7 @@
       });
     }
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#030308';
       c.fillRect(0, 0, w, h);
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);

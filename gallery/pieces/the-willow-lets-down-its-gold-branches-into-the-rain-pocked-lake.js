@@ -42,19 +42,7 @@
   let endTime = 1;
   let now = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // One willow in unit space: segments bucketed by depth. The limb function calls itself.
   function buildWillow(rng) {
@@ -122,7 +110,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     horizonY = h * HORIZON;
     const rng = Gallery.createRandom(seed);
 
@@ -165,7 +153,7 @@
     }
     endTime += HOLD;
 
-    scene = layer(ctx, function (c) {
+    scene = Gallery.layer(ctx, function (c) {
       const sky = c.createLinearGradient(0, 0, 0, horizonY);
       sky.addColorStop(0, '#070b08');
       sky.addColorStop(0.7, '#1c2720');
@@ -189,7 +177,7 @@
       c.fillStyle = wglow;
       c.fillRect(0, horizonY, w, h - horizonY);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(2, 4, 2, 0.7)');
@@ -209,7 +197,7 @@
 
   // Strokes one willow, as it is, or flipped about the shore for its reflection.
   function paintWillow(ctx, tree, time, mirrored) {
-    const progress = clamp((time - tree.start) / GROW, 0, 1);
+    const progress = Gallery.clamp((time - tree.start) / GROW, 0, 1);
     if (progress <= 0) return;
     const reach = progress * LEVELS;
     const full = Math.floor(reach);
@@ -272,7 +260,7 @@
       // The gold beads at the tips, once the last level is in.
       const p = (time - t.start) / GROW;
       if (p > 0.9) {
-        ctx.globalAlpha = clamp((p - 0.9) / 0.1, 0, 1) * 0.85;
+        ctx.globalAlpha = Gallery.clamp((p - 0.9) / 0.1, 0, 1) * 0.85;
         ctx.fillStyle = '#e2bd62';
         ctx.fill(t.tips);
         ctx.globalAlpha = 1;

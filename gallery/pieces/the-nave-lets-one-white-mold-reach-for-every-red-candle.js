@@ -49,19 +49,7 @@
   let backdrop = null;
   let veil = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Candle positions in the window as fractions: two rows converging on the altar.
   function candleSites() {
@@ -83,15 +71,15 @@
   function releaseAt(i, c) {
     const a = random.next() * TAU;
     const r = 3 + random.next() * 4;
-    ax[i] = clamp(c.x + Math.cos(a) * r, 1, gw - 2);
-    ay[i] = clamp(c.y + Math.sin(a) * r, 1, gh - 2);
+    ax[i] = Gallery.clamp(c.x + Math.cos(a) * r, 1, gw - 2);
+    ay[i] = Gallery.clamp(c.y + Math.sin(a) * r, 1, gh - 2);
     aa[i] = a;
   }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const cell = Math.sqrt((w * h) / CELLS);
     gw = Math.max(80, Math.round(w / cell));
     gh = Math.max(60, Math.round(h / cell));
@@ -128,7 +116,7 @@
 
     pix = Gallery.createPixelBuffer(gw, gh);
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#000';
       c.fillRect(0, 0, w, h);
       // Pointed arches: four across the nave's far wall, and a smaller rank within.
@@ -159,7 +147,7 @@
       c.lineTo(w, h * 0.5);
       c.stroke();
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h * 0.6, Math.min(w, h) * 0.3, w / 2, h * 0.6, Math.hypot(w, h) * 0.6);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 0, 0, 0.82)');
@@ -198,8 +186,8 @@
       let nx = x + Math.cos(a) * SPEED;
       let ny = y + Math.sin(a) * SPEED;
       if (nx < 1 || nx >= gw - 1 || ny < 1 || ny >= gh - 1) {
-        nx = clamp(nx, 1, gw - 2);
-        ny = clamp(ny, 1, gh - 2);
+        nx = Gallery.clamp(nx, 1, gw - 2);
+        ny = Gallery.clamp(ny, 1, gh - 2);
         a = rng.next() * TAU;
       }
       // An agent that reaches a candle is let go again at another.

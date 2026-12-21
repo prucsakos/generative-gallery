@@ -47,24 +47,12 @@
   let clock = 0;
   let stars = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     rng = Gallery.createRandom(seed);
     const per = thumb ? 50 : PER_FLOCK;
     n = FLOCKS * per;
@@ -106,7 +94,7 @@
     frameNo = 0;
 
     buildChart(ctx);
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(120, 90, 60, 0)');
       v.addColorStop(1, 'rgba(120, 90, 60, 0.26)');
@@ -125,7 +113,7 @@
     const cx = w / 2;
     const cy = h / 2;
     const ink = function (a) { return 'rgba(' + INK[0] + ',' + INK[1] + ',' + INK[2] + ',' + a + ')'; };
-    chart = layer(ctx, function (c) {
+    chart = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(cx, cy * 0.9, 0, cx, cy, Math.hypot(w, h) * 0.6);
       g.addColorStop(0, '#f8f3e6');
       g.addColorStop(1, '#ebe1ca');
@@ -233,8 +221,8 @@
 
     cellHead.fill(-1);
     for (let i = 0; i < n; i++) {
-      const cx = clamp((X[i] / R) | 0, 0, cols - 1);
-      const cy = clamp((Y[i] / R) | 0, 0, rows - 1);
+      const cx = Gallery.clamp((X[i] / R) | 0, 0, cols - 1);
+      const cy = Gallery.clamp((Y[i] / R) | 0, 0, rows - 1);
       const c = cy * cols + cx;
       cellNext[i] = cellHead[c];
       cellHead[c] = i;
@@ -251,8 +239,8 @@
       let cnt = 0;
       let sx = 0;
       let sy = 0;
-      const gx = clamp((x / R) | 0, 0, cols - 1);
-      const gy = clamp((y / R) | 0, 0, rows - 1);
+      const gx = Gallery.clamp((x / R) | 0, 0, cols - 1);
+      const gy = Gallery.clamp((y / R) | 0, 0, rows - 1);
       for (let oy = -1; oy <= 1; oy++) {
         const yy = (gy + oy + rows) % rows;
         for (let ox = -1; ox <= 1; ox++) {
@@ -297,7 +285,7 @@
       VX[i] += fx * dt;
       VY[i] += fy * dt;
       const v = Math.sqrt(VX[i] * VX[i] + VY[i] * VY[i]) + 0.0001;
-      const target = clamp(v, vmin, vmax);
+      const target = Gallery.clamp(v, vmin, vmax);
       VX[i] *= target / v;
       VY[i] *= target / v;
       X[i] = (x + VX[i] * dt + w) % w;
@@ -321,7 +309,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const d = clamp(time - clock, 0, 0.1);
+    const d = Gallery.clamp(time - clock, 0, 0.1);
     clock = time;
     step(d, time);
 
@@ -346,7 +334,7 @@
         const y0 = hy[i * TAIL + hd];
         const jump = Math.abs(x1 - x0) > size.width * 0.5 || Math.abs(y1 - y0) > size.height * 0.5;
         if (!jump) {
-          const b = clamp(((1 - s / TAIL) * STR) | 0, 0, STR - 1);
+          const b = Gallery.clamp(((1 - s / TAIL) * STR) | 0, 0, STR - 1);
           const p = threads[species[i] * STR + b];
           p.moveTo(x0, y0);
           p.lineTo(x1, y1);
@@ -377,7 +365,7 @@
         const dy = Y[j] - Y[i];
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist > LINK * unit) continue;
-        const k = clamp(((1 - dist / (LINK * unit)) * 3) | 0, 0, 2);
+        const k = Gallery.clamp(((1 - dist / (LINK * unit)) * 3) | 0, 0, 2);
         lines[k].moveTo(X[i], Y[i]);
         lines[k].lineTo(X[j], Y[j]);
         links++;

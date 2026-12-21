@@ -55,19 +55,7 @@
   let veil = null;
   let sprite = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function bandY(f, x, time) {
     const b = BANDS[f];
@@ -78,7 +66,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     n = FLOCKS * PER_FLOCK;
     px = new Float32Array(n);
     py = new Float32Array(n);
@@ -113,7 +101,7 @@
     sc.fillStyle = g;
     sc.fillRect(1, 0, 2, 128);
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const gr = c.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, '#04061a');
       gr.addColorStop(0.55, '#0a1033');
@@ -127,7 +115,7 @@
         c.fillRect(rng.next() * w, rng.next() * h * 0.85, s, s);
       }
     });
-    ridge = layer(ctx, function (c) {
+    ridge = Gallery.layer(ctx, function (c) {
       for (let k = 0; k < 2; k++) {
         c.fillStyle = k === 0 ? '#0a0f30' : '#03041a';
         c.beginPath();
@@ -141,7 +129,7 @@
         c.fill();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 2, 14, 0.66)');
@@ -160,8 +148,8 @@
     // Sort the boids into grid cells.
     cellHead.fill(-1);
     for (let i = 0; i < n; i++) {
-      const cx = clamp(Math.floor(px[i] / VIEW), 0, gridCols - 1);
-      const cy = clamp(Math.floor(py[i] / VIEW), 0, gridRows - 1);
+      const cx = Gallery.clamp(Math.floor(px[i] / VIEW), 0, gridCols - 1);
+      const cy = Gallery.clamp(Math.floor(py[i] / VIEW), 0, gridRows - 1);
       const c = cy * gridCols + cx;
       cellOf[i] = c;
       cellNext[i] = cellHead[c];
@@ -247,7 +235,7 @@
       const len = b.ray * size.height * lenMul[i];
       // A ray brightens where the boid is moving more briskly.
       const sp = Math.hypot(vx[i], vy[i]) / (SPEED * unit);
-      ctx.globalAlpha = clamp(0.17 + 0.1 * sp, 0.14, 0.34);
+      ctx.globalAlpha = Gallery.clamp(0.17 + 0.1 * sp, 0.14, 0.34);
       ctx.drawImage(sprite, px[i] - 2 * unit, py[i] - len, 4 * unit, len);
     }
     // A bright point at each boid's foot, drawn as one path.

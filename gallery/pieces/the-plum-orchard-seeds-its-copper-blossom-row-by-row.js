@@ -60,23 +60,11 @@
     for (let c = 0; c < 3; c++) BLOOM[i * 3 + c] = a[1][c] + (b[1][c] - a[1][c]) * f;
   }
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A drop of V: a small disc set into the grid, wrapping at the edges.
   function dropBloom(cx, cy, radius) {
@@ -98,7 +86,7 @@
   function setup(ctx, size) {
     const w = size.width;
     const h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const grid = Gallery.gridForBudgetBySides(thumb ? THUMB_BUDGET : CELL_BUDGET, size, 2);
     const rng = Gallery.createRandom(seed);
     simulation.reset(grid.width, grid.height, rng, 0);
@@ -133,14 +121,14 @@
       });
     }
 
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.32, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(10, 2, 10, 0)');
       v.addColorStop(1, 'rgba(10, 2, 10, 0.62)');
       c.fillStyle = v;
       c.fillRect(0, 0, w, h);
     });
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       // A faint moon, high and to the right, glowing through the plum.
       const m = c.createRadialGradient(w * 0.8, h * 0.16, 0, w * 0.8, h * 0.16, Math.max(w, h) * 0.45);
       m.addColorStop(0, 'rgba(255, 190, 170, 0.22)');
@@ -169,7 +157,7 @@
         const i = row + x;
         const o = i * 4;
         // In these rates the sheet fills with V and the blossoms are the holes in it.
-        const s = clamp(1 - v[i] / 0.3, 0, 1.15);
+        const s = Gallery.clamp(1 - v[i] / 0.3, 0, 1.15);
         const a = smooth(0.08, 0.5, s);
         if (a <= 0) {
           data[o] = gr;
@@ -182,15 +170,15 @@
           const up = y > 0 ? v[i - width] : v[i];
           const down = y < height - 1 ? v[i + width] : v[i];
           const slope = (right - left + (down - up)) * 2.4;
-          const lit = clamp(s + slope * 0.5, 0, 1);
+          const lit = Gallery.clamp(s + slope * 0.5, 0, 1);
           const k = ((lit * 255) | 0) * 3;
           // The brushed grain: horizontal streaks that ride on the copper highlights.
           const brush = grain * (0.88 + 0.12 * Math.sin(x * 0.09 + gp));
           const cop = smooth(0.4, 0.8, lit);
           const f = 1 + (brush - 1) * (0.4 + 0.9 * cop);
-          data[o] = gr + (clamp(BLOOM[k] * f, 0, 255) - gr) * a;
-          data[o + 1] = gg + (clamp(BLOOM[k + 1] * f, 0, 255) - gg) * a;
-          data[o + 2] = gb + (clamp(BLOOM[k + 2] * f, 0, 255) - gb) * a;
+          data[o] = gr + (Gallery.clamp(BLOOM[k] * f, 0, 255) - gr) * a;
+          data[o + 1] = gg + (Gallery.clamp(BLOOM[k + 1] * f, 0, 255) - gg) * a;
+          data[o + 2] = gb + (Gallery.clamp(BLOOM[k + 2] * f, 0, 255) - gb) * a;
         }
         data[o + 3] = 255;
       }

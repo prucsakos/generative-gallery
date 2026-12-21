@@ -39,15 +39,6 @@
   const sx = new Float64Array(SOURCES);
   const sy = new Float64Array(SOURCES);
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -92,7 +83,7 @@
     }
     trees.spacing = spacing;
 
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, short * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       g.addColorStop(0, 'rgba(0, 0, 0, 0)');
       g.addColorStop(1, 'rgba(8, 2, 12, 0.62)');

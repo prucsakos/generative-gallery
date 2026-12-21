@@ -38,28 +38,16 @@
   let warp = null;
   let veil = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     spacing = 13 * unit;
     rows = Math.ceil((h * 0.94) / spacing);
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#05071c');
       g.addColorStop(0.55, '#0a1034');
@@ -68,7 +56,7 @@
       c.fillRect(0, 0, w, h);
     });
     // The warp: fine vertical threads, fainter towards the edges.
-    warp = layer(ctx, function (c) {
+    warp = Gallery.layer(ctx, function (c) {
       c.lineWidth = 1;
       const gap = 6 * unit;
       for (let x = gap / 2; x < w; x += gap) {
@@ -80,7 +68,7 @@
         c.stroke();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 2, 12, 0.72)');

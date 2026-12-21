@@ -29,15 +29,6 @@
   let storm = null;
   let phase = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A square sheet of parallel lines along x, brushed with a copper gradient along their length.
   function makeSheet(ctx, spacing, tint) {
@@ -72,7 +63,7 @@
     phase = rng.range(0, TAU);
     sheetA = makeSheet(ctx, SPACING_A, 0.52);
     sheetB = makeSheet(ctx, SPACING_B * 1.02, 0.52);
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, w * 0.3, h);
       g.addColorStop(0, '#2a0d1c');
       g.addColorStop(0.55, '#3a1230');
@@ -80,7 +71,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    storm = layer(ctx, function (c) {
+    storm = Gallery.layer(ctx, function (c) {
       // Cloud darkness: plum-black from the top and the corners, left clear in the lower middle.
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, 'rgba(10, 3, 9, 0.95)');

@@ -92,9 +92,6 @@
     return 'rgba(' + rgb[0] + ', ' + rgb[1] + ', ' + rgb[2] + ', ' + alpha + ')';
   }
 
-  function clamp(v, lo, hi) {
-    return v < lo ? lo : v > hi ? hi : v;
-  }
 
   function makeOffscreen(width, height, dpr) {
     const off = document.createElement('canvas');
@@ -313,7 +310,7 @@
 
     // Tiny engraved diamond pips at every 30-degree zodiacal division.
     const pipR = R * 1.096;
-    const pipSize = clamp(R * 0.0085, 1.3, 2.8);
+    const pipSize = Gallery.clamp(R * 0.0085, 1.3, 2.8);
     c.fillStyle = rgba(IVORY, 0.75);
     c.beginPath();
     for (let i = 0; i < cardinalTicks.length; i++) {
@@ -361,7 +358,7 @@
 
     c.fillStyle = rgba(GOLD, 0.9);
     c.beginPath();
-    c.arc(cx, throneBaseY - throneH * 0.42, clamp(R * 0.008, 1.2, 2.4), 0, TAU);
+    c.arc(cx, throneBaseY - throneH * 0.42, Gallery.clamp(R * 0.008, 1.2, 2.4), 0, TAU);
     c.fill();
 
     bezelCanvas = surface.canvas;
@@ -385,8 +382,8 @@
       R: R,
       // Calibrated pitch so both full-screen and small ?preview cards render
       // unmistakable, aliasing-free moire blooms.
-      ringStep: clamp(short * 0.0102, 4.6, 9.0),
-      lineStep: clamp(short * 0.0118, 5.6, 10.6),
+      ringStep: Gallery.clamp(short * 0.0102, 4.6, 9.0),
+      lineStep: Gallery.clamp(short * 0.0118, 5.6, 10.6),
       spokeCount: short < 360 ? 120 : (short < 680 ? 180 : 240),
       isSmall: isSmall,
     };
@@ -558,7 +555,7 @@
     ctx.stroke();
 
     // Delicate pivot jewel at the epicycle's axle.
-    const pinR = clamp(layout.R * 0.015, 2.0, 4.2);
+    const pinR = Gallery.clamp(layout.R * 0.015, 2.0, 4.2);
     ctx.fillStyle = '#110f14';
     ctx.strokeStyle = rgba(GOLD, 0.85);
     ctx.lineWidth = 0.9;
@@ -624,7 +621,7 @@
     ctx.stroke();
 
     // Delicate tapered star pointers anchored to the ecliptic ring.
-    const tipR = clamp(R * 0.007, 1.0, 2.2);
+    const tipR = Gallery.clamp(R * 0.007, 1.0, 2.2);
     for (let i = 0; i < reteStars.length; i++) {
       const st = reteStars[i];
       const a = angle + st.angle;
@@ -677,8 +674,8 @@
     const cy = layout.cy;
     const R = layout.R;
     const armLen = R * 0.992;
-    const waistW = clamp(R * 0.022, 2.2, 6.2);
-    const hubR = clamp(R * 0.044, 4.2, 12.5);
+    const waistW = Gallery.clamp(R * 0.022, 2.2, 6.2);
+    const hubR = Gallery.clamp(R * 0.044, 4.2, 12.5);
 
     ctx.save();
     ctx.translate(cx, cy);

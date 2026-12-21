@@ -32,19 +32,7 @@
   let floor = null;
   let veil = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Rewrites the axiom `iters` times.
   function rewrite(rule, iters) {
@@ -150,7 +138,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
 
     // Near fans, big and bright, across the floor; far fans behind them, small and faint.
@@ -191,7 +179,7 @@
       });
     }
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#16215a');
       g.addColorStop(0.45, '#0d1642');
@@ -199,7 +187,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    shafts = layer(ctx, function (c) {
+    shafts = Gallery.layer(ctx, function (c) {
       // Slanted columns of light falling from the surface.
       for (let i = 0; i < 6; i++) {
         const x0 = ((i + 0.4) / 6) * w + rng.range(-0.05, 0.05) * w;
@@ -220,7 +208,7 @@
         c.fill();
       }
     });
-    floor = layer(ctx, function (c) {
+    floor = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#04071a';
       c.beginPath();
       c.moveTo(0, h);
@@ -230,7 +218,7 @@
       c.lineTo(w, h);
       c.fill();
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 2, 12, 0.66)');
@@ -241,7 +229,7 @@
 
   // Poses a tree at `time` (sway) and draws it grown to `time` (growth).
   function drawTree(ctx, t, time) {
-    const g = clamp((time - t.delay) / GROW_SECONDS, 0, 1);
+    const g = Gallery.clamp((time - t.delay) / GROW_SECONDS, 0, 1);
     if (g <= 0) return;
     // Growth distance: all tips advance together, easing as the fan nears full height.
     const G = t.maxDist * Math.pow(g, 0.9) * t.speed * 1.02;
@@ -264,7 +252,7 @@
       const ey = sy + Math.sin(a) * t.len[i];
       t.EX[i] = ex;
       t.EY[i] = ey;
-      const f = clamp((G - t.dist0[i]) / t.len[i], 0, 1);
+      const f = Gallery.clamp((G - t.dist0[i]) / t.len[i], 0, 1);
       if (f <= 0) continue;
       const px = sx + (ex - sx) * f;
       const py = sy + (ey - sy) * f;

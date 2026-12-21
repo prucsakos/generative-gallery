@@ -86,14 +86,11 @@
     alpha: 0,
   };
 
-  function clamp(v, lo, hi) {
-    return v < lo ? lo : v > hi ? hi : v;
-  }
 
   function rgbStr(c, alpha) {
-    const r = Math.round(clamp(c[0], 0, 255));
-    const g = Math.round(clamp(c[1], 0, 255));
-    const b = Math.round(clamp(c[2], 0, 255));
+    const r = Math.round(Gallery.clamp(c[0], 0, 255));
+    const g = Math.round(Gallery.clamp(c[1], 0, 255));
+    const b = Math.round(Gallery.clamp(c[2], 0, 255));
     if (alpha === undefined) {
       return 'rgb(' + r + ',' + g + ',' + b + ')';
     }
@@ -102,9 +99,9 @@
 
   function jitterColor(rgb, delta) {
     return [
-      clamp(rgb[0] + delta[0], 0, 255),
-      clamp(rgb[1] + delta[1], 0, 255),
-      clamp(rgb[2] + delta[2], 0, 255),
+      Gallery.clamp(rgb[0] + delta[0], 0, 255),
+      Gallery.clamp(rgb[1] + delta[1], 0, 255),
+      Gallery.clamp(rgb[2] + delta[2], 0, 255),
     ];
   }
 
@@ -112,7 +109,7 @@
     // Slightly favour luminous amber, copper, and garnet near the central nave,
     // and deeper plum & nocturnal burgundy along the vaulted outer margins.
     const distFromCenter = Math.hypot((u - 0.5) * 1.35, (v - 0.5) * 1.15);
-    const centerBias = clamp(1 - distFromCenter, 0, 1);
+    const centerBias = Gallery.clamp(1 - distFromCenter, 0, 1);
 
     let total = 0;
     const weights = [];
@@ -174,8 +171,8 @@
     let amberCount = 0;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const hu = clamp((c + 0.5 + rng.range(-0.3, 0.3)) / cols, 0.04, 0.96);
-        const hv = clamp((r + 0.5 + rng.range(-0.3, 0.3)) / rows, 0.04, 0.96);
+        const hu = Gallery.clamp((c + 0.5 + rng.range(-0.3, 0.3)) / cols, 0.04, 0.96);
+        const hv = Gallery.clamp((r + 0.5 + rng.range(-0.3, 0.3)) / rows, 0.04, 0.96);
         const type = pickGlassType(rng, hu, hv);
         if (type.name === 'warm-amber') amberCount++;
 
@@ -231,8 +228,8 @@
       const bayU = (i + 0.5) / CANDLE_COUNT;
       const bayV = i % 2 === 0 ? 0.42 : 0.62;
       candles.push({
-        baseU: clamp(bayU + rng.range(-0.08, 0.08), 0.14, 0.86),
-        baseV: clamp(bayV + rng.range(-0.1, 0.1), 0.2, 0.8),
+        baseU: Gallery.clamp(bayU + rng.range(-0.08, 0.08), 0.14, 0.86),
+        baseV: Gallery.clamp(bayV + rng.range(-0.1, 0.1), 0.2, 0.8),
         ampU: rng.range(0.12, 0.22),
         ampV: rng.range(0.14, 0.24),
         fU: rng.range(0.09, 0.17),
@@ -324,8 +321,8 @@
         c.ampV *
           (0.74 * Math.cos(time * c.freqV + c.phaseV) +
             0.26 * Math.sin(time * c.freq2V + c.phase2V));
-      c.x = clamp(u, 0.015, 0.985) * w;
-      c.y = clamp(v, 0.015, 0.985) * h;
+      c.x = Gallery.clamp(u, 0.015, 0.985) * w;
+      c.y = Gallery.clamp(v, 0.015, 0.985) * h;
     }
 
     // Two gentle pairwise repulsion passes keep every stained-glass pane
@@ -462,8 +459,8 @@
 
     for (let i = 0; i < candles.length; i++) {
       const c = candles[i];
-      const u = clamp(c.baseU + c.ampU * Math.sin(time * c.fU + c.pU), 0.08, 0.92);
-      const v = clamp(c.baseV + c.ampV * Math.cos(time * c.fV + c.pV), 0.1, 0.9);
+      const u = Gallery.clamp(c.baseU + c.ampU * Math.sin(time * c.fU + c.pU), 0.08, 0.92);
+      const v = Gallery.clamp(c.baseV + c.ampV * Math.cos(time * c.fV + c.pV), 0.1, 0.9);
       const flicker =
         0.82 +
         0.1 * Math.sin(time * c.f1 + c.p1) +
@@ -530,7 +527,7 @@
 
     const dirLen = Math.hypot(dirX, dirY);
     return {
-      level: clamp(total, 0, 1.45),
+      level: Gallery.clamp(total, 0, 1.45),
       dx: dirLen > 1e-4 ? dirX / dirLen : 0,
       dy: dirLen > 1e-4 ? dirY / dirLen : -1,
     };
@@ -547,7 +544,7 @@
 
   function evaluateGlassColors(mat, light, density) {
     // Ambient glow keeps unlit stained glass richly legible in dark cathedral tones.
-    const l = clamp(light / density, 0, 1.35);
+    const l = Gallery.clamp(light / density, 0, 1.35);
     let edgeRgb;
     let midRgb;
     let coreRgb;
@@ -563,7 +560,7 @@
       midRgb = Gallery.mix(mat.base, mat.lit, t * 0.92);
       coreRgb = Gallery.mix(mat.lit, mat.core, 0.2 + t * 0.72);
     } else {
-      const t = clamp((l - 1.0) / 0.35, 0, 1);
+      const t = Gallery.clamp((l - 1.0) / 0.35, 0, 1);
       edgeRgb = Gallery.mix(mat.base, mat.lit, 0.12 + t * 0.35);
       midRgb = Gallery.mix(mat.lit, mat.core, 0.15 + t * 0.42);
       coreRgb = Gallery.mix(mat.core, [255, 232, 178], t * 0.55);
@@ -584,7 +581,7 @@
     const colors = evaluateGlassColors(cell.material, illum.level, cell.glassDensity);
 
     // Offset the internal transmitted-light core slightly toward the nearest candle.
-    const shift = Math.min(cell.inradius * 0.42, cell.radius * 0.28) * clamp(illum.level * 0.95, 0.08, 1);
+    const shift = Math.min(cell.inradius * 0.42, cell.radius * 0.28) * Gallery.clamp(illum.level * 0.95, 0.08, 1);
     const gx = cell.cx + illum.dx * shift;
     const gy = cell.cy + illum.dy * shift;
 
@@ -609,7 +606,7 @@
       const sheenR = cell.inradius * 0.62;
       const sx = cell.cx + (illum.dx * 0.55 + Math.cos(cell.sheenAngle) * cell.sheenBias) * cell.inradius * 0.45;
       const sy = cell.cy + (illum.dy * 0.55 + Math.sin(cell.sheenAngle) * cell.sheenBias) * cell.inradius * 0.45;
-      const sheenAlpha = clamp((illum.level - 0.16) * (cell.material.isAmber ? 0.3 : 0.2), 0, 0.28);
+      const sheenAlpha = Gallery.clamp((illum.level - 0.16) * (cell.material.isAmber ? 0.3 : 0.2), 0, 0.28);
 
       const sheen = ctx.createRadialGradient(sx, sy, 0, sx, sy, sheenR);
       sheen.addColorStop(0, rgbStr(cell.material.bevel, sheenAlpha));
@@ -621,7 +618,7 @@
     }
 
     // Inner bevelled glass highlights along polygon edges catching the candlelight.
-    const insetFrac = clamp((cameWidth * 1.15) / Math.max(cell.inradius, 8), 0.065, 0.22);
+    const insetFrac = Gallery.clamp((cameWidth * 1.15) / Math.max(cell.inradius, 8), 0.065, 0.22);
     const len = poly.length;
 
     ctx.lineCap = 'round';
@@ -644,14 +641,14 @@
       // Edges facing toward the candle catch a luminous warm bevel rim;
       // opposite edges catch a faint internal refraction edge.
       if (facing > 0.06 && illum.level > 0.12) {
-        const rimAlpha = clamp(facing * illum.level * (cell.material.isAmber ? 0.52 : 0.38), 0, 0.48);
+        const rimAlpha = Gallery.clamp(facing * illum.level * (cell.material.isAmber ? 0.52 : 0.38), 0, 0.48);
         ctx.strokeStyle = rgbStr(cell.material.bevel, rimAlpha);
         ctx.beginPath();
         ctx.moveTo(ix0, iy0);
         ctx.lineTo(ix1, iy1);
         ctx.stroke();
       } else if (facing < -0.35 && illum.level > 0.38) {
-        const backAlpha = clamp((-facing - 0.35) * illum.level * 0.18, 0, 0.16);
+        const backAlpha = Gallery.clamp((-facing - 0.35) * illum.level * 0.18, 0, 0.16);
         ctx.strokeStyle = rgbStr(colors.core, backAlpha);
         ctx.beginPath();
         ctx.moveTo(ix0, iy0);
@@ -675,7 +672,7 @@
         light.y,
         light.radius * 0.95
       );
-      const a = clamp(0.19 * light.intensity, 0, 0.28);
+      const a = Gallery.clamp(0.19 * light.intensity, 0, 0.28);
       glow.addColorStop(0, 'rgba(248, 198, 114, ' + a.toFixed(3) + ')');
       glow.addColorStop(0.35, 'rgba(224, 138, 46, ' + (a * 0.52).toFixed(3) + ')');
       glow.addColorStop(0.7, 'rgba(143, 29, 50, ' + (a * 0.22).toFixed(3) + ')');
@@ -719,7 +716,7 @@
       const cell = cells[i];
       const poly = cell.poly;
       if (!poly || poly.length < 3) continue;
-      const glint = clamp(0.05 + cell.light * 0.16, 0.05, 0.24);
+      const glint = Gallery.clamp(0.05 + cell.light * 0.16, 0.05, 0.24);
       ctx.strokeStyle = 'rgba(196, 126, 86, ' + glint.toFixed(3) + ')';
       tracePolygon(ctx, poly);
       ctx.stroke();
@@ -750,7 +747,7 @@
 
         const illum = sampleIllumination(pt.x, pt.y);
         if (illum.level > 0.22) {
-          const ga = clamp((illum.level - 0.18) * 0.48, 0, 0.55);
+          const ga = Gallery.clamp((illum.level - 0.18) * 0.48, 0, 0.55);
           ctx.fillStyle = 'rgba(245, 193, 108, ' + ga.toFixed(3) + ')';
           ctx.beginPath();
           ctx.arc(
@@ -782,7 +779,7 @@
         light.y,
         light.radius * 0.72
       );
-      const a = clamp(0.065 * light.intensity, 0, 0.095);
+      const a = Gallery.clamp(0.065 * light.intensity, 0, 0.095);
       halo.addColorStop(0, 'rgba(245, 193, 108, ' + a.toFixed(3) + ')');
       halo.addColorStop(0.5, 'rgba(184, 103, 62, ' + (a * 0.35).toFixed(3) + ')');
       halo.addColorStop(1, 'rgba(10, 7, 11, 0)');
@@ -807,7 +804,7 @@
 
       const env = Math.sin((Math.PI * m.age) / m.life);
       const illum = sampleIllumination(mx, m.y);
-      const brightness = clamp(0.18 + illum.level * 0.72, 0.18, 1);
+      const brightness = Gallery.clamp(0.18 + illum.level * 0.72, 0.18, 1);
       const alpha = env * brightness * 0.52;
       if (alpha < 0.015) continue;
 
@@ -837,7 +834,7 @@
 
   function draw(ctx, size, dt, time) {
     const short = Math.min(size.width, size.height);
-    const cameWidth = clamp(short * 0.0052, 2.2, 5.2);
+    const cameWidth = Gallery.clamp(short * 0.0052, 2.2, 5.2);
 
     updateSeedPositions(size, time);
     computeVoronoiCells(size);

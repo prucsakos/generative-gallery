@@ -29,15 +29,6 @@
   let lights = [];
   let phase = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -47,12 +38,12 @@
     phase = rng.range(0, TAU);
     lights = [];
     for (let k = 0; k < LIGHTS; k++) lights.push({ u: rng.range(-1, 1), v: rng.range(0.04, 0.12) * (rng.next() < 0.5 ? -1 : 1), s: rng.range(0.8, 1.6) });
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#050507';
       c.fillRect(0, 0, w, h);
     });
     // The fixed web never moves, so it is drawn once.
-    webA = layer(ctx, function (c) {
+    webA = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#050507';
       c.fillRect(0, 0, w, h);
       c.lineWidth = Math.max(1.2, 1.8 * unit);
@@ -70,7 +61,7 @@
     bc.lineWidth = Math.max(1.2, 1.8 * unit);
     bc.strokeStyle = 'rgba(238, 232, 218, 0.34)';
     bc.stroke(gridPath(0, SPACING * unit, 0, side / 2, side / 2));
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.38, w / 2, h / 2, Math.hypot(w, h) * 0.6);
       g.addColorStop(0, 'rgba(3, 3, 5, 0)');
       g.addColorStop(1, 'rgba(3, 3, 5, 0.7)');

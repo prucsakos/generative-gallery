@@ -56,19 +56,7 @@
     return [v[0] / m, v[1] / m, v[2] / m];
   })();
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // One fern of frost: a stem with paired side branches, each of which branches again.
   function fern(c, x, y, ang, len, depth) {
@@ -91,7 +79,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
 
     // The points. The pins run along the top, closer together than the cloth is wide.
@@ -172,7 +160,7 @@
     wavePhase = rng.range(0, TAU);
 
     // The frosted window: a warm light behind pale glass, a dark frame with a cross of bars.
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#3a2819');
       g.addColorStop(1, '#170e08');
@@ -225,7 +213,7 @@
       });
     }
     for (let wv = 0; wv < FROST_WAVES; wv++) {
-      frostLayers.push(layer(ctx, function (c) {
+      frostLayers.push(Gallery.layer(ctx, function (c) {
         c.lineCap = 'round';
         c.lineWidth = 0.9 * unit;
         c.strokeStyle = 'rgba(246, 232, 206, 0.55)';
@@ -243,7 +231,7 @@
         c.stroke();
       }));
     }
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(8, 4, 2, 0.7)');
@@ -326,7 +314,7 @@
     ctx.globalAlpha = 1;
     ctx.drawImage(backdrop, 0, 0, size.width, size.height);
     for (let wv = 0; wv < FROST_WAVES; wv++) {
-      const f = clamp((time - 1 - (wv * FROST_SECONDS) / FROST_WAVES) / (FROST_SECONDS / FROST_WAVES), 0, 1);
+      const f = Gallery.clamp((time - 1 - (wv * FROST_SECONDS) / FROST_WAVES) / (FROST_SECONDS / FROST_WAVES), 0, 1);
       if (f <= 0) continue;
       ctx.globalAlpha = f * f * (3 - 2 * f);
       ctx.drawImage(frostLayers[wv], 0, 0, size.width, size.height);

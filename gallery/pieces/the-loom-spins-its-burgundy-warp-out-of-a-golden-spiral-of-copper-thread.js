@@ -37,15 +37,6 @@
   const sx = new Float32Array(SEEDS);
   const sy = new Float32Array(SEEDS);
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -56,7 +47,7 @@
     clock = 0;
     // The outermost seed lies out past the corners, so the cloth fills the window.
     scale = (Math.hypot(w, h) * 0.5) / Math.sqrt(SEEDS);
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
       g.addColorStop(0, '#2a0f22');
       g.addColorStop(0.6, '#150812');

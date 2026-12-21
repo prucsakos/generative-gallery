@@ -34,15 +34,6 @@
   let h = 0;
   let clock = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function colour(t) {
     t = Math.min(1, Math.max(0, t));
@@ -166,7 +157,7 @@
     front = makeCloth(54, 30, -w * 0.03, w * 1.06, -h * 0.04, h * 0.78, 40 * unit, 9, rng.range(0, 6));
     for (let s = 0; s < 260; s++) stepBoth(); // settle under gravity before it is shown
 
-    sea = layer(ctx, function (c) {
+    sea = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0a0620');
       g.addColorStop(0.55, '#1a0f3c');
@@ -195,7 +186,7 @@
       c.fillStyle = glow;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(4, 1, 12, 0.6)');

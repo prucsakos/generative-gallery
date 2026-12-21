@@ -39,15 +39,6 @@
   const pull = new Float32Array(SEEDS);
   const colours = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -74,7 +65,7 @@
       const b = 140 - 80 * f;
       colours.push('rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')');
     }
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.55);
       g.addColorStop(0, '#0d1816');
       g.addColorStop(1, '#030706');

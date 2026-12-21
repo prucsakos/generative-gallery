@@ -40,9 +40,6 @@
   let frameNo = 0;
   const COLOURS = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
   function neonAt(t) {
     const k = ((t % 1) + 1) % 1 * NEON.length;
@@ -54,15 +51,6 @@
   }
   for (let b = 0; b < BUCKETS; b++) COLOURS.push(neonAt((b + 0.5) / BUCKETS));
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function respawn(i, anywhere) {
     const u = ROW[i];
@@ -78,9 +66,9 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     rng = Gallery.createRandom(seed);
-    n = thumb ? 1800 : Math.round(clamp((w * h) / 140, 3000, 9000));
+    n = thumb ? 1800 : Math.round(Gallery.clamp((w * h) / 140, 3000, 9000));
     X = new Float32Array(n);
     Y = new Float32Array(n);
     PX = new Float32Array(n);
@@ -91,7 +79,7 @@
     BUCKET = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       ROW[i] = rng.next();
-      BUCKET[i] = clamp((ROW[i] * BUCKETS) | 0, 0, BUCKETS - 1);
+      BUCKET[i] = Gallery.clamp((ROW[i] * BUCKETS) | 0, 0, BUCKETS - 1);
       respawn(i, true);
     }
 
@@ -114,14 +102,14 @@
       });
     }
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
       g.addColorStop(0, '#0b0714');
       g.addColorStop(1, '#030207');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.34, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 0, 4, 0.7)');

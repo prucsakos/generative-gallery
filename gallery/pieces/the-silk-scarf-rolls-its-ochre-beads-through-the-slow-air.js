@@ -31,15 +31,6 @@
   let bg = null;
   let veil = null;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function buildColors() {
     colors = [];
@@ -73,14 +64,14 @@
       c.y -= h * 0.06;
       c.tint = rng.range(-0.1, 0.1);
     }
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.55);
       g.addColorStop(0, '#2a150f');
       g.addColorStop(1, '#100805');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       g.addColorStop(0, 'rgba(0, 0, 0, 0)');
       g.addColorStop(1, 'rgba(8, 3, 2, 0.7)');

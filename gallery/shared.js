@@ -1058,6 +1058,28 @@
     ctx.drawImage(canvas, 0, 0, size.width, size.height);
   }
 
+  // Makes an offscreen canvas the size of the piece's canvas, with the same transform, and paints on it once with
+  // paint(context). Pieces use it for static layers (a background, a vignette, a rock) that are drawn again every frame.
+  function layer(ctx, paint) {
+    const canvas = document.createElement('canvas');
+    canvas.width = ctx.canvas.width;
+    canvas.height = ctx.canvas.height;
+    const c = canvas.getContext('2d');
+    c.setTransform(ctx.getTransform());
+    paint(c);
+    return canvas;
+  }
+
+  // Limits a number to [low, high].
+  function clamp(value, low, high) {
+    return value < low ? low : value > high ? high : value;
+  }
+
+  // Linear blend of two numbers, with t from 0 to 1.
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
   // Wraps a value into [0, limit), so grids and windows can be read at their edges.
   function wrap(value, limit) {
     return ((value % limit) + limit) % limit;
@@ -2077,6 +2099,9 @@
     createPixelBuffer: createPixelBuffer,
     drawStretched: drawStretched,
     mix: mix,
+    layer: layer,
+    clamp: clamp,
+    lerp: lerp,
     drawChevron: drawChevron,
     drawLSystemGrowth: drawLSystemGrowth,
     strokeTruchetArcs: strokeTruchetArcs,

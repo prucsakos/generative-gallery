@@ -46,15 +46,6 @@
   let ringId = 0;
   let bg = null;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function addRing(time) {
     rings.push({ x: rng.range(0.08, 0.92) * w, y: rng.range(0.08, 0.92) * h, t0: time, id: ++ringId, ink: Math.floor(rng.next() * INKS.length), r: 0 });
@@ -84,7 +75,7 @@
     addRing(0);
     addRing(-3);
     nextDrop = DROP_EVERY;
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
       g.addColorStop(0, '#f3e8d4');
       g.addColorStop(1, '#e4d3b8');

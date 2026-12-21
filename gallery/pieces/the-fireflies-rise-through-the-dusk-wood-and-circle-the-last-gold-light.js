@@ -41,15 +41,6 @@
   const warmth = new Float32Array(COUNT);
   const colours = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function release(i, anywhere) {
     px[i] = rng.range(0, w);
@@ -99,7 +90,7 @@
     trailCtx.lineCap = 'round';
     debt = 0;
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#050a07');
       g.addColorStop(0.65, '#0d1a10');
@@ -112,7 +103,7 @@
       c.fillStyle = sun;
       c.fillRect(0, 0, w, h);
     });
-    trunks = layer(ctx, function (c) {
+    trunks = Gallery.layer(ctx, function (c) {
       for (let k = 0; k < TRUNKS; k++) {
         const x = ((k + rng.range(0.1, 0.9)) / TRUNKS) * w;
         const wd = rng.range(10, 40) * unit * (0.6 + 0.8 * rng.next());

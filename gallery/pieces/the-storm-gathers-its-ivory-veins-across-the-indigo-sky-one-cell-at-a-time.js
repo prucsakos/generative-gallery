@@ -41,15 +41,6 @@
   let fMap = null;
   let clock = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function dropSeed() {
     const cx = 4 + Math.floor(rng.next() * (gw - 8));
@@ -82,7 +73,7 @@
     seeded = 0;
     lastF = -1;
     for (let k = 0; k < 9; k++) dropSeed();
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       g.addColorStop(0, 'rgba(0, 0, 0, 0)');
       g.addColorStop(1, 'rgba(4, 3, 24, 0.6)');

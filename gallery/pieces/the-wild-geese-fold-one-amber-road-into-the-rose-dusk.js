@@ -67,15 +67,6 @@
   let sky = null;
   let birds = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Amber at the start of the line, rose in the middle, wine at the end.
   function hue(t) {
@@ -101,7 +92,7 @@
       px[d] = mx + ((xs[d] + 0.5) / SIDE) * (w - 2 * mx);
       py[d] = my + ((ys[d] + 0.5) / SIDE) * (h - 2 * my);
     }
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#030203');
       g.addColorStop(0.7, '#0a0407');

@@ -42,9 +42,6 @@
   let strokeStyle = null;
   let drawn = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
   function layer(ctx, paint) {
     const canvas = document.createElement('canvas');
@@ -62,7 +59,7 @@
     // The machine's reach is wider than tall, so the rosettes fill the window; the circles are
     // turned on a slightly stretched plate.
     reachY = h * 0.5;
-    reachX = clamp(w * 0.5, reachY, reachY * 1.7);
+    reachX = Gallery.clamp(w * 0.5, reachY, reachY * 1.7);
     drawn = 0;
 
     sheet = layer(ctx);

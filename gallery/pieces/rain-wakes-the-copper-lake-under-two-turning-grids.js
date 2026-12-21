@@ -36,24 +36,12 @@
   let burgundyStroke = null;
   let copperStroke = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.8, 1.5);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.8, 1.5);
     const rng = Gallery.createRandom(seed);
     theta0 = rng.range(0.2, 1.2);
 
@@ -65,7 +53,7 @@
       t += rng.range(0.4, 2.1) / RAIN_RATE;
     }
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, '#12050f');
       g.addColorStop(0.55, '#0d030b');
@@ -76,8 +64,8 @@
 
     // The brushed look: fine horizontal streaks of light and dark laid over the whole pane, plus
     // the soft vignette that fades the corners.
-    brush = layer(ctx, function (c) {
-      const n = Math.round(clamp((w * h) / 900, 500, 2200));
+    brush = Gallery.layer(ctx, function (c) {
+      const n = Math.round(Gallery.clamp((w * h) / 900, 500, 2200));
       for (let i = 0; i < n; i++) {
         const y = rng.next() * h;
         const x = rng.next() * w;

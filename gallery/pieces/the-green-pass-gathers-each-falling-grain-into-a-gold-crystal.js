@@ -42,22 +42,7 @@
   let ramp = null;
   let dirty = false;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Colour along the path from the ridge: green, sage, olive, gold.
   const STOPS = [
@@ -74,8 +59,8 @@
       while (k < STOPS.length - 1 && t > STOPS[k][0]) k++;
       const a = STOPS[k - 1];
       const b = STOPS[k];
-      const f = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
-      for (let c = 0; c < 3; c++) ramp[i * 3 + c] = mix(a[1][c], b[1][c], f);
+      const f = Gallery.clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+      for (let c = 0; c < 3; c++) ramp[i * 3 + c] = Gallery.lerp(a[1][c], b[1][c], f);
     }
   }
 
@@ -86,7 +71,7 @@
 
   function place(x, y, dist) {
     occ[y * gw + x] = dist + 1;
-    const t = clamp(dist / (gh * 0.8), 0, 1);
+    const t = Gallery.clamp(dist / (gh * 0.8), 0, 1);
     const k = ((t * 255) | 0) * 3;
     const o = (y * gw + x) * 4;
     image.data[o] = ramp[k];
@@ -100,7 +85,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     rng = Gallery.createRandom(seed);
     buildRamp();
     const cellPx = CELL * unit * (thumb ? 2.2 : 1);
@@ -121,7 +106,7 @@
     image.data.fill(0);
     topRow = gh;
     for (let i = 0; i < SEEDS; i++) {
-      const x = clamp(Math.round(((i + 0.5) / SEEDS) * gw + rng.range(-0.25, 0.25) * (gw / SEEDS)), 2, gw - 3);
+      const x = Gallery.clamp(Math.round(((i + 0.5) / SEEDS) * gw + rng.range(-0.25, 0.25) * (gw / SEEDS)), 2, gw - 3);
       place(x, ridgeRow[x] - 1, 0);
     }
 
@@ -144,7 +129,7 @@
       });
     }
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0b1411');
       g.addColorStop(0.65, '#15241d');
@@ -182,7 +167,7 @@
       c.lineTo(w, h);
       c.fill();
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(3, 7, 5, 0.66)');

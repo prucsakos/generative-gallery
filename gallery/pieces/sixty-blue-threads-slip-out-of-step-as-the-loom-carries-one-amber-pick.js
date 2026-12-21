@@ -34,29 +34,17 @@
   const SU = new Float32Array(POINTS + 1);
   const SV = new Float32Array(POINTS + 1);
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
     phase0 = [rng.range(0, TAU), rng.range(0, TAU)];
     for (let i = 0; i <= POINTS; i++) U[i] = (i / POINTS) * TAU;
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#060a1c');
       g.addColorStop(1, '#02030c');
@@ -74,7 +62,7 @@
         c.fillRect(x, 0, i % 8 === 0 ? 1.2 * unit : 0.8 * unit, h);
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(1, 2, 8, 0.7)');
@@ -108,7 +96,7 @@
     const px = phase0[0] + time * 0.045;
     const py = phase0[1] + time * 0.033;
 
-    const woven = clamp(time / WEAVE_SECONDS, 0, 1);
+    const woven = Gallery.clamp(time / WEAVE_SECONDS, 0, 1);
     const count = Math.max(1, Math.floor(THREADS * (woven * woven * (3 - 2 * woven))));
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineJoin = 'round';

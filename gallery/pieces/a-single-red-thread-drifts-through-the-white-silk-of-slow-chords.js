@@ -31,26 +31,14 @@
   let phase = 0;
   let veil = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     phase = Gallery.createRandom(seed).range(0, TAU);
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 0, 0, 0.75)');
@@ -93,7 +81,7 @@
     ctx.fillStyle = '#030303';
     ctx.fillRect(0, 0, size.width, size.height);
 
-    const f = clamp(time / DRIFT_SECONDS, 0, 1);
+    const f = Gallery.clamp(time / DRIFT_SECONDS, 0, 1);
     const eased = f * f * (3 - 2 * f);
     const m = START_M + (END_M - START_M) * eased + 0.03 * Math.sin(time * 0.11);
 

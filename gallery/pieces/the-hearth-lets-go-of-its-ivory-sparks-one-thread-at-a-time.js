@@ -38,22 +38,7 @@
   let frameNo = 0;
   let pool = POOL;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function lattice(x, y, z) {
     return vals[perm[(perm[(perm[x & 255] + y) & 255] + z) & 255]];
@@ -68,9 +53,9 @@
     const u = fade(x - xi);
     const v = fade(y - yi);
     const t = fade(z - zi);
-    const a = mix(mix(lattice(xi, yi, zi), lattice(xi + 1, yi, zi), u), mix(lattice(xi, yi + 1, zi), lattice(xi + 1, yi + 1, zi), u), v);
-    const b = mix(mix(lattice(xi, yi, zi + 1), lattice(xi + 1, yi, zi + 1), u), mix(lattice(xi, yi + 1, zi + 1), lattice(xi + 1, yi + 1, zi + 1), u), v);
-    return mix(a, b, t);
+    const a = Gallery.lerp(Gallery.lerp(lattice(xi, yi, zi), lattice(xi + 1, yi, zi), u), Gallery.lerp(lattice(xi, yi + 1, zi), lattice(xi + 1, yi + 1, zi), u), v);
+    const b = Gallery.lerp(Gallery.lerp(lattice(xi, yi, zi + 1), lattice(xi + 1, yi, zi + 1), u), Gallery.lerp(lattice(xi, yi + 1, zi + 1), lattice(xi + 1, yi + 1, zi + 1), u), v);
+    return Gallery.lerp(a, b, t);
   }
 
   // The flow angle at a point: three noise layers, each drifting at its own pace.
@@ -83,7 +68,7 @@
   }
 
   function fire(time) {
-    const f = clamp(1 - time / FIRE_SECONDS, 0, 1);
+    const f = Gallery.clamp(1 - time / FIRE_SECONDS, 0, 1);
     return Math.pow(f, 1.5);
   }
 
@@ -105,7 +90,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     rng = Gallery.createRandom(seed);
     perm = new Uint8Array(256);
     for (let i = 0; i < 256; i++) perm[i] = i;
@@ -132,7 +117,7 @@
     spawnDebt = 0;
     frameNo = 0;
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0a0f30');
       g.addColorStop(0.6, '#0c1340');
@@ -140,7 +125,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(2, 3, 14, 0.7)');
@@ -197,7 +182,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const step = clamp(time - clock, 0, 0.1);
+    const step = Gallery.clamp(time - clock, 0, 0.1);
     clock = time;
     advance(step, time);
 
@@ -234,7 +219,7 @@
         const x0 = hx[i * TAIL + hd];
         const y0 = hy[i * TAIL + hd];
         const fall = 1 - s / TAIL;
-        const b = clamp((warm * fall * fall * BUCKETS) | 0, 0, BUCKETS - 1);
+        const b = Gallery.clamp((warm * fall * fall * BUCKETS) | 0, 0, BUCKETS - 1);
         paths[b].moveTo(x0, y0);
         paths[b].lineTo(x1, y1);
         x1 = x0;
@@ -253,7 +238,7 @@
     for (let i = 0; i < pool; i++) {
       if (!live[i]) continue;
       const k = age[i] / life[i];
-      ctx.globalAlpha = clamp(Math.pow(1 - k, 1.4) * Math.min(1, age[i] * 3), 0, 1) * 0.9;
+      ctx.globalAlpha = Gallery.clamp(Math.pow(1 - k, 1.4) * Math.min(1, age[i] * 3), 0, 1) * 0.9;
       const r = (0.8 + 0.9 * (1 - k)) * unit;
       ctx.fillRect(px[i] - r, py[i] - r, r * 2, r * 2);
     }

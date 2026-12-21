@@ -38,15 +38,6 @@
   let fadeDebt = 0;
   let unit = 1;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function constants(t) {
     return {
@@ -89,7 +80,7 @@
     x = 0.1;
     y = 0.1;
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0c0806');
       g.addColorStop(0.55, '#1c120c');
@@ -97,7 +88,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    ridges = layer(ctx, function (c) {
+    ridges = Gallery.layer(ctx, function (c) {
       ridge(c, w, h, h * 0.78, h * 0.3, 0.5, 'rgba(58, 36, 24, 0.9)', rng);
       ridge(c, w, h, h * 0.9, h * 0.3, 0.45, 'rgba(30, 18, 12, 0.96)', rng);
       ridge(c, w, h, h * 1.02, h * 0.25, 0.4, 'rgba(12, 7, 5, 1)', rng);

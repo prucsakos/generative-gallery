@@ -24,15 +24,6 @@
   let veil = null;
   let unit = 1;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     const w = size.width;
@@ -91,7 +82,7 @@
       c.small = Math.min(1, Math.max(0, 1 - c.r / (Math.min(w, h) * 0.05)));
     }
 
-    veil = layer(ctx, function (v) {
+    veil = Gallery.layer(ctx, function (v) {
       const g = v.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       g.addColorStop(0, 'rgba(0, 0, 0, 0)');
       g.addColorStop(1, 'rgba(2, 3, 8, 0.72)');

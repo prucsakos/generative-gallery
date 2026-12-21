@@ -32,19 +32,7 @@
   let ridges = null;
   let flakes = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function ridge(c, base, height, rough, fill, rim) {
     const p1 = rng.range(0, TAU);
@@ -105,7 +93,7 @@
       });
     }
 
-    ridges = layer(ctx, function (c) {
+    ridges = Gallery.layer(ctx, function (c) {
       ridge(c, h * 0.8, h * 0.28, 0.5, 'rgba(14, 8, 12, 0.96)', 'rgba(232, 120, 120, 0.35)');
       ridge(c, h * 0.92, h * 0.28, 0.45, 'rgba(6, 3, 6, 0.98)', 'rgba(236, 160, 100, 0.25)');
       ridge(c, h * 1.04, h * 0.24, 0.4, 'rgb(2, 1, 3)', 'rgba(0,0,0,0)');
@@ -135,9 +123,9 @@
     for (let y = 0; y < gh; y++) {
       const row = y * gw;
       // Light is strongest at the horizon, and fades into black toward the top.
-      const up = clamp((hz - y) / hz, 0, 1);
+      const up = Gallery.clamp((hz - y) / hz, 0, 1);
       const fade = y > hz ? 1 : Math.pow(1 - up, 1.5) * 0.95 + 0.05;
-      const warm = clamp(1 - up * 1.3, 0, 1); // 1 amber at the horizon, 0 rose higher up
+      const warm = Gallery.clamp(1 - up * 1.3, 0, 1); // 1 amber at the horizon, 0 rose higher up
       const r0 = 236 + 19 * warm;
       const g0 = 96 + 78 * warm;
       const b0 = 120 - 54 * warm;
@@ -154,11 +142,11 @@
         const m = Math.abs(f - 0.5) * 2; // 0 on a contour line
         const line = Math.exp(-m * m * 70);
         const glow = 0.5 + 0.5 * v;
-        const k = clamp((line * 0.85 + glow * glow * 0.3) * fade, 0, 1);
+        const k = Gallery.clamp((line * 0.85 + glow * glow * 0.3) * fade, 0, 1);
         pixels[row + x] = 0xff000000 |
-          ((clamp((b0 * k) | 0, 0, 255)) << 16) |
-          ((clamp((g0 * k) | 0, 0, 255)) << 8) |
-          clamp((r0 * k) | 0, 0, 255);
+          ((Gallery.clamp((b0 * k) | 0, 0, 255)) << 16) |
+          ((Gallery.clamp((g0 * k) | 0, 0, 255)) << 8) |
+          Gallery.clamp((r0 * k) | 0, 0, 255);
       }
     }
     sctx.putImageData(image, 0, 0);

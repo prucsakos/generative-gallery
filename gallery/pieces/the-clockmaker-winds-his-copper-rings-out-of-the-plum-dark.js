@@ -43,26 +43,11 @@
   let rng = null;
   let lastTime = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
   function smooth(a, b, v) {
-    const u = clamp((v - a) / (b - a), 0, 1);
+    const u = Gallery.clamp((v - a) / (b - a), 0, 1);
     return u * u * (3 - 2 * u);
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Runs the automaton: ring k from ring k-1, matching cells by angle where the counts differ.
   function grow() {
@@ -129,15 +114,15 @@
       let b;
       if (row[j]) {
         // Brushed copper from dark to bright by the light on it.
-        r = mix(96, 252, L);
-        g = mix(48, 176, L * L);
-        b = mix(30, 112, L * L);
+        r = Gallery.lerp(96, 252, L);
+        g = Gallery.lerp(48, 176, L * L);
+        b = Gallery.lerp(30, 112, L * L);
       } else {
         // Recessed plum, with burgundy in alternate rings.
         const wine = k % 3 === 0 ? 1 : 0;
-        r = mix(34, 64, L) + wine * 22;
-        g = mix(12, 22, L);
-        b = mix(34, 54, L) - wine * 8;
+        r = Gallery.lerp(34, 64, L) + wine * 22;
+        g = Gallery.lerp(12, 22, L);
+        b = Gallery.lerp(34, 54, L) - wine * 8;
       }
       dialCtx.fillStyle = 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
       dialCtx.beginPath();
@@ -151,7 +136,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     S = Math.min(w, h);
     cx = w / 2;
     cy = h / 2;
@@ -163,7 +148,7 @@
     lastTime = 0;
 
     // The dial plate: dark plum with faint concentric rules at every ring.
-    dial = layer(ctx, function (c) {
+    dial = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) / 2);
       g.addColorStop(0, '#2a0e26');
       g.addColorStop(1, '#0d0510');
@@ -181,7 +166,7 @@
     dialCtx.setTransform(ctx.getTransform());
 
     // The face: a dark band with the minute track, twelve hour marks and two copper rails.
-    face = layer(ctx, function (c) {
+    face = Gallery.layer(ctx, function (c) {
       const rIn = 0.4 * S;
       const rOut = 0.475 * S;
       c.fillStyle = 'rgba(16, 4, 18, 0.72)';
@@ -215,7 +200,7 @@
         c.stroke();
       }
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(cx, cy, S * 0.45, cx, cy, Math.hypot(w, h) * 0.6);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(6, 1, 8, 0.7)');

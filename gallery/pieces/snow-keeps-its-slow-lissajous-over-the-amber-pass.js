@@ -30,25 +30,10 @@
   let flakes = [];
   let unit = 1;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, t) {
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  }
   function css(c, a) {
     return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')';
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A ridgeline: a sum of sharp ridged waves, so it comes out as peaks and saddles. `dip` cuts
   // the notch of the pass out of the middle.
@@ -91,14 +76,14 @@
   function setup(ctx, size) {
     const w = size.width;
     const h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
 
     const far = makeRidge(rng, 0.7, 0.2, 0.17);
     const mid = makeRidge(rng, 0.82, 0.17, 0.08);
     const near = makeRidge(rng, 0.97, 0.15, 0);
 
-    back = layer(ctx, function (c) {
+    back = Gallery.layer(ctx, function (c) {
       const sky = c.createLinearGradient(0, 0, 0, h);
       sky.addColorStop(0, '#040203');
       sky.addColorStop(0.35, '#1b0a10');
@@ -115,11 +100,11 @@
       c.fillRect(0, 0, w, h);
       paintRidge(c, w, h, far, '#220d12', 'rgba(255, 140, 120, 0.5)', 1.4);
     });
-    front = layer(ctx, function (c) {
+    front = Gallery.layer(ctx, function (c) {
       paintRidge(c, w, h, mid, '#0e0508', 'rgba(255, 120, 130, 0.22)', 1.2);
       paintRidge(c, w, h, near, '#030102', 'rgba(255, 150, 120, 0.1)', 1);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h * 0.55, Math.min(w, h) * 0.3, w / 2, h * 0.55, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
@@ -128,7 +113,7 @@
     });
 
     // Five big curves, each its own ratio, colour and slow phase drift.
-    const colours = [AMBER, ROSE, mix(AMBER, PALE, 0.4), EMBER, mix(ROSE, PALE, 0.35)];
+    const colours = [AMBER, ROSE, Gallery.mix(AMBER, PALE, 0.4), EMBER, Gallery.mix(ROSE, PALE, 0.35)];
     const used = RATIOS.slice();
     ribbons = colours.map(function (col, i) {
       const pick = used.splice(Math.floor(rng.range(0, used.length)), 1)[0];
@@ -150,7 +135,7 @@
     });
 
     // Falling flakes, each with its own small Lissajous sway and drifting phase.
-    const count = thumb ? 260 : Math.round(clamp((w * h) / 1500, 450, 1300));
+    const count = thumb ? 260 : Math.round(Gallery.clamp((w * h) / 1500, 450, 1300));
     flakes = [];
     for (let i = 0; i < count; i++) {
       const z = Math.pow(rng.next(), 0.8); // 0 far, 1 near
@@ -214,7 +199,7 @@
     }
   }
 
-  const FLAKE_COLOURS = [mix(PALE, AMBER, 0.2), mix(PALE, ROSE, 0.3), mix(AMBER, ROSE, 0.5)];
+  const FLAKE_COLOURS = [Gallery.mix(PALE, AMBER, 0.2), Gallery.mix(PALE, ROSE, 0.3), Gallery.mix(AMBER, ROSE, 0.5)];
 
   function draw(ctx, size, dt, time) {
     const w = size.width;

@@ -32,9 +32,6 @@
   let veil = null;
   let lut = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
   // Heat 0..1 to colour: near black, plum, burgundy, copper, bright copper.
   const STOPS = [
@@ -54,7 +51,7 @@
       while (k < STOPS.length - 2 && t > STOPS[k + 1][0]) k++;
       const a = STOPS[k];
       const b = STOPS[k + 1];
-      const f = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+      const f = Gallery.clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
       const r = Math.round(a[1][0] + (b[1][0] - a[1][0]) * f);
       const g = Math.round(a[1][1] + (b[1][1] - a[1][1]) * f);
       const bl = Math.round(a[1][2] + (b[1][2] - a[1][2]) * f);
@@ -123,7 +120,7 @@
 
   function draw(ctx, size, dt, time) {
     // The fire sinks: strength falls, with a slow uneven flicker.
-    const sink = clamp(1 - time / SINK_SECONDS, 0, 1);
+    const sink = Gallery.clamp(1 - time / SINK_SECONDS, 0, 1);
     const strength = 0.3 + 0.7 * sink * sink;
     const flicker = 1 + 0.05 * Math.sin(time * 1.7) * Math.sin(time * 0.63);
 
@@ -152,12 +149,12 @@
         }
         // sum is about -n..n; map to 0..1, then sharpen the crests so they read as embers.
         let a = 0.5 + sum / (n * 0.9);
-        a = clamp(a, 0, 1);
+        a = Gallery.clamp(a, 0, 1);
         a = a * a * a * (1.9 - 0.9 * a); // sharpened, smooth: only the crests glow copper
         let heat = a * strength * flicker;
         // The grain shows in the bright part only.
-        heat *= 1 + (gr - 1) * clamp((heat - 0.45) * 3, 0, 1);
-        pixels[row + x] = lut[clamp((heat * 1023) | 0, 0, 1023)];
+        heat *= 1 + (gr - 1) * Gallery.clamp((heat - 0.45) * 3, 0, 1);
+        pixels[row + x] = lut[Gallery.clamp((heat * 1023) | 0, 0, 1023)];
       }
     }
     fctx.putImageData(image, 0, 0);

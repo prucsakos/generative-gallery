@@ -208,12 +208,9 @@
     return [x / len, y / len, z / len];
   }
 
-  function clamp(v, lo, hi) {
-    return v < lo ? lo : v > hi ? hi : v;
-  }
 
   function smoothstep(t) {
-    t = clamp(t, 0, 1);
+    t = Gallery.clamp(t, 0, 1);
     return t * t * (3 - 2 * t);
   }
 
@@ -434,7 +431,7 @@
     for (let r = 0; r < ROWS; r++) {
       const v = r / (ROWS - 1);
       const windWeight = 0.16 + 0.84 * smoothstep(v);
-      const hemBuoy = smoothstep(clamp((v - 0.35) / 0.65, 0, 1));
+      const hemBuoy = smoothstep(Gallery.clamp((v - 0.35) / 0.65, 0, 1));
 
       for (let c = 0; c < COLS; c++) {
         const i = idx(c, r);
@@ -481,8 +478,8 @@
             const dist = Math.sqrt(d2);
             const fall = 1 - dist / ptrRadius;
             const wgt = fall * fall;
-            const pushX = clamp(ptrVx, -900, 900) * 5.2;
-            const pushY = clamp(ptrVy, -900, 900) * 4.2;
+            const pushX = Gallery.clamp(ptrVx, -900, 900) * 5.2;
+            const pushY = Gallery.clamp(ptrVy, -900, 900) * 4.2;
             ax += pushX * wgt;
             ay += pushY * wgt;
             // Subtle billowing wave in Z as the pointer brushes across the veil.
@@ -494,9 +491,9 @@
         oy[i] = py[i];
         oz[i] = pz[i];
 
-        vx = clamp(vx + ax * dt2, -maxStep, maxStep);
-        vy = clamp(vy + ay * dt2, -maxStep, maxStep);
-        vz = clamp(vz + az * dt2, -maxStep, maxStep);
+        vx = Gallery.clamp(vx + ax * dt2, -maxStep, maxStep);
+        vy = Gallery.clamp(vy + ay * dt2, -maxStep, maxStep);
+        vz = Gallery.clamp(vz + az * dt2, -maxStep, maxStep);
 
         px[i] += vx;
         py[i] += vy;
@@ -728,7 +725,7 @@
     let avgX = 0;
     let avgY = 0;
     for (let i = 0; i < COUNT; i++) {
-      const depth = clamp(pz[i], -fov * 0.35, fov * 0.35);
+      const depth = Gallery.clamp(pz[i], -fov * 0.35, fov * 0.35);
       const scale = fov / (fov - depth);
       sx[i] = centerX + (px[i] - centerX) * scale;
       sy[i] = centerY + (py[i] - centerY) * scale;
@@ -795,7 +792,7 @@
 
     // Add luminous ivory-silver satin crest gleam.
     if (spec > 0.001) {
-      const s = clamp(spec * 0.46, 0, 0.65);
+      const s = Gallery.clamp(spec * 0.46, 0, 0.65);
       r += (SILK_GLEAM[0] - r) * s;
       g += (SILK_GLEAM[1] - g) * s;
       b += (SILK_GLEAM[2] - b) * s;
@@ -816,7 +813,7 @@
         cb = COPPER_MID[2] + (COPPER_LIT[2] - COPPER_MID[2]) * t;
       }
       if (spec > 0.001) {
-        const cs = clamp(spec * 0.72, 0, 0.85);
+        const cs = Gallery.clamp(spec * 0.72, 0, 0.85);
         cr += (COPPER_GLEAM[0] - cr) * cs;
         cg += (COPPER_GLEAM[1] - cg) * cs;
         cb += (COPPER_GLEAM[2] - cb) * cs;
@@ -826,9 +823,9 @@
       b += (cb - b) * copperMix;
     }
 
-    outRgb[0] = Math.round(clamp(r, 0, 255));
-    outRgb[1] = Math.round(clamp(g, 0, 255));
-    outRgb[2] = Math.round(clamp(b, 0, 255));
+    outRgb[0] = Math.round(Gallery.clamp(r, 0, 255));
+    outRgb[1] = Math.round(Gallery.clamp(g, 0, 255));
+    outRgb[2] = Math.round(Gallery.clamp(b, 0, 255));
   }
 
   function renderCloth(ctx, size) {
@@ -942,26 +939,26 @@
 
       // Moonlight illumination: wrapped diffuse + satin sheen + Fresnel grazing glow + cool sky fill.
       const ndotl = nx * LIGHT_L[0] + ny * LIGHT_L[1] + nz * LIGHT_L[2];
-      const wrapDiff = clamp((ndotl + 0.34) / 1.34, 0, 1);
+      const wrapDiff = Gallery.clamp((ndotl + 0.34) / 1.34, 0, 1);
 
-      const ndoth = clamp(nx * LIGHT_H[0] + ny * LIGHT_H[1] + nz * LIGHT_H[2], 0, 1);
+      const ndoth = Gallery.clamp(nx * LIGHT_H[0] + ny * LIGHT_H[1] + nz * LIGHT_H[2], 0, 1);
       const satinSpec = Math.pow(ndoth, 10);
       const crispSpec = Math.pow(ndoth, 30);
 
       // Grazing Fresnel silk sheen: folded ridges brighten naturally where fibers stack in view.
-      const rimSheen = Math.pow(clamp(1 - Math.abs(nz), 0, 1), 1.85);
+      const rimSheen = Math.pow(Gallery.clamp(1 - Math.abs(nz), 0, 1), 1.85);
 
-      const fill = clamp((nx * LIGHT_FILL[0] + ny * LIGHT_FILL[1] + nz * LIGHT_FILL[2] + 0.25) / 1.25, 0, 1);
+      const fill = Gallery.clamp((nx * LIGHT_FILL[0] + ny * LIGHT_FILL[1] + nz * LIGHT_FILL[2] + 0.25) / 1.25, 0, 1);
 
       // Forward-billowing crests catch slightly fuller moonlight; deep fold troughs sit in indigo shadow.
-      const depthBoost = 0.74 + 0.26 * clamp(0.5 + qZ[q] / zSpan, 0, 1);
+      const depthBoost = 0.74 + 0.26 * Gallery.clamp(0.5 + qZ[q] / zSpan, 0, 1);
 
       // Subtle spatial lunar falloff from upper-left across the veil.
       const u = (c + 0.5) / QCOLS;
       const v = (r + 0.5) / QROWS;
       const spatial = 1.07 - u * 0.12 - v * 0.10;
 
-      const light = clamp(
+      const light = Gallery.clamp(
         (0.11 + wrapDiff * 0.56 + fill * 0.09 + satinSpec * 0.32 + rimSheen * 0.16) * depthBoost * spatial,
         0,
         1
@@ -1074,7 +1071,7 @@
         const light = qLight[q];
         const spec = qSpec[q];
         if (light > 0.68 || spec > 0.22) {
-          const strength = clamp((light - 0.65) * 0.55 + spec * 0.45, 0, 0.42);
+          const strength = Gallery.clamp((light - 0.65) * 0.55 + spec * 0.45, 0, 0.42);
           const i00 = idx(c, r);
           const i01 = idx(c, r + 1);
           const i10 = idx(c + 1, r);
@@ -1130,7 +1127,7 @@
       const q = (QROWS - 1) * QCOLS + c;
       const light = qLight[q];
       const spec = qSpec[q];
-      const gleam = clamp(light * 0.7 + spec * 0.65, 0, 1);
+      const gleam = Gallery.clamp(light * 0.7 + spec * 0.65, 0, 1);
 
       const cr = Math.round(140 + 108 * gleam);
       const cg = Math.round(84 + 114 * gleam);

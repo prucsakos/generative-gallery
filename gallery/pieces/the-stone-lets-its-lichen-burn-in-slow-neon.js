@@ -41,15 +41,9 @@
   let ground = null;
   let unit = 1;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
-  }
-  function mix(a, b, t) {
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   }
   function rgba(c, a) {
     return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')';
@@ -155,12 +149,12 @@
   function setup(ctx, size) {
     const w = size.width;
     const h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
     const short = Math.min(w, h);
 
     // Colonies, largest first, each in the gap furthest from those already placed.
-    const wanted = thumb ? 6 : clamp(Math.round((w * h) / (0.075 * short * short)), 10, 17);
+    const wanted = thumb ? 6 : Gallery.clamp(Math.round((w * h) / (0.075 * short * short)), 10, 17);
     const placed = [];
     for (let i = 0; i < wanted; i++) {
       const radius = short * rng.range(0.27, 0.42) * (1 - 0.35 * (i / wanted));
@@ -235,7 +229,7 @@
       });
     }
     // Grain.
-    const specks = Math.round(clamp((w * h) / 1800, 300, 1400));
+    const specks = Math.round(Gallery.clamp((w * h) / 1800, 300, 1400));
     for (let i = 0; i < specks; i++) {
       const light = rng.next() < 0.6;
       g.fillStyle = light ? 'rgba(170, 180, 190,' + rng.range(0.02, 0.1) + ')' : 'rgba(0, 0, 0,' + rng.range(0.2, 0.5) + ')';
@@ -262,7 +256,7 @@
       const sway = amp * (0.6 * Math.sin(time * c.w1[i] + c.ph1[i]) + 0.4 * Math.sin(time * c.w2[i] + c.ph2[i]) + 0.4 * gust);
       const d = (p < 0 ? 0 : c.dir[p]) + c.rel[i] + (p < 0 ? 0 : sway);
       c.dir[i] = d;
-      const gr = clamp((gc - c.startAt[i]) / c.dur[i], 0, 1);
+      const gr = Gallery.clamp((gc - c.startAt[i]) / c.dur[i], 0, 1);
       const ge = gr * gr * (3 - 2 * gr);
       c.g[i] = ge;
       const L = c.len[i] * c.scale * ge;
@@ -276,7 +270,7 @@
     ctx.lineCap = 'round';
     for (let d = 0; d <= D; d++) {
       const f = d / D;
-      const col = mix(c.pair[0], c.pair[1], clamp(f * 1.05, 0, 1));
+      const col = Gallery.mix(c.pair[0], c.pair[1], Gallery.clamp(f * 1.05, 0, 1));
       const ids = c.byDepth[d];
       const width = Math.max(0.8, c.width * Math.pow(0.78, d)) * unit;
       // The glow pass is wide and faint, the core pass thin and bright.
@@ -306,8 +300,8 @@
 
     // Fruiting discs at the tips: a ring and a bright centre in the colony's second colour.
     const tips = c.byDepth[D];
-    const ring = mix(c.pair[1], [255, 255, 255], 0.35);
-    const centre = mix(c.pair[0], [255, 255, 255], 0.6);
+    const ring = Gallery.mix(c.pair[1], [255, 255, 255], 0.35);
+    const centre = Gallery.mix(c.pair[0], [255, 255, 255], 0.6);
     ctx.lineWidth = 1;
     ctx.strokeStyle = rgba(ring, 0.8 * fade);
     ctx.beginPath();
@@ -338,13 +332,13 @@
       const a = smooth(0.7, 1, c.g[i]);
       if (a <= 0) continue;
       const pulse = 0.5 + 0.5 * Math.sin(time * c.w2[i] * 1.4 + c.ph1[i]);
-      const col = mix(c.pair[0], c.pair[1], c.depth[i] / D);
+      const col = Gallery.mix(c.pair[0], c.pair[1], c.depth[i] / D);
       const r = (4 + 3 * pulse) * unit;
       ctx.fillStyle = rgba(col, 0.1 * a * fade + 0.16 * pulse * a * fade);
       ctx.beginPath();
       ctx.arc(c.tx[i], c.ty[i], r * 2.2, 0, TAU);
       ctx.fill();
-      ctx.fillStyle = rgba(mix(col, [255, 255, 255], 0.55), 0.9 * a * fade);
+      ctx.fillStyle = rgba(Gallery.mix(col, [255, 255, 255], 0.55), 0.9 * a * fade);
       ctx.beginPath();
       ctx.arc(c.tx[i], c.ty[i], r * 0.45, 0, TAU);
       ctx.fill();

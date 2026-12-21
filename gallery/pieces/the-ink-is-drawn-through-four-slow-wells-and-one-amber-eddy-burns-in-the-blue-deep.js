@@ -39,15 +39,6 @@
   const warmth = new Float32Array(COUNT);
   const colours = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function gauss() {
     return (rng.next() + rng.next() + rng.next() - 1.5) * 1.6;
@@ -105,7 +96,7 @@
     trailCtx.setTransform(ctx.getTransform());
     trailCtx.lineCap = 'round';
     debt = 0;
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
       g.addColorStop(0, '#0b1e42');
       g.addColorStop(1, '#030813');

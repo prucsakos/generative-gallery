@@ -54,15 +54,6 @@
   let ground = null;
   let veil = null;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -72,7 +63,7 @@
     cols = Math.ceil(w / cs) + 1;
     rows = Math.ceil(h / cs) + 1;
     field = new Float32Array(cols * rows);
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#050508';
       c.fillRect(0, 0, w, h);
       // Where the sun went down: a faint warm light low in the window.
@@ -82,7 +73,7 @@
       c.fillStyle = g;
       c.fillRect(0, h * 0.55, w, h * 0.45);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       g.addColorStop(0, 'rgba(3, 3, 5, 0)');
       g.addColorStop(1, 'rgba(3, 3, 5, 0.6)');

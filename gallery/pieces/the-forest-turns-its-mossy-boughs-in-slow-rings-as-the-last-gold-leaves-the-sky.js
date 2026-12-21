@@ -41,19 +41,7 @@
   let bg = null;
   let palette = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
-  function mix(a, b, f) {
-    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
-  }
 
   function addRing() {
     rings.push({ x: rng.range(0.1, 0.9) * w, y: rng.range(0.1, 0.9) * h, t0: null, id: ++ringId });
@@ -94,14 +82,14 @@
     const gold = [240, 200, 100];
     palette = [];
     for (let wm = 0; wm < WARM_LEVELS; wm++) {
-      const base = mix(moss, olive, wm / (WARM_LEVELS - 1));
+      const base = Gallery.mix(moss, olive, wm / (WARM_LEVELS - 1));
       for (let hl = 0; hl < HEAT_LEVELS; hl++) {
-        const c = mix(base, gold, Math.pow(hl / (HEAT_LEVELS - 1), 1.3));
+        const c = Gallery.mix(base, gold, Math.pow(hl / (HEAT_LEVELS - 1), 1.3));
         palette.push({ rgb: c, vein: 0.25 + 0.7 * (hl / (HEAT_LEVELS - 1)) });
       }
     }
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#040806');
       g.addColorStop(0.7, '#0b130b');

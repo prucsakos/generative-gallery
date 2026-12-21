@@ -32,11 +32,8 @@
   let ringRadius = 0;
   let unit = 1;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
   function colourAt(f) {
@@ -154,9 +151,9 @@
     const w = size.width;
     const h = size.height;
     const aspect = w / h;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const thumb = document.documentElement.classList.contains('is-thumb');
-    const half = (clamp(18 + 7 * aspect, 22, 34) * Math.PI) / 180;
+    const half = (Gallery.clamp(18 + 7 * aspect, 22, 34) * Math.PI) / 180;
 
     const hero = buildTree(seed, thumb ? 8 : 9, half, false);
     const hs = Math.min((0.88 * w) / (hero.maxX - hero.minX), (0.88 * h) / hero.height);
@@ -180,7 +177,7 @@
 
     const rng = Gallery.createRandom(seed + 101);
     field = [];
-    const nField = Math.round(clamp((w * h) / 4800, 90, 420));
+    const nField = Math.round(Gallery.clamp((w * h) / 4800, 90, 420));
     for (let i = 0; i < nField; i++) {
       field.push({
         x: rng.next() * w,
@@ -314,7 +311,7 @@
       const sway = amp * (0.55 * Math.sin(time * tree.w1[i] + tree.ph1[i]) + 0.3 * Math.sin(time * tree.w2[i] + tree.ph2[i]) + 0.5 * gust);
       const d = (p < 0 ? -Math.PI / 2 : tree.dir[p]) + tree.rel[i] + sway * (p < 0 ? 0.3 : 1);
       tree.dir[i] = d;
-      const gr = clamp((gc - tree.start[i]) / tree.dur[i], 0, 1);
+      const gr = Gallery.clamp((gc - tree.start[i]) / tree.dur[i], 0, 1);
       const ge = gr * gr * (3 - 2 * gr);
       tree.g[i] = ge;
       const L = tree.len[i] * tree.scale * ge;

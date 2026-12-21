@@ -33,19 +33,7 @@
   let stars = [];
   let strokes = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Colour of level i: deep teal, bright teal, then pale silver for the top one.
   function levelColor(i) {
@@ -65,7 +53,7 @@
 
     stars = [];
     for (let i = 0; i < STARS; i++) stars.push({ x: rng.next() * w, y: rng.next() * h * 0.8, r: rng.range(0.4, 1.3) * unit, a: rng.range(0.2, 0.7) });
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0a0c0e');
       g.addColorStop(0.7, '#14181b');
@@ -81,7 +69,7 @@
       }
       c.globalAlpha = 1;
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       g.addColorStop(0, 'rgba(0, 0, 0, 0)');
       g.addColorStop(1, 'rgba(2, 3, 4, 0.72)');

@@ -52,9 +52,6 @@
   let frame = 0;
   let spawnRng = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
   function angleAt(x, y, t, size) {
     const turn = noise(x * FIELD_SCALE, y * FIELD_SCALE + t * FIELD_DRIFT) - 0.5;
@@ -92,8 +89,8 @@
       py[i] += Math.sin(a) * SPEED * dt;
       age[i] += dt;
       const envelope = Math.sin((Math.PI * age[i]) / life[i]);
-      const height = clamp((size.height - py[i]) / (size.height * 0.95), 0, 1);
-      ctx.strokeStyle = colours[clamp(Math.round((height + jit[i]) * (LEVELS - 1)), 0, LEVELS - 1)];
+      const height = Gallery.clamp((size.height - py[i]) / (size.height * 0.95), 0, 1);
+      ctx.strokeStyle = colours[Gallery.clamp(Math.round((height + jit[i]) * (LEVELS - 1)), 0, LEVELS - 1)];
       if ((i + frame) % 3 === 0) {
         ctx.globalAlpha = 0.16 * envelope * share;
         ctx.lineWidth = 4;
@@ -125,7 +122,7 @@
     spawnRng = Gallery.createRandom(seed + 9);
 
     // Coral heads along the foot of the window: each rounds the reef and fans the currents above it.
-    const n = clamp(Math.round(size.width / 240), 4, 11);
+    const n = Gallery.clamp(Math.round(size.width / 240), 4, 11);
     heads = [];
     for (let i = 0; i < n; i++) {
       const slot = size.width / n;

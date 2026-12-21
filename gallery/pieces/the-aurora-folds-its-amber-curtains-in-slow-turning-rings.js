@@ -28,9 +28,6 @@
   let ridge = null;
   let veil = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
   function layerCanvas(ctx, paint) {
     const canvas = document.createElement('canvas');
@@ -62,7 +59,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
 
     // Each layer: three nested circles (radii as a share of the window, turns per lap `m`,

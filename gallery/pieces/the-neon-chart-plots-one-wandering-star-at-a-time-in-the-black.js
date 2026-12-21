@@ -31,15 +31,6 @@
   let fadeDebt = 0;
   let unit = 1;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function constants(t) {
     return {
@@ -73,7 +64,7 @@
     const cy = h / 2;
     const rx = w * 0.47;
     const ry = h * 0.46;
-    frame = layer(ctx, function (c) {
+    frame = Gallery.layer(ctx, function (c) {
       const bg = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
       bg.addColorStop(0, '#0a0916');
       bg.addColorStop(1, '#030308');

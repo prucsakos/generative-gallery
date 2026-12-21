@@ -67,15 +67,6 @@
   const pc = new Uint8Array(POINTS);
   let birds = [];
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // The direction of the current at a point and time: three layers of noise, and a lean to the east.
   function angleAt(x, y, time) {
@@ -108,7 +99,7 @@
     trailCtx.setTransform(ctx.getTransform());
     trailCtx.lineCap = 'round';
     debt = 0;
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#f8f3ea');
       g.addColorStop(1, '#efe9de');

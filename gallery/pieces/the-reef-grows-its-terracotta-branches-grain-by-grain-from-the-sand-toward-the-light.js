@@ -58,15 +58,6 @@
   let clock = 0;
   let doneAt = -1;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function release(i) {
     wx[i] = Math.floor(rng.next() * gw);
@@ -120,7 +111,7 @@
     topRow = gh - 4;
     for (let i = 0; i < WALKERS; i++) release(i);
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#1a100c');
       g.addColorStop(0.7, '#2e1c14');
@@ -147,7 +138,7 @@
       }
       c.restore();
     });
-    floor = layer(ctx, function (c) {
+    floor = Gallery.layer(ctx, function (c) {
       // The sand, with a soft crest, and the vignette over everything.
       const fy = h * (1 - 2.5 / gh);
       c.fillStyle = '#6a4630';

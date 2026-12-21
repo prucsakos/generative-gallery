@@ -33,15 +33,6 @@
   let unit = 1;
   let time = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function angleAt(x, y, t) {
     const s = 1 / (unit * 300);
@@ -84,7 +75,7 @@
     mixerCtx = mixer.getContext('2d');
 
     // The windows: every circle filled, used to cut the threads to the glass.
-    mask = layer(ctx, function (c) {
+    mask = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#fff';
       for (const k of circles) {
         c.beginPath();
@@ -93,7 +84,7 @@
       }
     });
     // The glass itself: a faint pane and a fine pale rim on each window.
-    glass = layer(ctx, function (c) {
+    glass = Gallery.layer(ctx, function (c) {
       const bg = c.createLinearGradient(0, 0, w, h);
       bg.addColorStop(0, '#05070d');
       bg.addColorStop(1, '#0a0710');

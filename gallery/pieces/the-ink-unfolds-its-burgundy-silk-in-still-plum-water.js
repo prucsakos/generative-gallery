@@ -42,27 +42,15 @@
   let inkFill = null;
   let stepNo = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     spacing = 10 * unit;
     radius = 52 * unit; // wide repulsion: broad billowing lobes, not a fine maze
-    cap = Math.round(clamp((w * h) / (unit * unit * 300), 1200, thumb ? 2500 : 6000));
+    cap = Math.round(Gallery.clamp((w * h) / (unit * unit * 300), 1200, thumb ? 2500 : 6000));
     rng = Gallery.createRandom(seed);
     phases = [];
     for (let k = 0; k < 4; k++) phases.push({ fx: rng.range(1.2, 3.2) / Math.min(w, h), fy: rng.range(1.2, 3.2) / Math.min(w, h), px: rng.range(0, TAU), py: rng.range(0, TAU), s: rng.range(0.02, 0.05) });
@@ -90,7 +78,7 @@
     gridHead = new Int32Array(gridW * gridH);
     gridNext = new Int32Array(room);
 
-    water = layer(ctx, function (c) {
+    water = Gallery.layer(ctx, function (c) {
       // Still water: a lit plum at the centre, falling to near black at the edges, with a few
       // faint horizontal drifts like light on a calm surface.
       const g = c.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h / 2, Math.hypot(w, h) * 0.58);
@@ -113,7 +101,7 @@
     });
     // The ink's own colour, laid across the window and clipped to the loop each frame:
     // dense plum at the centre, burgundy toward the edge.
-    inkFill = layer(ctx, function (c) {
+    inkFill = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h * 0.48, 0, w / 2, h * 0.48, Math.hypot(w, h) * 0.46);
       g.addColorStop(0, '#1e0618');
       g.addColorStop(0.4, '#4a0f2c');
@@ -122,7 +110,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(4, 1, 6, 0.7)');
@@ -138,7 +126,7 @@
   function growth(x, y, t) {
     let g = 0;
     for (const p of phases) g += Math.sin(x * p.fx + p.px + t * p.s) * Math.sin(y * p.fy + p.py - t * p.s * 0.7);
-    return clamp(0.55 + 0.45 * g, 0.05, 1.4);
+    return Gallery.clamp(0.55 + 0.45 * g, 0.05, 1.4);
   }
 
   function step() {
@@ -153,8 +141,8 @@
 
     gridHead.fill(-1);
     for (let i = 0; i < n; i++) {
-      const gx = clamp((X[i] / R) | 0, 0, gridW - 1);
-      const gy = clamp((Y[i] / R) | 0, 0, gridH - 1);
+      const gx = Gallery.clamp((X[i] / R) | 0, 0, gridW - 1);
+      const gy = Gallery.clamp((Y[i] / R) | 0, 0, gridH - 1);
       const c = gy * gridW + gx;
       gridNext[i] = gridHead[c];
       gridHead[c] = i;
@@ -168,8 +156,8 @@
       let fx = ((X[p] + X[q]) * 0.5 - x) * SMOOTH;
       let fy = ((Y[p] + Y[q]) * 0.5 - y) * SMOOTH;
 
-      const gx = clamp((x / R) | 0, 0, gridW - 1);
-      const gy = clamp((y / R) | 0, 0, gridH - 1);
+      const gx = Gallery.clamp((x / R) | 0, 0, gridW - 1);
+      const gy = Gallery.clamp((y / R) | 0, 0, gridH - 1);
       for (let oy = -1; oy <= 1; oy++) {
         const yy = gy + oy;
         if (yy < 0 || yy >= gridH) continue;
@@ -302,7 +290,7 @@
       const dx = X[q] - X[i];
       const dy = Y[q] - Y[i];
       const len = Math.sqrt(dx * dx + dy * dy) + 0.0001;
-      const k = clamp((Math.pow(Math.abs(dx) / len, 1.5) * SHEEN) | 0, 0, SHEEN - 1);
+      const k = Gallery.clamp((Math.pow(Math.abs(dx) / len, 1.5) * SHEEN) | 0, 0, SHEEN - 1);
       paths[k].moveTo(X[i], Y[i]);
       paths[k].lineTo(X[q], Y[q]);
     }

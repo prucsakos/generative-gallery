@@ -60,15 +60,6 @@
     RAMP[i * 3 + 2] = a[3] + (b[3] - a[3]) * f;
   }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // A ridge line by midpoint displacement: a rough mountain profile.
   function ridgeLine(count, roughness) {
@@ -105,7 +96,7 @@
       wy[i] = rng.range(-1, 1);
     }
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0b0511');
       g.addColorStop(0.6, '#1a0a1c');
@@ -115,7 +106,7 @@
     });
 
     // Three ridges of the pass, the far one lightest and the near one darkest.
-    ridges = layer(ctx, function (c) {
+    ridges = Gallery.layer(ctx, function (c) {
       const layers = [
         { base: 0.8, amp: 0.2, rough: 0.55, col: '#2c1030', rim: 'rgba(214, 138, 82, 0.35)' },
         { base: 0.88, amp: 0.16, rough: 0.52, col: '#1c0a22', rim: 'rgba(214, 138, 82, 0.22)' },

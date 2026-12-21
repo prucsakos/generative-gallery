@@ -38,26 +38,11 @@
   let snow = [];
   let ramp = [];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
-  function mix(a, b, t) {
-    return a + (b - a) * t;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // Smooth value noise in three dimensions, from a seeded lattice of random values.
   function lattice(x, y, z) {
@@ -73,9 +58,9 @@
     const u = fade(x - xi);
     const v = fade(y - yi);
     const t = fade(z - zi);
-    const a = mix(mix(lattice(xi, yi, zi), lattice(xi + 1, yi, zi), u), mix(lattice(xi, yi + 1, zi), lattice(xi + 1, yi + 1, zi), u), v);
-    const b = mix(mix(lattice(xi, yi, zi + 1), lattice(xi + 1, yi, zi + 1), u), mix(lattice(xi, yi + 1, zi + 1), lattice(xi + 1, yi + 1, zi + 1), u), v);
-    return mix(a, b, t);
+    const a = Gallery.lerp(Gallery.lerp(lattice(xi, yi, zi), lattice(xi + 1, yi, zi), u), Gallery.lerp(lattice(xi, yi + 1, zi), lattice(xi + 1, yi + 1, zi), u), v);
+    const b = Gallery.lerp(Gallery.lerp(lattice(xi, yi, zi + 1), lattice(xi + 1, yi, zi + 1), u), Gallery.lerp(lattice(xi, yi + 1, zi + 1), lattice(xi + 1, yi + 1, zi + 1), u), v);
+    return Gallery.lerp(a, b, t);
   }
   function depthAt(x, y, z) {
     return noise(x, y, z) * 0.62 + noise(x * 2.1 + 17, y * 2.1 + 5, z * 1.6) * 0.26 + noise(x * 4.3 + 3, y * 4.3 + 11, z * 2.4) * 0.1;
@@ -93,14 +78,14 @@
     while (k < STOPS.length - 1 && t > STOPS[k][0]) k++;
     const a = STOPS[k - 1];
     const b = STOPS[k];
-    const f = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
-    return [mix(a[1][0], b[1][0], f), mix(a[1][1], b[1][1], f), mix(a[1][2], b[1][2], f)];
+    const f = Gallery.clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+    return [Gallery.lerp(a[1][0], b[1][0], f), Gallery.lerp(a[1][1], b[1][1], f), Gallery.lerp(a[1][2], b[1][2], f)];
   }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     cell = (thumb ? 12 : 7.5) * unit;
     cols = Math.ceil(w / cell) + 2;
     rows = Math.ceil(h / cell) + 2;
@@ -140,11 +125,11 @@
       });
     }
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#07030a';
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.6);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(3, 1, 6, 0.74)');
@@ -233,7 +218,7 @@
     // The glow beneath: the field itself as soft colour, brightest on the shoals.
     const data = glowImage.data;
     for (let k = 0; k < field.length; k++) {
-      const t = clamp((field[k] - LOW) / (HIGH - LOW), 0, 1);
+      const t = Gallery.clamp((field[k] - LOW) / (HIGH - LOW), 0, 1);
       const a = smooth(0.25, 1, t) * 0.5;
       const c = rampAt(0.2 + 0.8 * t);
       const o = k * 4;
@@ -257,7 +242,7 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (let L = 0; L < LEVELS; L++) {
-      const level = mix(LOW, HIGH, L / (LEVELS - 1));
+      const level = Gallery.lerp(LOW, HIGH, L / (LEVELS - 1));
       const path = new Path2D();
       contour(path, level);
       const c = ramp[L];

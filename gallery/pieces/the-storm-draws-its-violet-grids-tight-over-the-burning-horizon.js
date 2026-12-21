@@ -38,27 +38,12 @@
   let veil = null;
   let lineStyle = null;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, f) {
-    return a + (b - a) * f;
-  }
   function smooth(a, b, v) {
-    const t = clamp((v - a) / (b - a), 0, 1);
+    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
   // Paints `paint` once into a canvas the size of the window's pixels.
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -72,7 +57,7 @@
     lineStyle.addColorStop(0.78, 'rgba(250, 128, 102, 0.62)');
     lineStyle.addColorStop(1, 'rgba(255, 164, 70, 0.7)');
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#07040f');
       g.addColorStop(0.5, '#150a26');
@@ -88,7 +73,7 @@
       c.fillStyle = glow;
       c.fillRect(0, 0, w, h);
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.38, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(4, 2, 8, 0.7)');
@@ -129,8 +114,8 @@
 
   function draw(ctx, size, dt, time) {
     const storm = smooth(0, STORM_SECONDS, time);
-    const gap = mix(GAP_START, GAP_END, storm);
-    const warp = mix(WARP_START, WARP_END, storm * storm);
+    const gap = Gallery.lerp(GAP_START, GAP_END, storm);
+    const warp = Gallery.lerp(WARP_START, WARP_END, storm * storm);
     const a = baseAngle + TURN_A * time;
     const b = baseAngle + gap + TURN_B * time;
 

@@ -38,36 +38,21 @@
   let clouds = [];
   let rng;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
-  function mix(a, b, t) {
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   const SPARSE = [118, 152, 112]; // muted green
   const DENSE = [224, 184, 84]; // gold
   const COLOURS = [];
-  for (let b = 0; b < BUCKETS; b++) COLOURS.push(mix(SPARSE, DENSE, b / (BUCKETS - 1)));
+  for (let b = 0; b < BUCKETS; b++) COLOURS.push(Gallery.mix(SPARSE, DENSE, b / (BUCKETS - 1)));
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     rng = Gallery.createRandom(seed);
     perception = 40 * unit;
     sepRadius = 22 * unit;
-    n = thumb ? 400 : Math.round(clamp((w * h) / 700, 500, 1700));
+    n = thumb ? 400 : Math.round(Gallery.clamp((w * h) / 700, 500, 1700));
 
     PX = new Float32Array(n);
     PY = new Float32Array(n);
@@ -92,7 +77,7 @@
       clouds.push({ x: rng.range(0.1, 0.9), y: rng.range(0.05, 0.55), r: rng.range(0.25, 0.45), sx: rng.range(0.012, 0.03), sy: rng.range(0.01, 0.02), p: rng.range(0, TAU) });
     }
 
-    sky = layer(ctx, function (c) {
+    sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#060b09');
       g.addColorStop(0.4, '#152019');
@@ -110,7 +95,7 @@
       c.fillRect(0, 0, w, h);
     });
 
-    ground = layer(ctx, function (c) {
+    ground = Gallery.layer(ctx, function (c) {
       // A low dark field with a rolling edge, and a faint gold rim where the light touches it.
       const waves = [];
       for (let k = 0; k < 4; k++) waves.push({ f: 1.2 * Math.pow(1.9, k), p: rng.range(0, TAU), a: Math.pow(0.5, k) });
@@ -167,7 +152,7 @@
 
     head.fill(-1);
     for (let i = 0; i < n; i++) {
-      const c = clamp((PY[i] / R) | 0, 0, gridH - 1) * gridW + clamp((PX[i] / R) | 0, 0, gridW - 1);
+      const c = Gallery.clamp((PY[i] / R) | 0, 0, gridH - 1) * gridW + Gallery.clamp((PX[i] / R) | 0, 0, gridW - 1);
       NEXT[i] = head[c];
       head[c] = i;
     }
@@ -176,8 +161,8 @@
     for (let i = 0; i < n; i++) {
       const x = PX[i];
       const y = PY[i];
-      const gx = clamp((x / R) | 0, 0, gridW - 1);
-      const gy = clamp((y / R) | 0, 0, gridH - 1);
+      const gx = Gallery.clamp((x / R) | 0, 0, gridW - 1);
+      const gy = Gallery.clamp((y / R) | 0, 0, gridH - 1);
       let cnt = 0;
       let avx = 0;
       let avy = 0;
@@ -273,7 +258,7 @@
     for (let b = 0; b < BUCKETS; b++) paths.push(new Path2D());
     const tail = 2.4;
     for (let i = 0; i < n; i++) {
-      const b = clamp(((CNT[i] / 24) * (BUCKETS - 1)) | 0, 0, BUCKETS - 1);
+      const b = Gallery.clamp(((CNT[i] / 24) * (BUCKETS - 1)) | 0, 0, BUCKETS - 1);
       paths[b].moveTo(PX[i] - VX[i] * tail, PY[i] - VY[i] * tail);
       paths[b].lineTo(PX[i], PY[i]);
     }

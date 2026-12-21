@@ -48,22 +48,10 @@
     [244, 216, 148],
   ];
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function ramp(t, out) {
-    const s = clamp(t, 0, 1) * (STOPS.length - 1);
+    const s = Gallery.clamp(t, 0, 1) * (STOPS.length - 1);
     const i = Math.min(STOPS.length - 2, Math.floor(s));
     const f = s - i;
     const a = STOPS[i];
@@ -76,7 +64,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     gw = Math.ceil(w / CELL);
     gh = Math.ceil(h / CELL);
     buf = document.createElement('canvas');
@@ -89,7 +77,7 @@
     Y = new Float32Array(TOTAL + 1);
     NEXT = new Int32Array(TOTAL + 1);
     HEAD = new Int32Array(1);
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(6, 3, 1, 0.72)');
@@ -176,8 +164,8 @@
         ramp(Math.sqrt(k1 / n), tint);
         // The arm: seed number modulo a Fibonacci number brings the spiral files out as bands.
         const arm = (k1 % ARMS) / (ARMS - 1);
-        const light = (0.62 + 0.5 * arm) * (1 - 0.42 * clamp(a / dome, 0, 1));
-        const e = 1 - clamp((b - a) / edgeW, 0, 1);
+        const light = (0.62 + 0.5 * arm) * (1 - 0.42 * Gallery.clamp(a / dome, 0, 1));
+        const e = 1 - Gallery.clamp((b - a) / edgeW, 0, 1);
         const et = e * e * (3 - 2 * e);
         const keep = 1 - 0.8 * et; // the border is a dark thread between cells
         const r = tint[0] * light * keep;
@@ -200,7 +188,7 @@
     // A small bright point at each seed.
     ctx.fillStyle = 'rgba(255, 238, 190, 0.55)';
     ctx.beginPath();
-    const dot = clamp(gs * 0.045, 0.8, 2.2) * unit;
+    const dot = Gallery.clamp(gs * 0.045, 0.8, 2.2) * unit;
     for (let k = 1; k <= n; k++) {
       if (X[k] < -4 || X[k] > w + 4 || Y[k] < -4 || Y[k] > h + 4) continue;
       ctx.moveTo(X[k] + dot, Y[k]);

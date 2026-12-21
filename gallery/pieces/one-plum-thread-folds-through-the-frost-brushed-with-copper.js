@@ -38,19 +38,7 @@
   let veil = null;
   let now = 0;
 
-  function clamp(v, a, b) {
-    return v < a ? a : v > b ? b : v;
-  }
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   // The thread from cell `from` to cell `to` (which may be fractional) as three paths: the whole
   // line, and its brushed copper strands for the sideways stretches and the up-and-down ones.
@@ -90,7 +78,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = clamp(Math.min(w, h) / 900, 0.7, 1.6);
+    unit = Gallery.clamp(Math.min(w, h) / 900, 0.7, 1.6);
     const rng = Gallery.createRandom(seed);
 
     // The cells are stretched to the window, with a small margin.
@@ -109,7 +97,7 @@
       chunks.push(build(c * CHUNK, Math.min(curve.count - 1, (c + 1) * CHUNK)));
     }
 
-    backdrop = layer(ctx, function (c) {
+    backdrop = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#190a16');
       g.addColorStop(1, '#09040a');
@@ -123,7 +111,7 @@
     });
 
     // Frost over the glass: a pale haze toward the frame, specks of ice, and short needles.
-    frost = layer(ctx, function (c) {
+    frost = Gallery.layer(ctx, function (c) {
       const haze = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.55);
       haze.addColorStop(0, 'rgba(226, 204, 222, 0)');
       haze.addColorStop(1, 'rgba(226, 204, 222, 0.4)');
@@ -134,7 +122,7 @@
         const y = rng.next() * h;
         const dx = (x - w / 2) / (w / 2);
         const dy = (y - h / 2) / (h / 2);
-        const edge = clamp((Math.max(Math.abs(dx), Math.abs(dy)) - 0.3) / 0.7, 0, 1);
+        const edge = Gallery.clamp((Math.max(Math.abs(dx), Math.abs(dy)) - 0.3) / 0.7, 0, 1);
         if (rng.next() > Math.pow(edge, 1.5)) continue;
         const r = rng.range(0.4, 1.3) * unit;
         c.fillStyle = 'rgba(240, 222, 236, ' + rng.range(0.1, 0.5) + ')';
@@ -166,7 +154,7 @@
       }
       c.stroke();
     });
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(6, 2, 6, 0.6)');
@@ -175,9 +163,6 @@
     });
   }
 
-  function mix(a, b, f) {
-    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
-  }
 
   function rgba(c, a) {
     return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
@@ -193,7 +178,7 @@
     ctx.strokeStyle = rgba(tone, 0.4);
     ctx.stroke(p.core);
     ctx.lineWidth = 1.6 * unit;
-    ctx.strokeStyle = rgba(mix(tone, [255, 210, 226], 0.1 * bright), 0.95);
+    ctx.strokeStyle = rgba(Gallery.mix(tone, [255, 210, 226], 0.1 * bright), 0.95);
     ctx.stroke(p.core);
   }
 
@@ -203,7 +188,7 @@
     ctx.globalAlpha = 1;
     ctx.drawImage(backdrop, 0, 0, size.width, size.height);
 
-    const headF = clamp((time - 1.5) / TRACE_SECONDS, 0, 1) * (curve.count - 1);
+    const headF = Gallery.clamp((time - 1.5) / TRACE_SECONDS, 0, 1) * (curve.count - 1);
     const full = Math.min(chunks.length, Math.floor(headF / CHUNK));
     const shift = time * 0.018; // the colour slides along the thread while it rests
     const hot = [];
@@ -214,7 +199,7 @@
       const c = it[0];
       const p = it[1];
       const f = 0.5 + 0.5 * Math.sin(TAU * ((c / chunks.length) * 2.2 - shift));
-      const tone = mix(BURGUNDY, PLUM, f);
+      const tone = Gallery.mix(BURGUNDY, PLUM, f);
       strokeThread(ctx, p, tone, f);
       hot.push(p);
     }
@@ -242,7 +227,7 @@
     }
 
     // The frost thickens over the glass as the thread fills the pane.
-    const creep = clamp(time / (TRACE_SECONDS * 0.9), 0, 1);
+    const creep = Gallery.clamp(time / (TRACE_SECONDS * 0.9), 0, 1);
     ctx.globalAlpha = 0.25 + 0.75 * creep * creep * (3 - 2 * creep);
     ctx.drawImage(frost, 0, 0, size.width, size.height);
     ctx.globalAlpha = 1;

@@ -87,15 +87,6 @@
   const px = new Float32Array(TOTAL);
   const py = new Float32Array(TOTAL);
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     w = size.width;
@@ -117,7 +108,7 @@
     joins = [];
     for (let k = 0; k + 1 < stars.length; k++) if (k % 5 !== 4) joins.push([k, k + 1]);
 
-    bg = layer(ctx, function (c) {
+    bg = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#12060f');
       g.addColorStop(1, '#1f0b1d');
@@ -131,7 +122,7 @@
     });
 
     // The chart: a fine graticule, a double frame and a scale of ticks, drawn once.
-    chart = layer(ctx, function (c) {
+    chart = Gallery.layer(ctx, function (c) {
       const x0 = mx;
       const y0 = my;
       const x1 = w - mx;

@@ -32,15 +32,6 @@
   let rx = 0;
   let ry = 0;
 
-  function layer(ctx, paint) {
-    const canvas = document.createElement('canvas');
-    canvas.width = ctx.canvas.width;
-    canvas.height = ctx.canvas.height;
-    const c = canvas.getContext('2d');
-    c.setTransform(ctx.getTransform());
-    paint(c);
-    return canvas;
-  }
 
   function setup(ctx, size) {
     const w = size.width;
@@ -52,7 +43,7 @@
     ry = h * 0.42;
     const rng = Gallery.createRandom(seed);
 
-    shelf = layer(ctx, function (c) {
+    shelf = Gallery.layer(ctx, function (c) {
       const bg = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
       bg.addColorStop(0, '#0d0a0c');
       bg.addColorStop(1, '#040305');
@@ -82,7 +73,7 @@
       }
     });
 
-    veil = layer(ctx, function (c) {
+    veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(cx, cy, Math.min(w, h) * 0.45, cx, cy, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 0, 0)');
       v.addColorStop(1, 'rgba(2, 1, 3, 0.7)');
