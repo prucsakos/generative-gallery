@@ -2875,3 +2875,11 @@ a {
     linear-gradient(90deg, transparent 52%, rgba(255, 176, 70, 0.7) 52% 55%, transparent 55%),
     linear-gradient(180deg, #040916, #12306a);
 }
+
+.art-the-green-light-turns-its-nested-gold-circles-slowly-over-the-sleeping-pass {
+  background:
+    radial-gradient(ellipse 40% 12% at 50% 46%, transparent 60%, rgba(214, 182, 96, 0.55) 64%, transparent 70%),
+    radial-gradient(ellipse 30% 26% at 50% 46%, transparent 60%, rgba(120, 178, 118, 0.6) 64%, transparent 70%),
+    radial-gradient(ellipse 46% 36% at 50% 46%, transparent 62%, rgba(52, 118, 92, 0.5) 66%, transparent 72%),
+    linear-gradient(180deg, #050a0c, #101e1a);
+}
