@@ -2271,3 +2271,11 @@ a {
     radial-gradient(circle at 50% 50%, rgba(48, 188, 176, 0.45), transparent 70%),
     linear-gradient(#03080b, #07161a);
 }
+
+.art-the-frost-writes-its-ivory-ferns-across-the-indigo-pane {
+  background:
+    repeating-linear-gradient(62deg, transparent 0 9px, rgba(244, 240, 226, 0.5) 10px 11px, transparent 12px 20px),
+    repeating-linear-gradient(118deg, transparent 0 13px, rgba(244, 240, 226, 0.35) 14px 15px, transparent 16px 26px),
+    radial-gradient(ellipse at 50% 45%, #1a2160, transparent 75%),
+    linear-gradient(#0b0f33, #04051a);
+}

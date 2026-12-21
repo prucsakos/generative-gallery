@@ -2393,6 +2393,24 @@
       "palette": "off white and one vivid red on near black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-frost-writes-its-ivory-ferns-across-the-indigo-pane": {
+      "title": "The Frost Writes Its Ivory Ferns Across the Indigo Pane",
+      "page": "gallery/pieces/the-frost-writes-its-ivory-ferns-across-the-indigo-pane.html",
+      "patterns": [
+        "l system"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T09:22:25.602Z",
+      "prompt": "Add a new piece to the gallery. Technique, an L system that grows over time. Mood, frost on a window. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to l system. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T09:21:46.254Z",
+      "technique": "an L system that grows over time",
+      "mood": "frost on a window",
+      "palette": "ivory lines on deep indigo",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-geese-draw-their-teal-loops-across-the-silver-sky": {
       "title": "The Geese Draw Their Teal Loops Across the Silver Sky",
       "page": "gallery/pieces/the-geese-draw-their-teal-loops-across-the-silver-sky.html",
