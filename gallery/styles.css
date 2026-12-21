@@ -2598,3 +2598,10 @@ a {
     linear-gradient(115deg, transparent 20%, rgba(232, 196, 110, 0.55) 26%, transparent 32%, transparent 56%, rgba(232, 196, 110, 0.4) 61%, transparent 67%),
     linear-gradient(100deg, #1c2c20 0%, #5e7a58 22%, #2a4030 42%, #7c9a6c 62%, #26382a 82%, #4a6448 100%);
 }
+
+.art-the-ink-drops-bloom-through-the-clay-tiles-and-the-slashes-turn-to-follow {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(150, 64, 34, 0.75) 9px 12px, transparent 12px 21px) 0 0 / 55% 100% no-repeat,
+    repeating-linear-gradient(135deg, transparent 0 9px, rgba(194, 132, 40, 0.7) 9px 12px, transparent 12px 21px) 100% 0 / 55% 100% no-repeat,
+    linear-gradient(#f3e8d4, #e4d3b8);
+}
