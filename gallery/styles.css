@@ -2432,3 +2432,12 @@ a {
     radial-gradient(ellipse 12% 7% at 55% 50%, transparent 0 55%, rgba(190, 222, 196, 0.95) 60% 70%, transparent 72%),
     #f5efe3;
 }
+
+.art-the-snow-sifts-through-a-copper-orbit-above-the-plum-pass {
+  background:
+    radial-gradient(ellipse 30% 22% at 38% 40%, rgba(214, 138, 82, 0.8), transparent 70%),
+    radial-gradient(ellipse 34% 26% at 62% 44%, rgba(148, 34, 66, 0.85), transparent 72%),
+    radial-gradient(ellipse 60% 40% at 50% 46%, rgba(84, 26, 88, 0.7), transparent 80%),
+    linear-gradient(180deg, transparent 0 74%, #1c0a22 75% 100%),
+    linear-gradient(#0b0511, #2a0f22);
+}
