@@ -2972,3 +2972,12 @@ a {
     radial-gradient(ellipse at 50% 100%, rgba(255, 170, 76, 0.3), transparent 70%),
     linear-gradient(180deg, #060304, #1a0a10);
 }
+
+.art-the-school-parts-round-one-red-light-in-the-deep-and-closes-again-behind-it {
+  background:
+    radial-gradient(circle at 56% 46%, #ff2a3c 0 2%, rgba(255, 30, 46, 0.35) 3%, transparent 9%),
+    radial-gradient(circle at 56% 46%, transparent 0 14%, rgba(244, 240, 230, 0.55) 15% 17%, transparent 18%),
+    radial-gradient(circle at 56% 46%, transparent 0 24%, rgba(244, 240, 230, 0.4) 25% 27%, transparent 28%),
+    radial-gradient(circle at 56% 46%, transparent 0 34%, rgba(244, 240, 230, 0.28) 35% 37%, transparent 38%),
+    linear-gradient(180deg, #07090d, #020203);
+}
