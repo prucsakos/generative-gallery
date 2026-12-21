@@ -3128,6 +3128,24 @@
       "palette": "ivory lines on deep indigo",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-last-coals-gutter-in-the-green-ash-and-one-by-one-the-gold-goes-out": {
+      "title": "The Last Coals Gutter in the Green Ash and One by One the Gold Goes Out",
+      "page": "gallery/pieces/the-last-coals-gutter-in-the-green-ash-and-one-by-one-the-gold-goes-out.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T14:07:20.639Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, embers in a dying fire. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T14:06:39.838Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "embers in a dying fire",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-last-embers-drift-up-and-go-grey": {
       "title": "The Last Embers Drift Up and Go Grey",
       "page": "gallery/pieces/the-last-embers-drift-up-and-go-grey.html",

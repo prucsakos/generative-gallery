@@ -2771,3 +2771,12 @@ a {
     radial-gradient(circle at 46% 54%, rgba(255, 170, 80, 0.85), rgba(150, 70, 30, 0.5) 14%, transparent 26%),
     linear-gradient(160deg, #0a1a40, #12306a 55%, #08142e);
 }
+
+.art-the-last-coals-gutter-in-the-green-ash-and-one-by-one-the-gold-goes-out {
+  background:
+    radial-gradient(circle at 28% 78%, rgba(255, 226, 150, 0.95) 0 2%, rgba(214, 164, 56, 0.7) 2% 5%, rgba(86, 112, 54, 0.5) 5% 8%, transparent 10%),
+    radial-gradient(circle at 52% 66%, rgba(255, 226, 150, 0.95) 0 2%, rgba(214, 164, 56, 0.7) 2% 5%, rgba(86, 112, 54, 0.5) 5% 8%, transparent 10%),
+    radial-gradient(circle at 74% 80%, rgba(255, 226, 150, 0.95) 0 2%, rgba(214, 164, 56, 0.7) 2% 5%, rgba(86, 112, 54, 0.5) 5% 8%, transparent 10%),
+    radial-gradient(circle at 62% 50%, rgba(214, 164, 56, 0.7) 0 2%, rgba(86, 112, 54, 0.45) 2% 5%, transparent 7%),
+    linear-gradient(180deg, #050a07, #0e1a12 90%);
+}
