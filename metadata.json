@@ -2177,6 +2177,24 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-clockmaker-ticks-two-neon-wheels-against-each-other-in-the-dark": {
+      "title": "The Clockmaker Ticks Two Neon Wheels Against Each Other in the Dark",
+      "page": "gallery/pieces/the-clockmaker-ticks-two-neon-wheels-against-each-other-in-the-dark.html",
+      "patterns": [
+        "moire"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T10:17:25.203Z",
+      "prompt": "Add a new piece to the gallery. Technique, moire patterns from two fine line grids that rotate slowly against each other. Mood, a clockmaker at work. Palette, neon colors on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to moire. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T10:16:53.355Z",
+      "technique": "moire patterns from two fine line grids that rotate slowly against each other",
+      "mood": "a clockmaker at work",
+      "palette": "neon colors on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-clockmaker-winds-his-brass-wheels-through-the-umber-hush": {
       "title": "The Clockmaker Winds His Brass Wheels Through the Umber Hush",
       "page": "gallery/pieces/the-clockmaker-winds-his-brass-wheels-through-the-umber-hush.html",

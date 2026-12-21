@@ -2365,3 +2365,12 @@ a {
     radial-gradient(circle at 50% 50%, rgba(232, 160, 100, 0.8) 0 4%, transparent 22%),
     radial-gradient(circle at 50% 50%, #2a0f22, #070308);
 }
+
+.art-the-clockmaker-ticks-two-neon-wheels-against-each-other-in-the-dark {
+  background:
+    repeating-conic-gradient(from 0deg at 35% 50%, rgba(0, 255, 224, 0.55) 0 0.6deg, transparent 0.6deg 4deg),
+    repeating-conic-gradient(from 1deg at 65% 50%, rgba(255, 40, 176, 0.5) 0 0.6deg, transparent 0.6deg 4.2deg),
+    radial-gradient(circle at 50% 50%, transparent 0 40%, rgba(255, 190, 40, 0.6) 41% 42%, transparent 43%),
+    #04040a;
+  background-blend-mode: screen, screen, normal, normal;
+}
