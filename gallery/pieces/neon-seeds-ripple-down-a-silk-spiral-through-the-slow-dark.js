@@ -53,10 +53,6 @@
   let sky = null;
   let veil = null;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   function makeSprite(rgb) {
@@ -101,7 +97,7 @@
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(sky, 0, 0, size.width, size.height);
 
-    const shown = Math.max(1, Math.floor(COUNT * smooth(0, UNFOLD_SECONDS, time)));
+    const shown = Math.max(1, Math.floor(COUNT * Gallery.smoothstep(0, UNFOLD_SECONDS, time)));
     const cx = w / 2;
     const cy = h / 2;
     // The spiral is a little wider than tall, so it fills the window; its size follows the count.

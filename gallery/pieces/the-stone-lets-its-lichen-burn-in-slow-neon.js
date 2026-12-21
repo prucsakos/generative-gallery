@@ -41,10 +41,6 @@
   let ground = null;
   let unit = 1;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
   function rgba(c, a) {
     return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')';
   }
@@ -307,7 +303,7 @@
     ctx.beginPath();
     for (let k = 0; k < tips.length; k++) {
       const i = tips[k];
-      const a = smooth(0.75, 1, c.g[i]);
+      const a = Gallery.smoothstep(0.75, 1, c.g[i]);
       if (a <= 0) continue;
       const r = (2.4 + 1.8 * (c.bright[i] ? 1 : 0)) * unit * a;
       ctx.moveTo(c.tx[i] + r, c.ty[i]);
@@ -318,7 +314,7 @@
     ctx.beginPath();
     for (let k = 0; k < tips.length; k++) {
       const i = tips[k];
-      const a = smooth(0.75, 1, c.g[i]);
+      const a = Gallery.smoothstep(0.75, 1, c.g[i]);
       if (a <= 0) continue;
       const r = 1.1 * unit * a;
       ctx.moveTo(c.tx[i] + r, c.ty[i]);
@@ -329,7 +325,7 @@
     // A few forks flare and fade, slowly, like sporing lichen.
     for (let i = 0; i < c.n; i++) {
       if (!c.bright[i] || c.depth[i] < 2) continue;
-      const a = smooth(0.7, 1, c.g[i]);
+      const a = Gallery.smoothstep(0.7, 1, c.g[i]);
       if (a <= 0) continue;
       const pulse = 0.5 + 0.5 * Math.sin(time * c.w2[i] * 1.4 + c.ph1[i]);
       const col = Gallery.mix(c.pair[0], c.pair[1], c.depth[i] / D);

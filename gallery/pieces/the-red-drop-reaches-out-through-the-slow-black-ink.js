@@ -38,10 +38,6 @@
   let redY = 0;
   let nextDrop = 0;
 
-  function smooth(a, b, v) {
-    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  }
 
   // A drop of ink: a small disc of V set into the grid, wrapping at the edges.
   function dropInk(cx, cy, radius) {
@@ -94,13 +90,13 @@
     const radius = 9 + (reach - 9) * (1 - Math.exp(-time / RED_GROW));
     for (let i = 0; i < width * height; i++) {
       const o = i * 4;
-      const strength = smooth(0.05, 0.62, Math.min(1, v[i] * STRENGTH));
+      const strength = Gallery.smoothstep(0.05, 0.62, Math.min(1, v[i] * STRENGTH));
       if (strength <= 0) {
         data[o] = PAPER[0];
         data[o + 1] = PAPER[1];
         data[o + 2] = PAPER[2];
       } else {
-        const red = 1 - smooth(0.55, 1, distance[i] / radius);
+        const red = 1 - Gallery.smoothstep(0.55, 1, distance[i] / radius);
         const r = BLACK[0] + (RED[0] - BLACK[0]) * red;
         const g = BLACK[1] + (RED[1] - BLACK[1]) * red;
         const b = BLACK[2] + (RED[2] - BLACK[2]) * red;

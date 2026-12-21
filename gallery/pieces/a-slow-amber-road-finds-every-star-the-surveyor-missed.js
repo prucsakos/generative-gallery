@@ -56,10 +56,6 @@
     return (rngState >>> 0) / 4294967296;
   }
 
-  function smooth(a, b, v) {
-    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  }
 
   function paintOnce(ctx, size, paint) {
     const canvas = document.createElement('canvas');
@@ -333,7 +329,7 @@
     for (let i = 0; i < hubs.length; i++) {
       const h = hubs[i];
       const cell = Math.min(gw - 2, Math.max(1, h.gx | 0)) + Math.min(gh - 2, Math.max(1, h.gy | 0)) * gw;
-      const reached = smooth(2, 22, trail[cell]);
+      const reached = Gallery.smoothstep(2, 22, trail[cell]);
       h.glow += (0.35 + 0.65 * reached - h.glow) * 0.02;
       const tw = 0.5 + 0.5 * Math.sin(time * h.speed + h.phase);
       const k = h.glow * (0.8 + 0.2 * tw);

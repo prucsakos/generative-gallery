@@ -38,10 +38,6 @@
   const order = [];
   let cache = null;
 
-  function smooth(a, b, v) {
-    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  }
 
   function setup(ctx, size) {
     const w = size.width;
@@ -92,7 +88,7 @@
   // Seed positions at a moment: each turns in its own circle, in a tick and a drift.
   function moveSites(time) {
     const whole = Math.floor(time);
-    const tick = whole + smooth(0, 0.3, time - whole);
+    const tick = whole + Gallery.smoothstep(0, 0.3, time - whole);
     const turned = SPEED * ((1 - TICK_SHARE) * time + TICK_SHARE * tick);
     for (const s of sites) {
       const a = s.phase + s.dir * turned;

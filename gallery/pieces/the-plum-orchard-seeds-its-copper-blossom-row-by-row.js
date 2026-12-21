@@ -60,10 +60,6 @@
     for (let c = 0; c < 3; c++) BLOOM[i * 3 + c] = a[1][c] + (b[1][c] - a[1][c]) * f;
   }
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   // A drop of V: a small disc set into the grid, wrapping at the edges.
@@ -158,7 +154,7 @@
         const o = i * 4;
         // In these rates the sheet fills with V and the blossoms are the holes in it.
         const s = Gallery.clamp(1 - v[i] / 0.3, 0, 1.15);
-        const a = smooth(0.08, 0.5, s);
+        const a = Gallery.smoothstep(0.08, 0.5, s);
         if (a <= 0) {
           data[o] = gr;
           data[o + 1] = gg;
@@ -174,7 +170,7 @@
           const k = ((lit * 255) | 0) * 3;
           // The brushed grain: horizontal streaks that ride on the copper highlights.
           const brush = grain * (0.88 + 0.12 * Math.sin(x * 0.09 + gp));
-          const cop = smooth(0.4, 0.8, lit);
+          const cop = Gallery.smoothstep(0.4, 0.8, lit);
           const f = 1 + (brush - 1) * (0.4 + 0.9 * cop);
           data[o] = gr + (Gallery.clamp(BLOOM[k] * f, 0, 255) - gr) * a;
           data[o + 1] = gg + (Gallery.clamp(BLOOM[k + 1] * f, 0, 255) - gg) * a;

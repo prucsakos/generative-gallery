@@ -55,10 +55,6 @@
     return { x: 0, y: 0 };
   });
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   function release(i) {
@@ -180,7 +176,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const storm = smooth(0, STORM_SECONDS, time);
+    const storm = Gallery.smoothstep(0, STORM_SECONDS, time);
     moveWells(time, storm);
     // Two small steps a frame keep the fast specks stable.
     step(dt * 0.5, storm);

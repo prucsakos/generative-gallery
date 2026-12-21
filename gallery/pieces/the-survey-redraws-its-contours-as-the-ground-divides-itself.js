@@ -41,10 +41,6 @@
   let veil = null;
   let nextDrop = 0;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   // Contour colour for a level: dark rust, terracotta, then sand.
@@ -220,7 +216,7 @@
     // The ground beneath: the field itself, as a faint warm wash.
     const data = glowImage.data;
     for (let k = 0; k < gw * gh; k++) {
-      const a = smooth(0.04, 0.4, v[k]) * 0.5;
+      const a = Gallery.smoothstep(0.04, 0.4, v[k]) * 0.5;
       const o = k * 4;
       data[o] = Gallery.lerp(8, 112, a);
       data[o + 1] = Gallery.lerp(4, 52, a);

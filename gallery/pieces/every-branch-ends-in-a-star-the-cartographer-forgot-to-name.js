@@ -32,10 +32,6 @@
   let ringRadius = 0;
   let unit = 1;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
   function colourAt(f) {
     const x = (((f % 1) + 1) % 1) * STOPS.length;
     const i = Math.floor(x);
@@ -345,7 +341,7 @@
         const ux = dx / L;
         const uy = dy / L;
         const gs = p < 0 ? 0 : tree.radius[p] * 1.4 + 1.2;
-        const gend = (tree.radius[i] * 1.4 + 1.2) * smooth(0.85, 1, ge);
+        const gend = (tree.radius[i] * 1.4 + 1.2) * Gallery.smoothstep(0.85, 1, ge);
         let bx = sx;
         let by = sy;
         if (L > gs + gend + 2) {
@@ -370,7 +366,7 @@
       ctx.beginPath();
       for (let k = 0; k < ids.length; k++) {
         const i = ids[k];
-        const a = smooth(0.7, 1, tree.g[i]);
+        const a = Gallery.smoothstep(0.7, 1, tree.g[i]);
         if (a <= 0) continue;
         const r = tree.radius[i] * a;
         ctx.moveTo(tree.tx[i] + r, tree.ty[i]);
@@ -389,7 +385,7 @@
     for (let i = 0; i < tree.n; i++) {
       const dpt = tree.depth[i];
       if (!(tree.bright[i] || dpt <= 3)) continue;
-      const a = smooth(0.7, 1, tree.g[i]);
+      const a = Gallery.smoothstep(0.7, 1, tree.g[i]);
       if (a <= 0) continue;
       const tw = 0.5 + 0.5 * Math.sin(time * tree.w2[i] * 1.6 + tree.ph1[i]);
       const x = tree.tx[i];
@@ -415,7 +411,7 @@
       ctx.textBaseline = 'alphabetic';
       for (let i = 0; i < tree.n; i++) {
         if (tree.label[i] < 0) continue;
-        const a = smooth(0.8, 1, tree.g[i]);
+        const a = Gallery.smoothstep(0.8, 1, tree.g[i]);
         if (a <= 0) continue;
         ctx.fillStyle = 'rgba(' + INK + ',' + 0.7 * a + ')';
         ctx.fillText(GREEK[tree.label[i]], tree.tx[i] + tree.radius[i] + 4, tree.ty[i] - tree.radius[i] - 3);

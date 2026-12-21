@@ -45,10 +45,6 @@
   let grainX = 0;
   let grainY = 0;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   // Smooth value noise in three dimensions, for the clouds.
@@ -219,7 +215,7 @@
       pose(b, w * rng.range(0.08, 0.92), h * 0.04, 0, 0, 0);
       b.t0 = when;
       bolts.push(b);
-      when += rng.range(9, 18) * (1 - 0.45 * smooth(60, 170, when));
+      when += rng.range(9, 18) * (1 - 0.45 * Gallery.smoothstep(60, 170, when));
     }
 
     // Clouds are drawn into a small pixel grid and stretched up.
@@ -294,14 +290,14 @@
     const cloudLum = Gallery.lerp(0.62, 0.1, storm);
     for (let j = 0; j < gh; j++) {
       const v = j / (gh - 1);
-      const base = Gallery.lerp(top, hor, smooth(0.05, 0.85, v));
-      const clear = 1 - smooth(0.7, 0.9, v); // the horizon stays open, so the tree has a light behind it
+      const base = Gallery.lerp(top, hor, Gallery.smoothstep(0.05, 0.85, v));
+      const clear = 1 - Gallery.smoothstep(0.7, 0.9, v); // the horizon stays open, so the tree has a light behind it
       for (let i = 0; i < gw; i++) {
         const x = i * cell;
         const y = j * cell;
         const big = noise(x * 0.0017 + drift, y * 0.0034, z) * 0.62 + noise(x * 0.0046 + 31, y * 0.0082, z * 1.4) * 0.28 + noise(x * 0.012 + 7, y * 0.02, z * 2) * 0.1;
         const c = 0.5 + 0.5 * big;
-        const amt = smooth(thr - 0.02, thr + 0.2, c) * clear;
+        const amt = Gallery.smoothstep(thr - 0.02, thr + 0.2, c) * clear;
         const lum = Gallery.lerp(base, cloudLum * (0.78 + 0.5 * (c - thr)), amt);
         const g = Gallery.clamp(lum, 0, 1) * 255;
         const o = (j * gw + i) * 4;
@@ -375,7 +371,7 @@
 
   function draw(ctx, size, dt, time) {
     frameNo++;
-    const storm = smooth(0, STORM_SECONDS, time);
+    const storm = Gallery.smoothstep(0, STORM_SECONDS, time);
     paintSky(time, storm);
 
     ctx.globalCompositeOperation = 'source-over';
@@ -386,7 +382,7 @@
 
     // Rain, thin and slanting, begins as the storm nears.
     if (storm > 0.45 && rain.length) {
-      const rainK = smooth(0.45, 1, storm);
+      const rainK = Gallery.smoothstep(0.45, 1, storm);
       ctx.strokeStyle = 'rgba(210, 210, 210,' + 0.2 * rainK + ')';
       ctx.lineWidth = 0.8 * unit;
       ctx.beginPath();

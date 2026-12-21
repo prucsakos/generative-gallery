@@ -38,10 +38,6 @@
   let veil = null;
   let lineStyle = null;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
   // Paints `paint` once into a canvas the size of the window's pixels.
 
@@ -113,7 +109,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const storm = smooth(0, STORM_SECONDS, time);
+    const storm = Gallery.smoothstep(0, STORM_SECONDS, time);
     const gap = Gallery.lerp(GAP_START, GAP_END, storm);
     const warp = Gallery.lerp(WARP_START, WARP_END, storm * storm);
     const a = baseAngle + TURN_A * time;

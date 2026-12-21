@@ -1080,6 +1080,26 @@
     return a + (b - a) * t;
   }
 
+  // Smooth ease from 0 at `edge0` to 1 at `edge1`, flat outside them: the clamped, cubic "smoothstep" curve.
+  function smoothstep(edge0, edge1, value) {
+    const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // A lookup table of 256 colours for a ramp through `stops`, an array of [r, g, b], eased between neighbouring stops.
+  // Returns a Uint8Array of 256 * 3 numbers, so a piece reads index * 3 for red, + 1 for green and + 2 for blue.
+  function createRamp(stops) {
+    const ramp = new Uint8Array(256 * 3);
+    for (let i = 0; i < 256; i++) {
+      const t = (i / 255) * (stops.length - 1);
+      const k = Math.min(stops.length - 2, Math.floor(t));
+      const f = t - k;
+      const e = f * f * (3 - 2 * f);
+      for (let c = 0; c < 3; c++) ramp[i * 3 + c] = stops[k][c] + (stops[k + 1][c] - stops[k][c]) * e;
+    }
+    return ramp;
+  }
+
   // Wraps a value into [0, limit), so grids and windows can be read at their edges.
   function wrap(value, limit) {
     return ((value % limit) + limit) % limit;
@@ -2102,6 +2122,8 @@
     layer: layer,
     clamp: clamp,
     lerp: lerp,
+    smoothstep: smoothstep,
+    createRamp: createRamp,
     drawChevron: drawChevron,
     drawLSystemGrowth: drawLSystemGrowth,
     strokeTruchetArcs: strokeTruchetArcs,

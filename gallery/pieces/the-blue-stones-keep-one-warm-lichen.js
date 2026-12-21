@@ -46,10 +46,6 @@
   let cache = null;
   const order = [];
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   function setup(ctx, size) {
@@ -414,8 +410,8 @@
     for (let k = 0; k < walk.length; k++) {
       const age = T - k * PERIOD;
       if (age < 0 || age > PERIOD * 1.4) continue;
-      const g = smooth(0, PERIOD * 0.62, age);
-      const a = 1 - smooth(PERIOD * 0.95, PERIOD * 1.4, age);
+      const g = Gallery.smoothstep(0, PERIOD * 0.62, age);
+      const a = 1 - Gallery.smoothstep(PERIOD * 0.95, PERIOD * 1.4, age);
       drawLichen(ctx, walk[k], g, a);
     }
     ctx.drawImage(finish, 0, 0, size.width, size.height);

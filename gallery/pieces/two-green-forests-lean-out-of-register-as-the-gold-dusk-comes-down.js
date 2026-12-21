@@ -42,10 +42,6 @@
   let styleA = null;
   let styleB = null;
 
-  function smooth(a, b, v) {
-    const t = Gallery.clamp((v - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  }
 
 
   function setup(ctx, size) {
@@ -135,7 +131,7 @@
   }
 
   function draw(ctx, size, dt, time) {
-    const dusk = smooth(0, DUSK_SECONDS, time);
+    const dusk = Gallery.smoothstep(0, DUSK_SECONDS, time);
     const gap = Gallery.lerp(GAP_START, GAP_END, dusk);
     const a = baseAngle + TURN_A * time;
     const b = baseAngle + gap + TURN_B * time;

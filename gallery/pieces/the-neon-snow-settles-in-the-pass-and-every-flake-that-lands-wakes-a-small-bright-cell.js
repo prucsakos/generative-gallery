@@ -30,14 +30,7 @@
     [40, 232, 255],
     [225, 255, 255],
   ];
-  const RAMP = new Uint8Array(256 * 3);
-  for (let i = 0; i < 256; i++) {
-    const t = (i / 255) * (STOPS.length - 1);
-    const k = Math.min(STOPS.length - 2, Math.floor(t));
-    const f = t - k;
-    const e = f * f * (3 - 2 * f);
-    for (let c = 0; c < 3; c++) RAMP[i * 3 + c] = STOPS[k][c] + (STOPS[k + 1][c] - STOPS[k][c]) * e;
-  }
+  const RAMP = Gallery.createRamp(STOPS);
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const rng = Gallery.createRandom(seed);
