@@ -39,6 +39,7 @@
   let seeded = 0;
   let lastF = -1;
   let fMap = null;
+  let clock = 0;
 
   function layer(ctx, paint) {
     const canvas = document.createElement('canvas');
@@ -131,6 +132,7 @@
   }
 
   function draw(ctx, size, dt, time) {
+    clock = time;
     // New seeds fall in at set times.
     while (seeded < SEEDINGS.length && time >= SEEDINGS[seeded] * 1.0 && SEEDINGS[seeded] > 0) {
       dropSeed();
@@ -163,6 +165,10 @@
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
     cycle: 210,
+    // The veins have filled the window by the end of the build; hold them briefly, then fade and restart.
+    done: function () {
+      return clock > BUILD + 30;
+    },
     setup: setup,
     draw: draw,
   });
