@@ -2613,3 +2613,10 @@ a {
     repeating-linear-gradient(170deg, transparent 0 13px, rgba(190, 174, 232, 0.6) 13px 14px, transparent 14px 25px) 0 100% / 100% 30% no-repeat,
     linear-gradient(#f8f3ea, #efe9de);
 }
+
+.art-the-furnace-pours-its-green-glass-through-six-slow-currents-until-the-gold-wells-up {
+  background:
+    radial-gradient(ellipse 34% 28% at 62% 44%, rgba(250, 224, 150, 0.95), rgba(206, 150, 56, 0.7) 45%, transparent 75%),
+    radial-gradient(ellipse 30% 30% at 28% 62%, rgba(206, 150, 56, 0.7), rgba(88, 120, 70, 0.6) 50%, transparent 78%),
+    linear-gradient(135deg, #0c1812, #1e422e 50%, #0e1c14);
+}
