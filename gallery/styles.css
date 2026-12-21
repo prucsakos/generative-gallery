@@ -2636,3 +2636,10 @@ a {
     repeating-linear-gradient(120deg, transparent 0 17px, rgba(222, 234, 238, 0.55) 17px 18px, transparent 18px 34px),
     radial-gradient(circle at 50% 50%, #1a2226, #0a1013);
 }
+
+.art-the-geese-cross-the-contoured-dark-and-one-red-line-leads-them-south {
+  background:
+    radial-gradient(ellipse 40% 22% at 40% 48%, transparent 60%, rgba(240, 24, 44, 0.9) 62% 64%, transparent 66%),
+    repeating-radial-gradient(ellipse 60% 40% at 60% 55%, transparent 0 9px, rgba(236, 230, 216, 0.4) 9px 10px),
+    #050507;
+}
