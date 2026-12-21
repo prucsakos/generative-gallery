@@ -2629,3 +2629,10 @@ a {
     repeating-linear-gradient(14deg, rgba(238, 232, 218, 0.35) 0 1px, transparent 1px 7px),
     #050507;
 }
+
+.art-the-deep-draws-its-silver-roads-through-the-teal-dark-and-lets-the-old-ones-fade {
+  background:
+    repeating-linear-gradient(35deg, transparent 0 12px, rgba(30, 150, 156, 0.6) 12px 14px, transparent 14px 26px),
+    repeating-linear-gradient(120deg, transparent 0 17px, rgba(222, 234, 238, 0.55) 17px 18px, transparent 18px 34px),
+    radial-gradient(circle at 50% 50%, #1a2226, #0a1013);
+}
