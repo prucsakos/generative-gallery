@@ -2332,3 +2332,10 @@ a {
     radial-gradient(ellipse at 50% 100%, rgba(255, 130, 70, 0.3), transparent 70%),
     linear-gradient(#030203, #1a0a0c);
 }
+
+.art-the-silk-scarf-lets-one-red-seam-run-through-its-black-and-white-weave {
+  background:
+    conic-gradient(from 150deg at 62% 40%, transparent 0 20deg, rgba(214, 26, 30, 0.9) 20deg 50deg, transparent 50deg),
+    repeating-conic-gradient(from 0deg at 50% 0%, #f2f0ea 0 6deg, #080809 6deg 12deg),
+    linear-gradient(#040404, #040404);
+}
