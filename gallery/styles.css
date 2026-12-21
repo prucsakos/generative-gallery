@@ -2788,3 +2788,11 @@ a {
     repeating-linear-gradient(90deg, transparent 0 19px, rgba(148, 214, 204, 0.55) 19px 20px, transparent 20px 37px),
     linear-gradient(180deg, #fcf8f0, #f6f0e8);
 }
+
+.art-the-deep-draws-its-violet-ribbons-into-slow-knots-and-the-last-sun-burns-through-the-water {
+  background:
+    radial-gradient(ellipse 34% 40% at 40% 50%, transparent 58%, rgba(150, 90, 220, 0.75) 60% 62%, transparent 64%),
+    radial-gradient(ellipse 40% 34% at 58% 50%, transparent 58%, rgba(236, 120, 150, 0.7) 60% 62%, transparent 64%),
+    radial-gradient(ellipse 28% 44% at 50% 52%, transparent 58%, rgba(250, 160, 70, 0.7) 60% 62%, transparent 64%),
+    linear-gradient(180deg, #060b1e, #02050e);
+}
