@@ -2821,3 +2821,10 @@ a {
     radial-gradient(circle at 70% 40%, rgba(198, 168, 228, 0.5), transparent 40%),
     linear-gradient(180deg, #fbf8f1, #f4efe5);
 }
+
+.art-the-storm-gathers-behind-the-charcoal-cloth-and-silver-runs-along-its-teal-folds {
+  background:
+    repeating-linear-gradient(97deg, transparent 0 14px, rgba(226, 236, 240, 0.5) 14px 16px, rgba(38, 104, 114, 0.6) 16px 30px, transparent 30px 44px) 0 14% / 100% 70% no-repeat,
+    linear-gradient(180deg, rgba(58, 74, 84, 0.8), transparent 55%),
+    linear-gradient(180deg, #0a0f13, #141d22);
+}
