@@ -2721,3 +2721,11 @@ a {
     linear-gradient(180deg, rgba(150, 146, 182, 0.7), rgba(200, 196, 220, 0) 55%),
     #f5f2f2;
 }
+
+.art-the-frost-creeps-in-from-the-sill-in-violet-and-ember-and-the-pane-blooms-orange {
+  background:
+    radial-gradient(circle at 8% 50%, rgba(255, 190, 120, 0.8) 0 6%, rgba(246, 118, 60, 0.5) 6% 14%, transparent 24%),
+    radial-gradient(circle at 92% 30%, rgba(255, 190, 120, 0.7) 0 5%, rgba(190, 68, 140, 0.5) 5% 13%, transparent 22%),
+    radial-gradient(circle at 50% 100%, rgba(246, 118, 60, 0.8) 0 6%, rgba(190, 68, 140, 0.5) 6% 15%, transparent 26%),
+    linear-gradient(180deg, #4a2a8c, #2a1458 60%, #140a30);
+}
