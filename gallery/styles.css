@@ -2883,3 +2883,11 @@ a {
     radial-gradient(ellipse 46% 36% at 50% 46%, transparent 62%, rgba(52, 118, 92, 0.5) 66%, transparent 72%),
     linear-gradient(180deg, #050a0c, #101e1a);
 }
+
+.art-the-last-embers-draw-their-silver-chords-tight-round-the-ring-and-the-teal-goes-dark {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(40, 150, 160, 0.55) 0 0.8deg, transparent 0.8deg 9deg),
+    repeating-conic-gradient(from 5deg at 50% 50%, rgba(214, 226, 232, 0.5) 0 0.6deg, transparent 0.6deg 22deg),
+    radial-gradient(circle at 50% 50%, rgba(60, 160, 170, 0.4), transparent 60%),
+    linear-gradient(180deg, #0d1113, #16191b);
+}
