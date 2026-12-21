@@ -2423,3 +2423,12 @@ a {
     repeating-radial-gradient(circle at 50% 50%, transparent 0 5px, rgba(238, 232, 216, 0.55) 5px 8px, transparent 8px 12px, rgba(238, 232, 216, 0.3) 12px 14px),
     #040405;
 }
+
+.art-the-wind-folds-one-pastel-shoreline-across-the-pale-dunes {
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 50%, transparent 0 62%, rgba(246, 184, 168, 0.9) 64% 67%, transparent 69%),
+    radial-gradient(ellipse 34% 21% at 52% 50%, transparent 0 62%, rgba(166, 205, 230, 0.9) 64% 67%, transparent 69%),
+    radial-gradient(ellipse 22% 13% at 54% 50%, transparent 0 62%, rgba(204, 184, 232, 0.9) 64% 68%, transparent 70%),
+    radial-gradient(ellipse 12% 7% at 55% 50%, transparent 0 55%, rgba(190, 222, 196, 0.95) 60% 70%, transparent 72%),
+    #f5efe3;
+}
