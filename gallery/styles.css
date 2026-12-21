@@ -2392,3 +2392,11 @@ a {
     repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgba(60, 100, 70, 0.55) 15px 17px),
     #040805;
 }
+
+.art-the-ink-drops-unfurl-their-ivory-flocks-through-the-indigo-deep {
+  background:
+    radial-gradient(ellipse 30% 14% at 30% 40%, rgba(244, 236, 214, 0.5), transparent 70%),
+    radial-gradient(ellipse 22% 10% at 62% 62%, rgba(244, 236, 214, 0.4), transparent 70%),
+    radial-gradient(ellipse 18% 8% at 70% 30%, rgba(244, 236, 214, 0.35), transparent 70%),
+    linear-gradient(#171049, #080530);
+}
