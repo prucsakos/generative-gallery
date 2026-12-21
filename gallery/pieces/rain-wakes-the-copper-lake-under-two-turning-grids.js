@@ -7,7 +7,10 @@
 // fading amount, and because the moire magnifies any bend in the lines, each ring is seen as a
 // wide, bright wake on the lake.
 //
-// Every frame is a pure function of `time`, so a resize only rebuilds the layout.
+// The two grids are drawn once each, as a sheet of straight lines, and turned each frame. Only where a ring is
+// passing, inside a circle around each live drop, the pane is repainted and the lines are drawn again bent, so the
+// cost of a frame follows the rain and not the number of lines. Every frame is a pure function of `time`, so a
+// resize only rebuilds the layout.
 (function () {
   'use strict';
 
@@ -15,7 +18,8 @@
   const DEFAULT_SEED = 4417;
   const PITCH = 5.6; // line spacing in css px, times `unit`
   const SWING = 240; // seconds for the angle between the grids to swing once
-  const STEP = 8; // px between sample points along a line
+  const STEP = 7; // px between sample points along a line, inside a ring
+  const COARSE = 56; // px between sample points where no ring reaches: the line is straight there
   const RAIN_RATE = 0.8; // drops per second
   const DROP_LIFE = 9; // seconds a ripple lives
   const WAVE_SPEED = 62; // px per second the ring travels, times `unit`
@@ -35,6 +39,9 @@
   let brush = null;
   let burgundyStroke = null;
   let copperStroke = null;
+  let sheetA = null;
+  let sheetB = null;
+  let sheetSize = 0;
 
 
 
@@ -80,13 +87,35 @@
       c.fillRect(0, 0, w, h);
     });
 
-    burgundyStroke = ctx.createLinearGradient(0, 0, w, h);
-    burgundyStroke.addColorStop(0, 'rgba(150, 26, 58, 0.97)');
-    burgundyStroke.addColorStop(1, 'rgba(104, 18, 62, 0.97)');
-    copperStroke = ctx.createLinearGradient(0, h, w, 0);
-    copperStroke.addColorStop(0, 'rgba(142, 78, 44, 0.85)');
-    copperStroke.addColorStop(0.45, 'rgba(228, 154, 94, 0.9)');
-    copperStroke.addColorStop(1, 'rgba(168, 98, 56, 0.82)');
+    burgundyStroke = 'rgba(128, 22, 60, 0.97)';
+    copperStroke = 'rgba(214, 138, 86, 0.9)';
+    // The two sheets of straight lines, big enough to cover the window at any turn.
+    const pitch = PITCH * unit;
+    sheetSize = Math.hypot(w, h) + 40;
+    sheetA = makeSheet(ctx, pitch, pitch * 0.62, burgundyStroke);
+    sheetB = makeSheet(ctx, pitch * 1.012, pitch * 0.34, copperStroke);
+  }
+
+  // A square sheet of parallel horizontal lines, `pitch` apart and `width` thick, centred on the middle line.
+  function makeSheet(ctx, pitch, width, colour) {
+    const scale = ctx.canvas.width / w;
+    const sheet = document.createElement('canvas');
+    sheet.width = Math.ceil(sheetSize * scale);
+    sheet.height = Math.ceil(sheetSize * scale);
+    const c = sheet.getContext('2d');
+    c.setTransform(scale, 0, 0, scale, 0, 0);
+    c.fillStyle = colour;
+    const lines = Math.ceil(sheetSize / 2 / pitch);
+    for (let k = -lines; k <= lines; k++) c.fillRect(0, sheetSize / 2 + k * pitch - width / 2, sheetSize, width);
+    return sheet;
+  }
+
+  function placeSheet(ctx, sheet, ang) {
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(ang);
+    ctx.drawImage(sheet, -sheetSize / 2, -sheetSize / 2, sheetSize, sheetSize);
+    ctx.restore();
   }
 
   // The ripple field: how far the rain has pushed a point sideways at `time`.
@@ -141,20 +170,30 @@
         s1 = Math.min(s1, Math.max(a, b));
       } else if (by < -margin || by > h + margin) continue;
       if (s1 <= s0) continue;
-      let first = true;
-      for (let s = s0; s <= s1 + STEP; s += STEP) {
-        const ss = Math.min(s, s1);
+      let pen = false;
+      let s = s0;
+      for (;;) {
+        const ss = s > s1 ? s1 : s;
         let x = bx + dxn * ss;
         let y = by + dyn * ss;
-        if (live.length) {
+        // Only the stretches near a ring are drawn here; the rest of the line is in the sheet below.
+        let near = false;
+        for (let k = 0; k < live.length; k++) {
+          const p = live[k];
+          const m = p.reach + COARSE;
+          if (x > p.x - m && x < p.x + m && y > p.y - m && y < p.y + m) { near = true; break; }
+        }
+        if (near) {
           const d = ripple(x, y, time, live);
           x += nx * d;
           y += ny * d;
+          if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
+        } else if (pen) {
+          ctx.lineTo(x, y);
+          pen = false;
         }
-        if (first) {
-          ctx.moveTo(x, y);
-          first = false;
-        } else ctx.lineTo(x, y);
+        if (s >= s1) break;
+        s += near ? STEP : COARSE;
       }
     }
     ctx.stroke();
@@ -168,7 +207,10 @@
     const live = [];
     for (const p of drops) {
       const age = time - p.t;
-      if (age >= 0 && age < DROP_LIFE) live.push(p);
+      if (age >= 0 && age < DROP_LIFE) {
+        p.reach = WAVE_SPEED * unit * age + BAND * unit * 2;
+        live.push(p);
+      }
     }
 
     // The angle between the grids swings slowly; both also turn together a little.
@@ -176,24 +218,34 @@
     const common = theta0 + 0.0028 * time;
     const pitch = PITCH * unit;
 
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'butt';
     // Burgundy first, then copper on top: the copper hides the burgundy where they cross, and
     // that occlusion is what makes the fringes.
-    ctx.strokeStyle = burgundyStroke;
-    ctx.lineWidth = pitch * 0.62;
-    traceGrid(ctx, common + delta / 2, pitch, 0, time, live);
-    ctx.strokeStyle = copperStroke;
-    ctx.lineWidth = pitch * 0.34;
-    traceGrid(ctx, common - delta / 2, pitch * 1.012, 0, time, live);
+    const a1 = common + delta / 2;
+    const a2 = common - delta / 2;
+    placeSheet(ctx, sheetA, a1);
+    placeSheet(ctx, sheetB, a2);
+    if (live.length) {
+      // Inside a circle around each live drop, repaint the pane and draw both grids again, bent by the rain.
+      ctx.save();
+      ctx.beginPath();
+      for (const p of live) {
+        ctx.moveTo(p.x + p.reach, p.y);
+        ctx.arc(p.x, p.y, p.reach, 0, TAU);
+      }
+      ctx.clip();
+      ctx.drawImage(ground, 0, 0, size.width, size.height);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'butt';
+      ctx.strokeStyle = burgundyStroke;
+      ctx.lineWidth = pitch * 0.62;
+      traceGrid(ctx, a1, pitch, 0, time, live);
+      ctx.strokeStyle = copperStroke;
+      ctx.lineWidth = pitch * 0.34;
+      traceGrid(ctx, a2, pitch * 1.012, 0, time, live);
+      ctx.restore();
+    }
 
     // A faint pale-copper light on the lake, high and to one side.
-    ctx.globalCompositeOperation = 'lighter';
-    const gl = ctx.createRadialGradient(size.width * 0.62, size.height * 0.18, 0, size.width * 0.62, size.height * 0.18, Math.max(size.width, size.height) * 0.6);
-    gl.addColorStop(0, 'rgba(255, 170, 110, 0.1)');
-    gl.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = gl;
-    ctx.fillRect(0, 0, size.width, size.height);
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(brush, 0, 0, size.width, size.height);
   }

@@ -2,7 +2,7 @@
 // read as the deep ocean, in a sunset gradient from violet to orange. A Lissajous curve is the path of a point that swings
 // left and right at one steady rate while it swings up and down at another, so that the pair of rates, such as three to four,
 // decides how many loops the path makes before it closes. Its shape also depends on the phase, how far through its own
-// swing each motion is when the drawing starts. Here forty curves are laid one on top of the other, each with its phase a
+// swing each motion is when the drawing starts. Here twenty-eight curves are laid one on top of the other, each with its phase a
 // little different from the last, so together they sweep out a ribbon that twists into knots, and all the phases drift slowly,
 // so the knots turn and loosen and tighten again. The curves are coloured along a sunset from violet at one end of the ribbon
 // to orange at the other, drawn as thin translucent lines of light on near-black water, and a few specks of marine snow sink slowly.
@@ -11,8 +11,8 @@
 
   const TAU = Gallery.TAU;
   const DEFAULT_SEED = 3535;
-  const CURVES = 40;
-  const POINTS = 300;
+  const CURVES = 28;
+  const POINTS = 220;
   const SNOW = 60;
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
@@ -71,7 +71,7 @@
     const ay = h * 0.41 * fam.scale;
     const cx = w / 2;
     const cy = h / 2;
-    ctx.lineWidth = 1.05 * unit;
+    ctx.lineWidth = 1.2 * unit;
     for (let k = 0; k < CURVES; k++) {
       const f = k / (CURVES - 1);
       // Each curve is a little further along in phase than the one before, and all the phases drift with time.
@@ -96,8 +96,8 @@
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(backdrop, 0, 0, size.width, size.height);
     ctx.lineJoin = 'round';
-    ribbon(ctx, big, time, false, 0.3);
-    ribbon(ctx, small, time, true, 0.38);
+    ribbon(ctx, big, time, false, 0.46);
+    ribbon(ctx, small, time, true, 0.55);
     // Marine snow.
     const stepT = Math.min(dt, 0.05);
     ctx.fillStyle = 'rgba(200, 190, 230, 0.35)';
