@@ -8,14 +8,14 @@
   'use strict';
 
   const DEFAULT_SEED = 4747;
-  const SAMPLE_BUDGET = 7000; // grid samples per frame, shared across the window's shape
+  const SAMPLE_BUDGET = 70000; // grid samples per frame, shared across the window's shape
   const SOURCE_COUNT = 4;
-  const WAVELENGTH = 0.05; // of the shorter side
+  const WAVELENGTH = 0.075; // of the shorter side
   const SPEED = 0.7; // how fast the ripples travel, in wavelengths per second
   const DRIFT_RADIUS = 0.3; // how far each source wanders from the centre, as a fraction of each side
   const DRIFT_SPEED = 0.05; // how fast each source moves along its path, radians per second
   const CORE_RADIUS = 0.035; // radius of each red core, as a fraction of the shorter side
-  const EDGE = 2.2; // how sharply the bands are drawn: higher is harder
+  const EDGE = 0.7; // how sharply the bands are drawn: higher is harder
 
   // Add ?seed=<number> to the URL for a different glass.
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
@@ -85,16 +85,24 @@
           const dist2 = dx * dx + dy * dy;
           const dist = Math.sqrt(dist2) + 1e-6;
           total += Math.cos(k * dist - phaseNow) / Math.sqrt(dist / short + 0.05);
-          const near = 1 - dist / coreRadius;
-          if (near > core) core = near;
+          // A soft red core: bright at the source and falling smoothly away, not a hard disc.
+          const q = dist / coreRadius;
+          const glow = Math.exp(-q * q * 0.9);
+          if (glow > core) core = glow;
         }
-        const shade = Math.round((0.5 + 0.5 * Math.tanh(total * EDGE)) * 255);
-        core = core < 0 ? 0 : core;
+        // Light and dark bands with a soft tone between them, and deeper blacks (a gamma above one).
+        const lit = 0.5 + 0.5 * Math.tanh(total * EDGE);
+        const tone = Math.pow(lit, 1.6) * 0.92;
+        // Black glass to warm ivory.
+        const br = 7 + 241 * tone;
+        const bg = 7 + 236 * tone;
+        const bb = 8 + 226 * tone;
 
         const i = (gy * w + gx) * 4;
-        data[i] = shade + (224 - shade) * core;
-        data[i + 1] = shade * (1 - core);
-        data[i + 2] = shade * (1 - core);
+        const keep = 1 - core * 0.92;
+        data[i] = br * keep + 226 * core;
+        data[i + 1] = bg * keep + 22 * core;
+        data[i + 2] = bb * keep + 24 * core;
         data[i + 3] = 255;
       }
     }
