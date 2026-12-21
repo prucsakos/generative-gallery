@@ -2568,3 +2568,11 @@ a {
     repeating-radial-gradient(circle at 72% 62%, transparent 0 6px, rgba(240, 234, 214, 0.6) 7px 8px, transparent 9px 15px),
     linear-gradient(#141042, #0a0830);
 }
+
+.art-the-snow-sifts-down-the-grey-pass-grain-by-grain-until-the-notch-fills-with-white {
+  background:
+    radial-gradient(ellipse 22% 14% at 50% 86%, rgba(246, 246, 248, 0.95), transparent 80%),
+    linear-gradient(160deg, transparent 54%, #3a3a3f 54.5%) 0 0 / 50% 100% no-repeat,
+    linear-gradient(200deg, transparent 54%, #3a3a3f 54.5%) 100% 0 / 50% 100% no-repeat,
+    linear-gradient(#0c0c0e, #2a2a2d);
+}
