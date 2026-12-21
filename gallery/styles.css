@@ -2349,3 +2349,11 @@ a {
     repeating-linear-gradient(100deg, transparent 0 15px, rgba(90, 130, 230, 0.4) 16px 17px, transparent 18px 34px),
     linear-gradient(#02030c, #0c1236);
 }
+
+.art-the-wind-drags-one-white-road-across-the-dunes-and-lets-one-stretch-burn-red {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15px, rgba(244, 244, 244, 0.7) 16px 17px, transparent 18px 34px),
+    repeating-linear-gradient(0deg, transparent 0 15px, rgba(200, 200, 200, 0.45) 16px 17px, transparent 18px 34px),
+    linear-gradient(100deg, transparent 52%, rgba(222, 22, 30, 0.85) 56% 60%, transparent 64%),
+    linear-gradient(#030303, #0a0a0a);
+}

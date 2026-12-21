@@ -36,7 +36,9 @@
   let count = 0;
   let top = 0;
   let pending = 0;
-  let walker = { x: 0, y: 0, ax: 0, ay: 0, steps: 0 };
+  let walker = { x: 0, y: 0, ax: 0, ay: 0, k: 0, steps: 0 };
+  let lists = [];
+  let counts = null;
   let seedState = 1;
   let offscreen = null;
   let offscreenCtx = null;
@@ -72,9 +74,13 @@
   function spawn() {
     const ring = 13;
     for (let tries = 0; tries < 20; tries++) {
-      // Mostly a recent grain, which lies out at a branch tip, so growth keeps to the ends of the arms.
-      const back = Math.floor(rand() * rand() * Math.min(count, 600));
-      const i = list[count - 1 - back];
+      // A candle at random, then mostly a recent grain of its own crystal, which lies out at a branch tip,
+      // so growth keeps to the ends of the arms and every candle's crystal grows.
+      const k = Math.floor(rand() * CANDLES);
+      const mine = lists[k];
+      const n = counts[k];
+      const back = Math.floor(rand() * rand() * Math.min(n, 400));
+      const i = mine[n - 1 - back];
       const ax = i % gw;
       const ay = Math.floor(i / gw);
       const a = rand() * Math.PI * 2;
@@ -85,21 +91,24 @@
       walker.ay = ay;
       walker.x = x;
       walker.y = y;
+      walker.k = k;
       walker.steps = 0;
       return;
     }
-    walker.ax = Math.floor(gw / 2);
+    walker.k = 0;
+    walker.ax = candlesX[0];
     walker.ay = floorRow - 2;
-    walker.x = Math.floor(gw / 2);
+    walker.x = candlesX[0];
     walker.y = floorRow - 16;
     walker.steps = 0;
   }
 
-  function stick(x, y, time) {
+  function stick(x, y, time, k) {
     const i = y * gw + x;
     occupied[i] = 1;
     stuckAt[i] = time;
     list[count++] = i;
+    lists[k][counts[k]++] = i;
     if (y < top) top = y;
   }
 
@@ -121,6 +130,10 @@
     stuckAt = new Float32Array(gw * gh);
     list = new Int32Array(Math.floor(gw * gh * 0.5));
     count = 0;
+    // Each candle keeps its own list of grains, so each crystal can be grown on its own.
+    lists = [];
+    counts = new Int32Array(CANDLES);
+    for (let k = 0; k < CANDLES; k++) lists.push(new Int32Array(Math.floor((gw * gh * 0.5) / CANDLES) + 64));
     top = floorRow;
     pending = 0;
     clock = 0;
@@ -131,8 +144,8 @@
       const x = Math.floor(((k + 0.5) / CANDLES) * gw);
       candlesX.push(x);
       flare.push(rng.range(0, 6.28));
-      stick(x, floorRow - 1, -100);
-      stick(x, floorRow - 2, -100);
+      stick(x, floorRow - 1, -100, k);
+      stick(x, floorRow - 2, -100, k);
     }
     spawn();
 
@@ -223,7 +236,7 @@
           continue;
         }
         if (!occupied[y * gw + x] && touches(x, y)) {
-          stick(x, y, time);
+          stick(x, y, time, walker.k);
           pending -= 1;
           spawn();
           break;
@@ -234,7 +247,7 @@
         }
         if (steps >= STEP_BUDGET) break;
       }
-      if (count >= list.length - 4) break;
+      if (count >= list.length - 4 || counts[walker.k] >= lists[walker.k].length - 4) break;
     }
   }
 

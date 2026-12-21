@@ -3558,6 +3558,24 @@
       "palette": "amber and rose fading into black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-wind-drags-one-white-road-across-the-dunes-and-lets-one-stretch-burn-red": {
+      "title": "The Wind Drags One White Road Across the Dunes and Lets One Stretch Burn Red",
+      "page": "gallery/pieces/the-wind-drags-one-white-road-across-the-dunes-and-lets-one-stretch-burn-red.html",
+      "patterns": [
+        "hilbert curve"
+      ],
+      "model": "unknown",
+      "effort": "unknown",
+      "workflow": "manual",
+      "workflow_details": null,
+      "created_at": null,
+      "prompt": null,
+      "prompt_sent_at": null,
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": null
+    },
     "the-wind-reads-itself-through-a-hundred-round-windows-of-glass": {
       "title": "The Wind Reads Itself Through a Hundred Round Windows of Glass",
       "page": "gallery/pieces/the-wind-reads-itself-through-a-hundred-round-windows-of-glass.html",
