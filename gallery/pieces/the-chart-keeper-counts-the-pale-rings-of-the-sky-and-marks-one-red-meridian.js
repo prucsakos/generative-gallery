@@ -64,6 +64,7 @@
     next = new Uint8Array(CELLS);
     for (let i = 0; i < CELLS; i++) row[i] = rng.next() < 0.3 ? 1 : 0;
     generation = 0;
+    clock = 0;
 
     const l = layer(ctx, function () {});
     rings = l.canvas;
@@ -171,7 +172,10 @@
     next = t;
   }
 
+  let clock = 0;
+
   function draw(ctx, size, dt, time) {
+    clock = time;
     const due = Math.min(GENERATIONS, Math.floor(time * PER_SECOND) + 1);
     while (generation < due) {
       drawRing(generation);
@@ -188,6 +192,10 @@
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
     cycle: 170,
+    // Every ring is down once the last generation is drawn; the chart rests a few seconds, then fades and restarts.
+    done: function () {
+      return clock > GENERATIONS / PER_SECOND + 14;
+    },
     setup: setup,
     draw: draw,
   });

@@ -113,6 +113,8 @@
     contours = l.canvas;
     contoursCtx = l.ctx;
     nextContour = CONTOUR_EVERY;
+    fullAt = null;
+    clock = 0;
   }
 
   function step(dt, time) {
@@ -239,8 +241,13 @@
     }
   }
 
+  let clock = 0;
+  let fullAt = null; // the time the line reached its largest size
+
   function draw(ctx, size, dt, time) {
+    clock = time;
     step(Math.min(dt, 0.05), time);
+    if (fullAt === null && xs.length >= MAX_POINTS - 4) fullAt = time;
     if (time >= nextContour) {
       strokeLine(contoursCtx, Math.max(0.8, 1.0 * unit), 0.32);
       nextContour = time + CONTOUR_EVERY;
@@ -255,6 +262,11 @@
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
     cycle: 200,
+    // The line stops growing once it has all the points it may have; the folds keep shifting for a few
+    // seconds, then the piece fades and restarts, so it never lingers overfilled.
+    done: function () {
+      return fullAt !== null && clock - fullAt > 12;
+    },
     setup: setup,
     draw: draw,
   });

@@ -75,6 +75,8 @@
     seedCells = [];
     seedsLaid = 0;
     stepClock = 0;
+    clock = 0;
+    lastFreeze = 0;
 
     // Six seeds, one in each part of a loose three by two grid, kept clear of the edges.
     for (let k = 0; k < SEED_TIMES.length; k++) {
@@ -234,7 +236,12 @@
     }
   }
 
+  let clock = 0;
+  let lastFreeze = 0; // the time a cell last froze
+
   function draw(ctx, size, dt, time) {
+    clock = time;
+    const before = batchCells.length;
     while (seedsLaid < SEED_TIMES.length && time >= SEED_TIMES[seedsLaid]) {
       layOutSeed(seedsLaid, time);
       seedsLaid++;
@@ -243,6 +250,7 @@
     let steps = Math.floor(stepClock);
     stepClock -= steps;
     while (steps-- > 0) step(time);
+    if (batchCells.length > before) lastFreeze = time;
     flush(time);
 
     ctx.globalAlpha = 1;
@@ -255,6 +263,11 @@
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
     cycle: 230,
+    // Once all six seeds are down and no cell has frozen for ten seconds, the frost has stopped growing:
+    // the pane rests a moment, then fades and restarts.
+    done: function () {
+      return seedsLaid >= SEED_TIMES.length && clock - lastFreeze > 10;
+    },
     setup: setup,
     draw: draw,
   });

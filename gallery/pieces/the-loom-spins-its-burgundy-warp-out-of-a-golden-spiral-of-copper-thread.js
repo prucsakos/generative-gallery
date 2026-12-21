@@ -49,6 +49,7 @@
     unit = Math.max(0.8, Math.min(w, h) / 800);
     cx = w / 2;
     cy = h / 2;
+    clock = 0;
     // The outermost seed lies out past the corners, so the cloth fills the window.
     scale = (Math.hypot(w, h) * 0.5) / Math.sqrt(SEEDS);
     backdrop = layer(ctx, function (c) {
@@ -61,7 +62,10 @@
     });
   }
 
+  let clock = 0;
+
   function draw(ctx, size, dt, time) {
+    clock = time;
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(backdrop, 0, 0, size.width, size.height);
@@ -137,6 +141,10 @@
   Gallery.animate({
     canvas: document.querySelector('.piece-canvas'),
     cycle: 210,
+    // The weave is finished once every seed is placed; it rests for a few seconds, then fades and restarts.
+    done: function () {
+      return clock > (SEEDS - 30) / GROW + 16;
+    },
     setup: setup,
     draw: draw,
   });
