@@ -2891,3 +2891,10 @@ a {
     radial-gradient(circle at 50% 50%, rgba(60, 160, 170, 0.4), transparent 60%),
     linear-gradient(180deg, #0d1113, #16191b);
 }
+
+.art-the-glass-lets-its-cold-blue-panes-drift-apart-and-one-pane-keeps-the-candle {
+  background:
+    radial-gradient(circle at 62% 44%, rgba(255, 180, 80, 0.8), transparent 14%),
+    conic-gradient(from 20deg at 30% 60%, #0c2250, #1a3a78, #0a1a3a, #25488c, #0c2250),
+    linear-gradient(135deg, #0a1a3a, #030914);
+}

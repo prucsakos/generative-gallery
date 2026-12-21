@@ -2879,6 +2879,24 @@
       "palette": "Z",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-glass-lets-its-cold-blue-panes-drift-apart-and-one-pane-keeps-the-candle": {
+      "title": "The Glass Lets Its Cold Blue Panes Drift Apart and One Pane Keeps the Candle",
+      "page": "gallery/pieces/the-glass-lets-its-cold-blue-panes-drift-apart-and-one-pane-keeps-the-candle.html",
+      "patterns": [
+        "voronoi"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T15:20:46.765Z",
+      "prompt": "Add a new piece to the gallery. Technique, a Voronoi diagram that slowly shifts. Mood, frost on a window. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to voronoi. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T15:20:05.881Z",
+      "technique": "a Voronoi diagram that slowly shifts",
+      "mood": "frost on a window",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-glass-turns-its-slow-molten-spirals": {
       "title": "The Glass Turns Its Slow Molten Spirals",
       "page": "gallery/pieces/the-glass-turns-its-slow-molten-spirals.html",
