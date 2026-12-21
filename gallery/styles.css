@@ -2460,3 +2460,10 @@ a {
     linear-gradient(170deg, transparent 0 70%, #030308 71% 100%),
     #060616;
 }
+
+.art-the-golden-angle-sends-its-ivory-flock-south-across-the-indigo-night {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(244, 236, 214, 0.55) 0 1.6deg, transparent 1.6deg 12deg),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(244, 236, 214, 0.4) 9px 11px, transparent 11px 20px),
+    linear-gradient(#171049, #080530);
+}
