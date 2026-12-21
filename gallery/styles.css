@@ -2592,3 +2592,9 @@ a {
     repeating-radial-gradient(ellipse 50% 40% at 40% 50%, transparent 0 9px, rgba(110, 160, 100, 0.45) 10px 11px),
     linear-gradient(#050a07, #0d1a10 65%, #2d3216);
 }
+
+.art-the-green-silk-lifts-its-gold-sheen-where-five-slow-airs-agree {
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(232, 196, 110, 0.55) 26%, transparent 32%, transparent 56%, rgba(232, 196, 110, 0.4) 61%, transparent 67%),
+    linear-gradient(100deg, #1c2c20 0%, #5e7a58 22%, #2a4030 42%, #7c9a6c 62%, #26382a 82%, #4a6448 100%);
+}
