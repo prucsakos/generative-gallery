@@ -1,4 +1,4 @@
-// The Unread Shelves Keep One Grey Thread Folded Through Every Spine and the Dust Keeps the Count: a space filling Hilbert curve
+// The Unread Shelves Keep One Grey Thread Folded Through Every Spine: a space filling Hilbert curve
 // traced slowly, with its tone shifting along its length, read as a library of unread books, in monochrome with fine grain. A Hilbert
 // curve is one unbroken line that visits every cell of a square grid exactly once, folding back on itself at every scale, so that
 // cells close together along the line are close together on the grid. Here the grid is thirty-two cells on a side and is stretched

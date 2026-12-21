@@ -2860,3 +2860,10 @@ a {
     repeating-linear-gradient(0deg, rgba(120, 120, 120, 0.5) 0 2px, transparent 2px 16px),
     linear-gradient(180deg, #1d1d1d, #0b0b0b);
 }
+
+.art-the-aurora-hangs-its-grey-curtains-from-one-cold-thread-and-the-night-keeps-their-folds {
+  background:
+    repeating-linear-gradient(90deg, rgba(230, 232, 235, 0.38) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(3, 3, 4, 0.95) 85%),
+    linear-gradient(180deg, #202224, #030304);
+}
