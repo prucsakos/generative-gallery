@@ -2706,3 +2706,11 @@ a {
     radial-gradient(ellipse at 55% 90%, rgba(240, 226, 196, 0.5), transparent 55%),
     linear-gradient(180deg, #060524, #14104a 55%, #3a2c80);
 }
+
+.art-the-neon-trunks-stand-in-the-dark-wood-and-the-last-light-runs-between-them-in-lines {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(255, 46, 136, 0.7) 18px 19px, transparent 19px 30px),
+    repeating-linear-gradient(90deg, transparent 0 11px, rgba(0, 238, 255, 0.6) 11px 12px, transparent 12px 41px),
+    repeating-linear-gradient(90deg, transparent 0 27px, rgba(182, 255, 59, 0.55) 27px 28px, transparent 28px 53px),
+    linear-gradient(180deg, #050508 60%, #3a0f2a);
+}
