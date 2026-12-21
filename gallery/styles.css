@@ -2522,3 +2522,11 @@ a {
     repeating-radial-gradient(circle at 72% 68%, transparent 0 12px, rgba(232, 164, 182, 0.55) 13px 20px, transparent 21px 30px),
     linear-gradient(#f8f4ec, #e6eef6);
 }
+
+.art-the-night-wind-lifts-a-plum-cloth-sewn-with-copper-blossom-above-the-sleeping-orchard {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(250, 206, 178, 0.95) 0 3%, rgba(232, 160, 150, 0.8) 3% 6%, transparent 7%),
+    radial-gradient(circle at 68% 62%, rgba(250, 206, 178, 0.95) 0 3%, rgba(232, 160, 150, 0.8) 3% 6%, transparent 7%),
+    repeating-linear-gradient(90deg, rgba(190, 112, 74, 0.4) 0 2px, transparent 2px 22px),
+    linear-gradient(90deg, #2a0f2c, #6a1c3c 30%, #3a1536 55%, #7a2440 80%, #2a0f2c);
+}
