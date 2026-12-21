@@ -2286,3 +2286,11 @@ a {
     repeating-radial-gradient(circle at 50% 46%, transparent 0 9px, rgba(240, 236, 226, 0.55) 10px 12px, transparent 13px 22px),
     linear-gradient(#0a0a0c, #050506);
 }
+
+.art-the-rain-unpicks-the-silver-boughs-in-the-teal-lake {
+  background:
+    radial-gradient(ellipse 22% 7% at 62% 80%, transparent 60%, rgba(190, 225, 228, 0.55) 64% 68%, transparent 72%),
+    radial-gradient(ellipse 12% 4% at 30% 70%, transparent 60%, rgba(190, 225, 228, 0.5) 66% 72%, transparent 76%),
+    linear-gradient(0deg, transparent 0 44%, rgba(214, 224, 228, 0.35) 44.5% 45.5%, transparent 46%),
+    linear-gradient(#1e2528 0 44%, #16383c 44% 70%, #050f12);
+}
