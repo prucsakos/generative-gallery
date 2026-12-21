@@ -2605,3 +2605,11 @@ a {
     repeating-linear-gradient(135deg, transparent 0 9px, rgba(194, 132, 40, 0.7) 9px 12px, transparent 12px 21px) 100% 0 / 55% 100% no-repeat,
     linear-gradient(#f3e8d4, #e4d3b8);
 }
+
+.art-the-pale-wind-combs-its-pastel-currents-and-the-small-birds-lean-into-the-west {
+  background:
+    repeating-linear-gradient(168deg, transparent 0 9px, rgba(240, 170, 160, 0.6) 9px 10px, transparent 10px 19px) 0 0 / 100% 40% no-repeat,
+    repeating-linear-gradient(174deg, transparent 0 11px, rgba(150, 196, 236, 0.65) 11px 12px, transparent 12px 23px) 0 50% / 100% 30% no-repeat,
+    repeating-linear-gradient(170deg, transparent 0 13px, rgba(190, 174, 232, 0.6) 13px 14px, transparent 14px 25px) 0 100% / 100% 30% no-repeat,
+    linear-gradient(#f8f3ea, #efe9de);
+}
