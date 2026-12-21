@@ -2956,3 +2956,11 @@ a {
     radial-gradient(circle at 66% 62%, #a01e46 0 14%, #5a1a50 15% 18%, transparent 19%),
     linear-gradient(135deg, #1a0512, #2a0c26);
 }
+
+.art-the-flock-draws-its-own-green-panes-and-every-quarrel-becomes-a-gold-edge {
+  background:
+    conic-gradient(from 10deg at 28% 40%, #12342c, #226454, #5c8c4e, #12342c 40%) 0 0 / 55% 100% no-repeat,
+    conic-gradient(from 200deg at 74% 62%, #b0a452, #e8ce84, #5c8c4e, #b0a452 60%) 100% 0 / 55% 100% no-repeat,
+    linear-gradient(95deg, transparent 47%, rgba(248, 226, 160, 0.9) 49% 51%, transparent 53%),
+    linear-gradient(135deg, #07100e, #0d1a14);
+}
