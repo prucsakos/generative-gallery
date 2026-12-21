@@ -2796,3 +2796,10 @@ a {
     radial-gradient(ellipse 28% 44% at 50% 52%, transparent 58%, rgba(250, 160, 70, 0.7) 60% 62%, transparent 64%),
     linear-gradient(180deg, #060b1e, #02050e);
 }
+
+.art-the-peano-loom-folds-its-white-thread-row-on-row-and-the-red-shuttle-never-rests {
+  background:
+    linear-gradient(90deg, transparent 0 62%, #c0121f 62% 66%, transparent 66% 100%) 0 30% / 100% 8% no-repeat,
+    repeating-linear-gradient(0deg, #f1f1ee 0 7px, transparent 7px 12px),
+    #050505;
+}
