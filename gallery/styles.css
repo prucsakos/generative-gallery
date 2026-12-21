@@ -2561,3 +2561,10 @@ a {
     radial-gradient(ellipse 30% 24% at 50% 66%, rgba(204, 192, 242, 0.85), transparent 72%),
     linear-gradient(#f8f3ec, #efe8df);
 }
+
+.art-the-storm-gathers-its-ivory-veins-across-the-indigo-sky-one-cell-at-a-time {
+  background:
+    repeating-radial-gradient(circle at 30% 40%, transparent 0 8px, rgba(240, 234, 214, 0.75) 9px 11px, transparent 12px 20px),
+    repeating-radial-gradient(circle at 72% 62%, transparent 0 6px, rgba(240, 234, 214, 0.6) 7px 8px, transparent 9px 15px),
+    linear-gradient(#141042, #0a0830);
+}
