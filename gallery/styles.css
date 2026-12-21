@@ -2310,3 +2310,9 @@ a {
     repeating-radial-gradient(circle at 68% 58%, transparent 0 9px, rgba(168, 96, 42, 0.6) 10px 11px, transparent 12px 18px),
     linear-gradient(#1c0f08, #0e0704);
 }
+
+.art-the-reef-lets-down-its-violet-silk-and-lights-its-coral-hem {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 14px, transparent 15px 34px),
+    linear-gradient(180deg, #6a2cc0 0%, #be389f 38%, #fa685c 70%, #ffa83a 100%);
+}
