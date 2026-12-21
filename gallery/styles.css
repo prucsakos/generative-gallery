@@ -2374,3 +2374,12 @@ a {
     #04040a;
   background-blend-mode: screen, screen, normal, normal;
 }
+
+.art-the-astronomer-turns-two-white-skies-against-each-other-and-one-star-burns-red {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(255, 255, 255, 0.8) 39% 40%, transparent 41%),
+    radial-gradient(circle at 66% 40%, #ff2a32 0 2.5%, transparent 3%),
+    repeating-linear-gradient(8deg, transparent 0 5px, rgba(255, 255, 255, 0.32) 5px 6px),
+    repeating-linear-gradient(-8deg, transparent 0 5px, rgba(255, 255, 255, 0.32) 5px 6px),
+    #030303;
+}
