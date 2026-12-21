@@ -2898,3 +2898,11 @@ a {
     conic-gradient(from 20deg at 30% 60%, #0c2250, #1a3a78, #0a1a3a, #25488c, #0c2250),
     linear-gradient(135deg, #0a1a3a, #030914);
 }
+
+.art-the-night-city-branches-its-white-streets-from-one-red-avenue-and-the-lights-come-on {
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(255, 32, 48, 0.95) 8% 92%, transparent 92%) 0 50% / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(238, 234, 224, 0.6) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 40px, rgba(238, 234, 224, 0.4) 40px 41px),
+    linear-gradient(180deg, #050507, #0c0c10);
+}
