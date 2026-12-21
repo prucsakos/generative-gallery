@@ -2324,3 +2324,11 @@ a {
     radial-gradient(circle at 50% 44%, rgba(120, 120, 220, 0.3), transparent 60%),
     linear-gradient(#05072a, #2a1f5c);
 }
+
+.art-the-wild-geese-fold-one-amber-road-into-the-rose-dusk {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(255, 178, 56, 0.55) 19px 20px, transparent 21px 40px),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(244, 98, 120, 0.5) 19px 20px, transparent 21px 40px),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 130, 70, 0.3), transparent 70%),
+    linear-gradient(#030203, #1a0a0c);
+}
