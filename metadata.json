@@ -3251,6 +3251,24 @@
       "palette": "a sunset gradient from violet to orange",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-storm-gathers-its-red-eye-in-the-pale-veins-of-the-dark": {
+      "title": "The Storm Gathers Its Red Eye in the Pale Veins of the Dark",
+      "page": "gallery/pieces/the-storm-gathers-its-red-eye-in-the-pale-veins-of-the-dark.html",
+      "patterns": [
+        "reaction diffusion"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-21T09:27:44.377Z",
+      "prompt": "Add a new piece to the gallery. Technique, a reaction diffusion simulation. Mood, a storm gathering. Palette, off white and one vivid red on near black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to reaction diffusion. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-21T09:25:48.583Z",
+      "technique": "a reaction diffusion simulation",
+      "mood": "a storm gathering",
+      "palette": "off white and one vivid red on near black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-storm-learns-to-turn": {
       "title": "The Storm Learns to Turn",
       "page": "gallery/pieces/the-storm-learns-to-turn.html",

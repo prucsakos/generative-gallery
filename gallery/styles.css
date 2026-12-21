@@ -2279,3 +2279,10 @@ a {
     radial-gradient(ellipse at 50% 45%, #1a2160, transparent 75%),
     linear-gradient(#0b0f33, #04051a);
 }
+
+.art-the-storm-gathers-its-red-eye-in-the-pale-veins-of-the-dark {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(222, 22, 30, 0.85) 0 12%, transparent 30%),
+    repeating-radial-gradient(circle at 50% 46%, transparent 0 9px, rgba(240, 236, 226, 0.55) 10px 12px, transparent 13px 22px),
+    linear-gradient(#0a0a0c, #050506);
+}

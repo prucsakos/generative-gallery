@@ -1,8 +1,8 @@
 // The Frost Writes Its Ivory Ferns Across the Indigo Pane: an L system that grows over time,
 // read as frost on a window, in ivory lines on deep indigo. An L system is a string that is
 // rewritten again and again by simple rules, then read as drawing orders. Here the axiom is X and the
-// rule is X -> F[+X]F[-X]+X: F means draw forward, + and - turn, and [ ] start and end a
-// side branch. After six rewrites the string holds some seven hundred branch tips, and a turtle reads it into
+// rules are X -> F[+X]F[-X]+X and F -> FF: F means draw forward, + and - turn, and [ ] start and end a
+// side branch. After five rewrites the string holds a few hundred branches, and a turtle reads it into
 // a fern-like crystal. Each of nine crystals starts at an edge of the pane and its own turns are slightly
 // jittered, so no two ferns are alike. They do not appear at once: a growth front travels out along every
 // branch of every crystal at the same pace, so the frost creeps in from the edges and the ferns
@@ -13,7 +13,7 @@
   const TAU = Gallery.TAU;
   const DEFAULT_SEED = 6161;
   const CRYSTALS = 10;
-  const ITERATIONS = 6;
+  const ITERATIONS = 5;
   const GROW = 90; // seconds for a crystal to grow to its full reach
   const ANGLE = 0.44; // base turning angle, in radians (about 25 degrees)
 
@@ -33,7 +33,8 @@
       for (let k = 0; k < s.length; k++) {
         const c = s[k];
         if (c === 'X') next += 'F[+X]F[-X]+X';
-        else next += c; // F stays F, so every stem is one short step and the branching runs all the way down
+        else if (c === 'F') next += 'FF';
+        else next += c;
       }
       s = next;
     }
