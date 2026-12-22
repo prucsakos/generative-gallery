@@ -99,7 +99,7 @@
     // Draw the density, with the light of old passes fading.
     const data = img.data;
     const n = gw * gh;
-    const gain = 0.35;
+    const gain = 0.007;
     for (let k = 0, p = 0; k < n; k++, p += 4) {
       const v = hist[k];
       hist[k] = v * 0.9995;
