@@ -3093,3 +3093,14 @@ a {
   background-blend-mode: normal;
   mask-image: none;
 }
+
+.art-the-candles-set-their-one-gold-flame-among-the-blue-roundels-and-the-lancets-keep-the-light {
+  background:
+    radial-gradient(circle at 50% 70%, #ffb048 0 5%, rgba(255, 176, 72, 0.35) 7%, transparent 16%),
+    radial-gradient(circle at 20% 55%, #28508a 0 9%, transparent 10%),
+    radial-gradient(circle at 80% 55%, #28508a 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 35%, #1e3e8a 0 11%, transparent 12%),
+    radial-gradient(circle at 36% 62%, #34609e 0 7%, transparent 8%),
+    radial-gradient(circle at 64% 62%, #14246a 0 7%, transparent 8%),
+    linear-gradient(180deg, #05081a, #0a1230);
+}
