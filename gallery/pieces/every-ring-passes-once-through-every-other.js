@@ -29,7 +29,7 @@
   };
   var TAU = G.TAU || Math.PI * 2;
 
-  var SEG = 32, ARCS = 8, PER = SEG / ARCS, NPT = SEG + 1;
+  var SEG = 64, ARCS = 8, PER = SEG / ARCS, NPT = SEG + 1;
   var D = 5.2, PITCH = 0.45, YAW = 0.07, T_OFFSET = 9, UNFURL = 0.9;
   var GROUND = '#05060b';
   var AMBER = [32, 95, 62];
@@ -162,45 +162,46 @@
     }
   }
 
-  var rx = new Float32Array(NPT), ry = new Float32Array(NPT), anyDrawn = false;
-  /* Adds the points rx/ry [0, m) to the path as one smooth curve through the first and last point. */
-  function smoothRun(c, m) {
-    anyDrawn = anyDrawn || m >= 2;
-    if (m < 2) return;
-    c.moveTo(rx[0], ry[0]);
-    if (m === 2) { c.lineTo(rx[1], ry[1]); return; }
-    c.lineTo((rx[0] + rx[1]) / 2, (ry[0] + ry[1]) / 2);
-    for (var i = 1; i < m - 1; i++) {
-      var ex = i === m - 2 ? rx[m - 1] : (rx[i] + rx[i + 1]) / 2;
-      var ey = i === m - 2 ? ry[m - 1] : (ry[i] + ry[i + 1]) / 2;
-      c.quadraticCurveTo(rx[i], ry[i], ex, ey);
+  /* Adds the sampled points k0..k1 to the path, taking every `stride`th one; returns whether any line was laid. */
+  function tracePath(c, k0, k1, stride) {
+    c.beginPath();
+    var pen = false, any = false;
+    for (var k = k0; k < k1; k += stride) {
+      var k2 = k + stride;
+      if (ok[k] && ok[k2]) {
+        var dx = px[k2] - px[k], dy = py[k2] - py[k];
+        if (dx * dx + dy * dy > maxJump2 * stride * stride) { pen = false; continue; }
+        if (!pen) { c.moveTo(px[k], py[k]); pen = true; }
+        c.lineTo(px[k2], py[k2]);
+        any = true;
+      } else {
+        pen = false;
+      }
     }
+    return any;
   }
+
+  var frameNo = 0;
 
   /* Stroke the 8 arcs of the sampled fiber. */
   function strokeArcs(c, fb, width, cAlpha, hAlpha, t, phi, unf, alphaIn, useMask) {
     for (var a = 0; a < ARCS; a++) {
       if (useMask && ((a - fb.index) % ARCS + ARCS) % ARCS >= arcsShown) continue;
       var k0 = a * PER, k1 = k0 + PER, zsum = 0, n = 0, k;
-      for (k = k0; k <= k1; k++) if (ok[k]) { zsum += pz[k]; n++; }
-      if (n < 2) continue;
-
-      anyDrawn = false;
-      c.beginPath();
-      // Fewer samples per ring, joined by smooth curves: the ring looks as round as 64 straight pieces
-      // did, with half the vertices to stroke.
-      var any = false, run = 0;
+      var bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9;
       for (k = k0; k <= k1; k++) {
-        var good = ok[k] === 1;
-        if (good && run > 0) {
-          var ddx = px[k] - px[k - 1], ddy = py[k] - py[k - 1];
-          if (ddx * ddx + ddy * ddy > maxJump2) { smoothRun(c, run); run = 0; }
-        }
-        if (good) { rx[run] = px[k]; ry[run] = py[k]; run++; } else { smoothRun(c, run); run = 0; }
+        if (!ok[k]) continue;
+        zsum += pz[k]; n++;
+        if (px[k] < bx0) bx0 = px[k];
+        if (px[k] > bx1) bx1 = px[k];
+        if (py[k] < by0) by0 = py[k];
+        if (py[k] > by1) by1 = py[k];
       }
-      smoothRun(c, run);
-      any = anyDrawn;
+      if (n < 2) continue;
+      // An arc wholly outside the window (with room for its halo) cannot show.
+      if (bx1 < -24 || bx0 > W + 24 || by1 < -24 || by0 > H + 24) continue;
 
+      var any = tracePath(c, k0, k1, 1);
       if (!any) continue;
 
       var zc = zsum / n;
@@ -213,10 +214,15 @@
       var lw = width * clamp(D / (D + zc), 0.35, 3);
       var level = Math.round(clamp((gain - 0.15) / 1.15, 0, 1) * (LEVELS - 1));
       c.strokeStyle = fb.colors[level];
-      if (hAlpha > 0) {
-        c.globalAlpha = clamp(hAlpha * gain * mult * alphaIn, 0, 1);
-        c.lineWidth = lw * 5;
-        c.stroke();
+      if (hAlpha > 0 && ((fb.index + frameNo) & 1) === 0) {
+        // The wide, faint halo needs neither every sample nor every frame: each fiber lays it on one
+        // frame in two, twice as strong, and the trail buffer averages the two out.
+        if (tracePath(c, k0, k1, 2)) {
+          c.globalAlpha = clamp(2 * hAlpha * gain * mult * alphaIn, 0, 1);
+          c.lineWidth = lw * 5;
+          c.stroke();
+        }
+        tracePath(c, k0, k1, 1);
       }
       c.globalAlpha = clamp(cAlpha * gain * mult * alphaIn, 0, 1);
       c.lineWidth = lw;
@@ -248,6 +254,7 @@
     if (dt > 1) dt /= 1000;
     if (dt > 0.05) dt = 0.05;
     T += dt;
+    frameNo++;
 
     ensure(size);
     cx = W / 2; cy = H / 2;

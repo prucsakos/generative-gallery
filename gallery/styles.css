@@ -3391,3 +3391,10 @@ a {
     repeating-radial-gradient(circle at 68% 62%, transparent 0 11px, rgba(255, 70, 210, 0.55) 11px 13px),
     linear-gradient(180deg, #02020a, #0a0830);
 }
+
+.art-the-pale-city-keeps-its-pastel-traffic-on-the-grid-while-the-night-turns-the-districts {
+  background:
+    linear-gradient(90deg, transparent 0 18%, rgba(242, 160, 182, 0.8) 18% 20%, transparent 20% 46%, rgba(150, 196, 240, 0.8) 46% 48%, transparent 48% 74%, rgba(159, 216, 191, 0.8) 74% 76%, transparent 76%),
+    linear-gradient(0deg, transparent 0 30%, rgba(180, 162, 234, 0.8) 30% 32%, transparent 32% 62%, rgba(246, 191, 152, 0.8) 62% 64%, transparent 64%),
+    #f2eee6;
+}

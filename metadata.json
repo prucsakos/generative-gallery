@@ -4441,6 +4441,24 @@
       "palette": "deep blues with one warm accent",
       "session": "54bf3565-5357-4309-83dd-4894318503f4"
     },
+    "the-pale-city-keeps-its-pastel-traffic-on-the-grid-while-the-night-turns-the-districts": {
+      "title": "The Pale City Keeps Its Pastel Traffic on the Grid While the Night Turns the Districts",
+      "page": "gallery/pieces/the-pale-city-keeps-its-pastel-traffic-on-the-grid-while-the-night-turns-the-districts.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T15:24:20.318Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, a city seen from above at night. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T15:23:54.673Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "a city seen from above at night",
+      "palette": "pastel colors on a pale background",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-pale-cloth-lifts-its-pastel-folds-on-the-first-wind-and-the-sky-leans-in-over-it": {
       "title": "The Pale Cloth Lifts Its Pastel Folds on the First Wind and the Sky Leans In Over It",
       "page": "gallery/pieces/the-pale-cloth-lifts-its-pastel-folds-on-the-first-wind-and-the-sky-leans-in-over-it.html",
