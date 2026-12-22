@@ -3496,3 +3496,10 @@ a {
     repeating-linear-gradient(90deg, transparent 0 22px, #030104 22px 30px),
     linear-gradient(180deg, #050205 0%, #3a1030 30%, #c0405a 52%, #fcb060 60%, #7a2050 72%, #050205 100%);
 }
+
+.art-the-reef-combs-its-green-currents-and-the-gold-threads-curl-round-each-polyp {
+  background:
+    repeating-radial-gradient(ellipse 60% 50% at 40% 60%, transparent 0 9px, rgba(95, 140, 90, 0.5) 9px 10px),
+    repeating-radial-gradient(ellipse 40% 60% at 72% 36%, transparent 0 12px, rgba(201, 164, 85, 0.55) 12px 13px),
+    linear-gradient(180deg, #0a1a12, #050c09);
+}

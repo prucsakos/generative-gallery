@@ -4838,6 +4838,24 @@
       "palette": "amber and rose fading into black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-reef-combs-its-green-currents-and-the-gold-threads-curl-round-each-polyp": {
+      "title": "The Reef Combs Its Green Currents and the Gold Threads Curl Round Each Polyp",
+      "page": "gallery/pieces/the-reef-combs-its-green-currents-and-the-gold-threads-curl-round-each-polyp.html",
+      "patterns": [
+        "flow field"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T16:35:55.364Z",
+      "prompt": "Add a new piece to the gallery. Technique, a flow field driven by layered noise. Mood, a coral reef. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to flow field. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T16:34:34.027Z",
+      "technique": "a flow field driven by layered noise",
+      "mood": "a coral reef",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-reef-folds-its-ivory-walls-around-a-hundred-indigo-polyps-and-the-tide-moves-each-one": {
       "title": "The Reef Folds Its Ivory Walls Around a Hundred Indigo Polyps and the Tide Moves Each One",
       "page": "gallery/pieces/the-reef-folds-its-ivory-walls-around-a-hundred-indigo-polyps-and-the-tide-moves-each-one.html",
