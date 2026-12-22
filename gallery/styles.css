@@ -3490,3 +3490,9 @@ a {
     repeating-linear-gradient(90deg, transparent 0 6px, rgba(244, 240, 230, 0.5) 6px 7px),
     linear-gradient(180deg, #020204, #0a0a0e 50%, #1a1a1e 66%, #020204 67%);
 }
+
+.art-the-last-light-crosses-the-dusk-wood-in-amber-rings-and-the-trunks-stand-black-between {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, #030104 22px 30px),
+    linear-gradient(180deg, #050205 0%, #3a1030 30%, #c0405a 52%, #fcb060 60%, #7a2050 72%, #050205 100%);
+}
