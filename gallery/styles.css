@@ -3270,3 +3270,10 @@ a {
     linear-gradient(20deg, transparent 0 38%, rgba(246, 176, 84, 0.5) 38.4% 39.2%, transparent 39.6% 100%),
     conic-gradient(from 10deg at 50% 50%, #4a2c1c, #5c3622 16%, #3a2418 30%, #66442a 44%, #42281c 58%, #54301e 72%, #3a2418 86%, #4a2c1c);
 }
+
+.art-the-silk-folds-one-red-thread-through-its-white-rings-and-the-slow-air-turns-them {
+  background:
+    radial-gradient(ellipse 40% 34% at 50% 50%, transparent 0 58%, rgba(236, 24, 40, 0.9) 59% 60.5%, transparent 62%),
+    repeating-radial-gradient(ellipse 46% 38% at 50% 50%, transparent 0 7px, rgba(244, 242, 236, 0.35) 7px 8px, transparent 8px 13px),
+    radial-gradient(circle at 50% 50%, #222224, #050505 75%);
+}
