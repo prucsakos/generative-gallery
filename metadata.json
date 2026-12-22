@@ -4459,6 +4459,25 @@
       "palette": "muted greens and gold",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-plate-hums-beneath-the-falling-sand-and-the-grains-find-the-still-lines": {
+      "title": "The Plate Hums Beneath the Falling Sand and the Grains Find the Still Lines",
+      "page": "gallery/pieces/the-plate-hums-beneath-the-falling-sand-and-the-grains-find-the-still-lines.html",
+      "patterns": [
+        "falling sand",
+        "chladni figures"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T14:17:42.634Z",
+      "prompt": "Pick two existing pieces and create a new piece that combines their techniques into something neither does alone. Add it to the gallery, and list both patterns in the data patterns attribute of its card. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T14:17:02.720Z",
+      "technique": null,
+      "mood": null,
+      "palette": null,
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-plum-orchard-seeds-its-copper-blossom-row-by-row": {
       "title": "The Plum Orchard Seeds Its Copper Blossom Row by Row",
       "page": "gallery/pieces/the-plum-orchard-seeds-its-copper-blossom-row-by-row.html",

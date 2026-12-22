@@ -3309,3 +3309,10 @@ a {
   background-position: 0 0, 0 0, 0 0, 50% 8%, 50% 8%, 0 0;
   background-repeat: no-repeat;
 }
+
+.art-the-plate-hums-beneath-the-falling-sand-and-the-grains-find-the-still-lines {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(236, 230, 212, 0.55) 14px 16px, transparent 16px 30px),
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(236, 230, 212, 0.45) 14px 16px, transparent 16px 30px),
+    linear-gradient(180deg, #0e1112, #171b1c);
+}
