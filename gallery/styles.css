@@ -3136,3 +3136,10 @@ a {
     repeating-radial-gradient(circle at 50% 85%, transparent 0 18px, rgba(236, 230, 210, 0.5) 18px 20px, transparent 20px 38px),
     linear-gradient(180deg, #05071c, #101650);
 }
+
+.art-the-clockmaker-turns-two-copper-gratings-against-each-other-in-the-plum-dark {
+  background:
+    repeating-linear-gradient(20deg, rgba(216, 138, 86, 0.55) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-8deg, rgba(190, 56, 92, 0.6) 0 1px, transparent 1px 5.2px),
+    linear-gradient(135deg, #3a1230, #14060f);
+}
