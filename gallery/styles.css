@@ -3016,3 +3016,10 @@ a {
     radial-gradient(circle at 50% 50%, transparent 0 14%, rgba(255, 168, 84, 0.7) 15% 17%, transparent 18% 26%, rgba(236, 104, 112, 0.55) 27% 29%, transparent 30% 40%, rgba(168, 52, 88, 0.45) 41% 43%, transparent 44%),
     radial-gradient(circle at 50% 50%, #2a0c14, #040203 75%);
 }
+
+.art-the-glass-runs-neon-in-every-ring-where-the-slow-waves-cross-and-the-dark-holds-the-heat {
+  background:
+    repeating-radial-gradient(circle at 30% 40%, transparent 0 9px, rgba(255, 36, 190, 0.75) 10px 11px, transparent 12px 19px),
+    repeating-radial-gradient(circle at 70% 60%, transparent 0 9px, rgba(34, 238, 255, 0.7) 10px 11px, transparent 12px 19px),
+    linear-gradient(180deg, #0a0420, #030208);
+}
