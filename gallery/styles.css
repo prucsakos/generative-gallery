@@ -3354,3 +3354,10 @@ a {
     repeating-linear-gradient(-35deg, transparent 0 22px, rgba(58, 155, 255, 0.4) 22px 23px, transparent 23px 44px),
     linear-gradient(180deg, #04040a, #0b0620);
 }
+
+.art-the-wind-combs-the-pale-dunes-into-long-contours-and-the-ridges-walk-slowly-east {
+  background:
+    repeating-radial-gradient(ellipse 140% 60% at 30% 40%, transparent 0 9px, rgba(28, 26, 24, 0.5) 9px 10px),
+    repeating-radial-gradient(ellipse 120% 50% at 75% 75%, transparent 0 11px, rgba(28, 26, 24, 0.4) 11px 12px),
+    linear-gradient(180deg, #ecebe6, #dcdad3);
+}
