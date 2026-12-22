@@ -3010,3 +3010,9 @@ a {
     repeating-linear-gradient(100deg, transparent 0 18px, rgba(226, 236, 238, 0.22) 22px, transparent 28px, rgba(34, 104, 108, 0.35) 40px, transparent 46px),
     linear-gradient(180deg, #223c40, #0e1214);
 }
+
+.art-the-rain-turns-every-tile-of-the-lake-to-rose-and-the-ripples-carry-the-amber-away {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 14%, rgba(255, 168, 84, 0.7) 15% 17%, transparent 18% 26%, rgba(236, 104, 112, 0.55) 27% 29%, transparent 30% 40%, rgba(168, 52, 88, 0.45) 41% 43%, transparent 44%),
+    radial-gradient(circle at 50% 50%, #2a0c14, #040203 75%);
+}
