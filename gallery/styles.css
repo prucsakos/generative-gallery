@@ -3335,3 +3335,14 @@ a {
     radial-gradient(circle at 50% 50%, transparent 0 40%, rgba(255, 60, 200, 0.3) 41% 42%, transparent 43%),
     linear-gradient(180deg, #04040a, #0a0620);
 }
+
+.art-the-orchard-opens-its-pastel-blossom-fork-by-fork-under-the-pale-night-moon {
+  background:
+    radial-gradient(circle at 24% 52%, #f4b8c8 0 3%, transparent 3.6%),
+    radial-gradient(circle at 34% 44%, #d0bcf0 0 3%, transparent 3.6%),
+    radial-gradient(circle at 44% 56%, #b8e2d0 0 3%, transparent 3.6%),
+    radial-gradient(circle at 56% 42%, #f6d0aa 0 3%, transparent 3.6%),
+    radial-gradient(circle at 68% 54%, #f4b8c8 0 3%, transparent 3.6%),
+    radial-gradient(circle at 78% 20%, #fffdf8 0 5%, rgba(255, 250, 240, 0.5) 9%, transparent 22%),
+    linear-gradient(180deg, #dcd6ee, #ece6f2 55%, #f4ece8);
+}
