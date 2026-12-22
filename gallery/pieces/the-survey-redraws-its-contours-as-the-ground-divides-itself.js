@@ -39,6 +39,8 @@
   let ground = null;
   let frame = null;
   let veil = null;
+  let haloCanvas = null;
+  let haloCtx = null;
   let nextDrop = 0;
 
 
@@ -102,6 +104,12 @@
     glow = pix.canvas;
     glowCtx = pix.ctx;
     glowImage = pix.image;
+
+    haloCanvas = document.createElement('canvas');
+    haloCanvas.width = Math.max(1, Math.round(ctx.canvas.width / 2));
+    haloCanvas.height = Math.max(1, Math.round(ctx.canvas.height / 2));
+    haloCtx = haloCanvas.getContext('2d');
+    haloCtx.setTransform(haloCanvas.width / gw, 0, 0, haloCanvas.height / gh, 0, 0);
 
     ground = Gallery.layer(ctx, function (c) {
       const g = c.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h / 2, Math.hypot(w, h) * 0.58);
@@ -333,6 +341,12 @@
     // The survey: six contour lines, traced fresh every frame.
     const sx = size.width / gw;
     const sy = size.height / gh;
+    // The wide faint halos are laid on a canvas of half the size and added over the window; the thin
+    // bright lines are drawn on the window itself.
+    haloCtx.clearRect(0, 0, gw, gh);
+    haloCtx.lineCap = 'round';
+    haloCtx.lineJoin = 'round';
+    haloCtx.globalCompositeOperation = 'lighter';
     ctx.save();
     ctx.scale(sx, sy);
     ctx.lineCap = 'round';
@@ -344,14 +358,16 @@
       contour(path, halo, v, LEVELS[L]);
       const c = levelColour(L / (LEVELS.length - 1));
       const major = L % 2 === 1;
-      ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',0.1)';
-      ctx.lineWidth = (major ? 6 : 4.4) * unit / sx;
-      ctx.stroke(halo);
+      haloCtx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',0.1)';
+      haloCtx.lineWidth = (major ? 6 : 4.4) * unit / sx;
+      haloCtx.stroke(halo);
       ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (major ? 0.95 : 0.7) + ')';
       ctx.lineWidth = (major ? 1.6 : 0.95) * unit / sx;
       ctx.stroke(path);
     }
     ctx.restore();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(haloCanvas, 0, 0, size.width, size.height);
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(veil, 0, 0, size.width, size.height);
     ctx.drawImage(frame, 0, 0, size.width, size.height);

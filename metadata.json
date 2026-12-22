@@ -3169,6 +3169,24 @@
       "palette": "charcoal with teal and pale silver",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-geese-pack-their-amber-circles-into-one-long-v-and-the-dusk-takes-the-tail": {
+      "title": "The Geese Pack Their Amber Circles Into One Long V and the Dusk Takes the Tail",
+      "page": "gallery/pieces/the-geese-pack-their-amber-circles-into-one-long-v-and-the-dusk-takes-the-tail.html",
+      "patterns": [
+        "circle packing"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T15:52:39.416Z",
+      "prompt": "Add a new piece to the gallery. Technique, circle packing. Mood, migrating birds. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to circle packing. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T15:52:00.315Z",
+      "technique": "circle packing",
+      "mood": "migrating birds",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-glass-holds-its-burgundy-threads-taut-while-the-copper-runs-molten-through-them": {
       "title": "The Glass Holds Its Burgundy Threads Taut While the Copper Runs Molten Through Them",
       "page": "gallery/pieces/the-glass-holds-its-burgundy-threads-taut-while-the-copper-runs-molten-through-them.html",

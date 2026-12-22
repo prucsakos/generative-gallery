@@ -3433,3 +3433,13 @@ a {
     linear-gradient(180deg, rgba(92, 100, 138, 0.5), transparent 70%),
     linear-gradient(135deg, #f6e2c0, #f4d6d0 40%, #d8d2ea 75%, #ebe7ea);
 }
+
+.art-the-geese-pack-their-amber-circles-into-one-long-v-and-the-dusk-takes-the-tail {
+  background:
+    radial-gradient(circle at 72% 30%, #ffb640 0 5%, transparent 5.6%),
+    radial-gradient(circle at 62% 38%, #fa8652 0 6%, transparent 6.6%),
+    radial-gradient(circle at 52% 44%, #e8607e 0 6.5%, transparent 7.1%),
+    radial-gradient(circle at 40% 52%, #aa3c6a 0 7%, transparent 7.6%),
+    radial-gradient(circle at 26% 60%, #5c1e3e 0 7.5%, transparent 8.1%),
+    linear-gradient(180deg, #050304, #0c0608);
+}
