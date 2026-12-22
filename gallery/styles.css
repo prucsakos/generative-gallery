@@ -3327,3 +3327,11 @@ a {
     radial-gradient(circle at 50% 50%, transparent 0 46%, rgba(210, 168, 116, 0.22) 46.6% 47.4%, transparent 48%),
     linear-gradient(180deg, #150d08, #2a1a0f);
 }
+
+.art-the-old-chart-hangs-its-neon-net-in-the-slow-wind-and-every-knot-keeps-a-star {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(60, 230, 255, 0.5) 18px 19px, transparent 19px 38px),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(200, 70, 255, 0.5) 18px 19px, transparent 19px 38px),
+    radial-gradient(circle at 50% 50%, transparent 0 40%, rgba(255, 60, 200, 0.3) 41% 42%, transparent 43%),
+    linear-gradient(180deg, #04040a, #0a0620);
+}
