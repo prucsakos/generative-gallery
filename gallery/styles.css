@@ -3029,3 +3029,19 @@ a {
     radial-gradient(ellipse at 50% 55%, transparent 0 22%, rgba(226, 160, 84, 0.55) 24% 27%, transparent 30% 38%, rgba(196, 98, 58, 0.45) 40% 43%, transparent 46%),
     linear-gradient(180deg, #130a07, #2a1710 55%, #8a5226);
 }
+
+.art-the-lamps-of-the-city-trace-one-silver-orbit-point-by-point-through-the-teal-dark {
+  background:
+    radial-gradient(ellipse at 40% 55%, rgba(226, 236, 238, 0.45) 0 2px, transparent 3px) 0 0 / 22px 22px,
+    radial-gradient(ellipse at 60% 45%, rgba(60, 150, 152, 0.5) 0 1px, transparent 2px) 0 0 / 14px 14px,
+    radial-gradient(ellipse at 50% 50%, #1b2224, #0a0d0e);
+}
+
+.art-the-orchard-lights-its-neon-blossoms-and-the-slow-mould-threads-them-together-in-the-dark {
+  background:
+    radial-gradient(circle at 25% 30%, transparent 0 8px, rgba(255, 50, 170, 0.7) 9px 11px, transparent 13px),
+    radial-gradient(circle at 70% 30%, transparent 0 8px, rgba(40, 200, 255, 0.65) 9px 11px, transparent 13px),
+    radial-gradient(circle at 48% 72%, transparent 0 8px, rgba(170, 255, 120, 0.6) 9px 11px, transparent 13px),
+    linear-gradient(135deg, transparent 40%, rgba(190, 20, 190, 0.35) 48% 52%, transparent 60%),
+    linear-gradient(180deg, #0a0414, #030208);
+}
