@@ -3296,3 +3296,16 @@ a {
     radial-gradient(ellipse 80% 40% at 50% 100%, #3c3c3e 0 70%, transparent 72%),
     linear-gradient(180deg, #090909, #1a1a1b 60%, #2c2c2d);
 }
+
+.art-the-wind-lifts-one-pale-cloth-over-the-black-pass-and-red-runs-through-its-folds {
+  background:
+    radial-gradient(circle at 20% 22%, #f2eee0 0 1.2%, transparent 2%),
+    radial-gradient(circle at 72% 30%, #f2eee0 0 1.4%, transparent 2.2%),
+    radial-gradient(circle at 48% 86%, #f2eee0 0 1.2%, transparent 2%),
+    linear-gradient(180deg, transparent 0 46%, #e2102a 46% 56%, transparent 56% 100%),
+    linear-gradient(90deg, #8a867c 0, #eee9da 14%, #9d998d 28%, #f1ede0 44%, #84807a 60%, #ebe6d6 76%, #9a968a 100%),
+    #060606;
+  background-size: auto, auto, auto, 78% 82%, 78% 82%, auto;
+  background-position: 0 0, 0 0, 0 0, 50% 8%, 50% 8%, 0 0;
+  background-repeat: no-repeat;
+}
