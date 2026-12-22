@@ -3277,3 +3277,10 @@ a {
     repeating-radial-gradient(ellipse 46% 38% at 50% 50%, transparent 0 7px, rgba(244, 242, 236, 0.35) 7px 8px, transparent 8px 13px),
     radial-gradient(circle at 50% 50%, #222224, #050505 75%);
 }
+
+.art-the-old-chart-grows-one-violet-crystal-star-by-star-until-the-dusk-burns-orange {
+  background:
+    repeating-conic-gradient(from 8deg at 50% 52%, rgba(250, 132, 92, 0.7) 0 0.8deg, transparent 0.8deg 22deg),
+    radial-gradient(circle at 50% 52%, rgba(255, 190, 110, 0.85) 0 4%, rgba(226, 98, 160, 0.5) 12%, rgba(116, 70, 226, 0.35) 30%, transparent 58%),
+    linear-gradient(180deg, #0a0818, #150d24 65%, #2a1328);
+}
