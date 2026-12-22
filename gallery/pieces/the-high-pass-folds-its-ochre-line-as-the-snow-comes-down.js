@@ -22,6 +22,7 @@
   const SMOOTH = 0.28; // pull toward the midpoint of the neighbours
   const REPEL = 0.55; // push from close, non-adjacent nodes
   const SWIRL = 0.025; // sideways push about the centre, like a slow wind
+  const HAZE_STRIDE = 4; // nodes skipped between points of the haze outline
   const MAX_MOVE = 1.6; // pixels a node may move in one step
   const FLAKES = 320;
 
@@ -258,12 +259,18 @@
     loop.closePath();
 
     // A soft warm haze round the edge, wide and faint, in three widths.
+    // The haze is 12 to 36 px wide, so it is traced from every fourth node: its shape is the same to
+    // the eye, and a wide stroke of a path with a quarter of the vertices is far cheaper.
+    const haze = new Path2D();
+    haze.moveTo(X[0], Y[0]);
+    for (let i = HAZE_STRIDE; i < n; i += HAZE_STRIDE) haze.lineTo(X[i], Y[i]);
+    haze.closePath();
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.strokeStyle = 'rgba(176, 104, 52, 0.07)';
     for (let k = 3; k >= 1; k--) {
       ctx.lineWidth = k * 12 * unit;
-      ctx.stroke(loop);
+      ctx.stroke(haze);
     }
 
     // The earth: the loop's inside, with a slow breath of light moving across it.
