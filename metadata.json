@@ -2663,6 +2663,24 @@
       "palette": "a sunset gradient from violet to orange",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-fire-sinks-and-every-ember-turns-the-ivory-tiles-in-a-ring-before-the-indigo-closes": {
+      "title": "The Fire Sinks and Every Ember Turns the Ivory Tiles in a Ring Before the Indigo Closes",
+      "page": "gallery/pieces/the-fire-sinks-and-every-ember-turns-the-ivory-tiles-in-a-ring-before-the-indigo-closes.html",
+      "patterns": [
+        "truchet tiles"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T12:37:19.018Z",
+      "prompt": "Add a new piece to the gallery. Technique, truchet tiles that rotate in ripples. Mood, embers in a dying fire. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to truchet tiles. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T12:36:38.015Z",
+      "technique": "truchet tiles that rotate in ripples",
+      "mood": "embers in a dying fire",
+      "palette": "ivory lines on deep indigo",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-fireflies-rise-through-the-dusk-wood-and-circle-the-last-gold-light": {
       "title": "The Fireflies Rise Through the Dusk Wood and Circle the Last Gold Light",
       "page": "gallery/pieces/the-fireflies-rise-through-the-dusk-wood-and-circle-the-last-gold-light.html",

@@ -3129,3 +3129,10 @@ a {
     radial-gradient(ellipse 80% 60% at 50% 110%, #4a4a4a 0 60%, transparent 62%),
     linear-gradient(180deg, #0a0a0a, #1a1a1a);
 }
+
+.art-the-fire-sinks-and-every-ember-turns-the-ivory-tiles-in-a-ring-before-the-indigo-closes {
+  background:
+    radial-gradient(circle at 50% 85%, rgba(255, 246, 222, 0.55) 0 4%, transparent 22%),
+    repeating-radial-gradient(circle at 50% 85%, transparent 0 18px, rgba(236, 230, 210, 0.5) 18px 20px, transparent 20px 38px),
+    linear-gradient(180deg, #05071c, #101650);
+}
