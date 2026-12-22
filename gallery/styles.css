@@ -3443,3 +3443,12 @@ a {
     radial-gradient(circle at 26% 60%, #5c1e3e 0 7.5%, transparent 8.1%),
     linear-gradient(180deg, #050304, #0c0608);
 }
+
+.art-the-reef-forks-its-neon-fingers-up-through-the-dark-water-and-every-tip-wakes-a-polyp {
+  background:
+    radial-gradient(ellipse 9% 40% at 22% 80%, rgba(255, 60, 170, 0.8), transparent 80%),
+    radial-gradient(ellipse 9% 48% at 40% 78%, rgba(40, 240, 220, 0.75), transparent 80%),
+    radial-gradient(ellipse 9% 36% at 58% 82%, rgba(255, 130, 60, 0.75), transparent 80%),
+    radial-gradient(ellipse 9% 44% at 76% 80%, rgba(150, 110, 255, 0.8), transparent 80%),
+    linear-gradient(180deg, #02030a, #050816 70%, #0a0b1c);
+}
