@@ -166,7 +166,6 @@
 
   function draw(ctx, size, dt, time) {
     clock = time;
-    window.__b = blooms;
     const steps = ticker.ticks(Math.min(dt, 0.1));
     let allFull = true;
     for (const b of blooms) {

@@ -3172,3 +3172,11 @@ a {
     radial-gradient(ellipse 40% 46% at 36% 50%, transparent 0 90%, rgba(214, 208, 232, 0.4) 92% 94%, transparent 96%),
     linear-gradient(180deg, #0c1038, #070a26);
 }
+
+.art-the-glass-spins-its-burgundy-drops-on-the-golden-angle-and-brushes-them-in-copper {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(230, 128, 70, 0.55) 0 6%, transparent 28%),
+    radial-gradient(circle at 50% 50%, #8a1c3c 0 2.2%, transparent 2.6%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(214, 140, 90, 0.5) 0 2deg, transparent 2deg 13.7deg),
+    linear-gradient(135deg, #3a1230, #13060f);
+}

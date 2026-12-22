@@ -3168,6 +3168,24 @@
       "palette": "neon colors on near black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-glass-spins-its-burgundy-drops-on-the-golden-angle-and-brushes-them-in-copper": {
+      "title": "The Glass Spins Its Burgundy Drops on the Golden Angle and Brushes Them in Copper",
+      "page": "gallery/pieces/the-glass-spins-its-burgundy-drops-on-the-golden-angle-and-brushes-them-in-copper.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T13:05:11.552Z",
+      "prompt": "Add a new piece to the gallery. Technique, differential growth of a closed line. Mood, ink dropped in water. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to differential growth. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T12:59:45.751Z",
+      "technique": "differential growth of a closed line",
+      "mood": "ink dropped in water",
+      "palette": "ivory lines on deep indigo",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-glass-turns-its-slow-molten-spirals": {
       "title": "The Glass Turns Its Slow Molten Spirals",
       "page": "gallery/pieces/the-glass-turns-its-slow-molten-spirals.html",
