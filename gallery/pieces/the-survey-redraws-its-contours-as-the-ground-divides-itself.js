@@ -87,6 +87,17 @@
     }
     nextDrop = DROP_EVERY * 0.6;
 
+    const points = 2 * gw * gh;
+    pointX = new Float32Array(points);
+    pointY = new Float32Array(points);
+    linkA = new Int32Array(points);
+    linkB = new Int32Array(points);
+    seenAt = new Int32Array(points);
+    doneAt = new Int32Array(points);
+    touched = new Int32Array(points);
+    chain = new Int32Array(points);
+    pass = 0;
+
     const pix = Gallery.createPixelBuffer(gw, gh);
     glow = pix.canvas;
     glowCtx = pix.ctx;
@@ -175,7 +186,86 @@
     }
   }
 
-  function contour(path, field, level) {
+  // The crossings of one level are joined into whole polylines before they are stroked. Every crossing
+  // sits on a cell edge, so it has a number: 2 * (row * gw + column) for the edge running right from a
+  // grid point, and one more for the edge running down. Each crossing has at most two neighbours, and
+  // following them gives the contour line from end to end. One long line is far cheaper to stroke than
+  // thousands of one-cell pieces, and covers exactly the same pixels.
+  let pointX = null;
+  let pointY = null;
+  let linkA = null;
+  let linkB = null;
+  let seenAt = null;
+  let doneAt = null;
+  let touched = null;
+  let chain = null;
+  let touchedCount = 0;
+  let pass = 0;
+
+  function pointId(edge, i, j) {
+    if (edge === 0) return 2 * (j * gw + i);
+    if (edge === 1) return 2 * (j * gw + i + 1) + 1;
+    if (edge === 2) return 2 * ((j + 1) * gw + i);
+    return 2 * (j * gw + i) + 1;
+  }
+
+  function touch(id, edge, level, i, j, tl, tr, br, bl) {
+    if (seenAt[id] === pass) return;
+    seenAt[id] = pass;
+    linkA[id] = -1;
+    linkB[id] = -1;
+    edgePoint(edge, level, i, j, tl, tr, br, bl, pa);
+    pointX[id] = pa.x;
+    pointY[id] = pa.y;
+    touched[touchedCount++] = id;
+  }
+
+  function join(a, b) {
+    if (linkA[a] === -1) linkA[a] = b;
+    else linkB[a] = b;
+    if (linkA[b] === -1) linkA[b] = a;
+    else linkB[b] = a;
+  }
+
+  // Lays one line into `path`, and a coarser copy of it into `halo`, whose strokes are 4 to 6 px wide.
+  // A cell is about 2.6 px, so a long line keeps every second point (a chord of 5 px on a curve that
+  // bends over tens of pixels) and its halo every fourth; short lines, which are the first rings of a
+  // new drop, keep every point so they stay round.
+  function walk(path, halo, start) {
+    let prev = -1;
+    let cur = start;
+    let length = 0;
+    let closed = false;
+    for (;;) {
+      doneAt[cur] = pass;
+      chain[length++] = cur;
+      let next = linkA[cur];
+      if (next === prev) next = linkB[cur];
+      if (next === -1) break;
+      if (next === start && prev !== -1) {
+        closed = true;
+        break;
+      }
+      if (doneAt[next] === pass) break;
+      prev = cur;
+      cur = next;
+    }
+    const long = length > 24;
+    lay(path, length, long ? 2 : 1, closed);
+    lay(halo, length, long ? 4 : 1, closed);
+  }
+
+  function lay(target, length, stride, closed) {
+    target.moveTo(pointX[chain[0]], pointY[chain[0]]);
+    let i = stride;
+    for (; i < length; i += stride) target.lineTo(pointX[chain[i]], pointY[chain[i]]);
+    if (closed) target.closePath();
+    else if (i - stride !== length - 1) target.lineTo(pointX[chain[length - 1]], pointY[chain[length - 1]]);
+  }
+
+  function contour(path, halo, field, level) {
+    pass++;
+    touchedCount = 0;
     for (let j = 0; j < gh - 1; j++) {
       for (let i = 0; i < gw - 1; i++) {
         const k = j * gw + i;
@@ -192,12 +282,24 @@
           else segs = centre ? [[0, 1], [2, 3]] : [[0, 3], [1, 2]];
         }
         for (let s = 0; s < segs.length; s++) {
-          edgePoint(segs[s][0], level, i, j, tl, tr, br, bl, pa);
-          edgePoint(segs[s][1], level, i, j, tl, tr, br, bl, pb);
-          path.moveTo(pa.x, pa.y);
-          path.lineTo(pb.x, pb.y);
+          const ea = segs[s][0];
+          const eb = segs[s][1];
+          const ida = pointId(ea, i, j);
+          const idb = pointId(eb, i, j);
+          touch(ida, ea, level, i, j, tl, tr, br, bl);
+          touch(idb, eb, level, i, j, tl, tr, br, bl);
+          join(ida, idb);
         }
       }
+    }
+    // Open lines first, from one of their two ends; what is left are closed loops.
+    for (let t = 0; t < touchedCount; t++) {
+      const id = touched[t];
+      if (doneAt[id] !== pass && linkB[id] === -1) walk(path, halo, id);
+    }
+    for (let t = 0; t < touchedCount; t++) {
+      const id = touched[t];
+      if (doneAt[id] !== pass) walk(path, halo, id);
     }
   }
 
@@ -238,12 +340,13 @@
     ctx.globalCompositeOperation = 'lighter';
     for (let L = 0; L < LEVELS.length; L++) {
       const path = new Path2D();
-      contour(path, v, LEVELS[L]);
+      const halo = new Path2D();
+      contour(path, halo, v, LEVELS[L]);
       const c = levelColour(L / (LEVELS.length - 1));
       const major = L % 2 === 1;
       ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',0.1)';
       ctx.lineWidth = (major ? 6 : 4.4) * unit / sx;
-      ctx.stroke(path);
+      ctx.stroke(halo);
       ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (major ? 0.95 : 0.7) + ')';
       ctx.lineWidth = (major ? 1.6 : 0.95) * unit / sx;
       ctx.stroke(path);

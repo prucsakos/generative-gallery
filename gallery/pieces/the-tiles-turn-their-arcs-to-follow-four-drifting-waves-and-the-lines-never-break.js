@@ -15,6 +15,7 @@
   const WAVELENGTH = 210; // px at unit 1
   const SPEED = 0.5;
   const TURN_RATE = 2.4; // how quickly a tile turns over, per second
+  const BINS = 16; // colour steps for batching settled tiles
   const RAMP = [[40, 70, 120], [70, 150, 190], [150, 210, 200], [240, 215, 150], [255, 245, 225]];
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
@@ -77,6 +78,7 @@
     ctx.lineCap = 'round';
     ctx.lineWidth = Math.max(1.4, 2.6 * unit);
     const r = s / 2;
+    const paths = [];
     for (let j = 0; j < rows; j++) {
       const y0 = j * s;
       const cy = y0 + r;
@@ -94,23 +96,38 @@
         if (!started) turn[idx] = target; else turn[idx] += (target - turn[idx]) * step;
         const b = turn[idx];
         const c = Math.min(255, Math.max(0, Math.round((0.5 + 0.125 * sum) * 255)));
+        // Tiles that are not turning are batched into one path per colour and orientation; turning tiles are drawn alone.
+        if (b < 0.005 || b > 0.995) {
+          const bin = Math.min(BINS - 1, (c * BINS / 256) | 0) * 2 + (b > 0.5 ? 1 : 0);
+          const p = paths[bin] || (paths[bin] = new Path2D());
+          if (b < 0.5) {
+            p.moveTo(x0 + r, y0); p.arc(x0, y0, r, 0, Math.PI * 0.5);
+            p.moveTo(x0 + s - r, y0 + s); p.arc(x0 + s, y0 + s, r, Math.PI, Math.PI * 1.5);
+          } else {
+            p.moveTo(x0 + s, y0 + r); p.arc(x0 + s, y0, r, Math.PI * 0.5, Math.PI);
+            p.moveTo(x0, y0 + s - r); p.arc(x0, y0 + s, r, Math.PI * 1.5, TAU);
+          }
+          continue;
+        }
         const col = ramp[c * 3] + ',' + ramp[c * 3 + 1] + ',' + ramp[c * 3 + 2];
         // Orientation 0: arcs about the top-left and bottom-right corners. Orientation 1: top-right and bottom-left.
-        if (b < 0.995) {
-          ctx.strokeStyle = 'rgba(' + col + ',' + (0.95 * (1 - b)) + ')';
-          ctx.beginPath();
-          ctx.moveTo(x0 + r, y0); ctx.arc(x0, y0, r, 0, Math.PI * 0.5);
-          ctx.moveTo(x0 + s - r, y0 + s); ctx.arc(x0 + s, y0 + s, r, Math.PI, Math.PI * 1.5);
-          ctx.stroke();
-        }
-        if (b > 0.005) {
-          ctx.strokeStyle = 'rgba(' + col + ',' + (0.95 * b) + ')';
-          ctx.beginPath();
-          ctx.moveTo(x0 + s, y0 + r); ctx.arc(x0 + s, y0, r, Math.PI * 0.5, Math.PI);
-          ctx.moveTo(x0, y0 + s - r); ctx.arc(x0, y0 + s, r, Math.PI * 1.5, TAU);
-          ctx.stroke();
-        }
+        ctx.strokeStyle = 'rgba(' + col + ',' + (0.95 * (1 - b)) + ')';
+        ctx.beginPath();
+        ctx.moveTo(x0 + r, y0); ctx.arc(x0, y0, r, 0, Math.PI * 0.5);
+        ctx.moveTo(x0 + s - r, y0 + s); ctx.arc(x0 + s, y0 + s, r, Math.PI, Math.PI * 1.5);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + col + ',' + (0.95 * b) + ')';
+        ctx.beginPath();
+        ctx.moveTo(x0 + s, y0 + r); ctx.arc(x0 + s, y0, r, Math.PI * 0.5, Math.PI);
+        ctx.moveTo(x0, y0 + s - r); ctx.arc(x0, y0 + s, r, Math.PI * 1.5, TAU);
+        ctx.stroke();
       }
+    }
+    for (let bin = 0; bin < paths.length; bin++) {
+      if (!paths[bin]) continue;
+      const ci = Math.min(255, Math.round(((bin >> 1) + 0.5) * 256 / BINS));
+      ctx.strokeStyle = 'rgba(' + ramp[ci * 3] + ',' + ramp[ci * 3 + 1] + ',' + ramp[ci * 3 + 2] + ',0.95)';
+      ctx.stroke(paths[bin]);
     }
     started = true;
     ctx.drawImage(front, 0, 0, size.width, size.height);

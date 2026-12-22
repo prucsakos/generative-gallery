@@ -3412,3 +3412,10 @@ a {
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0 2px, transparent 2px 4px),
     repeating-radial-gradient(ellipse 80% 55% at 45% 55%, #030104 0 7px, #a0244c 7px 10px, #fab060 10px 12px, #030104 12px 18px);
 }
+
+.art-the-frost-turns-one-slow-spiral-across-the-black-glass-and-every-crystal-keeps-its-place {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(232, 238, 246, 0.5) 0deg 1.2deg, transparent 1.2deg 22.5deg),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 12px, rgba(232, 238, 246, 0.3) 12px 13px),
+    linear-gradient(135deg, #0b0d10, #15181d 50%, #0c0e11);
+}

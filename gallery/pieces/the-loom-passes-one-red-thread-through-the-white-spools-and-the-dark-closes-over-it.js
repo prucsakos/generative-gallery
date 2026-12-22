@@ -115,12 +115,13 @@
       const gap = Math.max(0.7, p * 0.16);
       for (let j = 0; j < n; j++) {
         const ry = y0 + j * p + p / 2;
-        const a = 1 - Math.abs(ry - lineY(k.x, base, time)) / band;
+        const a = 1 - Math.abs(ry - cy) / band;
         if (a <= 0.04) continue;
         ctx.fillStyle = 'rgba(' + RED[0] + ',' + RED[1] + ',' + RED[2] + ',' + (a * a * 0.95).toFixed(3) + ')';
-        for (let i = 0; i < n; i++) {
-          if (((i + j) & 1) === 0) ctx.fillRect(x0 + i * p, y0 + j * p + gap, p, p - gap * 2);
-        }
+        // The row's red cells are one path, filled once; the clip is the spool's edge.
+        const row = new Path2D();
+        for (let i = j & 1; i < n; i += 2) row.rect(x0 + i * p, y0 + j * p + gap, p, p - gap * 2);
+        ctx.fill(row);
       }
       ctx.restore();
     }
