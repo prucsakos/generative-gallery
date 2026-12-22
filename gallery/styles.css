@@ -3023,3 +3023,9 @@ a {
     repeating-radial-gradient(circle at 70% 60%, transparent 0 9px, rgba(34, 238, 255, 0.7) 10px 11px, transparent 12px 19px),
     linear-gradient(180deg, #0a0420, #030208);
 }
+
+.art-the-starlings-draw-the-ochre-dark-into-one-slow-wheel-and-the-storm-gathers-under-it {
+  background:
+    radial-gradient(ellipse at 50% 55%, transparent 0 22%, rgba(226, 160, 84, 0.55) 24% 27%, transparent 30% 38%, rgba(196, 98, 58, 0.45) 40% 43%, transparent 46%),
+    linear-gradient(180deg, #130a07, #2a1710 55%, #8a5226);
+}
