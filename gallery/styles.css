@@ -3164,3 +3164,11 @@ a {
     radial-gradient(circle at 68% 66%, #e4e4e4 0 1.8%, transparent 2.2%),
     linear-gradient(180deg, #0b0b0c, #1c1c1e 60%, #0e0e0f);
 }
+
+.art-an-ivory-drop-opens-its-ring-in-the-indigo-water-and-the-edge-learns-to-fold {
+  background:
+    radial-gradient(ellipse 30% 36% at 36% 50%, transparent 0 88%, rgba(238, 230, 212, 0.85) 90% 93%, transparent 95%),
+    radial-gradient(ellipse 22% 28% at 68% 42%, transparent 0 86%, rgba(238, 230, 212, 0.7) 89% 93%, transparent 95%),
+    radial-gradient(ellipse 40% 46% at 36% 50%, transparent 0 90%, rgba(214, 208, 232, 0.4) 92% 94%, transparent 96%),
+    linear-gradient(180deg, #0c1038, #070a26);
+}
