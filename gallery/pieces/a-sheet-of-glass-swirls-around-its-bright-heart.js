@@ -26,7 +26,7 @@
   // Add ?seed=<number> to the URL for a different start in the turn.
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
-  const startTurn = random.range(0, Math.PI * 2);
+  const startTurn = random.range(0, Gallery.TAU);
 
   let cx = 0;
   let cy = 0;
@@ -91,11 +91,11 @@
 
       ctx.globalAlpha = brightness * 0.22;
       ctx.beginPath();
-      ctx.arc(x, y, core * SOFT, 0, Math.PI * 2);
+      ctx.arc(x, y, core * SOFT, 0, Gallery.TAU);
       ctx.fill();
       ctx.globalAlpha = brightness;
       ctx.beginPath();
-      ctx.arc(x, y, core, 0, Math.PI * 2);
+      ctx.arc(x, y, core, 0, Gallery.TAU);
       ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
@@ -103,7 +103,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

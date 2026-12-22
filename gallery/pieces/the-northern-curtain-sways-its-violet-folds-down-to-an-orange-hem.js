@@ -176,7 +176,7 @@
         c.fillStyle = 'rgba(235, 225, 255,' + a.toFixed(2) + ')';
         const r = rng.range(0.4, 1.3) * Math.max(1, unit);
         c.beginPath();
-        c.arc(rng.range(0, w), rng.range(0, h * 0.8), r, 0, Math.PI * 2);
+        c.arc(rng.range(0, w), rng.range(0, h * 0.8), r, 0, Gallery.TAU);
         c.fill();
       }
     });
@@ -243,7 +243,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 220,
     setup: setup,
     draw: draw,

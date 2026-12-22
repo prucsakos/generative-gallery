@@ -26,11 +26,11 @@
   // Add ?seed=<number> to the URL for a different start in the multiplier's round.
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
-  const startPhase = random.range(0, Math.PI * 2);
+  const startPhase = random.range(0, Gallery.TAU);
 
   const candles = [];
   for (let i = 0; i < CANDLE_COUNT; i++) {
-    candles.push({ u: (i + 0.5) / CANDLE_COUNT, phase: random.range(0, Math.PI * 2), rate: random.range(1.1, 2.3) });
+    candles.push({ u: (i + 0.5) / CANDLE_COUNT, phase: random.range(0, Gallery.TAU), rate: random.range(1.1, 2.3) });
   }
 
   let cx = 0;
@@ -70,7 +70,7 @@
     ctx.strokeStyle = RING;
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.arc(cx, cy, radius, 0, Gallery.TAU);
     ctx.stroke();
   }
 
@@ -83,11 +83,11 @@
       const fx = c.u * size.width;
       ctx.globalAlpha = 0.07 * flicker;
       ctx.beginPath();
-      ctx.arc(fx, baseY - 7, 18 * flicker, 0, Math.PI * 2);
+      ctx.arc(fx, baseY - 7, 18 * flicker, 0, Gallery.TAU);
       ctx.fill();
       ctx.globalAlpha = 0.9 * flicker;
       ctx.beginPath();
-      ctx.ellipse(fx, baseY - 7, 2.2, 5.5 * flicker, 0, 0, Math.PI * 2);
+      ctx.ellipse(fx, baseY - 7, 2.2, 5.5 * flicker, 0, 0, Gallery.TAU);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -106,7 +106,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

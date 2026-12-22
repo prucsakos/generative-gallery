@@ -35,7 +35,7 @@
       maxRadius: MAX_RADIUS,
       gap: GAP,
       extra: function (rng) {
-        return { phase: rng.range(0, Math.PI * 2) };
+        return { phase: rng.range(0, Gallery.TAU) };
       },
     });
     meridians = [];
@@ -54,7 +54,7 @@
     for (let i = 0; i < meridians.length; i++) {
       const f = meridians[i];
       ctx.beginPath();
-      ctx.ellipse(cx, cy, f * short, f * short * 0.6, time * MERIDIAN_TURN * (i % 2 === 0 ? 1 : -1), 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, f * short, f * short * 0.6, time * MERIDIAN_TURN * (i % 2 === 0 ? 1 : -1), 0, Gallery.TAU);
       ctx.stroke();
     }
   }
@@ -70,20 +70,19 @@
       ctx.strokeStyle = GOLD_FAINT;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, s.r, 0, Gallery.TAU);
       ctx.stroke();
 
       ctx.globalAlpha = twinkle;
       ctx.fillStyle = STAR_CORE;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, Math.max(1, s.r * 0.18), 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, Math.max(1, s.r * 0.18), 0, Gallery.TAU);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

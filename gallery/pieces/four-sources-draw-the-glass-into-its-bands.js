@@ -29,7 +29,7 @@
       ay: random.range(0.3, 0.7),
       fx: random.range(0.6, 1.4),
       fy: random.range(0.6, 1.4),
-      phase: random.range(0, Math.PI * 2),
+      phase: random.range(0, Gallery.TAU),
     });
   }
 
@@ -111,7 +111,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

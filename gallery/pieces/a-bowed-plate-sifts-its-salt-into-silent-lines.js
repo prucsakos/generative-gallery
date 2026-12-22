@@ -62,7 +62,7 @@
     };
     const cfg = Object.assign({}, BASELINE, config);
 
-    const TAU = Math.PI * 2;
+    const TAU = Gallery.TAU;
     const FIVE = cfg.fieldKind === 'five waves';
     const CIRCLE = cfg.boundary === 'circle';
     const VERDIGRIS = [111, 183, 162];

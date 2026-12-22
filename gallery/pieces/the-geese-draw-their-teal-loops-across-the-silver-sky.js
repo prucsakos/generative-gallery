@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 1811;
   const DRAW_SECONDS = 84; // seconds for each pen to close its curve
   const HOLD_SECONDS = 16; // seconds the finished lace is held before the fade
@@ -231,7 +231,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: DRAW_SECONDS + HOLD_SECONDS, // the lace closes, is held, then the sky fades and the pens begin again

@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 5019;
   const RATIOS = [[3, 2], [5, 4], [3, 4], [2, 3], [5, 6], [4, 3], [1, 2]];
   const AMBER = [255, 178, 84];
@@ -229,7 +229,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

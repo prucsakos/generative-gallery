@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 3961;
   const FLOCKS = 5;
   const PER_FLOCK = 150;
@@ -397,7 +397,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 240,

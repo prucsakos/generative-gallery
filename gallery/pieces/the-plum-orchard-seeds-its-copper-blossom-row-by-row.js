@@ -10,7 +10,7 @@
   'use strict';
 
   const DEFAULT_SEED = 8206;
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const CELL_BUDGET = 130000; // grid cells, shared across the window's shape
   const THUMB_BUDGET = 40000;
   const STEPS_PER_FRAME = 2;
@@ -213,7 +213,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 170, // seconds before the orchard fades and seeds itself again, once the sheet is full
     setup: setup,
     draw: draw,

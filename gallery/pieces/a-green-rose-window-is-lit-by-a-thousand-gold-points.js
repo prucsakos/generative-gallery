@@ -106,7 +106,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: attractor.setup,
     draw: draw,
   });

@@ -229,11 +229,11 @@
       c.fillStyle = tree.blossom[Math.floor(phase * 3) % BLOSSOM.length];
       c.globalAlpha = 0.16 * glow * tree.glow;
       c.beginPath();
-      c.arc(x, y, radius * 3, 0, Math.PI * 2);
+      c.arc(x, y, radius * 3, 0, Gallery.TAU);
       c.fill();
       c.globalAlpha = (0.5 + 0.45 * glow) * tree.glow;
       c.beginPath();
-      c.arc(x, y, radius, 0, Math.PI * 2);
+      c.arc(x, y, radius, 0, Gallery.TAU);
       c.fill();
     }
     c.globalAlpha = 1;
@@ -293,7 +293,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

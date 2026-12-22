@@ -78,7 +78,7 @@ Every helper is a property of the global `Gallery`.
 - `Gallery.gridForBudget(budget, size, least)` returns `{ width, height }`: a grid of about `budget` cells in the window's shape, no side smaller than `least`. `Gallery.gridForBudgetBySides(budget, size, least)` does the same but works each side out from the shape on its own (the reaction-diffusion pieces use it). Both keep a piece's cost the same on any window.
 - `Gallery.trackWindowPointer(onMove, onRest)` follows a mouse or finger anywhere in the window. `onMove(event)` runs while it is down or moving, and `onRest()` when it lifts, is cancelled or leaves the page.
 - `Gallery.trackCanvasPointer(canvas, clearOnLift)` follows a mouse or finger over a canvas and returns an object whose `position` is `{ x, y }` in pixels from the canvas's top left corner while the pointer is there, and `null` when it is away. With `clearOnLift` set, a finger's position is also cleared when it lifts.
-- `Gallery.TAU` is two pi.
+- `Gallery.TAU` is two pi. Pieces write `Gallery.TAU` (or `const TAU = Gallery.TAU`) and not `Math.PI * 2`.
 - `Gallery.fillRadialGlow(ctx, size, inner, outer)` paints a soft radial glow, `inner` at the centre fading to `outer`.
 - `Gallery.fillLinearSky(ctx, size, top, bottom)` paints a vertical gradient from `top` to `bottom`. `size` is any object with `width` and `height`, so a piece that paints on an offscreen layer passes `{ width: w, height: h }`.
 - `Gallery.fillRadialFade(ctx, cx, cy, r0, r1, inner, outer, width, height)` fills a `width` by `height` rectangle with a radial gradient centred on `(cx, cy)`, `inner` at radius `r0` fading to `outer` at radius `r1`. Pieces use it for the vignette that darkens the corners of the window.
@@ -116,7 +116,7 @@ Every helper is a property of the global `Gallery`.
 - `Gallery.createTruchetTiles(seed, size, tileFraction)` returns `{ tiles, tileSize }`: a grid of Truchet tiles covering the window, each with a random starting turn.
 - `Gallery.strokeTruchetArcs(ctx, half)` strokes the two quarter-circle arcs of a Truchet tile centred on the current origin. `half` is half the tile's side.
 - `Gallery.palettes` holds named colour arrays: `dusk`, `ember`, `moss`, `ink`, `neon`, `pastel`, `dune` and `indigo`.
-- `Gallery.animate({ canvas, setup, draw })` runs an animation loop. `setup(ctx, size)` runs once and again after each resize. `draw(ctx, size, dt, time)` runs every frame, where `dt` is seconds since the last frame and `time` is seconds since the page loaded. It returns a `stop()` function.
+- `Gallery.animate({ setup, draw })` runs an animation loop on the page's `.piece-canvas` element. `canvas` is optional: pass `canvas: someElement` only for a piece that draws on a different canvas. `setup(ctx, size)` runs once and again after each resize. `draw(ctx, size, dt, time)` runs every frame, where `dt` is seconds since the last frame and `time` is seconds since the page loaded. It returns a `stop()` function.
 
 - `Gallery.createTicker(hz)` keeps a piece's pace the same at any refresh rate. See "The same pace at 60 to 144 Hz".
 

@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 8123;
   const COUNT = 2400;
   const TAIL = 14; // positions kept per speck
@@ -244,7 +244,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS,

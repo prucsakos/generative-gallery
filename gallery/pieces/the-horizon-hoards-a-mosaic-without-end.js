@@ -28,7 +28,7 @@
     maxTiles: 1500
   };
 
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var canvas = document.querySelector('.piece-canvas');
   if (!canvas || !window.Gallery) return;
 

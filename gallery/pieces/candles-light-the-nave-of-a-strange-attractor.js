@@ -49,7 +49,7 @@
 
   const candles = [];
   for (let i = 0; i < CANDLE_COUNT; i++) {
-    candles.push({ u: (i + 0.5) / CANDLE_COUNT, phase: random.range(0, Math.PI * 2), rate: random.range(1.2, 2.4) });
+    candles.push({ u: (i + 0.5) / CANDLE_COUNT, phase: random.range(0, Gallery.TAU), rate: random.range(1.2, 2.4) });
   }
 
   const neonRgb = NEON.map(function (hex) {
@@ -251,11 +251,11 @@
       // The glow once built up under the old per-frame veil to about 0.6; it is set directly now.
       ctx.globalAlpha = 0.6 * flicker;
       ctx.beginPath();
-      ctx.arc(fx, baseY - 8, 18 * flicker, 0, Math.PI * 2);
+      ctx.arc(fx, baseY - 8, 18 * flicker, 0, Gallery.TAU);
       ctx.fill();
       ctx.globalAlpha = 0.85 * flicker;
       ctx.beginPath();
-      ctx.ellipse(fx, baseY - 8, 2.2, 5.5 * flicker, 0, 0, Math.PI * 2);
+      ctx.ellipse(fx, baseY - 8, 2.2, 5.5 * flicker, 0, 0, Gallery.TAU);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -306,7 +306,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: CYCLE, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,

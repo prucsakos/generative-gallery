@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 9191;
   const SOURCES = 5;
   const GRID_LONG = 340;
@@ -178,7 +178,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 240,
     setup: setup,
     draw: draw,

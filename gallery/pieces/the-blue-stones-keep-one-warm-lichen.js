@@ -12,7 +12,7 @@
   'use strict';
 
   const DEFAULT_SEED = 7171;
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const BLUES = [
     [40, 62, 98], // slate
     [34, 58, 104], // indigo
@@ -414,7 +414,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

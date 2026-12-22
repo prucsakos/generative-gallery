@@ -257,7 +257,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 240,
     // The road is finished when its last point is traced; the chart is held while its colours go on sliding,
     // then it fades and restarts.

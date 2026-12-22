@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 6161;
   const SOURCES = 6;
   const GRID_LONG = 360; // cells along the longer side of the field
@@ -168,7 +168,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 240,
     setup: setup,
     draw: draw,

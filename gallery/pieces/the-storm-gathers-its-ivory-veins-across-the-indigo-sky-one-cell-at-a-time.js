@@ -150,7 +150,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 210,
     // The veins have filled the window by the end of the build; hold them briefly, then fade and restart.
     done: function () {

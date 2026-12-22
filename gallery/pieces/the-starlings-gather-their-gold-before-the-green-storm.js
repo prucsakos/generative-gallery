@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 2718;
   const CYCLE = 160; // seconds: the gathering swells to a peak at half this and relaxes
   const BUCKETS = 7;
@@ -287,7 +287,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE,

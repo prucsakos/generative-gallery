@@ -190,7 +190,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 170,
     // Every ring is down once the last generation is drawn; the chart rests a few seconds, then fades and restarts.
     done: function () {

@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 5918;
   const GROW_SECONDS = 105; // time for the fans to stand fully grown
   const ITERATIONS = 6;
@@ -319,7 +319,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: GROW_SECONDS + 75, // the fans stand and sway for a while, then the water clears and they grow again

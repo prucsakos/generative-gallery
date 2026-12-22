@@ -31,7 +31,6 @@
   });
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: ripples.setup,
     draw: ripples.draw,
   });

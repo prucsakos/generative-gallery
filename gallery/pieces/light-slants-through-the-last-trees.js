@@ -46,7 +46,6 @@
   });
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: field.setup,
     draw: field.draw,
   });

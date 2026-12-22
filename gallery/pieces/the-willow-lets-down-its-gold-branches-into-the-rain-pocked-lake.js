@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 8123;
   const HORIZON = 0.64; // where the shore meets the water, as a fraction of the height
   const MAX_DEPTH = 11;
@@ -301,7 +301,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     done: function () {

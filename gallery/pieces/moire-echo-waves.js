@@ -48,13 +48,13 @@
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed + 808);
-  const phaseA = seed === DEFAULT_SEED ? 0.4 : random.range(0, Math.PI * 2);
-  const phaseB = seed === DEFAULT_SEED ? 1.9 : random.range(0, Math.PI * 2);
+  const phaseA = seed === DEFAULT_SEED ? 0.4 : random.range(0, Gallery.TAU);
+  const phaseB = seed === DEFAULT_SEED ? 1.9 : random.range(0, Gallery.TAU);
 
   const u0 = new Float32Array(SAMPLES + 1);
   const v0 = new Float32Array(SAMPLES + 1);
   for (let s = 0; s <= SAMPLES; s++) {
-    const ang = (Math.PI * 2 * s) / SAMPLES;
+    const ang = (Gallery.TAU * s) / SAMPLES;
     const r = 1.25 + 0.32 * Math.cos(3 * ang);
     u0[s] = Math.cos(ang) * r;
     v0[s] = Math.sin(ang) * r;
@@ -66,7 +66,7 @@
   let grain = null;
 
   function hueBin(x, y) {
-    return Math.floor(((Math.atan2(y, x) + Math.PI) / (Math.PI * 2)) * 5) % 5;
+    return Math.floor(((Math.atan2(y, x) + Math.PI) / (Gallery.TAU)) * 5) % 5;
   }
 
   function setup(ctx, size) {
@@ -165,12 +165,12 @@
       halo.addColorStop(1, pal.halo + '0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(sp[0], sp[1], haloR, 0, Math.PI * 2);
+      ctx.arc(sp[0], sp[1], haloR, 0, Gallery.TAU);
       ctx.fill();
 
       ctx.fillStyle = pal.spark;
       ctx.beginPath();
-      ctx.arc(sp[0], sp[1], r * 0.72, 0, Math.PI * 2);
+      ctx.arc(sp[0], sp[1], r * 0.72, 0, Gallery.TAU);
       ctx.fill();
     }
     ctx.restore();
@@ -185,7 +185,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300,

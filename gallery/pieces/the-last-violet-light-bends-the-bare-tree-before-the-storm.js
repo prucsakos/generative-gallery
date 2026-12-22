@@ -213,7 +213,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: END_TIME,
     setup: setup,
     draw: draw,

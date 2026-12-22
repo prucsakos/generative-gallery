@@ -60,7 +60,7 @@
     const rng = Gallery.createRandom(seed);
     hoppers = [];
     for (let i = 0; i < HOPPERS; i++) {
-      hoppers.push({ centre: (i + 0.5) / HOPPERS, phase: rng.range(0, Math.PI * 2), rate: rng.range(0.7, 1.4), colour: i % FLAKES.length });
+      hoppers.push({ centre: (i + 0.5) / HOPPERS, phase: rng.range(0, Gallery.TAU), rate: rng.range(0.7, 1.4), colour: i % FLAKES.length });
     }
     grains = 0;
     layRidges(rng);
@@ -140,7 +140,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     done: function () {
       return full;
     },

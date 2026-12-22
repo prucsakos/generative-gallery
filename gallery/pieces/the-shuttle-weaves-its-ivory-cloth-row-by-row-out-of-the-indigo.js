@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 4417;
   const POINTS = 900; // samples per row
   const RATIO_X = 1;
@@ -141,7 +141,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS,

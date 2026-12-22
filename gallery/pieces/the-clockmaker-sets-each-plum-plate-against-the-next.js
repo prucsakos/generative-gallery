@@ -9,7 +9,7 @@
   'use strict';
 
   const DEFAULT_SEED = 4409;
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const PLATES = [
     [90, 20, 36], // burgundy
     [107, 26, 46],
@@ -319,7 +319,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300,

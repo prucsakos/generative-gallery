@@ -24,7 +24,7 @@
   var canvas = document.querySelector('.piece-canvas');
   if (!canvas) return;
 
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var INV2PI = 1 / TAU;
   var SUB = 1 / 120;
   var BG = '#03070c';

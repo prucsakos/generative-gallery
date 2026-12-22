@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 3307;
   const LEVELS = 17;
   const LOW = -0.5; // the field's contour range
@@ -268,7 +268,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300,

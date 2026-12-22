@@ -39,7 +39,7 @@
     silt: null, // optional, off in this piece: a second receiving plane above the floor
   };
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEG = Math.PI / 180;
   // The fringe: brass #e0a44a where the warm light leads, cobalt #2878c8 where the cool light leads.
   const BRASS_R = 224;
@@ -854,7 +854,6 @@
     });
   }
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300, // gentle fade and restart every five minutes

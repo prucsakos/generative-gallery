@@ -18,7 +18,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const GOLDEN = 137.50776405 * (Math.PI / 180);
   const DEFAULT_SEED = 5588;
   const COUNT = 7000;
@@ -156,7 +156,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS,

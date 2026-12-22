@@ -26,7 +26,7 @@
   var canvas = document.querySelector('.piece-canvas');
   if (!G || !canvas) return;
 
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var GROUND_CSS = '#05060d';
   var SILVER = [223, 230, 240];
   var EMBER = [255, 90, 42];

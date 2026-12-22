@@ -256,7 +256,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 200,
     // The line stops growing once it has all the points it may have; the folds keep shifting for a few
     // seconds, then the piece fades and restarts, so it never lingers overfilled.

@@ -163,7 +163,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     done: function (time) { return finishedAt !== null && time - finishedAt > HOLD_SECONDS; },

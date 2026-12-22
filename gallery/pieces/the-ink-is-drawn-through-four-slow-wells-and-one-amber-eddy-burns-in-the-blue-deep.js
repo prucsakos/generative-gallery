@@ -180,7 +180,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 220,
     setup: setup,
     draw: draw,

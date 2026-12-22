@@ -117,7 +117,7 @@
       ctx.globalAlpha = 0.05 + 0.07 * darkness;
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.arc(x, y, radius, 0, Gallery.TAU);
       ctx.fill();
     }
     return canvas;
@@ -188,7 +188,7 @@
       ctx.globalAlpha = 1;
       ctx.fillStyle = INK;
       ctx.beginPath();
-      ctx.arc(tip.x, tip.y, 3, 0, Math.PI * 2);
+      ctx.arc(tip.x, tip.y, 3, 0, Gallery.TAU);
       ctx.fill();
     }
 
@@ -196,7 +196,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

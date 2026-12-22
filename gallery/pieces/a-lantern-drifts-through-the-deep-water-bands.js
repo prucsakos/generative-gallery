@@ -36,7 +36,7 @@
       swingV: random.range(0.5, 1.0) * DRIFT_REACH,
       fu: random.range(0.6, 1.3),
       fv: random.range(0.6, 1.3),
-      phase: random.range(0, Math.PI * 2),
+      phase: random.range(0, Gallery.TAU),
     });
   }
 
@@ -115,13 +115,12 @@
     ctx.fillStyle = 'rgb(' + WARM[0] + ', ' + WARM[1] + ', ' + WARM[2] + ')';
     ctx.globalAlpha = 0.9;
     ctx.beginPath();
-    ctx.arc(lantern.x, lantern.y, 3.2, 0, Math.PI * 2);
+    ctx.arc(lantern.x, lantern.y, 3.2, 0, Gallery.TAU);
     ctx.fill();
     ctx.globalAlpha = 1;
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

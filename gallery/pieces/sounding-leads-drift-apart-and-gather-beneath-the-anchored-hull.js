@@ -43,7 +43,7 @@
   var canvas = document.querySelector('.piece-canvas');
   if (!G || !canvas) return;
 
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var SUB = 3;                 // substeps per frame
   var PREROLL = 240;           // substeps simulated before the first frame
   var SUB_DT = 1 / (60 * SUB);

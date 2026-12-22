@@ -155,7 +155,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 200,
     done: function () {
       return clock > GROW + 14 + HOLD;

@@ -13,7 +13,7 @@
   'use strict';
 
   const DEFAULT_SEED = 5821;
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const SPACING = 6; // pixels between neighbouring threads in each grid
   const THREADS = 12; // threads per tile; the variation in strength repeats at this period
   const THREAD_WIDTH = 0.62; // as a fraction of the spacing; the gaps are where the other grid shows
@@ -185,7 +185,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300,

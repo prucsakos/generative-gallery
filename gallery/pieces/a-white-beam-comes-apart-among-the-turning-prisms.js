@@ -26,7 +26,7 @@
     warmBias: 0
   };
   var G = window.Gallery;
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var GROUND = '#05060b';
   var NB = 24;
   var EPS = 0.01;

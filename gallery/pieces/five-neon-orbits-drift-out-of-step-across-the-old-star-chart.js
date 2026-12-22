@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 2207;
   const POINTS = 520; // samples per curve
   const GHOSTS = 6; // earlier copies behind each curve
@@ -219,7 +219,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS,

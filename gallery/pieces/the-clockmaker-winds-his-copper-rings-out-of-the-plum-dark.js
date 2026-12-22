@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 4417;
   const RING_SECONDS = 0.8; // time for each new generation to appear
   const HOLD_SECONDS = 26; // time the finished dial is held before the fade
@@ -289,7 +289,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     done: function () {

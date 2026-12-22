@@ -22,7 +22,7 @@
   // Add ?seed=<number> to the URL for a different city.
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
-  const startTurn = random.range(0, Math.PI * 2);
+  const startTurn = random.range(0, Gallery.TAU);
 
   let radius = 1;
   let centreX = 0;
@@ -75,19 +75,18 @@
       ctx.globalAlpha = 0.18 * fade;
       ctx.fillStyle = colour;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, core * HALO_RADIUS, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, core * HALO_RADIUS, 0, Gallery.TAU);
       ctx.fill();
 
       ctx.globalAlpha = (0.6 + 0.4 * (1 - p.fraction)) * fade;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, core, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, core, 0, Gallery.TAU);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

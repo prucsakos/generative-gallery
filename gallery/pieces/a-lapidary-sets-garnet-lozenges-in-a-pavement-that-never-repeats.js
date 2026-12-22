@@ -11,7 +11,7 @@
 
   var C = {
     SEED: 5,
-    DIRS: 5, STEP: Math.PI * 2 / 5, Q: 2, EDGE_DIV: 22,
+    DIRS: 5, STEP: Gallery.TAU / 5, Q: 2, EDGE_DIV: 22,
     FILL_A: 0.92, EDGE_A: 0.35, EDGE_W: 1,
     RIBBON_A: 0.22, RIBBON_W: 1, FADE: 1,
     DRIFT: 0.03, SPIN: 0.010,
@@ -21,7 +21,7 @@
     LAYERS: [{ scale: 1, alpha: 1, spinSign: 1 }]
   };
 
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var N = C.DIRS || 5;
   var STEP = C.STEP || TAU / 5;
   var Q = C.Q || 2;

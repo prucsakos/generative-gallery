@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 5252;
   const STEPS_PER_FRAME = 2;
   const PRE_ROLL = 300;
@@ -371,7 +371,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     done: function () {
       return full;
     },

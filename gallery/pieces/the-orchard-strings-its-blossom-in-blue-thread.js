@@ -111,7 +111,7 @@
           x: x + lean * stem, // the crown's centre, over the leaning trunk's top
           y: y - stem - r,
           r: r,
-          phase: rng.range(0, Math.PI * 2),
+          phase: rng.range(0, Gallery.TAU),
           pace: rng.range(0.85, 1.15), // this tree's speed round the multiplier's round
           warm: false,
           thread: thread,
@@ -181,7 +181,7 @@
     ctx.lineWidth = threadWidth;
     ctx.strokeStyle = tree.warm ? tree.warmRing : tree.ring;
     ctx.beginPath();
-    ctx.arc(tree.x, tree.y, tree.r, 0, Math.PI * 2);
+    ctx.arc(tree.x, tree.y, tree.r, 0, Gallery.TAU);
     ctx.stroke();
 
     ctx.strokeStyle = tree.warm ? tree.warmThread : tree.thread;
@@ -204,7 +204,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

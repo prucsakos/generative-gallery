@@ -89,7 +89,7 @@
   let activeLoop = null;
 
   function animate(options) {
-    const canvas = options.canvas;
+    const canvas = options.canvas || global.document.querySelector('.piece-canvas');
     const ctx = canvas.getContext('2d');
     let size = null;
     let last = null;

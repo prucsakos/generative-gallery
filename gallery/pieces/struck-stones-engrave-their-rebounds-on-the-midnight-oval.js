@@ -13,7 +13,7 @@
   };
 
   var G = window.Gallery || null;
-  var TWO_PI = Math.PI * 2;
+  var TWO_PI = Gallery.TAU;
   var FAN = CFG.FAN_DEG * Math.PI / 180;
   var COLORS = ['#6fd6ff', '#a9c8ff', '#f2f0e6', '#f6c9c0', '#ff7a5c', '#ffb35a'];
   var COOL_MAP = [0, 1, 2, 0, 1, 2, 3];

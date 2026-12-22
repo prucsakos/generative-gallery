@@ -100,7 +100,7 @@
         p.moveTo(a.x0, a.yb);
         p.lineTo(a.x0, a.ys);
         p.arc(a.x1, a.ys, a.x1 - a.x0, Math.PI, Math.PI + Math.PI / 3, false);
-        p.arc(a.x0, a.ys, a.x1 - a.x0, Math.PI * 2 - Math.PI / 3, Math.PI * 2, false);
+        p.arc(a.x0, a.ys, a.x1 - a.x0, Gallery.TAU - Math.PI / 3, Gallery.TAU, false);
         p.lineTo(a.x1, a.yb);
         p.closePath();
         c.fillStyle = '#02040e';
@@ -212,7 +212,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: CYCLE,
     setup: setup,
     draw: draw,

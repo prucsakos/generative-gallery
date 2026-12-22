@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 2604;
   const SITES = 120;
   const CELL = 4; // pixels of the window per grid cell
@@ -209,7 +209,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS,

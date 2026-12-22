@@ -29,7 +29,7 @@
   };
   var TAU = G.TAU || Math.PI * 2;
 
-  var SEG = 64, ARCS = 8, PER = SEG / ARCS, NPT = SEG + 1;
+  var SEG = 32, ARCS = 8, PER = SEG / ARCS, NPT = SEG + 1;
   var D = 5.2, PITCH = 0.45, YAW = 0.07, T_OFFSET = 9, UNFURL = 0.9;
   var GROUND = '#05060b';
   var AMBER = [32, 95, 62];
@@ -162,29 +162,46 @@
     }
   }
 
-  /* Stroke the 8 arcs of the sampled fiber. Neighbouring arcs whose colour, opacity and width come out the
-   * same after rounding to steps too small to see are stroked as one run, so a fiber costs a few strokes
-   * rather than eight. */
-  var runOpen = false, runColor = '', runCA = -1, runHA = -1, runW = -1;
-  function endRun(c) {
-    if (!runOpen) return;
-    if (runHA > 0) {
-      c.globalAlpha = runHA;
-      c.lineWidth = runW * 5;
-      c.stroke();
+  var rx = new Float32Array(NPT), ry = new Float32Array(NPT), anyDrawn = false;
+  /* Adds the points rx/ry [0, m) to the path as one smooth curve through the first and last point. */
+  function smoothRun(c, m) {
+    anyDrawn = anyDrawn || m >= 2;
+    if (m < 2) return;
+    c.moveTo(rx[0], ry[0]);
+    if (m === 2) { c.lineTo(rx[1], ry[1]); return; }
+    c.lineTo((rx[0] + rx[1]) / 2, (ry[0] + ry[1]) / 2);
+    for (var i = 1; i < m - 1; i++) {
+      var ex = i === m - 2 ? rx[m - 1] : (rx[i] + rx[i + 1]) / 2;
+      var ey = i === m - 2 ? ry[m - 1] : (ry[i] + ry[i + 1]) / 2;
+      c.quadraticCurveTo(rx[i], ry[i], ex, ey);
     }
-    c.globalAlpha = runCA;
-    c.lineWidth = runW;
-    c.stroke();
-    runOpen = false;
   }
+
+  /* Stroke the 8 arcs of the sampled fiber. */
   function strokeArcs(c, fb, width, cAlpha, hAlpha, t, phi, unf, alphaIn, useMask) {
-    runOpen = false;
     for (var a = 0; a < ARCS; a++) {
-      if (useMask && ((a - fb.index) % ARCS + ARCS) % ARCS >= arcsShown) { penOpen = false; continue; }
+      if (useMask && ((a - fb.index) % ARCS + ARCS) % ARCS >= arcsShown) continue;
       var k0 = a * PER, k1 = k0 + PER, zsum = 0, n = 0, k;
       for (k = k0; k <= k1; k++) if (ok[k]) { zsum += pz[k]; n++; }
-      if (n < 2) { penOpen = false; continue; }
+      if (n < 2) continue;
+
+      anyDrawn = false;
+      c.beginPath();
+      // Fewer samples per ring, joined by smooth curves: the ring looks as round as 64 straight pieces
+      // did, with half the vertices to stroke.
+      var any = false, run = 0;
+      for (k = k0; k <= k1; k++) {
+        var good = ok[k] === 1;
+        if (good && run > 0) {
+          var ddx = px[k] - px[k - 1], ddy = py[k] - py[k - 1];
+          if (ddx * ddx + ddy * ddy > maxJump2) { smoothRun(c, run); run = 0; }
+        }
+        if (good) { rx[run] = px[k]; ry[run] = py[k]; run++; } else { smoothRun(c, run); run = 0; }
+      }
+      smoothRun(c, run);
+      any = anyDrawn;
+
+      if (!any) continue;
 
       var zc = zsum / n;
       var gain = clamp(1.25 - 0.22 * zc, 0.15, 1.3);
@@ -193,38 +210,19 @@
         var sMid = (TAU * unf * (k0 + PER / 2)) / SEG;
         mult = 0.55 + 0.45 * Math.cos(beads.m * sMid - beads.w * t + phi);
       }
-      var lw = Math.round(width * clamp(D / (D + zc), 0.35, 3) / 0.06) * 0.06;
+      var lw = width * clamp(D / (D + zc), 0.35, 3);
       var level = Math.round(clamp((gain - 0.15) / 1.15, 0, 1) * (LEVELS - 1));
-      var color = fb.colors[level];
-      var ha = hAlpha > 0 ? Math.round(clamp(hAlpha * gain * mult * alphaIn, 0, 1) / 0.006) * 0.006 : 0;
-      var ca = Math.round(clamp(cAlpha * gain * mult * alphaIn, 0, 1) / 0.03) * 0.03;
-
-      var same = runOpen && color === runColor && ca === runCA && ha === runHA && lw === runW;
-      if (!same) {
-        endRun(c);
-        runColor = color; runCA = ca; runHA = ha; runW = lw;
-        c.strokeStyle = color;
-        c.beginPath();
-        runOpen = true;
-        var pen = false;
-      } else {
-        pen = penOpen;
+      c.strokeStyle = fb.colors[level];
+      if (hAlpha > 0) {
+        c.globalAlpha = clamp(hAlpha * gain * mult * alphaIn, 0, 1);
+        c.lineWidth = lw * 5;
+        c.stroke();
       }
-      for (k = k0; k < k1; k++) {
-        if (ok[k] && ok[k + 1]) {
-          var dx = px[k + 1] - px[k], dy = py[k + 1] - py[k];
-          if (dx * dx + dy * dy > maxJump2) { pen = false; continue; }
-          if (!pen) { c.moveTo(px[k], py[k]); pen = true; }
-          c.lineTo(px[k + 1], py[k + 1]);
-        } else {
-          pen = false;
-        }
-      }
-      penOpen = pen;
+      c.globalAlpha = clamp(cAlpha * gain * mult * alphaIn, 0, 1);
+      c.lineWidth = lw;
+      c.stroke();
     }
-    endRun(c);
   }
-  var penOpen = false;
 
   /* Draw every fiber at time t. */
   function layer(c, t, scale, width, cAlpha, hAlpha, unf, alphaIn, isEcho) {

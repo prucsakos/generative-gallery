@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 5821;
   const CURVES = 280; // curves drawn in a run
   const CURVES_PER_SECOND = 3;
@@ -132,7 +132,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CURVES / CURVES_PER_SECOND + HOLD_SECONDS, // the sheet fills, holds, then fades and begins again

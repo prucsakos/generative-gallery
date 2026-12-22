@@ -112,12 +112,12 @@
     ctx.lineWidth = 1;
     ctx.strokeStyle = RING;
     ctx.beginPath();
-    ctx.arc(cx, cy, outer, 0, Math.PI * 2);
+    ctx.arc(cx, cy, outer, 0, Gallery.TAU);
     ctx.stroke();
 
     ctx.strokeStyle = RING_FAINT;
     ctx.beginPath();
-    ctx.arc(cx, cy, short * INNER_RING_RADIUS, 0, Math.PI * 2);
+    ctx.arc(cx, cy, short * INNER_RING_RADIUS, 0, Gallery.TAU);
     ctx.stroke();
 
     // A tick every 5 degrees, longer every 15, outside the outer ring.
@@ -147,7 +147,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

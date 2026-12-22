@@ -256,7 +256,7 @@
       for (let j = 1; j < cols; j += 2) {
         const k = i * cols + j;
         ctx.beginPath();
-        ctx.arc(sx[k], y[k], (1.6 + 1.6 * Math.sin(k * 1.7) * Math.sin(k * 1.7)) * Math.max(1, unit) * (0.5 + 0.7 * mix), 0, Math.PI * 2);
+        ctx.arc(sx[k], y[k], (1.6 + 1.6 * Math.sin(k * 1.7) * Math.sin(k * 1.7)) * Math.max(1, unit) * (0.5 + 0.7 * mix), 0, Gallery.TAU);
         ctx.fill();
       }
     }
@@ -280,7 +280,7 @@
         p.x = drawRng.next() * size.width;
       }
       ctx.beginPath();
-      ctx.arc(p.x + Math.sin(time * 0.4 + p.ph) * 6, p.y, p.s * Math.max(1, unit), 0, Math.PI * 2);
+      ctx.arc(p.x + Math.sin(time * 0.4 + p.ph) * 6, p.y, p.s * Math.max(1, unit), 0, Gallery.TAU);
       ctx.fill();
     }
     drawCloth(ctx, front, 1, [0, 0, 0], true);
@@ -288,7 +288,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 220,
     setup: setup,
     draw: draw,

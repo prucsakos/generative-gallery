@@ -48,7 +48,7 @@
     swayPeriod: 40, // seconds for one sideways sway of the layers
   };
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const STEP = 1 / 60; // fixed simulation step, seconds
   const MAX_STEPS = 3; // steps per rendered frame at most
   const WATERLINE = 0.62; // the bank is the top 62 percent of the window

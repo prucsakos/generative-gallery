@@ -96,7 +96,7 @@
     for (let i = 0; i < AGENTS; i++) {
       agents[i * 3] = random.range(0, w);
       agents[i * 3 + 1] = random.range(0, h);
-      agents[i * 3 + 2] = random.range(0, Math.PI * 2);
+      agents[i * 3 + 2] = random.range(0, Gallery.TAU);
     }
 
     const pixels = Gallery.createPixelBuffer(w, h);
@@ -214,7 +214,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 150, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,

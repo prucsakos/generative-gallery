@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 9035;
   const SETTLE_SECONDS = 80; // the last head begins to swell about here
   const SWELL_SECONDS = 7;
@@ -235,7 +235,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS,

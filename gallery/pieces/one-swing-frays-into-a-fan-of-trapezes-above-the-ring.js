@@ -27,7 +27,7 @@
       { p: 1, c: '#c77dff' }
     ]
   };
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
   var GROUND = CFG.ground || '#070912';
   var BUCKETS = 16;
   var H = 1 / 240;             // fixed physics substep (s)

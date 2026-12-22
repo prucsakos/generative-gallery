@@ -8,7 +8,7 @@
   'use strict';
 
   const DEFAULT_SEED = 2203;
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const INK = '77, 70, 56';
   const STOPS = ['#8d9be0', '#b690dc', '#e58fb0', '#f3a37f', '#e4b84e', '#8fcf9f', '#6fc6cc']
     .map(function (h) {
@@ -471,7 +471,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 150, // the tree is grown by about 25 s; it lives on for two more minutes, then fades and grows again

@@ -15,7 +15,7 @@
     kissAlpha: 0.95, kissScale: 2, psi0: 4.1, maxKids: [4]
   };
 
-  var TAU = Math.PI * 2;
+  var TAU = Gallery.TAU;
 
   // Add ?seed=<number> for another chain: the inversion pole starts at a different angle and
   // the shells of beads start at different turns. The default seed is the original.

@@ -207,7 +207,7 @@
     c.globalAlpha = 0.12;
     for (const r of rings) {
       c.beginPath();
-      c.arc(hero.x, hero.y, r, 0, Math.PI * 2);
+      c.arc(hero.x, hero.y, r, 0, Gallery.TAU);
       c.stroke();
     }
 
@@ -215,7 +215,7 @@
     for (const star of stars) {
       c.globalAlpha = star.brightness;
       c.beginPath();
-      c.arc(star.u * size.width, star.v * size.height, star.size, 0, Math.PI * 2);
+      c.arc(star.u * size.width, star.v * size.height, star.size, 0, Gallery.TAU);
       c.fill();
     }
     c.globalAlpha = 1;
@@ -315,7 +315,7 @@
       ctx.globalAlpha = 1;
       ctx.fillStyle = RED;
       ctx.beginPath();
-      ctx.arc(tip.x, tip.y, 3.5, 0, Math.PI * 2);
+      ctx.arc(tip.x, tip.y, 3.5, 0, Gallery.TAU);
       ctx.fill();
     }
 
@@ -323,7 +323,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

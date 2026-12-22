@@ -158,7 +158,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 200,
     done: function () {
       return laid >= RINGS && clock - lastLaidAt > HOLD;

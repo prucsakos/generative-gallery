@@ -24,10 +24,10 @@
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
 
-  const phaseA = seed === DEFAULT_SEED ? 0.1 : random.range(0, Math.PI * 2);
-  const phaseB = seed === DEFAULT_SEED ? 1.12 : random.range(0, Math.PI * 2);
-  const phaseC = seed === DEFAULT_SEED ? 2.06 : random.range(0, Math.PI * 2);
-  const phaseD = seed === DEFAULT_SEED ? 3.04 : random.range(0, Math.PI * 2);
+  const phaseA = seed === DEFAULT_SEED ? 0.1 : random.range(0, Gallery.TAU);
+  const phaseB = seed === DEFAULT_SEED ? 1.12 : random.range(0, Gallery.TAU);
+  const phaseC = seed === DEFAULT_SEED ? 2.06 : random.range(0, Gallery.TAU);
+  const phaseD = seed === DEFAULT_SEED ? 3.04 : random.range(0, Gallery.TAU);
 
   function constantsAt(time) {
     return {
@@ -39,7 +39,7 @@
   }
 
   function colourIndexFor(px, py) {
-    const turn = (Math.atan2(py, px) + Math.PI) / (Math.PI * 2);
+    const turn = (Math.atan2(py, px) + Math.PI) / (Gallery.TAU);
     return Math.floor(turn * INK_PALETTE.length) % INK_PALETTE.length;
   }
 
@@ -90,7 +90,7 @@
       speedRel: random.range(0.07, 0.125),
       radiusRel: random.range(0.0019, 0.0025),
       tailSteps: 10,
-      phase: random.range(0, Math.PI * 2),
+      phase: random.range(0, Gallery.TAU),
     });
   }
 
@@ -296,7 +296,7 @@
         clearGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
         fogCtx.fillStyle = clearGrad;
         fogCtx.beginPath();
-        fogCtx.arc(hx, hy, clearR, 0, Math.PI * 2);
+        fogCtx.arc(hx, hy, clearR, 0, Gallery.TAU);
         fogCtx.fill();
         fogCtx.restore();
       }
@@ -330,12 +330,12 @@
 
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(hx, hy, haloR, 0, Math.PI * 2);
+      ctx.arc(hx, hy, haloR, 0, Gallery.TAU);
       ctx.fill();
 
       ctx.fillStyle = 'rgba(255, 252, 240, ' + (0.96 * breathe) + ')';
       ctx.beginPath();
-      ctx.arc(hx, hy, radius * 0.78, 0, Math.PI * 2);
+      ctx.arc(hx, hy, radius * 0.78, 0, Gallery.TAU);
       ctx.fill();
     }
 
@@ -377,7 +377,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300,

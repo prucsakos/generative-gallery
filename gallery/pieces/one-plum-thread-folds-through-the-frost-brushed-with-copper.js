@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 7219;
   const ORDER = 6;
   const TRACE_SECONDS = 100;
@@ -223,7 +223,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     done: function () {

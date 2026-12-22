@@ -91,7 +91,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     done: function () {
       return now >= GATHER_TIME + HOLD;
     },

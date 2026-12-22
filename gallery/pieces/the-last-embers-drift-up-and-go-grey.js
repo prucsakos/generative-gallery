@@ -54,7 +54,7 @@
     const rng = Gallery.createRandom(seed + 2);
     coals = [];
     for (let i = 0; i < COALS; i++) {
-      coals.push({ x: rng.range(0.16, 0.84), y: rng.range(0.93, 0.995), size: rng.range(1, 3), phase: rng.range(0, Math.PI * 2) });
+      coals.push({ x: rng.range(0.16, 0.84), y: rng.range(0.93, 0.995), size: rng.range(1, 3), phase: rng.range(0, Gallery.TAU) });
     }
     owed = 0;
     frame = 0;
@@ -150,7 +150,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     done: function () {
       return now >= DYING + 8;
     },

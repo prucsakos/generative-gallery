@@ -245,7 +245,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 300, // gentle fade and restart every five minutes
     setup: setup,
     draw: draw,

@@ -134,7 +134,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 210,
     // The weave is finished once every seed is placed; it rests for a few seconds, then fades and restarts.
     done: function () {

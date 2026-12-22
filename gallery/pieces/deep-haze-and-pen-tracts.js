@@ -25,10 +25,10 @@
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
 
-  const phaseA = seed === DEFAULT_SEED ? 0.03 : random.range(0, Math.PI * 2);
-  const phaseB = seed === DEFAULT_SEED ? 1.03 : random.range(0, Math.PI * 2);
-  const phaseC = seed === DEFAULT_SEED ? 1.97 : random.range(0, Math.PI * 2);
-  const phaseD = seed === DEFAULT_SEED ? 3.02 : random.range(0, Math.PI * 2);
+  const phaseA = seed === DEFAULT_SEED ? 0.03 : random.range(0, Gallery.TAU);
+  const phaseB = seed === DEFAULT_SEED ? 1.03 : random.range(0, Gallery.TAU);
+  const phaseC = seed === DEFAULT_SEED ? 1.97 : random.range(0, Gallery.TAU);
+  const phaseD = seed === DEFAULT_SEED ? 3.02 : random.range(0, Gallery.TAU);
 
   function constantsAt(time) {
     return {
@@ -40,7 +40,7 @@
   }
 
   function colourIndexFor(px, py) {
-    const turn = (Math.atan2(py, px) + Math.PI) / (Math.PI * 2);
+    const turn = (Math.atan2(py, px) + Math.PI) / (Gallery.TAU);
     return Math.floor(turn * INK_PALETTE.length) % INK_PALETTE.length;
   }
 
@@ -52,7 +52,7 @@
     const u0 = new Float32Array(count);
     const v0 = new Float32Array(count);
     for (let s = 0; s < count; s++) {
-      const ang = (Math.PI * 2 * s) / HIGHWAY_SAMPLES;
+      const ang = (Gallery.TAU * s) / HIGHWAY_SAMPLES;
       u0[s] = Math.cos(ang) * radius;
       v0[s] = Math.sin(ang) * radius;
     }
@@ -68,7 +68,7 @@
   }
 
   for (let si = 0; si < SPIRAL_COUNT; si++) {
-    const startAng = (Math.PI * 2 * si) / SPIRAL_COUNT;
+    const startAng = (Gallery.TAU * si) / SPIRAL_COUNT;
     const count = SPIRAL_SAMPLES + 1;
     const u0 = new Float32Array(count);
     const v0 = new Float32Array(count);
@@ -114,7 +114,7 @@
       speedRel: random.range(0.06, 0.115),
       radiusRel: random.range(0.0019, 0.0025),
       tailSteps: 11,
-      phase: random.range(0, Math.PI * 2),
+      phase: random.range(0, Gallery.TAU),
     });
   }
 
@@ -350,12 +350,12 @@
 
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(hx, hy, haloR, 0, Math.PI * 2);
+      ctx.arc(hx, hy, haloR, 0, Gallery.TAU);
       ctx.fill();
 
       ctx.fillStyle = 'rgba(255, 252, 240, ' + (0.96 * breathe) + ')';
       ctx.beginPath();
-      ctx.arc(hx, hy, radius * 0.8, 0, Math.PI * 2);
+      ctx.arc(hx, hy, radius * 0.8, 0, Gallery.TAU);
       ctx.fill();
     }
 
@@ -397,7 +397,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: 300,

@@ -231,7 +231,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 220,
     done: function () {
       return fullAt !== null && clock - fullAt > HOLD;

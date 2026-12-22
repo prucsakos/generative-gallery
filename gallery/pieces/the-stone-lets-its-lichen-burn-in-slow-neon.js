@@ -12,7 +12,7 @@
   'use strict';
 
   const DEFAULT_SEED = 8812;
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const PAIRS = [
     ['#39ff9c', '#2ee6ff'], // green to cyan
     ['#ff3df0', '#ff8a3d'], // magenta to orange
@@ -352,7 +352,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE,

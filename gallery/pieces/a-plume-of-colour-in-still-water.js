@@ -54,7 +54,7 @@
 
   // Which palette colour a point has, from its angle around the centre.
   function colourIndexFor(px, py) {
-    const turn = (Math.atan2(py, px) + Math.PI) / (Math.PI * 2);
+    const turn = (Math.atan2(py, px) + Math.PI) / (Gallery.TAU);
     return Math.floor(turn * PALETTE.length) % PALETTE.length;
   }
 
@@ -271,7 +271,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: CYCLE, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,

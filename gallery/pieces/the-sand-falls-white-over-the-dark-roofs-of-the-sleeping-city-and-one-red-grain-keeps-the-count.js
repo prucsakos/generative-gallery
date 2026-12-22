@@ -168,7 +168,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: CYCLE,
     done: function () { return finished; },
     setup: setup,

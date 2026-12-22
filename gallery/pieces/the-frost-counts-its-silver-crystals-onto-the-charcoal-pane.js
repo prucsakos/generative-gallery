@@ -257,7 +257,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 230,
     // Once all six seeds are down and no cell has frozen for ten seconds, the frost has stopped growing:
     // the pane rests a moment, then fades and restarts.

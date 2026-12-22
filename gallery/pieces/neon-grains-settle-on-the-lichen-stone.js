@@ -70,7 +70,7 @@
     for (let i = 0; i < HOPPERS; i++) {
       hoppers.push({
         centre: rng.range(0.35, 0.65),
-        phase: rng.range(0, Math.PI * 2),
+        phase: rng.range(0, Gallery.TAU),
         rate: rng.range(0.7, 1.4),
         colour: i,
       });
@@ -186,7 +186,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     done: function () {
       return full;
     },

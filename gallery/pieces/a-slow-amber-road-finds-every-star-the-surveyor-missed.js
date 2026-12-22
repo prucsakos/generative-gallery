@@ -377,7 +377,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 200, // seconds before the roads fade and the colony starts again
     setup: setup,
     draw: draw,

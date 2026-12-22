@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 2813;
   const FIRE_SECONDS = 150; // time for the fire to burn down
   const TAIL_SECONDS = 16; // time the last sparks have to themselves
@@ -244,7 +244,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: FIRE_SECONDS + TAIL_SECONDS, // the fire has burned down; the night clears and a new fire is lit

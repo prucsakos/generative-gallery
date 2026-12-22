@@ -283,7 +283,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 220, // seconds before the flyways fade and the migration starts again
     setup: setup,
     draw: draw,

@@ -180,7 +180,7 @@
       const ry = h * 0.17;
       const rr = Math.min(w, h) * 0.1;
       c.beginPath();
-      c.arc(rx, ry, rr, 0, Math.PI * 2);
+      c.arc(rx, ry, rr, 0, Gallery.TAU);
       c.stroke();
       for (let k = 0; k < 12; k++) {
         const a = (k / 12) * Math.PI * 2;
@@ -287,11 +287,11 @@
       g.addColorStop(1, 'rgba(255, 150, 60, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(x, fy, rad, 0, Math.PI * 2);
+      ctx.arc(x, fy, rad, 0, Gallery.TAU);
       ctx.fill();
       ctx.fillStyle = 'rgba(255, 226, 160, 0.95)';
       ctx.beginPath();
-      ctx.ellipse(x, fy - 4 * unit * flick, 2.4 * unit, 6.5 * unit * flick, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, fy - 4 * unit * flick, 2.4 * unit, 6.5 * unit * flick, 0, 0, Gallery.TAU);
       ctx.fill();
     }
   }
@@ -317,7 +317,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 260,
     done: function () {
       return top < gh * 0.1;

@@ -202,7 +202,7 @@
         speed: rng.range(14, 38) * unit,
         size: rng.range(0.8, 2.6) * Math.max(1, unit),
         sway: rng.range(8, 26) * unit,
-        phase: rng.range(0, Math.PI * 2),
+        phase: rng.range(0, Gallery.TAU),
       });
     }
 
@@ -271,14 +271,13 @@
       }
       const x = f.x + Math.sin(time * 0.5 + f.phase) * f.sway;
       ctx.moveTo(x + f.size, f.y);
-      ctx.arc(x, f.y, f.size, 0, Math.PI * 2);
+      ctx.arc(x, f.y, f.size, 0, Gallery.TAU);
     }
     ctx.fill();
     ctx.drawImage(veil, 0, 0, w, h);
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 170,
     setup: setup,
     draw: draw,

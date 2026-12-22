@@ -222,7 +222,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 200,
     done: function () {
       return clock > GROW_SECONDS + 10 + HOLD;

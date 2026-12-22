@@ -34,7 +34,7 @@
 
   const flames = [];
   for (let i = 0; i < CANDLES; i++) {
-    flames.push({ u: (i + 0.5) / CANDLES, phase: random.range(0, Math.PI * 2), rate: random.range(0.7, 1.3) });
+    flames.push({ u: (i + 0.5) / CANDLES, phase: random.range(0, Gallery.TAU), rate: random.range(0.7, 1.3) });
   }
 
   let dust = [];
@@ -133,11 +133,11 @@
       const flicker = 0.75 + 0.25 * Math.sin(time * 1.6 + flames[i].phase * 3);
       ctx.globalAlpha = 0.12 * flicker * share;
       ctx.beginPath();
-      ctx.arc(c.x, c.y - 6, 20 * flicker, 0, Math.PI * 2);
+      ctx.arc(c.x, c.y - 6, 20 * flicker, 0, Gallery.TAU);
       ctx.fill();
       ctx.globalAlpha = 0.95;
       ctx.beginPath();
-      ctx.ellipse(c.x, c.y - 6, 2.4, 6.5 * flicker, 0, 0, Math.PI * 2);
+      ctx.ellipse(c.x, c.y - 6, 2.4, 6.5 * flicker, 0, 0, Gallery.TAU);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -172,7 +172,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

@@ -286,7 +286,7 @@
       const x = glints[n * 2];
       const y = glints[n * 2 + 1];
       ctx.moveTo(x + FLAKE_RADIUS, y);
-      ctx.arc(x, y, FLAKE_RADIUS, 0, Math.PI * 2);
+      ctx.arc(x, y, FLAKE_RADIUS, 0, Gallery.TAU);
     }
     ctx.fill();
     ctx.globalAlpha = 1;
@@ -297,7 +297,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: CYCLE, // seconds before the piece fades out and starts again
     setup: setup,
     draw: draw,

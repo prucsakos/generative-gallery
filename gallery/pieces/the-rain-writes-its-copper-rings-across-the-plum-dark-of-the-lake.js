@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 7373;
   const GRID_LONG = 300; // cells along the longer side of the water
   const SPEED = 13; // cells a second the rings spread
@@ -184,7 +184,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: 240,
     setup: setup,
     draw: draw,

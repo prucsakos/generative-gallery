@@ -29,7 +29,7 @@
   // Add ?seed=<number> to the URL for a different start.
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
   const random = Gallery.createRandom(seed);
-  const startAngle = random.range(0, Math.PI * 2);
+  const startAngle = random.range(0, Gallery.TAU);
 
   let xs = null; // the path, as a ring of recent points
   let ys = null;
@@ -157,17 +157,16 @@
     ctx.fillStyle = WARM;
     ctx.globalAlpha = 0.18;
     ctx.beginPath();
-    ctx.arc(px, py, 11, 0, Math.PI * 2);
+    ctx.arc(px, py, 11, 0, Gallery.TAU);
     ctx.fill();
     ctx.globalAlpha = 0.95;
     ctx.beginPath();
-    ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+    ctx.arc(px, py, 3.2, 0, Gallery.TAU);
     ctx.fill();
     ctx.globalAlpha = 1;
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
   });

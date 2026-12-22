@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  const TAU = Math.PI * 2;
+  const TAU = Gallery.TAU;
   const DEFAULT_SEED = 1308;
   const GROW_SECONDS = 100; // time for the main tree to stand fully grown
   const STORM_SECONDS = 150; // time for the sky to reach its full darkness
@@ -428,7 +428,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     setup: setup,
     draw: draw,
     cycle: CYCLE_SECONDS, // the storm has broken; the sky clears and the tree begins again

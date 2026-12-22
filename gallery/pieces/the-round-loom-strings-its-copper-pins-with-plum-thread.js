@@ -101,7 +101,6 @@
   }
 
   Gallery.animate({
-    canvas: document.querySelector('.piece-canvas'),
     cycle: WEAVE_TIME + HOLD,
     setup: function () {},
     draw: draw,
