@@ -8,8 +8,8 @@
 
   const TAU = Gallery.TAU;
   const DEFAULT_SEED = 4141;
-  const MAX_DEPTH = 9;
-  const PER_DEPTH = 9; // seconds each level of branching takes to grow
+  const MAX_DEPTH = 8;
+  const PER_DEPTH = 10; // seconds each level of branching takes to grow
   const HOLD = 30;
   const RAMP = ['#22f5e0', '#3a9bff', '#8a5cff', '#ff4fd8', '#ff6a8a'];
   const BOOKS = ['34, 245, 224', '90, 170, 255', '160, 110, 255', '255, 90, 220', '255, 120, 140', '170, 255, 120', '255, 200, 90'];
