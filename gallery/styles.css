@@ -3214,3 +3214,10 @@ a {
     radial-gradient(ellipse 60% 26% at 50% 100%, #1a2a1c 0 70%, transparent 72%),
     linear-gradient(180deg, #0b1610, #1f2e1e 55%, #6a6a3a);
 }
+
+.art-the-silk-combs-its-burgundy-folds-through-the-plum-air-and-the-copper-catches-every-turn {
+  background:
+    repeating-linear-gradient(162deg, transparent 0 9px, rgba(210, 143, 82, 0.28) 9px 10px, transparent 10px 23px),
+    repeating-linear-gradient(158deg, transparent 0 6px, rgba(140, 39, 68, 0.45) 6px 8px, transparent 8px 15px),
+    linear-gradient(160deg, #1a0710, #4a1636 55%, #0d0409);
+}
