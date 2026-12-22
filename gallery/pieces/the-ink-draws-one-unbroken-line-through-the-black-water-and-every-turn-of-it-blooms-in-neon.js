@@ -148,7 +148,9 @@
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(back, 0, 0, size.width, size.height);
     ctx.globalCompositeOperation = 'lighter';
+    ctx.filter = 'blur(' + Math.max(4, cell * 1.2).toFixed(1) + 'px)';
     ctx.drawImage(bloom, 0, 0, size.width, size.height);
+    ctx.filter = 'none';
     ctx.drawImage(crisp, 0, 0, size.width, size.height);
     // The pen: a small bright bead at the head of the line.
     if (at > 0 && at < path.length) {
