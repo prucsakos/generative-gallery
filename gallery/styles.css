@@ -3237,3 +3237,12 @@ a {
     radial-gradient(circle at 40% 55%, rgba(200, 70, 255, 0.45), transparent 60%),
     #030309;
 }
+
+.art-the-flock-leaves-its-wake-as-ivory-contours-and-the-dusk-reads-it-as-a-map {
+  background:
+    radial-gradient(ellipse 22% 16% at 38% 56%, transparent 0 40%, rgba(255, 206, 110, 0.8) 42% 46%, transparent 48%),
+    radial-gradient(ellipse 34% 26% at 38% 56%, transparent 0 62%, rgba(214, 220, 186, 0.7) 64% 67%, transparent 69%),
+    radial-gradient(ellipse 48% 36% at 40% 56%, transparent 0 70%, rgba(96, 156, 146, 0.6) 72% 75%, transparent 77%),
+    radial-gradient(ellipse 18% 14% at 74% 34%, transparent 0 55%, rgba(150, 196, 176, 0.7) 58% 63%, transparent 66%),
+    linear-gradient(180deg, #07110f, #0d1c19);
+}
