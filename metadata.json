@@ -2826,6 +2826,24 @@
       "palette": "amber and rose fading into black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-flurries-gather-their-gold-into-slow-flocks-and-drift-down-through-the-green-pass": {
+      "title": "The Flurries Gather Their Gold Into Slow Flocks and Drift Down Through the Green Pass",
+      "page": "gallery/pieces/the-flurries-gather-their-gold-into-slow-flocks-and-drift-down-through-the-green-pass.html",
+      "patterns": [
+        "boids"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T13:23:47.177Z",
+      "prompt": "Add a new piece to the gallery. Technique, a boids flocking simulation. Mood, snow falling on a mountain pass. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to boids. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T13:22:53.056Z",
+      "technique": "a boids flocking simulation",
+      "mood": "snow falling on a mountain pass",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-flyway-remembers-every-wing-that-warmed-it": {
       "title": "The Flyway Remembers Every Wing That Warmed It",
       "page": "gallery/pieces/the-flyway-remembers-every-wing-that-warmed-it.html",
