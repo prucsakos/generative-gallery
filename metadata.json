@@ -5054,6 +5054,24 @@
       "palette": "warm earth tones",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-sky-draws-its-slow-blue-loops-over-the-black-ridge-and-one-ember-crosses-them": {
+      "title": "The Sky Draws Its Slow Blue Loops Over the Black Ridge and One Ember Crosses Them",
+      "page": "gallery/pieces/the-sky-draws-its-slow-blue-loops-over-the-black-ridge-and-one-ember-crosses-them.html",
+      "patterns": [
+        "lissajous"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T14:59:50.280Z",
+      "prompt": "Add a new piece to the gallery. Technique, Lissajous curves with drifting phases. Mood, northern lights. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to lissajous. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T14:59:22.096Z",
+      "technique": "Lissajous curves with drifting phases",
+      "mood": "northern lights",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-slime-finds-its-way-between-unread-books": {
       "title": "The Slime Finds Its Way Between Unread Books",
       "page": "gallery/pieces/the-slime-finds-its-way-between-unread-books.html",

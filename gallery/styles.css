@@ -3361,3 +3361,11 @@ a {
     repeating-radial-gradient(ellipse 120% 50% at 75% 75%, transparent 0 11px, rgba(28, 26, 24, 0.4) 11px 12px),
     linear-gradient(180deg, #ecebe6, #dcdad3);
 }
+
+.art-the-sky-draws-its-slow-blue-loops-over-the-black-ridge-and-one-ember-crosses-them {
+  background:
+    radial-gradient(ellipse 70% 22% at 50% 34%, rgba(255, 165, 90, 0.35), transparent 70%),
+    radial-gradient(ellipse 90% 30% at 40% 40%, rgba(60, 150, 255, 0.5), transparent 72%),
+    radial-gradient(ellipse 80% 26% at 62% 30%, rgba(36, 100, 235, 0.45), transparent 72%),
+    linear-gradient(180deg, #020510, #06122b 60%, #0a1a3a);
+}
