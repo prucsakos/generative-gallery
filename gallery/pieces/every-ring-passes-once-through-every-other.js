@@ -162,28 +162,29 @@
     }
   }
 
-  /* Stroke the 8 arcs of the sampled fiber. */
+  /* Stroke the 8 arcs of the sampled fiber. Neighbouring arcs whose colour, opacity and width come out the
+   * same after rounding to steps too small to see are stroked as one run, so a fiber costs a few strokes
+   * rather than eight. */
+  var runOpen = false, runColor = '', runCA = -1, runHA = -1, runW = -1;
+  function endRun(c) {
+    if (!runOpen) return;
+    if (runHA > 0) {
+      c.globalAlpha = runHA;
+      c.lineWidth = runW * 5;
+      c.stroke();
+    }
+    c.globalAlpha = runCA;
+    c.lineWidth = runW;
+    c.stroke();
+    runOpen = false;
+  }
   function strokeArcs(c, fb, width, cAlpha, hAlpha, t, phi, unf, alphaIn, useMask) {
+    runOpen = false;
     for (var a = 0; a < ARCS; a++) {
-      if (useMask && ((a - fb.index) % ARCS + ARCS) % ARCS >= arcsShown) continue;
+      if (useMask && ((a - fb.index) % ARCS + ARCS) % ARCS >= arcsShown) { penOpen = false; continue; }
       var k0 = a * PER, k1 = k0 + PER, zsum = 0, n = 0, k;
       for (k = k0; k <= k1; k++) if (ok[k]) { zsum += pz[k]; n++; }
-      if (n < 2) continue;
-
-      c.beginPath();
-      var pen = false, any = false;
-      for (k = k0; k < k1; k++) {
-        if (ok[k] && ok[k + 1]) {
-          var dx = px[k + 1] - px[k], dy = py[k + 1] - py[k];
-          if (dx * dx + dy * dy > maxJump2) { pen = false; continue; }
-          if (!pen) { c.moveTo(px[k], py[k]); pen = true; }
-          c.lineTo(px[k + 1], py[k + 1]);
-          any = true;
-        } else {
-          pen = false;
-        }
-      }
-      if (!any) continue;
+      if (n < 2) { penOpen = false; continue; }
 
       var zc = zsum / n;
       var gain = clamp(1.25 - 0.22 * zc, 0.15, 1.3);
@@ -192,19 +193,38 @@
         var sMid = (TAU * unf * (k0 + PER / 2)) / SEG;
         mult = 0.55 + 0.45 * Math.cos(beads.m * sMid - beads.w * t + phi);
       }
-      var lw = width * clamp(D / (D + zc), 0.35, 3);
+      var lw = Math.round(width * clamp(D / (D + zc), 0.35, 3) / 0.06) * 0.06;
       var level = Math.round(clamp((gain - 0.15) / 1.15, 0, 1) * (LEVELS - 1));
-      c.strokeStyle = fb.colors[level];
-      if (hAlpha > 0) {
-        c.globalAlpha = clamp(hAlpha * gain * mult * alphaIn, 0, 1);
-        c.lineWidth = lw * 5;
-        c.stroke();
+      var color = fb.colors[level];
+      var ha = hAlpha > 0 ? Math.round(clamp(hAlpha * gain * mult * alphaIn, 0, 1) / 0.006) * 0.006 : 0;
+      var ca = Math.round(clamp(cAlpha * gain * mult * alphaIn, 0, 1) / 0.03) * 0.03;
+
+      var same = runOpen && color === runColor && ca === runCA && ha === runHA && lw === runW;
+      if (!same) {
+        endRun(c);
+        runColor = color; runCA = ca; runHA = ha; runW = lw;
+        c.strokeStyle = color;
+        c.beginPath();
+        runOpen = true;
+        var pen = false;
+      } else {
+        pen = penOpen;
       }
-      c.globalAlpha = clamp(cAlpha * gain * mult * alphaIn, 0, 1);
-      c.lineWidth = lw;
-      c.stroke();
+      for (k = k0; k < k1; k++) {
+        if (ok[k] && ok[k + 1]) {
+          var dx = px[k + 1] - px[k], dy = py[k + 1] - py[k];
+          if (dx * dx + dy * dy > maxJump2) { pen = false; continue; }
+          if (!pen) { c.moveTo(px[k], py[k]); pen = true; }
+          c.lineTo(px[k + 1], py[k + 1]);
+        } else {
+          pen = false;
+        }
+      }
+      penOpen = pen;
     }
+    endRun(c);
   }
+  var penOpen = false;
 
   /* Draw every fiber at time t. */
   function layer(c, t, scale, width, cAlpha, hAlpha, unf, alphaIn, isEcho) {
