@@ -3483,3 +3483,10 @@ a {
     repeating-linear-gradient(0deg, transparent 0 17px, rgba(240, 140, 100, 0.4) 17px 18px),
     linear-gradient(180deg, #5a2a22, #2a1018 50%, #060304);
 }
+
+.art-the-aurora-lets-down-its-white-curtain-and-one-red-hem-burns-along-the-edge {
+  background:
+    linear-gradient(180deg, transparent 0 64%, rgba(255, 40, 52, 0.9) 64% 66%, transparent 66% 100%),
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(244, 240, 230, 0.5) 6px 7px),
+    linear-gradient(180deg, #020204, #0a0a0e 50%, #1a1a1e 66%, #020204 67%);
+}
