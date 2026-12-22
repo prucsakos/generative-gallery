@@ -3153,3 +3153,14 @@ a {
     #120a06;
   background-size: 44px 44px;
 }
+
+.art-a-few-small-rules-carry-the-white-flock-home-across-the-grey-dusk {
+  background:
+    radial-gradient(circle at 30% 40%, #f2f2f2 0 2%, transparent 2.5%),
+    radial-gradient(circle at 38% 34%, #d6d6d6 0 1.6%, transparent 2%),
+    radial-gradient(circle at 22% 46%, #d6d6d6 0 1.6%, transparent 2%),
+    radial-gradient(circle at 46% 28%, #bcbcbc 0 1.4%, transparent 1.8%),
+    radial-gradient(circle at 14% 52%, #bcbcbc 0 1.4%, transparent 1.8%),
+    radial-gradient(circle at 68% 66%, #e4e4e4 0 1.8%, transparent 2.2%),
+    linear-gradient(180deg, #0b0b0c, #1c1c1e 60%, #0e0e0f);
+}
