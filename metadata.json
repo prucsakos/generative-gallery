@@ -4872,6 +4872,24 @@
       "palette": "amber and rose fading into black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-snow-learns-its-small-rules-and-fills-the-pass-while-one-lantern-keeps-its-gold": {
+      "title": "The Snow Learns Its Small Rules and Fills the Pass While One Lantern Keeps Its Gold",
+      "page": "gallery/pieces/the-snow-learns-its-small-rules-and-fills-the-pass-while-one-lantern-keeps-its-gold.html",
+      "patterns": [
+        "cellular automaton"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T13:12:40.440Z",
+      "prompt": "Add a new piece to the gallery. Technique, a cellular automaton. Mood, snow falling on a mountain pass. Palette, deep blues with one warm accent. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cellular automaton. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T13:11:30.000Z",
+      "technique": "a cellular automaton",
+      "mood": "snow falling on a mountain pass",
+      "palette": "deep blues with one warm accent",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-snow-sifts-down-the-grey-pass-grain-by-grain-until-the-notch-fills-with-white": {
       "title": "The Snow Sifts Down the Grey Pass Grain by Grain Until the Notch Fills with White",
       "page": "gallery/pieces/the-snow-sifts-down-the-grey-pass-grain-by-grain-until-the-notch-fills-with-white.html",
