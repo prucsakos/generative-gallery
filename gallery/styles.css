@@ -3055,3 +3055,10 @@ a {
     radial-gradient(ellipse at 50% 0%, rgba(90, 40, 170, 0.5), transparent 70%),
     #04030a;
 }
+
+.art-the-loom-throws-one-amber-orbit-through-the-warp-and-the-rose-cloth-darkens-at-its-edge {
+  background:
+    repeating-linear-gradient(60deg, transparent 0 9px, rgba(255, 170, 76, 0.32) 9px 10px),
+    repeating-linear-gradient(-60deg, transparent 0 9px, rgba(226, 96, 112, 0.34) 9px 10px),
+    radial-gradient(ellipse at 50% 50%, #3a1020, #030103 75%);
+}
