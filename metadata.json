@@ -5001,6 +5001,24 @@
       "palette": null,
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-unread-books-turn-their-pastel-spines-on-the-golden-angle-and-the-dust-keeps-the-count": {
+      "title": "The Unread Books Turn Their Pastel Spines on the Golden Angle and the Dust Keeps the Count",
+      "page": "gallery/pieces/the-unread-books-turn-their-pastel-spines-on-the-golden-angle-and-the-dust-keeps-the-count.html",
+      "patterns": [
+        "phyllotaxis"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T12:09:52.955Z",
+      "prompt": "Add a new piece to the gallery. Technique, a phyllotaxis spiral. Mood, a library of unread books. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to phyllotaxis. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T12:09:18.159Z",
+      "technique": "a phyllotaxis spiral",
+      "mood": "a library of unread books",
+      "palette": "pastel colors on a pale background",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-unread-library-draws-its-white-threads-round-one-red-bookmark": {
       "title": "The Unread Library Draws Its White Threads Round One Red Bookmark",
       "page": "gallery/pieces/the-unread-library-draws-its-white-threads-round-one-red-bookmark.html",

@@ -3085,3 +3085,11 @@ a {
     radial-gradient(circle at 70% 92%, rgba(255, 214, 120, 0.8) 0 3px, transparent 12px),
     linear-gradient(180deg, #f6f0e6, #efe6da);
 }
+
+.art-the-unread-books-turn-their-pastel-spines-on-the-golden-angle-and-the-dust-keeps-the-count {
+  background:
+    conic-gradient(from 0deg at 50% 50%, #bed6bc, #f0b8c4, #f8e4a6, #a8cae4, #d0bee8, #f8c8aa, #b0e0d0, #bed6bc),
+    #f5efe6;
+  background-blend-mode: normal;
+  mask-image: none;
+}
