@@ -3104,3 +3104,10 @@ a {
     radial-gradient(circle at 64% 62%, #14246a 0 7%, transparent 8%),
     linear-gradient(180deg, #05081a, #0a1230);
 }
+
+.art-the-weaver-folds-one-thread-on-itself-four-ways-and-the-earth-colours-fill-the-loom {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 11px, rgba(214, 142, 62, 0.6) 11px 14px, transparent 14px 25px),
+    repeating-linear-gradient(90deg, transparent 0 11px, rgba(168, 74, 44, 0.6) 11px 14px, transparent 14px 25px),
+    linear-gradient(180deg, #1d120c, #100a06);
+}
