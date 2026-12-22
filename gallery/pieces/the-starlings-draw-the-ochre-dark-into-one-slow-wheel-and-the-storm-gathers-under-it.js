@@ -40,6 +40,26 @@
   let phase = [0, 0, 0, 0];
   const BUCKETS = 6;
 
+  // The pointer, mouse or finger, is a slow hand moving through the flock: birds near it are gently pushed aside, and the centre of
+  // the wheel leans a little toward it. Both ease in when it arrives and ease out when it leaves.
+  const pointer = { x: 0, y: 0, down: false, on: false, level: 0 };
+  const canvasEl = document.querySelector('.piece-canvas');
+  canvasEl.style.touchAction = 'none';
+  function place(e) {
+    const r = canvasEl.getBoundingClientRect();
+    pointer.x = e.clientX - r.left;
+    pointer.y = e.clientY - r.top;
+    pointer.on = true;
+  }
+  canvasEl.addEventListener('pointermove', place);
+  canvasEl.addEventListener('pointerdown', function (e) { place(e); pointer.down = true; });
+  canvasEl.addEventListener('pointerup', function (e) {
+    pointer.down = false;
+    if (e.pointerType !== 'mouse') pointer.on = false;
+  });
+  canvasEl.addEventListener('pointercancel', function () { pointer.down = false; pointer.on = false; });
+  canvasEl.addEventListener('pointerleave', function () { pointer.down = false; pointer.on = false; });
+
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
@@ -112,6 +132,12 @@
       head[cy * cols + cx] = i;
     }
     centre(time, ctr);
+    pointer.level += ((pointer.on ? (pointer.down ? 1 : 0.65) : 0) - pointer.level) * Math.min(1, dt * 2.5);
+    if (pointer.level > 0.01) {
+      ctr[0] += (pointer.x - ctr[0]) * 0.14 * pointer.level;
+      ctr[1] += (pointer.y - ctr[1]) * 0.14 * pointer.level;
+    }
+    const hand = 130 * unit;
     // The storm gathers and slackens over GATHER_SECONDS.
     const gather = 0.5 - 0.5 * Math.cos((time / GATHER_SECONDS) * TAU);
     const ringR = Math.min(w, h) * (0.44 - 0.26 * gather);
@@ -158,6 +184,17 @@
       fy += (ry / rd) * radial;
       fx += (-ry / rd) * spin * 0.6;
       fy += (rx / rd) * spin * 0.6;
+      if (pointer.level > 0.01) {
+        const hx = px[i] - pointer.x;
+        const hy = py[i] - pointer.y;
+        const hd = Math.hypot(hx, hy);
+        if (hd < hand) {
+          const k = 1 - hd / hand;
+          const push = k * k * 420 * unit * pointer.level / (hd || 1);
+          fx += hx * push;
+          fy += hy * push;
+        }
+      }
       vx[i] += fx * dt;
       vy[i] += fy * dt;
       const s = Math.hypot(vx[i], vy[i]) || 1;
