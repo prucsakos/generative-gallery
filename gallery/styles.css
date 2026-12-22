@@ -3229,3 +3229,11 @@ a {
     radial-gradient(ellipse 12% 16% at 78% 50%, transparent 0 55%, rgba(232, 176, 106, 0.7) 58% 66%, transparent 70%),
     linear-gradient(180deg, #2a1710, #3d2216 55%, #7a5030);
 }
+
+.art-the-ink-draws-one-unbroken-line-through-the-black-water-and-every-turn-of-it-blooms-in-neon {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(40, 220, 255, 0.35) 14px 16px, transparent 16px 30px),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(255, 60, 170, 0.35) 14px 16px, transparent 16px 30px),
+    radial-gradient(circle at 40% 55%, rgba(200, 70, 255, 0.45), transparent 60%),
+    #030309;
+}
