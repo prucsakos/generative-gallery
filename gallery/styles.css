@@ -3077,3 +3077,11 @@ a {
     radial-gradient(circle at 50% 50%, transparent 0 44%, rgba(240, 232, 208, 0.45) 45% 46%, transparent 47%),
     radial-gradient(circle at 50% 50%, #171d4d, #070a1f);
 }
+
+.art-the-candles-draw-one-pale-orbit-through-the-nave-and-the-vaults-learn-it-by-heart {
+  background:
+    radial-gradient(ellipse 22% 55% at 50% 52%, rgba(206, 178, 226, 0.85), rgba(240, 186, 196, 0.5) 60%, transparent 100%),
+    radial-gradient(circle at 30% 92%, rgba(255, 214, 120, 0.8) 0 3px, transparent 12px),
+    radial-gradient(circle at 70% 92%, rgba(255, 214, 120, 0.8) 0 3px, transparent 12px),
+    linear-gradient(180deg, #f6f0e6, #efe6da);
+}
