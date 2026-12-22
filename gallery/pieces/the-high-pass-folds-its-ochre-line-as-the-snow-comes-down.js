@@ -292,14 +292,17 @@
     // The edge: a thin sand line, by direction, with a second pale pass on the brightest.
     const paths = [];
     for (let k = 0; k < SHEEN; k++) paths.push(new Path2D());
+    let prevK = -1;
     for (let i = 0; i < n; i++) {
       const q = i === n - 1 ? 0 : i + 1;
       const dx = X[q] - X[i];
       const dy = Y[q] - Y[i];
       const len = Math.sqrt(dx * dx + dy * dy) + 0.0001;
       const k = Gallery.clamp((Math.pow(Math.abs(dx) / len, 1.5) * SHEEN) | 0, 0, SHEEN - 1);
-      paths[k].moveTo(X[i], Y[i]);
+      // Runs of edges in the same tone are one polyline: the same line, half the path commands.
+      if (k !== prevK) paths[k].moveTo(X[i], Y[i]);
       paths[k].lineTo(X[q], Y[q]);
+      prevK = k;
     }
     ctx.globalCompositeOperation = 'source-over';
     ctx.lineWidth = 1.7 * unit;
