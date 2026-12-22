@@ -183,11 +183,7 @@
         c.closePath();
         c.fill();
       }
-      const glow = c.createRadialGradient(w / 2, h * 1.05, 0, w / 2, h * 1.05, w * 0.6);
-      glow.addColorStop(0, 'rgba(255, 140, 70, 0.22)');
-      glow.addColorStop(1, 'rgba(255, 140, 70, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 1.05, 0, w * 0.6, 'rgba(255, 140, 70, 0.22)', 'rgba(255, 140, 70, 0)', w, h);
     });
     veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);

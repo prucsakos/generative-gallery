@@ -84,11 +84,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // A shaft of pale light from above, off to one side.
-      const s = c.createRadialGradient(w * 0.7, -h * 0.1, 0, w * 0.7, -h * 0.1, h * 1.2);
-      s.addColorStop(0, 'rgba(210, 212, 214, 0.2)');
-      s.addColorStop(1, 'rgba(210, 212, 214, 0)');
-      c.fillStyle = s;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.7, -h * 0.1, 0, h * 1.2, 'rgba(210, 212, 214, 0.2)', 'rgba(210, 212, 214, 0)', w, h);
     });
     veil = Gallery.layer(ctx, function (c) {
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);

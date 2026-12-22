@@ -42,7 +42,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h * 0.47;
     radius = Math.min(h * 0.56, w * 0.5);
@@ -63,11 +63,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // The moon's pale halo behind the strings.
-      const r = c.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.15);
-      r.addColorStop(0, 'rgba(110, 150, 230, 0.16)');
-      r.addColorStop(1, 'rgba(110, 150, 230, 0)');
-      c.fillStyle = r;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, radius * 0.2, radius * 1.15, 'rgba(110, 150, 230, 0.16)', 'rgba(110, 150, 230, 0)', w, h);
     });
 
     // The pass: a notch between two ridges, with a jagged edge.

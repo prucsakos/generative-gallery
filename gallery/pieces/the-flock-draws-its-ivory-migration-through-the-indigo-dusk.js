@@ -57,7 +57,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const rng = Gallery.createRandom(seed);
     birds = [];
     // The birds start in a small cloud near one point of the attractor, then the formulas pull them apart.
@@ -87,18 +87,10 @@
     fadeDebt = 0;
 
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#171049');
-      g.addColorStop(1, '#080530');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#171049', '#080530');
     });
     veil = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      g.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      g.addColorStop(1, 'rgba(3, 2, 20, 0.7)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(3, 2, 20, 0.7)', w, h);
     });
   }
 

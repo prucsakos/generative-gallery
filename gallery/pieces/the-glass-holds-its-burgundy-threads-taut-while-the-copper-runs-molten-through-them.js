@@ -57,7 +57,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     pegX = new Float32Array(PEGS);
     pegY = new Float32Array(PEGS);
     const start = rng.range(0, TAU);
@@ -84,11 +84,7 @@
         c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 200, 150,' + rng.range(0.012, 0.045) + ')' : 'rgba(0, 0, 0,' + rng.range(0.04, 0.12) + ')';
         c.fillRect(x, y, len, 1);
       }
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.34, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(10, 0, 8, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.34, Math.hypot(w, h) * 0.6, 'rgba(0, 0, 0, 0)', 'rgba(10, 0, 8, 0.7)', w, h);
     });
   }
 

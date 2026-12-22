@@ -32,7 +32,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     curves = RATIOS.map(function (r, i) {
       return {
         a: r[0], b: r[1],

@@ -117,16 +117,8 @@
     c.height = ctx.canvas.height;
     const pc = c.getContext('2d');
     pc.setTransform(ctx.getTransform());
-    const g = pc.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgb(252, 248, 240)');
-    g.addColorStop(1, 'rgb(246, 240, 232)');
-    pc.fillStyle = g;
-    pc.fillRect(0, 0, w, h);
-    const v = pc.createRadialGradient(w / 2, h / 2, short * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    v.addColorStop(0, 'rgba(120, 100, 90, 0)');
-    v.addColorStop(1, 'rgba(120, 100, 90, 0.16)');
-    pc.fillStyle = v;
-    pc.fillRect(0, 0, w, h);
+    Gallery.fillLinearSky(pc, { width: w, height: h }, 'rgb(252, 248, 240)', 'rgb(246, 240, 232)');
+    Gallery.fillRadialFade(pc, w / 2, h / 2, short * 0.45, Math.hypot(w, h) * 0.62, 'rgba(120, 100, 90, 0)', 'rgba(120, 100, 90, 0.16)', w, h);
     paper = c;
     // Run the particles for a while at the start, so the first frame is not empty.
     for (let k = 0; k < 140; k++) advance(1 / 30, k / 30 - 4.6, false);

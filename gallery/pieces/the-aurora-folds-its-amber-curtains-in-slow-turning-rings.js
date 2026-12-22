@@ -105,11 +105,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // A low warm haze where the curtains stand.
-      const glow = c.createRadialGradient(w / 2, h * 0.62, 0, w / 2, h * 0.62, Math.max(w, h) * 0.6);
-      glow.addColorStop(0, 'rgba(150, 80, 34, 0.26)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 0.62, 0, Math.max(w, h) * 0.6, 'rgba(150, 80, 34, 0.26)', 'rgba(0, 0, 0, 0)', w, h);
     });
     ridge = layerCanvas(ctx, function (c) {
       // Two ridges: a far one in umber, a near one almost black, with a thin rim of warm light.
@@ -134,11 +130,7 @@
       c.fill();
     });
     veil = layerCanvas(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.36, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(4, 2, 1, 0.64)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.36, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(4, 2, 1, 0.64)', w, h);
     });
   }
 

@@ -33,7 +33,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     reach = Math.hypot(w, h) / 2 + 20;
     phase = rng.range(0, TAU);
     lights = [];
@@ -62,11 +62,7 @@
     bc.strokeStyle = 'rgba(238, 232, 218, 0.34)';
     bc.stroke(gridPath(0, SPACING * unit, 0, side / 2, side / 2));
     veil = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.38, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      g.addColorStop(0, 'rgba(3, 3, 5, 0)');
-      g.addColorStop(1, 'rgba(3, 3, 5, 0.7)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.38, Math.hypot(w, h) * 0.6, 'rgba(3, 3, 5, 0)', 'rgba(3, 3, 5, 0.7)', w, h);
     });
   }
 

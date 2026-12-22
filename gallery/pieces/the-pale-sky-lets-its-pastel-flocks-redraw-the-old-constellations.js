@@ -95,11 +95,7 @@
 
     buildChart(ctx);
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(120, 90, 60, 0)');
-      v.addColorStop(1, 'rgba(120, 90, 60, 0.26)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(120, 90, 60, 0)', 'rgba(120, 90, 60, 0.26)', w, h);
     });
 
     // Let the flocks form before the first frame.

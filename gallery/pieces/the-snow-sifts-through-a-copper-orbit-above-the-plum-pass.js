@@ -81,7 +81,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const grid = Gallery.gridForBudget(CELLS, size, 24);
     gw = grid.width;
     gh = grid.height;
@@ -136,11 +136,7 @@
         c.lineWidth = Math.max(1, 1.2 * unit);
         c.stroke();
       }
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(6, 2, 10, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(6, 2, 10, 0.55)', w, h);
     });
   }
 

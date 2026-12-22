@@ -45,16 +45,8 @@
     for (let i = 0; i <= POINTS; i++) U[i] = (i / POINTS) * TAU;
 
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#060a1c');
-      g.addColorStop(1, '#02030c');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      const glow = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.5);
-      glow.addColorStop(0, 'rgba(24, 46, 120, 0.4)');
-      glow.addColorStop(1, 'rgba(24, 46, 120, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#060a1c', '#02030c');
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.5, 'rgba(24, 46, 120, 0.4)', 'rgba(24, 46, 120, 0)', w, h);
       // The warp: fine upright threads across the whole window, with a slightly heavier one now and then.
       const gap = 7 * unit;
       for (let x = gap / 2, i = 0; x < w; x += gap, i++) {
@@ -63,11 +55,7 @@
       }
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(1, 2, 8, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(1, 2, 8, 0.7)', w, h);
     });
   }
 

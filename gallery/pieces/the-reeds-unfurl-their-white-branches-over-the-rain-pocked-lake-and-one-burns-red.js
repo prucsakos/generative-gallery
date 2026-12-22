@@ -76,7 +76,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     shore = h * 0.6;
     clock = 0;
     spawn = 0;

@@ -51,7 +51,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cs = CELL * unit;
     cols = Math.ceil(w / cs) + 1;
     rows = Math.ceil(h / cs) + 1;
@@ -76,11 +76,7 @@
     c.height = ctx.canvas.height;
     const vc = c.getContext('2d');
     vc.setTransform(ctx.getTransform());
-    const g = vc.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    g.addColorStop(0, 'rgba(4, 4, 6, 0)');
-    g.addColorStop(1, 'rgba(4, 4, 6, 0.65)');
-    vc.fillStyle = g;
-    vc.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(vc, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(4, 4, 6, 0)', 'rgba(4, 4, 6, 0.65)', w, h);
     veil = c;
   }
 

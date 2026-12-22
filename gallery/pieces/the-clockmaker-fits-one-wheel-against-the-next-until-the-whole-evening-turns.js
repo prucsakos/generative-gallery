@@ -77,7 +77,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const circles = pack();
     const PITCH = 8.5 * unit;
     gears = circles.map(function (c, i) {
@@ -122,16 +122,8 @@
     });
     front = Gallery.layer(ctx, function (c) {
       // A warm lamp glow low on the right, and the vignette.
-      const l = c.createRadialGradient(w * 0.8, h * 0.92, 0, w * 0.8, h * 0.92, Math.hypot(w, h) * 0.55);
-      l.addColorStop(0, 'rgba(255, 150, 60, 0.18)');
-      l.addColorStop(1, 'rgba(255, 150, 60, 0)');
-      c.fillStyle = l;
-      c.fillRect(0, 0, w, h);
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(4, 0, 10, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.8, h * 0.92, 0, Math.hypot(w, h) * 0.55, 'rgba(255, 150, 60, 0.18)', 'rgba(255, 150, 60, 0)', w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(4, 0, 10, 0.55)', w, h);
     });
   }
 

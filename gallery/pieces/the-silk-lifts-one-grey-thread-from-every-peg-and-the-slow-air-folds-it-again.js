@@ -31,7 +31,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h / 2;
     R = Math.min(w, h) * 0.46;
@@ -43,18 +43,10 @@
       sinT[i] = Math.sin((i / PEGS) * TAU - Math.PI / 2);
     }
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
-      g.addColorStop(0, '#15161a');
-      g.addColorStop(1, '#050506');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) * 0.55, '#15161a', '#050506', w, h);
     });
     front = Gallery.layer(ctx, function (c) {
-      const k = Math.round(Gallery.clamp((w * h) / 20, 8000, 50000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 255, 255,' + rng.range(0.02, 0.07) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.2) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 20, min: 8000, max: 50000, light: '255, 255, 255', lightAlpha: [0.02, 0.07], dark: '0, 0, 0', darkAlpha: [0.08, 0.2] });
     });
   }
 

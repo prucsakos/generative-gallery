@@ -192,11 +192,7 @@
   function drawGlass(ctx, size) {
     const w = size.width;
     const h = size.height;
-    const v = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    v.addColorStop(1, 'rgba(0, 0, 0, 0.6)');
-    ctx.fillStyle = v;
-    ctx.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(ctx, w / 2, h / 2, Math.min(w, h) * 0.3, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.6)', w, h);
     const bar = Math.max(6, Math.min(w, h) * 0.012);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
     ctx.fillRect(w / 2 - bar / 2, 0, bar, h);

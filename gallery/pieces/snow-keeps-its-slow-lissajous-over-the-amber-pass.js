@@ -105,11 +105,7 @@
       paintRidge(c, w, h, near, '#030102', 'rgba(255, 150, 120, 0.1)', 1);
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h * 0.55, Math.min(w, h) * 0.3, w / 2, h * 0.55, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 0.55, Math.min(w, h) * 0.3, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.78)', w, h);
     });
 
     // Five big curves, each its own ratio, colour and slow phase drift.

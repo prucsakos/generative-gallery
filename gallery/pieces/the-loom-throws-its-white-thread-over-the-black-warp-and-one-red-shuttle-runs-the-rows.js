@@ -33,7 +33,7 @@
     ripples.setup(ctx, size);
     const w = size.width;
     const h = size.height;
-    const unit = Math.max(0.8, Math.min(w, h) / 800);
+    const unit = Gallery.unitOf(w, h);
     const step = 3.6 * unit;
     const c = document.createElement('canvas');
     c.width = ctx.canvas.width;
@@ -46,11 +46,7 @@
     for (let x = 0.5; x < w; x += step) { p.moveTo(x, 0); p.lineTo(x, h); }
     for (let y = 0.5; y < h; y += step) { p.moveTo(0, y); p.lineTo(w, y); }
     wc.stroke(p);
-    const g = wc.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    g.addColorStop(0, 'rgba(3, 3, 4, 0)');
-    g.addColorStop(1, 'rgba(3, 3, 4, 0.6)');
-    wc.fillStyle = g;
-    wc.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(wc, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(3, 3, 4, 0)', 'rgba(3, 3, 4, 0.6)', w, h);
     weave = c;
   }
 

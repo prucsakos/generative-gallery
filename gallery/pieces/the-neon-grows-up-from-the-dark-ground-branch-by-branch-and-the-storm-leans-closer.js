@@ -40,7 +40,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cell = CELL * unit;
     gw = Math.ceil(w / cell);
     gh = Math.ceil(h / cell);
@@ -73,16 +73,8 @@
     cctx.fillStyle = 'rgb(120, 40, 255)';
     cctx.fillRect(0, (gh - 1) * cell, gw * cell, cell);
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(2, 1, 6, 0)');
-      v.addColorStop(1, 'rgba(2, 1, 6, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 255, 255,' + rng.range(0.015, 0.05) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.6, 'rgba(2, 1, 6, 0)', 'rgba(2, 1, 6, 0.7)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 255, 255', lightAlpha: [0.015, 0.05], dark: '0, 0, 0', darkAlpha: [0.08, 0.18] });
     });
   }
 

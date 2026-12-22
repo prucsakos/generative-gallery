@@ -78,18 +78,10 @@
     sky = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#030309';
       c.fillRect(0, 0, w, h);
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.5);
-      g.addColorStop(0, 'rgba(26, 16, 54, 0.5)');
-      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.5, 'rgba(26, 16, 54, 0.5)', 'rgba(0, 0, 0, 0)', w, h);
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(1, 1, 6, 0.68)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(1, 1, 6, 0.68)', w, h);
     });
   }
 

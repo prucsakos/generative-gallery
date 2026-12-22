@@ -34,7 +34,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     phase = rng.range(0, TAU);
     const packed = Gallery.packCirclesDescending(rng, size, {
       attempts: 9000,
@@ -54,11 +54,7 @@
 
     // The frozen panes never move, so they are painted once.
     pane = Gallery.layer(ctx, function (c) {
-      const bg = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      bg.addColorStop(0, '#0d1018');
-      bg.addColorStop(1, '#04050a');
-      c.fillStyle = bg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.6, '#0d1018', '#04050a', w, h);
       for (let i = 0; i < circles.length; i++) {
         const k = circles[i];
         const g = c.createRadialGradient(k.x - k.r * 0.25, k.y - k.r * 0.3, k.r * 0.05, k.x, k.y, k.r);

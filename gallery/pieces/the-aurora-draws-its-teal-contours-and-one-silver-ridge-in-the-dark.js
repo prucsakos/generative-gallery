@@ -46,7 +46,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cols = Math.ceil(w / CELL) + 2;
     rows = Math.ceil(h / CELL) + 2;
     values = new Float32Array(cols * rows);

@@ -78,7 +78,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     clock = 0;
     str = expand();
     roots = [];
@@ -117,11 +117,7 @@
     layerCtx.lineCap = 'round';
     layerCtx.globalCompositeOperation = 'lighter';
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      g.addColorStop(0, '#0a0d14');
-      g.addColorStop(1, '#030407');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.6, '#0a0d14', '#030407', w, h);
     });
   }
 

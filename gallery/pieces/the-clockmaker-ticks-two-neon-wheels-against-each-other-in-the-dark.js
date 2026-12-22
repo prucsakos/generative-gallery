@@ -34,16 +34,12 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     reach = Math.hypot(w, h);
     backdrop = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#04040a';
       c.fillRect(0, 0, w, h);
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 4, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.35, Math.hypot(w, h) * 0.6, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 4, 0.7)', w, h);
     });
   }
 

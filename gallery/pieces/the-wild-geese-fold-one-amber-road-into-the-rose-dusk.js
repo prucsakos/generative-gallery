@@ -85,7 +85,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const mx = w * 0.06;
     const my = h * 0.08;
     for (let d = 0; d < TOTAL; d++) {
@@ -99,11 +99,7 @@
       g.addColorStop(1, '#1a0a0c');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
-      const glow = c.createRadialGradient(w / 2, h * 1.05, 0, w / 2, h * 1.05, w * 0.7);
-      glow.addColorStop(0, 'rgba(255, 130, 70, 0.14)');
-      glow.addColorStop(1, 'rgba(255, 130, 70, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 1.05, 0, w * 0.7, 'rgba(255, 130, 70, 0.14)', 'rgba(255, 130, 70, 0)', w, h);
     });
     birds = [];
     for (let k = 0; k < BIRDS; k++) {

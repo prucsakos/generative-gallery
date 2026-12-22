@@ -57,7 +57,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     reach = Math.hypot(w, h) / 2 + 20;
     phase = rng.range(0, TAU);
     bedX = w * (0.5 + rng.range(-0.04, 0.04));

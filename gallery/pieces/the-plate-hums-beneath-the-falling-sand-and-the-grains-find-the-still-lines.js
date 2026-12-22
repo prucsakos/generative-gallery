@@ -41,7 +41,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     gx = new Float32Array(GRAINS);
     gy = new Float32Array(GRAINS);
     gv = new Float32Array(GRAINS);
@@ -58,11 +58,7 @@
     // The plate's order of notes depends on the seed, so ?seed= gives other figures.
     for (let k = 0; k < NOTES.length; k++) order.push(NOTES[(k + (seed % NOTES.length)) % NOTES.length]);
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0e1112');
-      g.addColorStop(1, '#171b1c');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0e1112', '#171b1c');
     });
     // The plate, kept as raw pixels: the ground colour, and the grains are added on top each frame.
     const cw = Math.max(1, Math.round(w));

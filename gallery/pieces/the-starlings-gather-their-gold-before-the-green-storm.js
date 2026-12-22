@@ -119,11 +119,7 @@
       c.strokeStyle = 'rgba(214, 180, 90, 0.28)';
       c.lineWidth = 1.2;
       c.stroke();
-      const v = c.createRadialGradient(w / 2, h * 0.5, Math.min(w, h) * 0.35, w / 2, h * 0.5, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 0.5, Math.min(w, h) * 0.35, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.7)', w, h);
     });
 
     trail = document.createElement('canvas');

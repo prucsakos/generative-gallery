@@ -112,7 +112,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const grid = Gallery.gridForBudget(CELLS, size, 24);
     gw = grid.width;
     gh = grid.height;
@@ -195,11 +195,7 @@
       fg.addColorStop(1, '#02030a');
       c.fillStyle = fg;
       c.fillRect(0, fy, w, h - fy);
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(1, 2, 10, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(1, 2, 10, 0.6)', w, h);
     });
   }
 

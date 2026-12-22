@@ -173,11 +173,7 @@
       sheen.addColorStop(1, 'rgba(0, 0, 8, 0.22)');
       c.fillStyle = sheen;
       c.fillRect(0, 0, w, h);
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 5, 14, 0)');
-      v.addColorStop(1, 'rgba(2, 5, 14, 0.5)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.3, Math.hypot(w, h) * 0.62, 'rgba(2, 5, 14, 0)', 'rgba(2, 5, 14, 0.5)', w, h);
     });
   }
 

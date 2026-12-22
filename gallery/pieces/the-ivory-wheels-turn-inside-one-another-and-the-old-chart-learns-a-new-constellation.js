@@ -47,7 +47,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h / 2;
     S = Math.min(w, h) * 0.455;
@@ -55,11 +55,7 @@
     off = [rng.range(0, TAU), rng.range(0, TAU), rng.range(0, TAU)];
     lastT = 0;
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.6);
-      g.addColorStop(0, '#171d4d');
-      g.addColorStop(1, '#070a1f');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) * 0.6, '#171d4d', '#070a1f', w, h);
       // Scattered stars.
       const stars = [];
       const count = Math.round(Gallery.clamp((w * h) / 2600, 120, 520));
@@ -136,16 +132,8 @@
     tctx.lineCap = 'round';
     tctx.lineJoin = 'round';
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(cx, cy, Math.min(w, h) * 0.5, cx, cy, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(4, 6, 18, 0)');
-      v.addColorStop(1, 'rgba(4, 6, 18, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 250, 235,' + rng.range(0.015, 0.05) + ')' : 'rgba(0, 0, 10,' + rng.range(0.08, 0.18) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, cx, cy, Math.min(w, h) * 0.5, Math.hypot(w, h) * 0.6, 'rgba(4, 6, 18, 0)', 'rgba(4, 6, 18, 0.6)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 250, 235', lightAlpha: [0.015, 0.05], dark: '0, 0, 10', darkAlpha: [0.08, 0.18] });
     });
   }
 

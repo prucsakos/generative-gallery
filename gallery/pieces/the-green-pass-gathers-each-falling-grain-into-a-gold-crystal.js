@@ -137,11 +137,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // A faint gold light low in the notch of the pass.
-      const glow = c.createRadialGradient(w * 0.5, h * 0.82, 0, w * 0.5, h * 0.82, Math.max(w, h) * 0.5);
-      glow.addColorStop(0, 'rgba(214, 178, 96, 0.22)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.5, h * 0.82, 0, Math.max(w, h) * 0.5, 'rgba(214, 178, 96, 0.22)', 'rgba(0, 0, 0, 0)', w, h);
       // Far ridges, paler with distance, as stacked silhouettes.
       const ridges = [
         { base: 0.66, amp: 0.07, f: 3.1, p: 0.4, col: '#263b31' },
@@ -168,11 +164,7 @@
       c.fill();
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(3, 7, 5, 0.66)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(3, 7, 5, 0.66)', w, h);
     });
     dirty = true;
   }

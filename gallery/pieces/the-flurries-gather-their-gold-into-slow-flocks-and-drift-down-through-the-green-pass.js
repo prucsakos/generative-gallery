@@ -88,11 +88,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // A low gold light at the middle of the pass.
-      const glow = c.createRadialGradient(w / 2, h * 0.62, 0, w / 2, h * 0.62, h * 0.7);
-      glow.addColorStop(0, 'rgba(222, 190, 96, 0.4)');
-      glow.addColorStop(1, 'rgba(222, 190, 96, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 0.62, 0, h * 0.7, 'rgba(222, 190, 96, 0.4)', 'rgba(222, 190, 96, 0)', w, h);
       ridgePath(c, 0.6, 0.3, 1.3, 'rgba(64, 84, 56, 0.92)', 'rgba(222, 200, 120, 0.4)');
       ridgePath(c, 0.74, 0.3, 4.1, 'rgba(40, 58, 40, 0.96)', 'rgba(214, 190, 110, 0.28)');
       ridgePath(c, 0.88, 0.26, 2.2, 'rgba(24, 38, 28, 1)', 'rgba(200, 180, 104, 0.2)');
@@ -128,16 +124,8 @@
           c.fill();
         }
       }
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 6, 3, 0)');
-      v.addColorStop(1, 'rgba(2, 6, 3, 0.5)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(240, 226, 170,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(2, 6, 3, 0)', 'rgba(2, 6, 3, 0.5)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '240, 226, 170', lightAlpha: [0.02, 0.06], dark: '0, 0, 0', darkAlpha: [0.08, 0.18] });
     });
   }
 

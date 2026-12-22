@@ -31,7 +31,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const rng = Gallery.createRandom(seed);
     // The y swing never changes in phase, so the table of sin(b t) is made once per family.
     sines = FAMILIES.map(function (f) {
@@ -42,28 +42,12 @@
     FAMILIES[0].offset = rng.range(0, TAU);
     FAMILIES[1].offset = rng.range(0, TAU);
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0d1912');
-      g.addColorStop(1, '#070e0a');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      const glow = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.45);
-      glow.addColorStop(0, 'rgba(120, 140, 70, 0.14)');
-      glow.addColorStop(1, 'rgba(120, 140, 70, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0d1912', '#070e0a');
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.45, 'rgba(120, 140, 70, 0.14)', 'rgba(120, 140, 70, 0)', w, h);
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 6, 4, 0)');
-      v.addColorStop(1, 'rgba(2, 6, 4, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(240, 230, 180,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(2, 6, 4, 0)', 'rgba(2, 6, 4, 0.55)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '240, 230, 180', lightAlpha: [0.02, 0.06], dark: '0, 0, 0', darkAlpha: [0.08, 0.18] });
     });
   }
 

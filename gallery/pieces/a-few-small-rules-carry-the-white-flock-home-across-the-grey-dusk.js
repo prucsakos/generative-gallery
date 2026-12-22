@@ -144,11 +144,7 @@
       v.addColorStop(1, 'rgba(0,0,0,0.55)');
       c.fillStyle = v;
       c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 18, 8000, 60000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255,255,255,' + rng.range(0.03, 0.09) + ')' : 'rgba(0,0,0,' + rng.range(0.1, 0.25) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 18, min: 8000, max: 60000, light: '255,255,255', lightAlpha: [0.03, 0.09], dark: '0,0,0', darkAlpha: [0.1, 0.25] });
     });
   }
 

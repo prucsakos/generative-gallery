@@ -78,11 +78,7 @@
         c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 190, 140,' + rng.range(0.015, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.06, 0.16) + ')';
         c.fillRect(rng.next() * w, rng.next() * h, rng.range(1, 3), 1);
       }
-      const vg = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      vg.addColorStop(0, 'rgba(10, 0, 8, 0)');
-      vg.addColorStop(1, 'rgba(10, 0, 8, 0.6)');
-      c.fillStyle = vg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(10, 0, 8, 0)', 'rgba(10, 0, 8, 0.6)', w, h);
     });
   }
 

@@ -60,7 +60,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     count = Math.round(Gallery.clamp((w * h) / 300, 1500, 3200));
     const reach = (Math.hypot(w, h) / 2) * 1.03;
     spacing = reach / Math.sqrt(count);
@@ -116,18 +116,10 @@
       sprites.push(makeSprite(RAMP[i], RAMP[i + 1], RAMP[i + 2]));
     }
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#060b10');
-      g.addColorStop(1, '#0c1a22');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#060b10', '#0c1a22');
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 5, 8, 0)');
-      v.addColorStop(1, 'rgba(2, 5, 8, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(2, 5, 8, 0)', 'rgba(2, 5, 8, 0.55)', w, h);
       const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
       for (let i = 0; i < k; i++) {
         c.fillStyle = rng.next() < 0.5 ? 'rgba(240, 232, 200,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';

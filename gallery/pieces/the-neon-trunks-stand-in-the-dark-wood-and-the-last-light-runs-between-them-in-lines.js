@@ -58,7 +58,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cs = CELL * unit;
     cols = Math.ceil(w / cs) + 1;
     rows = Math.ceil(h / cs) + 1;
@@ -74,11 +74,7 @@
       c.fillRect(0, h * 0.55, w, h * 0.45);
     });
     veil = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      g.addColorStop(0, 'rgba(3, 3, 5, 0)');
-      g.addColorStop(1, 'rgba(3, 3, 5, 0.6)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(3, 3, 5, 0)', 'rgba(3, 3, 5, 0.6)', w, h);
     });
   }
 

@@ -38,7 +38,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     s = 32 * unit;
     cols = Math.ceil(w / s) + 1;
     rows = Math.ceil(h / s) + 1;
@@ -61,23 +61,11 @@
     sparks = [];
     nextDrop = 0.4;
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#05071c');
-      g.addColorStop(1, '#0d1238');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#05071c', '#0d1238');
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h * 0.7, Math.min(w, h) * 0.4, w / 2, h * 0.7, Math.hypot(w, h) * 0.7);
-      v.addColorStop(0, 'rgba(2,3,14,0)');
-      v.addColorStop(1, 'rgba(2,3,14,0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 246, 224,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 10,' + rng.range(0.08, 0.2) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h * 0.7, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.7, 'rgba(2,3,14,0)', 'rgba(2,3,14,0.6)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 246, 224', lightAlpha: [0.02, 0.06], dark: '0, 0, 10', darkAlpha: [0.08, 0.2] });
     });
   }
 

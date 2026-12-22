@@ -74,11 +74,7 @@
     c.height = ctx.canvas.height;
     const vc = c.getContext('2d');
     vc.setTransform(ctx.getTransform());
-    const g = vc.createRadialGradient(w / 2, h / 2, short * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    g.addColorStop(0, 'rgba(6, 10, 6, 0)');
-    g.addColorStop(1, 'rgba(6, 10, 6, 0.5)');
-    vc.fillStyle = g;
-    vc.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(vc, w / 2, h / 2, short * 0.45, Math.hypot(w, h) * 0.62, 'rgba(6, 10, 6, 0)', 'rgba(6, 10, 6, 0.5)', w, h);
     veil = c;
   }
 

@@ -75,7 +75,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const cs = CELL * unit;
     gw = Math.ceil(w / cs);
     gh = Math.ceil(h / cs);

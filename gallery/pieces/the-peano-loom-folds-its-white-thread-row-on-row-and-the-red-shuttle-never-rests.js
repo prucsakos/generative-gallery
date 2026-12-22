@@ -75,7 +75,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const portrait = h > w;
     const along = portrait ? h : w; // the long side of the window, along which the squares are laid
     const across = portrait ? w : h;
@@ -121,11 +121,7 @@
       const step = Math.max(2, Math.round(2.6 * unit));
       for (let x = 0; x < w; x += step) c.fillRect(x, 0, Math.max(0.6, 0.7 * unit), h);
       for (let y = 0; y < h; y += step) c.fillRect(0, y, w, Math.max(0.6, 0.7 * unit));
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.55)', w, h);
     });
     // The thread starts a little in: seed a few steps so the first frame is not empty.
     head = 6;

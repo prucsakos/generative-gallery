@@ -29,7 +29,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const count = Math.round(Gallery.clamp((w * h) / 20000, 20, 42));
     heads = [];
     for (let i = 0; i < count; i++) {
@@ -64,11 +64,7 @@
       g.addColorStop(1, '#7a5030');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
-      const light = c.createRadialGradient(w * 0.55, -h * 0.1, 0, w * 0.55, -h * 0.1, h * 1.05);
-      light.addColorStop(0, 'rgba(240, 190, 120, 0.42)');
-      light.addColorStop(1, 'rgba(240, 190, 120, 0)');
-      c.fillStyle = light;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.55, -h * 0.1, 0, h * 1.05, 'rgba(240, 190, 120, 0.42)', 'rgba(240, 190, 120, 0)', w, h);
       // Sand bed with soft ripples.
       c.fillStyle = 'rgba(212, 168, 112, 0.2)';
       c.beginPath();
@@ -90,11 +86,7 @@
       }
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(14, 6, 3, 0)');
-      v.addColorStop(1, 'rgba(14, 6, 3, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(14, 6, 3, 0)', 'rgba(14, 6, 3, 0.55)', w, h);
       const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
       for (let i = 0; i < k; i++) {
         c.fillStyle = rng.next() < 0.5 ? 'rgba(250, 226, 180,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';

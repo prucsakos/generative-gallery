@@ -1039,6 +1039,40 @@
     ctx.fillRect(0, 0, size.width, size.height);
   }
 
+  // The size unit most pieces scale their line widths and sizes by: 1 at an
+  // 800 px short side, never below 0.8.
+  function unitOf(width, height) {
+    return Math.max(0.8, Math.min(width, height) / 800);
+  }
+
+  // Fills a width by height rectangle with a radial gradient centred on (cx, cy),
+  // `inner` at radius r0 and `outer` at radius r1. Pieces use it for the vignette
+  // that darkens the corners of the window.
+  function fillRadialFade(ctx, cx, cy, r0, r1, inner, outer, width, height) {
+    const fade = ctx.createRadialGradient(cx, cy, r0, cx, cy, r1);
+    fade.addColorStop(0, inner);
+    fade.addColorStop(1, outer);
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  // Sprinkles fine one-pixel specks, light and dark, over a width by height area.
+  // The count is (width * height) / divisor, kept within [min, max]. `light` and
+  // `dark` are 'r, g, b' strings and `lightAlpha` and `darkAlpha` are [from, to]
+  // opacity ranges. Each speck takes its random numbers from `rng` in the order
+  // kind, opacity, x, y, so a piece's grain stays the same for a given seed.
+  function scatterGrain(ctx, rng, width, height, options) {
+    const count = Math.round(clamp((width * height) / options.divisor, options.min, options.max));
+    const la = options.lightAlpha;
+    const da = options.darkAlpha;
+    for (let i = 0; i < count; i++) {
+      ctx.fillStyle = rng.next() < 0.5
+        ? 'rgba(' + options.light + ',' + rng.range(la[0], la[1]) + ')'
+        : 'rgba(' + options.dark + ',' + rng.range(da[0], da[1]) + ')';
+      ctx.fillRect(rng.next() * width, rng.next() * height, 1, 1);
+    }
+  }
+
   // An offscreen canvas of `width` by `height` samples, for pixel-by-pixel
   // drawing. Returns { canvas, ctx, image }: write colours into image.data, then
   // ctx.putImageData(image, 0, 0), and stretch canvas onto the window with
@@ -2115,6 +2149,9 @@
     trackCanvasPointer: trackCanvasPointer,
     TAU: Math.PI * 2,
     fillLinearSky: fillLinearSky,
+    unitOf: unitOf,
+    fillRadialFade: fillRadialFade,
+    scatterGrain: scatterGrain,
     wrap: wrap,
     createPixelBuffer: createPixelBuffer,
     drawStretched: drawStretched,

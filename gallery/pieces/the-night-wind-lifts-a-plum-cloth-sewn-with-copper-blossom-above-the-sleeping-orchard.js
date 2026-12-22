@@ -47,7 +47,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const pin = (w * 1.04) / (COLS - 1);
     const rx = pin * 1.12; // the cloth is wider than its pins, so it pleats
     const ry = (h * 1.0) / (ROWS - 1) * 0.98;
@@ -85,11 +85,7 @@
     petals = [];
     for (let p = 0; p < PETALS; p++) petals.push({ x: rng.range(0, w), y: rng.range(0, h), s: rng.range(2, 4.5), v: rng.range(14, 40), ph: rng.range(0, TAU) });
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#120712');
-      g.addColorStop(1, '#1d0a1a');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#120712', '#1d0a1a');
     });
   }
 

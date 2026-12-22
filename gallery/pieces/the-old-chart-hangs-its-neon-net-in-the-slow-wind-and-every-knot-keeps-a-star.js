@@ -46,7 +46,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const count = COLS * ROWS;
     x = new Float32Array(count);
     y = new Float32Array(count);
@@ -81,11 +81,7 @@
     back = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#04040a';
       c.fillRect(0, 0, w, h);
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.5);
-      g.addColorStop(0, 'rgba(40, 20, 80, 0.4)');
-      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.5, 'rgba(40, 20, 80, 0.4)', 'rgba(0, 0, 0, 0)', w, h);
       // The chart: rings, meridians, and a rim of tick marks in dim neon.
       const cx = w / 2;
       const cy = h / 2;
@@ -128,11 +124,7 @@
       }
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 4, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 4, 0.58)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 4, 0)', 'rgba(0, 0, 4, 0.58)', w, h);
       const r = Gallery.createRandom(seed + 5);
       const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
       for (let i = 0; i < k; i++) {

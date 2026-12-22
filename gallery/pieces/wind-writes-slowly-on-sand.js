@@ -78,11 +78,7 @@
       c.fill();
     }
     // A soft vignette, so the edges of the sand fall away a little.
-    const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    v.addColorStop(0, 'rgba(255, 255, 255, 0)');
-    v.addColorStop(1, 'rgba(110, 80, 56, 0.28)');
-    c.fillStyle = v;
-    c.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(255, 255, 255, 0)', 'rgba(110, 80, 56, 0.28)', w, h);
     return canvas;
   }
 

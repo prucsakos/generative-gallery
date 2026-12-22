@@ -83,11 +83,7 @@
     }
 
     veil = Gallery.layer(ctx, function (v) {
-      const g = v.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      g.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      g.addColorStop(1, 'rgba(2, 3, 8, 0.72)');
-      v.fillStyle = g;
-      v.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(v, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 3, 8, 0.72)', w, h);
     });
   }
 

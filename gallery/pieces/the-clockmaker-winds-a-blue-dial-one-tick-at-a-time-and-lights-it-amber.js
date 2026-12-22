@@ -74,7 +74,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h / 2;
     r0 = 26 * unit;
@@ -95,11 +95,7 @@
     dialCtx.lineCap = 'butt';
 
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.5);
-      g.addColorStop(0, '#0f2038');
-      g.addColorStop(1, '#040912');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) * 0.5, '#0f2038', '#040912', w, h);
       // Minute ticks around the rim of the visible dial.
       const R = Math.min(w, h) * 0.5 - 14 * unit;
       c.strokeStyle = 'rgba(150, 190, 232, 0.35)';

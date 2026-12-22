@@ -66,11 +66,7 @@
       colours.push('rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')');
     }
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.55);
-      g.addColorStop(0, '#0d1816');
-      g.addColorStop(1, '#030706');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.55, '#0d1816', '#030706', w, h);
     });
   }
 

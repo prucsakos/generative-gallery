@@ -74,11 +74,7 @@
     lastF = -1;
     for (let k = 0; k < 9; k++) dropSeed();
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      g.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      g.addColorStop(1, 'rgba(4, 3, 24, 0.6)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.35, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(4, 3, 24, 0.6)', w, h);
     });
   }
 

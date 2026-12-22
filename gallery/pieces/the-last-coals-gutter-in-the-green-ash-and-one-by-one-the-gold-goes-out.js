@@ -76,7 +76,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const grid = Gallery.gridForBudget(BUDGET, size, 24);
     gw = grid.width;
     gh = grid.height;

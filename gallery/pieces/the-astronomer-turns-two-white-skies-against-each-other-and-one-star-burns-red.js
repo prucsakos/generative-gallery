@@ -33,7 +33,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     reach = Math.hypot(w, h) / 2 + 4;
     cx = w / 2;
     cy = h / 2;
@@ -65,11 +65,7 @@
     backdrop = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#030303';
       c.fillRect(0, 0, w, h);
-      const v = c.createRadialGradient(cx, cy, radius * 0.9, cx, cy, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.65)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, radius * 0.9, Math.hypot(w, h) * 0.6, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.65)', w, h);
     });
   }
 

@@ -69,7 +69,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     loopOptions.maxPoints = START_COUNT;
     loop.reset(size, START_COUNT);
     // A little irregularity so the folds are not perfectly symmetric.

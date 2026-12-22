@@ -32,7 +32,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     bx = new Float32Array(SITES);
     by = new Float32Array(SITES);
     ph = new Float32Array(SITES * 4);

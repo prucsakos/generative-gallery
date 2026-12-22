@@ -61,7 +61,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     wells = [];
     for (let k = 0; k < WELLS; k++) {
       wells.push({
@@ -97,11 +97,7 @@
       g.addColorStop(1, '#2d3216');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
-      const sun = c.createRadialGradient(w * 0.55, h * 1.02, 0, w * 0.55, h * 1.02, Math.max(w, h) * 0.55);
-      sun.addColorStop(0, 'rgba(232, 188, 92, 0.4)');
-      sun.addColorStop(1, 'rgba(232, 188, 92, 0)');
-      c.fillStyle = sun;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.55, h * 1.02, 0, Math.max(w, h) * 0.55, 'rgba(232, 188, 92, 0.4)', 'rgba(232, 188, 92, 0)', w, h);
     });
     trunks = Gallery.layer(ctx, function (c) {
       for (let k = 0; k < TRUNKS; k++) {

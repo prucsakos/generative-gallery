@@ -72,7 +72,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     blooms = DROPS.map(makeBloom);
     for (const b of blooms) {
       b.options.maxPoints = START_COUNT;
@@ -90,28 +90,12 @@
     clock = 0;
     doneAt = -1;
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0c1038');
-      g.addColorStop(1, '#070a26');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      const glow = c.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, Math.hypot(w, h) * 0.5);
-      glow.addColorStop(0, 'rgba(60, 70, 170, 0.22)');
-      glow.addColorStop(1, 'rgba(60, 70, 170, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0c1038', '#070a26');
+      Gallery.fillRadialFade(c, w * 0.5, h * 0.5, 0, Math.hypot(w, h) * 0.5, 'rgba(60, 70, 170, 0.22)', 'rgba(60, 70, 170, 0)', w, h);
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(3, 4, 16, 0)');
-      v.addColorStop(1, 'rgba(3, 4, 16, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 246, 224,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 10,' + rng.range(0.08, 0.2) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(3, 4, 16, 0)', 'rgba(3, 4, 16, 0.6)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 246, 224', lightAlpha: [0.02, 0.06], dark: '0, 0, 10', darkAlpha: [0.08, 0.2] });
     });
     rings = Gallery.layer(ctx, function () {});
     ringCtx = rings.getContext('2d');

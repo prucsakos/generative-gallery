@@ -34,7 +34,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const rng = Gallery.createRandom(seed);
     const packed = Gallery.packCirclesDescending(rng, size, {
       attempts: 8000,
@@ -49,11 +49,7 @@
 
     // The cloth: the warp and the wound spools never move, so they are painted once.
     cloth = Gallery.layer(ctx, function (c) {
-      const bg = c.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#0d1c33');
-      bg.addColorStop(1, '#07111f');
-      c.fillStyle = bg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0d1c33', '#07111f');
       const spacing = 6 * unit;
       for (let x = 0, i = 0; x < w; x += spacing, i++) {
         c.fillStyle = i % 6 === 0 ? 'rgba(130, 170, 225, 0.11)' : 'rgba(120, 160, 210, 0.05)';

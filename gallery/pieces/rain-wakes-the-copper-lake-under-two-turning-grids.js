@@ -82,11 +82,7 @@
         c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 200, 150,' + rng.range(0.012, 0.05) + ')' : 'rgba(0, 0, 0,' + rng.range(0.04, 0.12) + ')';
         c.fillRect(x, y, len, 1);
       }
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(8, 0, 6, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.3, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(8, 0, 6, 0.7)', w, h);
     });
 
     burgundyStroke = ctx.createLinearGradient(0, 0, w, h);

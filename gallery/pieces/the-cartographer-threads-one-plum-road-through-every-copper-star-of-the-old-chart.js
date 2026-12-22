@@ -91,7 +91,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     clock = 0;
     mx = Math.max(34 * unit, w * 0.045);
     my = Math.max(34 * unit, h * 0.075);
@@ -109,16 +109,8 @@
     for (let k = 0; k + 1 < stars.length; k++) if (k % 5 !== 4) joins.push([k, k + 1]);
 
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#12060f');
-      g.addColorStop(1, '#1f0b1d');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(6, 1, 8, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#12060f', '#1f0b1d');
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(6, 1, 8, 0.6)', w, h);
     });
 
     // The chart: a fine graticule, a double frame and a scale of ticks, drawn once.

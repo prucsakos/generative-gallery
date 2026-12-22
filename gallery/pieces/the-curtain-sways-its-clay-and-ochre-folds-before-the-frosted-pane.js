@@ -161,11 +161,7 @@
 
     // The frosted window: a warm light behind pale glass, a dark frame with a cross of bars.
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#3a2819');
-      g.addColorStop(1, '#170e08');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#3a2819', '#170e08');
       const glow = c.createRadialGradient(w * 0.5, h * 0.38, 0, w * 0.5, h * 0.4, Math.hypot(w, h) * 0.55);
       glow.addColorStop(0, 'rgba(255, 226, 170, 0.62)');
       glow.addColorStop(0.5, 'rgba(214, 160, 96, 0.26)');
@@ -232,11 +228,7 @@
       }));
     }
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(8, 4, 2, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(8, 4, 2, 0.7)', w, h);
     });
 
     // Let the cloth settle before it is shown.

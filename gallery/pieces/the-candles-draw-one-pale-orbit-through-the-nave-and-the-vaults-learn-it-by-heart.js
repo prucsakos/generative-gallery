@@ -55,7 +55,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const cell = CELL * unit;
     gw = Math.ceil(w / cell);
     gh = Math.ceil(h / cell);
@@ -73,11 +73,7 @@
     const nC = 9;
     for (let i = 0; i < nC; i++) candles.push({ x: ((i + 0.5) / nC) * w, ph: rng.range(0, TAU), s: rng.range(0.8, 1.15) });
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#f6f0e6');
-      g.addColorStop(1, '#efe6da');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#f6f0e6', '#efe6da');
       // Ribs of pointed arches, faint and receding.
       c.lineWidth = Math.max(1, 1.2 * unit);
       const base = h * 1.02;
@@ -89,16 +85,8 @@
       }
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(120, 100, 120, 0)');
-      v.addColorStop(1, 'rgba(120, 100, 120, 0.22)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 255, 255,' + rng.range(0.04, 0.12) + ')' : 'rgba(90, 70, 80,' + rng.range(0.03, 0.08) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(120, 100, 120, 0)', 'rgba(120, 100, 120, 0.22)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 255, 255', lightAlpha: [0.04, 0.12], dark: '90, 70, 80', darkAlpha: [0.03, 0.08] });
     });
   }
 

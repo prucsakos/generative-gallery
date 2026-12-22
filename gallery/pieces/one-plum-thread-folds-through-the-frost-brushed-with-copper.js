@@ -98,11 +98,7 @@
     }
 
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#190a16');
-      g.addColorStop(1, '#09040a');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#190a16', '#09040a');
       const glow = c.createRadialGradient(w * 0.5, h * 0.45, 0, w * 0.5, h * 0.5, Math.hypot(w, h) * 0.5);
       glow.addColorStop(0, 'rgba(120, 44, 92, 0.32)');
       glow.addColorStop(1, 'rgba(120, 44, 92, 0)');
@@ -112,11 +108,7 @@
 
     // Frost over the glass: a pale haze toward the frame, specks of ice, and short needles.
     frost = Gallery.layer(ctx, function (c) {
-      const haze = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.hypot(w, h) * 0.55);
-      haze.addColorStop(0, 'rgba(226, 204, 222, 0)');
-      haze.addColorStop(1, 'rgba(226, 204, 222, 0.4)');
-      c.fillStyle = haze;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.3, Math.hypot(w, h) * 0.55, 'rgba(226, 204, 222, 0)', 'rgba(226, 204, 222, 0.4)', w, h);
       for (let i = 0; i < 16000; i++) {
         const x = rng.next() * w;
         const y = rng.next() * h;
@@ -155,11 +147,7 @@
       c.stroke();
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(6, 2, 6, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(6, 2, 6, 0.6)', w, h);
     });
   }
 

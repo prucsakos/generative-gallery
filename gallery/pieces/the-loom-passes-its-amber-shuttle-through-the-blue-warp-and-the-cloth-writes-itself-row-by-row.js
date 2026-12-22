@@ -82,7 +82,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cols = Math.max(24, Math.round(w / (9 * unit)));
     cw = w / cols;
     ch = cw * 0.78;

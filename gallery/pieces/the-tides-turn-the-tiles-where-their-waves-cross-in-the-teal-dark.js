@@ -71,18 +71,10 @@
     }
 
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#071a22');
-      g.addColorStop(1, '#030b10');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#071a22', '#030b10');
     });
     veil = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, short * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      g.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      g.addColorStop(1, 'rgba(1, 6, 9, 0.7)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, short * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(1, 6, 9, 0.7)', w, h);
     });
     // Place the turns at their starting values so the first frame is not a wave of swinging tiles.
     primed = false;

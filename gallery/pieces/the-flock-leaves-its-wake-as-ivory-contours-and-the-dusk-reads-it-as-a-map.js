@@ -42,7 +42,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cell = CELL * unit;
     cols = Math.ceil(w / cell) + 1;
     rows = Math.ceil(h / cell) + 1;
@@ -60,18 +60,10 @@
       maxSpeed: speed * 1.2,
     };
     back = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#07110f');
-      g.addColorStop(1, '#0d1c19');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#07110f', '#0d1c19');
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 6, 5, 0)');
-      v.addColorStop(1, 'rgba(2, 6, 5, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(2, 6, 5, 0)', 'rgba(2, 6, 5, 0.55)', w, h);
       const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
       for (let i = 0; i < k; i++) {
         c.fillStyle = rng.next() < 0.5 ? 'rgba(240, 232, 200,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';

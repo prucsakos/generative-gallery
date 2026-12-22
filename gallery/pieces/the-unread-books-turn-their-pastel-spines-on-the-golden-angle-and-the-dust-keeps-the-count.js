@@ -35,31 +35,19 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const R = Math.hypot(w, h) / 2 * 1.03;
     c = R / Math.sqrt(BOOKS);
     phase = rng.range(0, TAU);
     tone = new Float32Array(BOOKS);
     for (let i = 0; i < BOOKS; i++) tone[i] = rng.range(0.9, 1.06);
     back = Gallery.layer(ctx, function (g) {
-      const bg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      bg.addColorStop(0, '#f8f3ea');
-      bg.addColorStop(1, '#ebe2d4');
-      g.fillStyle = bg;
-      g.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(g, w / 2, h / 2, 0, Math.hypot(w, h) * 0.6, '#f8f3ea', '#ebe2d4', w, h);
     });
     front = Gallery.layer(ctx, function (g) {
-      const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(120, 100, 110, 0)');
-      v.addColorStop(1, 'rgba(120, 100, 110, 0.2)');
-      g.fillStyle = v;
-      g.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(g, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(120, 100, 110, 0)', 'rgba(120, 100, 110, 0.2)', w, h);
       // Dust on everything.
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        g.fillStyle = rng.next() < 0.5 ? 'rgba(255, 255, 255,' + rng.range(0.05, 0.14) + ')' : 'rgba(90, 76, 82,' + rng.range(0.03, 0.08) + ')';
-        g.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.scatterGrain(g, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 255, 255', lightAlpha: [0.05, 0.14], dark: '90, 76, 82', darkAlpha: [0.03, 0.08] });
     });
   }
 

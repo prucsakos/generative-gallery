@@ -77,7 +77,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     rest = Math.min(w, h) * REST;
     reach = rest * REACH;
     cols = Math.ceil(w / reach) + 2;
@@ -102,11 +102,7 @@
     bg = layer(ctx, function (c) {
       c.fillStyle = '#f5efe3';
       c.fillRect(0, 0, w, h);
-      const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      g.addColorStop(0, 'rgba(120, 90, 60, 0)');
-      g.addColorStop(1, 'rgba(120, 90, 60, 0.22)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(120, 90, 60, 0)', 'rgba(120, 90, 60, 0.22)', w, h);
     }).canvas;
 
     const l = layer(ctx, function () {});

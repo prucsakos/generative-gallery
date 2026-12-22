@@ -117,11 +117,7 @@
     const s = layer(ctx);
     stone = s.canvas;
     const c = s.ctx;
-    const bg = c.createRadialGradient(w / 2, h * 0.55, 0, w / 2, h * 0.55, Math.hypot(w, h) * 0.6);
-    bg.addColorStop(0, '#0b0a0c');
-    bg.addColorStop(1, '#030304');
-    c.fillStyle = bg;
-    c.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(c, w / 2, h * 0.55, 0, Math.hypot(w, h) * 0.6, '#0b0a0c', '#030304', w, h);
     c.strokeStyle = 'rgba(' + OFF_WHITE + ', 0.08)';
     c.lineWidth = Math.max(1, unit);
     const arches = 7;

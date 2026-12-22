@@ -170,11 +170,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // The last of the sunset, low on the horizon.
-      const glow = c.createRadialGradient(w / 2, h * 1.02, 0, w / 2, h * 1.02, w * 0.6);
-      glow.addColorStop(0, 'rgba(255, 130, 60, 0.28)');
-      glow.addColorStop(1, 'rgba(255, 130, 60, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 1.02, 0, w * 0.6, 'rgba(255, 130, 60, 0.28)', 'rgba(255, 130, 60, 0)', w, h);
       for (let i = 0; i < 130; i++) {
         const a = rng.range(0.15, 0.8);
         c.fillStyle = 'rgba(235, 225, 255,' + a.toFixed(2) + ')';
@@ -185,11 +181,7 @@
       }
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(2, 1, 8, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 1, 8, 0.6)', w, h);
     });
   }
 

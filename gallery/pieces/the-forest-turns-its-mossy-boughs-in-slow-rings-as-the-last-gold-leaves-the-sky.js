@@ -96,11 +96,7 @@
       g.addColorStop(1, '#262612');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
-      const sun = c.createRadialGradient(w * 0.5, h * 1.05, 0, w * 0.5, h * 1.05, Math.max(w, h) * 0.6);
-      sun.addColorStop(0, 'rgba(230, 170, 70, 0.35)');
-      sun.addColorStop(1, 'rgba(230, 170, 70, 0)');
-      c.fillStyle = sun;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.5, h * 1.05, 0, Math.max(w, h) * 0.6, 'rgba(230, 170, 70, 0.35)', 'rgba(230, 170, 70, 0)', w, h);
     });
   }
 

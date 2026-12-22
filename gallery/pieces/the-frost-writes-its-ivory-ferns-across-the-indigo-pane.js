@@ -99,7 +99,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     // The pane: deep indigo, a little lighter toward the middle, darker at the corners.
     const g = ctx.createRadialGradient(w / 2, h * 0.46, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
     g.addColorStop(0, '#141a4a');

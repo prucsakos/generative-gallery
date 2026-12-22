@@ -55,7 +55,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     flakes = [];
     for (let k = 0; k < LAYERS.length; k++) {
       const L = LAYERS[k];
@@ -85,21 +85,13 @@
       g.addColorStop(1, '#2c2c2d');
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
-      const glow = c.createRadialGradient(w / 2, h * 0.64, 0, w / 2, h * 0.64, h * 0.7);
-      glow.addColorStop(0, 'rgba(210, 210, 210, 0.2)');
-      glow.addColorStop(1, 'rgba(210, 210, 210, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h * 0.64, 0, h * 0.7, 'rgba(210, 210, 210, 0.2)', 'rgba(210, 210, 210, 0)', w, h);
       ridge(c, 0.62, 0.3, 1.1, 'rgba(70, 70, 72, 0.92)', 'rgba(220, 220, 220, 0.34)');
       ridge(c, 0.76, 0.3, 3.9, 'rgba(42, 42, 44, 0.96)', 'rgba(210, 210, 210, 0.24)');
       ridge(c, 0.9, 0.26, 2.3, 'rgba(18, 18, 19, 1)', 'rgba(200, 200, 200, 0.16)');
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.55)', w, h);
       const r = Gallery.createRandom(seed + 4);
       const k = Math.round(Gallery.clamp((w * h) / 14, 8000, 70000));
       for (let i = 0; i < k; i++) {

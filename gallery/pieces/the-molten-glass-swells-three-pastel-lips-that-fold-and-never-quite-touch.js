@@ -53,7 +53,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     clock = 0;
     fullAt = null;
     acc = 0;
@@ -64,11 +64,7 @@
       makeRing(w * rng.range(0.46, 0.54), h * rng.range(0.58, 0.7), 26 * unit, TINTS[2], rng.range(0, TAU)),
     ];
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#f8f3ec');
-      g.addColorStop(1, '#efe8df');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#f8f3ec', '#efe8df');
     });
   }
 

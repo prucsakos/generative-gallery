@@ -35,7 +35,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h / 2;
     const R = Math.hypot(w, h) * 0.53;
@@ -56,11 +56,7 @@
       g.fillRect(0, 0, w, h);
     });
     front = Gallery.layer(ctx, function (g) {
-      const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.38, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(8, 2, 18, 0)');
-      v.addColorStop(1, 'rgba(8, 2, 18, 0.6)');
-      g.fillStyle = v;
-      g.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(g, w / 2, h / 2, Math.min(w, h) * 0.38, Math.hypot(w, h) * 0.6, 'rgba(8, 2, 18, 0)', 'rgba(8, 2, 18, 0.6)', w, h);
     });
   }
 

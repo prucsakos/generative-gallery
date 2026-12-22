@@ -95,11 +95,7 @@
       ridge(c, w, h, h * 0.78, h * 0.3, 0.5, 'rgba(58, 36, 24, 0.9)', rng);
       ridge(c, w, h, h * 0.9, h * 0.3, 0.45, 'rgba(30, 18, 12, 0.96)', rng);
       ridge(c, w, h, h * 1.02, h * 0.25, 0.4, 'rgba(12, 7, 5, 1)', rng);
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(6, 3, 2, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(6, 3, 2, 0.7)', w, h);
     });
 
     flakes = [];

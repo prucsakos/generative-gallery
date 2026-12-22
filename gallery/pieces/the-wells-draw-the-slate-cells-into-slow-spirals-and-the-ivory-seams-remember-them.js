@@ -41,7 +41,7 @@
     rng = Gallery.createRandom(seed);
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const px = PIXEL * Math.max(1, unit * 0.9);
     gw = Math.ceil(w / px);
     gh = Math.ceil(h / px);
@@ -75,11 +75,7 @@
       c.fillRect(0, 0, w, h);
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 4, 8, 0)');
-      v.addColorStop(1, 'rgba(2, 4, 8, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(2, 4, 8, 0)', 'rgba(2, 4, 8, 0.55)', w, h);
       const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
       for (let i = 0; i < k; i++) {
         c.fillStyle = rng.next() < 0.5 ? 'rgba(236, 232, 214,' + rng.range(0.02, 0.05) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';

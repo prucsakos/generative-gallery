@@ -127,18 +127,14 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     build();
     cursor = 0;
     active = [];
     backdrop = Gallery.layer(ctx, function (c) {
       c.fillStyle = '#050507';
       c.fillRect(0, 0, w, h);
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.55);
-      g.addColorStop(0, 'rgba(40, 38, 46, 0.28)');
-      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.55, 'rgba(40, 38, 46, 0.28)', 'rgba(0, 0, 0, 0)', w, h);
     });
     city = Gallery.layer(ctx, function () {});
     cityCtx = city.getContext('2d');

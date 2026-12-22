@@ -66,11 +66,7 @@
     crispCtx = crisp.getContext('2d');
     bloomCtx = bloom.getContext('2d');
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 4, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 4, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 4, 0)', 'rgba(0, 0, 4, 0.6)', w, h);
       const rng = Gallery.createRandom(seed);
       const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
       for (let i = 0; i < k; i++) {

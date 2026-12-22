@@ -66,7 +66,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     wave = [rng.range(0, TAU), rng.range(0, TAU), rng.range(0, TAU)];
     const pt = [0, 0];
     px = new Float32Array(CELLS);
@@ -82,19 +82,11 @@
     }
     drawn = 0;
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#1d1d1d');
-      g.addColorStop(1, '#0b0b0b');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#1d1d1d', '#0b0b0b');
       // Faint shelf boards: one between every four rows of cells.
       c.fillStyle = 'rgba(255, 255, 255, 0.035)';
       for (let r = 4; r < SIDE; r += 4) c.fillRect(0, my + r * ch - 1, w, 1.4);
-      const L = c.createRadialGradient(w / 2, -h * 0.2, 0, w / 2, -h * 0.2, h * 1.3);
-      L.addColorStop(0, 'rgba(255, 255, 255, 0.1)');
-      L.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      c.fillStyle = L;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, -h * 0.2, 0, h * 1.3, 'rgba(255, 255, 255, 0.1)', 'rgba(255, 255, 255, 0)', w, h);
     });
     ink = Gallery.layer(ctx, function () {});
     inkCtx = ink.getContext('2d');
@@ -109,11 +101,7 @@
         c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 255, 255,' + rng.range(0.02, 0.09) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.22) + ')';
         c.fillRect(x, y, 1, 1);
       }
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.6, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.55)', w, h);
     });
   }
 

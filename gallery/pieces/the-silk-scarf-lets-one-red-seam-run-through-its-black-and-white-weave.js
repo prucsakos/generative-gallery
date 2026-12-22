@@ -92,7 +92,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     alive = new Uint8Array(COLUMNS);
     red = new Uint8Array(COLUMNS);
     next = new Uint8Array(COLUMNS);

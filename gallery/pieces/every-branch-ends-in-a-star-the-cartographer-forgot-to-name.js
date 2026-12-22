@@ -199,11 +199,7 @@
   }
 
   function paintGround(g, w, h) {
-    const base = g.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max(w, h) * 0.75);
-    base.addColorStop(0, '#f8f3e8');
-    base.addColorStop(1, '#ece4d2');
-    g.fillStyle = base;
-    g.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(g, w / 2, h * 0.45, 0, Math.max(w, h) * 0.75, '#f8f3e8', '#ece4d2', w, h);
 
     const washes = [
       [0.12, 0.85, 0.5, 'rgba(243,163,127,0.16)'],

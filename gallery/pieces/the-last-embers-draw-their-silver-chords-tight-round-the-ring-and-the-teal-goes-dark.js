@@ -35,7 +35,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h / 2;
     radius = Math.min(w, h) * 0.47;
@@ -53,16 +53,8 @@
       flick[i * 2 + 1] = rng.range(0, TAU);
     }
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0d1113');
-      g.addColorStop(1, '#16191b');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      const v = c.createRadialGradient(cx, cy, radius * 0.9, cx, cy, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0d1113', '#16191b');
+      Gallery.fillRadialFade(c, cx, cy, radius * 0.9, Math.hypot(w, h) * 0.6, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.6)', w, h);
     });
     glow = Gallery.layer(ctx, function (c) {
       const r = c.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.05);

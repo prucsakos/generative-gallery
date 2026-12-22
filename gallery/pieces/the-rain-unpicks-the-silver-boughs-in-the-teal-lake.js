@@ -72,7 +72,7 @@
     w = size.width;
     h = size.height;
     scale = ctx.canvas.width / w;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     horizon = h * 0.56;
     baseX = w * 0.4;
     trunk = h * 0.125;

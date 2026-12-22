@@ -57,7 +57,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     // Deep blue at the old end of the ribbon, brightening to ice at the new end.
     blues = [];
     for (let i = 0; i < COPIES; i++) {
@@ -79,11 +79,7 @@
       ridge(c, h * 0.84, h * 0.26, 0.5, 'rgba(14, 24, 62, 0.95)', 'rgba(150, 190, 255, 0.28)');
       ridge(c, h * 0.94, h * 0.26, 0.45, 'rgba(8, 14, 40, 0.97)', 'rgba(120, 160, 240, 0.2)');
       ridge(c, h * 1.05, h * 0.22, 0.4, 'rgb(4, 7, 22)', 'rgba(0,0,0,0)');
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(2, 3, 14, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 3, 14, 0.7)', w, h);
     });
     flakes = [];
     for (let i = 0; i < FLAKES; i++) flakes.push({ x: rng.next() * w, y: rng.next() * h, d: rng.next(), ph: rng.range(0, TAU) });

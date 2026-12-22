@@ -59,7 +59,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     clock = 0;
     sky = Gallery.layer(ctx, function (c) {
       const g = c.createLinearGradient(0, 0, 0, h);
@@ -177,11 +177,7 @@
       for (let i = 0; i < trees.length; i++) if (trees[i].row === row) drawTree(ctx, trees[i], time);
       ctx.drawImage(hills[row], 0, 0, size.width, size.height);
     }
-    const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    g.addColorStop(0, 'rgba(4, 3, 20, 0)');
-    g.addColorStop(1, 'rgba(4, 3, 20, 0.5)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(ctx, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(4, 3, 20, 0)', 'rgba(4, 3, 20, 0.5)', w, h);
   }
 
   Gallery.animate({

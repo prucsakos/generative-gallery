@@ -53,7 +53,7 @@
     const h = size.height;
     cx = w / 2;
     cy = h / 2;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const c = (HEAD * Math.min(w, h)) / Math.sqrt(SEEDS);
     ctx.fillStyle = '#03080b';
     ctx.fillRect(0, 0, w, h);

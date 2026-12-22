@@ -233,11 +233,7 @@
       g.arc(rng.next() * w, rng.next() * h, rng.range(0.4, 1.4), 0, TAU);
       g.fill();
     }
-    const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-    g.fillStyle = v;
-    g.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(g, w / 2, h / 2, Math.min(w, h) * 0.35, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.55)', w, h);
   }
 
   // Poses one colony at growth-clock `gc` and time `time`.

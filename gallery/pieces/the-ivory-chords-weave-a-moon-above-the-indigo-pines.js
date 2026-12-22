@@ -49,7 +49,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     cx = w / 2;
     cy = h * 0.4;
     radius = Math.min(h * 0.36, w * 0.44);
@@ -62,11 +62,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // A soft halo behind the circle.
-      const halo = c.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.35);
-      halo.addColorStop(0, 'rgba(120, 120, 220, 0.22)');
-      halo.addColorStop(1, 'rgba(120, 120, 220, 0)');
-      c.fillStyle = halo;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, radius * 0.2, radius * 1.35, 'rgba(120, 120, 220, 0.22)', 'rgba(120, 120, 220, 0)', w, h);
       for (let i = 0; i < 120; i++) {
         const x = rng.next() * w;
         const y = rng.next() * h * 0.7;

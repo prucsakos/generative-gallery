@@ -101,23 +101,11 @@
     });
 
     ground = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#191d20');
-      g.addColorStop(1, '#0b0d0f');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      const glow = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) * 0.55);
-      glow.addColorStop(0, 'rgba(40, 124, 124, 0.2)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#191d20', '#0b0d0f');
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.max(w, h) * 0.55, 'rgba(40, 124, 124, 0.2)', 'rgba(0, 0, 0, 0)', w, h);
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(2, 3, 4, 0.62)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 3, 4, 0.62)', w, h);
     });
     lace = document.createElement('canvas');
     lace.width = ctx.canvas.width;

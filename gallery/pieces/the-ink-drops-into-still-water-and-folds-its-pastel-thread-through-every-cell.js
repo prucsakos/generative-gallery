@@ -87,7 +87,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const portrait = h > w;
     const along = portrait ? h : w;
     const across = portrait ? w : h;
@@ -113,11 +113,7 @@
     doneAt = -1;
     drop = rng.range(0, 3);
     paper = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#fbf8f1');
-      g.addColorStop(1, '#f4efe5');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#fbf8f1', '#f4efe5');
     });
     ink = Gallery.layer(ctx, function () {});
     const ic = ink.getContext('2d');

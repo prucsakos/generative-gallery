@@ -59,18 +59,14 @@
     x.arc(m, m, rad - 1.2, 0, TAU);
     x.stroke();
     // The catch of light.
-    const hl = x.createRadialGradient(m - rad * 0.38, m - rad * 0.42, 0, m - rad * 0.38, m - rad * 0.42, rad * 0.34);
-    hl.addColorStop(0, 'rgba(255, 238, 214, 0.9)');
-    hl.addColorStop(1, 'rgba(255, 238, 214, 0)');
-    x.fillStyle = hl;
-    x.fillRect(0, 0, SPRITE, SPRITE);
+    Gallery.fillRadialFade(x, m - rad * 0.38, m - rad * 0.42, 0, rad * 0.34, 'rgba(255, 238, 214, 0.9)', 'rgba(255, 238, 214, 0)', SPRITE, SPRITE);
     return c;
   }
 
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const rng = Gallery.createRandom(seed);
     count = Math.round(Gallery.clamp((w * h) / 330, 1200, 3600));
     const reach = Math.hypot(w, h) / 2 * 1.03;
@@ -101,16 +97,8 @@
       }
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(10, 2, 8, 0)');
-      v.addColorStop(1, 'rgba(10, 2, 8, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 210, 170,' + rng.range(0.02, 0.06) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(10, 2, 8, 0)', 'rgba(10, 2, 8, 0.55)', w, h);
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '255, 210, 170', lightAlpha: [0.02, 0.06], dark: '0, 0, 0', darkAlpha: [0.08, 0.18] });
     });
   }
 

@@ -119,7 +119,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     build();
     cursor = 0;
     active = [];
@@ -134,11 +134,7 @@
       // The moon, pale silver with a wide halo.
       const mx = w * rng.range(0.62, 0.78);
       const my = h * 0.22;
-      const hg = c.createRadialGradient(mx, my, 0, mx, my, h * 0.4);
-      hg.addColorStop(0, 'rgba(214, 228, 234, 0.3)');
-      hg.addColorStop(1, 'rgba(214, 228, 234, 0)');
-      c.fillStyle = hg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, mx, my, 0, h * 0.4, 'rgba(214, 228, 234, 0.3)', 'rgba(214, 228, 234, 0)', w, h);
       c.fillStyle = 'rgba(226, 236, 240, 0.85)';
       c.beginPath();
       c.arc(mx, my, h * 0.04, 0, TAU);

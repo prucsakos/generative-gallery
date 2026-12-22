@@ -76,11 +76,7 @@
     addRing(-3);
     nextDrop = DROP_EVERY;
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      g.addColorStop(0, '#f3e8d4');
-      g.addColorStop(1, '#e4d3b8');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.6, '#f3e8d4', '#e4d3b8', w, h);
     });
   }
 

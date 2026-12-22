@@ -44,11 +44,7 @@
     const rng = Gallery.createRandom(seed);
 
     shelf = Gallery.layer(ctx, function (c) {
-      const bg = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
-      bg.addColorStop(0, '#0d0a0c');
-      bg.addColorStop(1, '#040305');
-      c.fillStyle = bg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) * 0.55, '#0d0a0c', '#040305', w, h);
 
       // The round shelf: a fine ring, and a book standing at every pin, each a different height.
       c.strokeStyle = 'rgba(' + WHITE + ', 0.35)';
@@ -74,11 +70,7 @@
     });
 
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(cx, cy, Math.min(w, h) * 0.45, cx, cy, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(2, 1, 3, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 1, 3, 0.7)', w, h);
     });
   }
 

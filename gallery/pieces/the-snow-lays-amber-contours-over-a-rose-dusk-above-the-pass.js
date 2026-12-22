@@ -65,7 +65,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const long = Math.max(w, h);
     gw = Math.round((w / long) * GRID_LONG);
     gh = Math.round((h / long) * GRID_LONG);
@@ -97,11 +97,7 @@
       ridge(c, h * 0.8, h * 0.28, 0.5, 'rgba(14, 8, 12, 0.96)', 'rgba(232, 120, 120, 0.35)');
       ridge(c, h * 0.92, h * 0.28, 0.45, 'rgba(6, 3, 6, 0.98)', 'rgba(236, 160, 100, 0.25)');
       ridge(c, h * 1.04, h * 0.24, 0.4, 'rgb(2, 1, 3)', 'rgba(0,0,0,0)');
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(2, 1, 3, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.42, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 1, 3, 0.7)', w, h);
     });
 
     flakes = [];

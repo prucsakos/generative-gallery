@@ -34,27 +34,19 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     phase = [rng.range(0, TAU), rng.range(0, TAU), rng.range(0, TAU), rng.range(0, TAU)];
     tx = new Float32Array(TRACERS);
     ty = new Float32Array(TRACERS);
     for (let i = 0; i < TRACERS; i++) { tx[i] = rng.range(-1, 1); ty[i] = rng.range(-1, 1); }
     debt = 0;
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) * 0.6);
-      g.addColorStop(0, '#1b2224');
-      g.addColorStop(1, '#0a0d0e');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, 0, Math.hypot(w, h) * 0.6, '#1b2224', '#0a0d0e', w, h);
     });
     dust = Gallery.layer(ctx, function () {});
     dustCtx = dust.getContext('2d');
     front = Gallery.layer(ctx, function (c) {
-      const k = Math.round(Gallery.clamp((w * h) / 24, 6000, 40000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(220, 235, 236,' + rng.range(0.015, 0.05) + ')' : 'rgba(0, 0, 0,' + rng.range(0.08, 0.18) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 24, min: 6000, max: 40000, light: '220, 235, 236', lightAlpha: [0.015, 0.05], dark: '0, 0, 0', darkAlpha: [0.08, 0.18] });
     });
   }
 

@@ -35,7 +35,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     phase = [rng.range(0, TAU), rng.range(0, TAU), rng.range(0, TAU)];
     sweep = [0, 0, 0];
     backdrop = Gallery.layer(ctx, function (c) {
@@ -60,11 +60,7 @@
       c.lineTo(w, h);
       c.closePath();
       c.fill();
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.55)', w, h);
     });
     cosT = new Float32Array(POINTS + 1);
     sinT = new Float32Array(POINTS + 1);

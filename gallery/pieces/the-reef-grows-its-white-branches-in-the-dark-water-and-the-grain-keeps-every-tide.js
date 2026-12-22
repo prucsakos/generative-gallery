@@ -49,11 +49,7 @@
       c.fillStyle = v;
       c.fillRect(0, 0, w, h);
       const rng = Gallery.createRandom(seed + 1);
-      const k = Math.round(Gallery.clamp((w * h) / 12, 10000, 90000));
-      for (let i = 0; i < k; i++) {
-        c.fillStyle = rng.next() < 0.5 ? 'rgba(255, 255, 255,' + rng.range(0.03, 0.09) + ')' : 'rgba(0, 0, 0,' + rng.range(0.1, 0.22) + ')';
-        c.fillRect(rng.next() * w, rng.next() * h, 1, 1);
-      }
+      Gallery.scatterGrain(c, rng, w, h, { divisor: 12, min: 10000, max: 90000, light: '255, 255, 255', lightAlpha: [0.03, 0.09], dark: '0, 0, 0', darkAlpha: [0.1, 0.22] });
     });
   }
 

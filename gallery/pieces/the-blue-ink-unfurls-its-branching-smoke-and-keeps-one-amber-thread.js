@@ -167,11 +167,7 @@
     const h = size.height;
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#02040e');
-    bg.addColorStop(1, '#071231');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
+    Gallery.fillLinearSky(ctx, { width: w, height: h }, '#02040e', '#071231');
     ctx.globalCompositeOperation = 'lighter';
     ctx.drawImage(ink, 0, 0, w, h);
     ctx.globalCompositeOperation = 'source-over';

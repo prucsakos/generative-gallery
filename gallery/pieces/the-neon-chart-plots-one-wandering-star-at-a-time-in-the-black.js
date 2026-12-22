@@ -65,11 +65,7 @@
     const rx = w * 0.47;
     const ry = h * 0.46;
     frame = Gallery.layer(ctx, function (c) {
-      const bg = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
-      bg.addColorStop(0, '#0a0916');
-      bg.addColorStop(1, '#030308');
-      c.fillStyle = bg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) * 0.55, '#0a0916', '#030308', w, h);
 
       c.strokeStyle = 'rgba(150, 200, 255, 0.5)';
       c.lineWidth = Math.max(1, unit);

@@ -45,7 +45,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     phase = [rng.range(0, TAU), rng.range(0, TAU)];
     px = new Float32Array(BOIDS);
     py = new Float32Array(BOIDS);
@@ -92,11 +92,7 @@
       c.lineTo(w, h);
       c.closePath();
       c.fill();
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.55)', w, h);
     });
     trail = Gallery.layer(ctx, function () {});
     trailCtx = trail.getContext('2d');

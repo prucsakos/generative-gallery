@@ -141,11 +141,7 @@
     c.fillStyle = sky;
     c.fillRect(0, 0, w, h);
     // The last copper light low in the pass.
-    const glow = c.createRadialGradient(w / 2, h * 0.62, 0, w / 2, h * 0.62, w * 0.34);
-    glow.addColorStop(0, 'rgba(225, 140, 80, 0.55)');
-    glow.addColorStop(1, 'rgba(225, 140, 80, 0)');
-    c.fillStyle = glow;
-    c.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(c, w / 2, h * 0.62, 0, w * 0.34, 'rgba(225, 140, 80, 0.55)', 'rgba(225, 140, 80, 0)', w, h);
     for (let i = 0; i < LAYERS.length; i++) {
       const L = LAYERS[i];
       const g = c.createLinearGradient(0, (L.base - L.amp) * h, 0, h);

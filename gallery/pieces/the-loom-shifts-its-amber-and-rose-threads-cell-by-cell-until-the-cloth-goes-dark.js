@@ -33,7 +33,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const cell = 74 * unit;
     cols = Math.max(6, Math.round(w / cell)) + 1;
     rows = Math.max(5, Math.round(h / cell)) + 1;

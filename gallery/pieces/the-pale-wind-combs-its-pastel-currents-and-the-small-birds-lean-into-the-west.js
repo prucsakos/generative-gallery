@@ -100,11 +100,7 @@
     trailCtx.lineCap = 'round';
     debt = 0;
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#f8f3ea');
-      g.addColorStop(1, '#efe9de');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#f8f3ea', '#efe9de');
     });
   }
 

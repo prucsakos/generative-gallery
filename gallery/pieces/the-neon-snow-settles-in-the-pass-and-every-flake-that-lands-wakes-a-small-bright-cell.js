@@ -72,7 +72,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const grid = Gallery.gridForBudget(BUDGET, size, 24);
     gw = grid.width;
     gh = grid.height;
@@ -136,11 +136,7 @@
     rc.lineWidth = 7 * unit;
     rc.stroke();
     // The vignette.
-    const vg = rc.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-    vg.addColorStop(0, 'rgba(2, 2, 6, 0)');
-    vg.addColorStop(1, 'rgba(2, 2, 6, 0.55)');
-    rc.fillStyle = vg;
-    rc.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(rc, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(2, 2, 6, 0)', 'rgba(2, 2, 6, 0.55)', w, h);
   }
 
   function step() {

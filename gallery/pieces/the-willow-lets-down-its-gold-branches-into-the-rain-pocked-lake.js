@@ -161,11 +161,7 @@
       c.fillStyle = sky;
       c.fillRect(0, 0, w, horizonY);
       // A low, pale gold glow in the haze behind the willows.
-      const glow = c.createRadialGradient(w * 0.5, horizonY, 0, w * 0.5, horizonY, w * 0.5);
-      glow.addColorStop(0, 'rgba(214, 178, 96, 0.28)');
-      glow.addColorStop(1, 'rgba(214, 178, 96, 0)');
-      c.fillStyle = glow;
-      c.fillRect(0, 0, w, horizonY);
+      Gallery.fillRadialFade(c, w * 0.5, horizonY, 0, w * 0.5, 'rgba(214, 178, 96, 0.28)', 'rgba(214, 178, 96, 0)', w, horizonY);
       const water = c.createLinearGradient(0, horizonY, 0, h);
       water.addColorStop(0, '#2a3429');
       water.addColorStop(1, '#040605');
@@ -178,11 +174,7 @@
       c.fillRect(0, horizonY, w, h - horizonY);
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(2, 4, 2, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(2, 4, 2, 0.7)', w, h);
     });
 
     rings = [];

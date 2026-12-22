@@ -52,18 +52,10 @@
     frame = 0;
     finished = false;
     backdrop = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0a0a0a');
-      g.addColorStop(1, '#161616');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0a0a0a', '#161616');
     });
     front = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.4, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0,0,0,0)');
-      v.addColorStop(1, 'rgba(0,0,0,0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0,0,0,0)', 'rgba(0,0,0,0.6)', w, h);
       const k = Math.round(Gallery.clamp((w * h) / 18, 8000, 60000));
       for (let i = 0; i < k; i++) {
         c.fillStyle = rng.next() < 0.5 ? 'rgba(255,255,255,' + rng.range(0.03, 0.09) + ')' : 'rgba(0,0,0,' + rng.range(0.1, 0.25) + ')';

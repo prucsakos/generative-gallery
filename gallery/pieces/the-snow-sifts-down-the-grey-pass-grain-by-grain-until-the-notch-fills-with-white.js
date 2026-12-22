@@ -76,11 +76,7 @@
     }
 
     bg = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0c0c0e');
-      g.addColorStop(1, '#2a2a2d');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#0c0c0e', '#2a2a2d');
       // Distant ranges, faint.
       for (let band = 0; band < 2; band++) {
         c.fillStyle = band === 0 ? 'rgba(70, 70, 76, 0.55)' : 'rgba(44, 44, 49, 0.7)';

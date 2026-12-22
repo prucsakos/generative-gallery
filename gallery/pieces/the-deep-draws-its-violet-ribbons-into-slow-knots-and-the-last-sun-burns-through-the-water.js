@@ -37,7 +37,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const i1 = Math.floor(rng.next() * PAIRS.length);
     let i2 = Math.floor(rng.next() * PAIRS.length);
     if (i2 === i1) i2 = (i2 + 2) % PAIRS.length;
@@ -51,11 +51,7 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       // A faint violet glow high up, where the last light reaches.
-      const r = c.createRadialGradient(w * 0.5, h * -0.1, 0, w * 0.5, h * -0.1, h * 0.9);
-      r.addColorStop(0, 'rgba(70, 40, 130, 0.22)');
-      r.addColorStop(1, 'rgba(70, 40, 130, 0)');
-      c.fillStyle = r;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w * 0.5, h * -0.1, 0, h * 0.9, 'rgba(70, 40, 130, 0.22)', 'rgba(70, 40, 130, 0)', w, h);
       const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.hypot(w, h) * 0.62);
       v.addColorStop(0, 'rgba(0, 0, 4, 0)');
       v.addColorStop(1, 'rgba(0, 0, 4, 0.5)');

@@ -30,7 +30,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const rng = Gallery.createRandom(seed);
     const packed = Gallery.packCirclesDescending(rng, size, {
       attempts: 4200,
@@ -54,11 +54,7 @@
 
     // The ground, the dark panes and the chart lines never move, so they are painted once.
     field = Gallery.layer(ctx, function (c) {
-      const bg = c.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#223a2c');
-      bg.addColorStop(1, '#0f1d15');
-      c.fillStyle = bg;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#223a2c', '#0f1d15');
       // Lines joining stars that touch.
       c.strokeStyle = 'rgba(214, 180, 90, 0.2)';
       c.lineWidth = Math.max(0.8, unit);
@@ -88,11 +84,7 @@
         c.lineWidth = Math.max(0.8, 1.1 * unit);
         c.stroke();
       }
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(3, 8, 5, 0)');
-      v.addColorStop(1, 'rgba(3, 8, 5, 0.5)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(3, 8, 5, 0)', 'rgba(3, 8, 5, 0.5)', w, h);
       const specks = Math.round(Gallery.clamp((w * h) / 90, 3000, 14000));
       for (let i = 0; i < specks; i++) {
         c.fillStyle = 'rgba(210, 230, 190,' + rng.range(0.015, 0.05).toFixed(3) + ')';

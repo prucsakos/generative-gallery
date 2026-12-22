@@ -39,7 +39,7 @@
   function setup(ctx, size) {
     w = size.width;
     h = size.height;
-    unit = Math.max(0.8, Math.min(w, h) / 800);
+    unit = Gallery.unitOf(w, h);
     const short = Math.min(w, h);
     const yb = h * 1.01;
     // Three lancets: a taller, wider one in the middle.
@@ -84,11 +84,7 @@
     const nC = 13;
     for (let i = 0; i < nC; i++) candles.push({ x: ((i + 0.5) / nC) * w, ph: rng.range(0, TAU), s: rng.range(0.8, 1.15) });
     stone = Gallery.layer(ctx, function (c) {
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#05081a');
-      g.addColorStop(1, '#0a1230');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillLinearSky(c, { width: w, height: h }, '#05081a', '#0a1230');
       // Faint courses of stone in the dark.
       c.strokeStyle = 'rgba(70, 90, 150, 0.1)';
       c.lineWidth = 1;
@@ -119,11 +115,7 @@
         c.stroke(p);
         c.restore();
       });
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(2, 3, 10, 0)');
-      v.addColorStop(1, 'rgba(2, 3, 10, 0.55)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(2, 3, 10, 0)', 'rgba(2, 3, 10, 0.55)', w, h);
     });
   }
 

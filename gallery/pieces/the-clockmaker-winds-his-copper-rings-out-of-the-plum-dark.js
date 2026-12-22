@@ -149,11 +149,7 @@
 
     // The dial plate: dark plum with faint concentric rules at every ring.
     dial = Gallery.layer(ctx, function (c) {
-      const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) / 2);
-      g.addColorStop(0, '#2a0e26');
-      g.addColorStop(1, '#0d0510');
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) / 2, '#2a0e26', '#0d0510', w, h);
       c.strokeStyle = 'rgba(120, 36, 70, 0.1)';
       c.lineWidth = 1;
       for (let k = 0; k <= R; k += 1) {
@@ -201,11 +197,7 @@
       }
     });
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(cx, cy, S * 0.45, cx, cy, Math.hypot(w, h) * 0.6);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(6, 1, 8, 0.7)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, cx, cy, S * 0.45, Math.hypot(w, h) * 0.6, 'rgba(0, 0, 0, 0)', 'rgba(6, 1, 8, 0.7)', w, h);
     });
   }
 

@@ -52,11 +52,7 @@
     const cy = h / 2;
     c.fillStyle = '#03040a';
     c.fillRect(0, 0, w, h);
-    const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.55);
-    g.addColorStop(0, 'rgba(18, 34, 52, 0.55)');
-    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    c.fillStyle = g;
-    c.fillRect(0, 0, w, h);
+    Gallery.fillRadialFade(c, cx, cy, 0, Math.hypot(w, h) * 0.55, 'rgba(18, 34, 52, 0.55)', 'rgba(0, 0, 0, 0)', w, h);
 
     // Dim stars.
     for (let i = 0; i < 260; i++) {
@@ -142,11 +138,7 @@
     h = size.height;
     chart = Gallery.layer(ctx, paintChart);
     veil = Gallery.layer(ctx, function (c) {
-      const v = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.62);
-      v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      v.addColorStop(1, 'rgba(0, 0, 4, 0.6)');
-      c.fillStyle = v;
-      c.fillRect(0, 0, w, h);
+      Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.45, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 4, 0.6)', w, h);
     });
   }
 
