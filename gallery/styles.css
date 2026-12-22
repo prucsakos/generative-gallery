@@ -3419,3 +3419,9 @@ a {
     repeating-radial-gradient(circle at 50% 50%, transparent 0 12px, rgba(232, 238, 246, 0.3) 12px 13px),
     linear-gradient(135deg, #0b0d10, #15181d 50%, #0c0e11);
 }
+
+.art-the-wind-lays-pastel-dunes-in-long-slow-ridges-and-combs-each-crest-into-a-line {
+  background:
+    repeating-linear-gradient(160deg, transparent 0 20px, rgba(112, 86, 108, 0.5) 20px 21px, transparent 21px 26px, rgba(112, 86, 108, 0.25) 26px 27px),
+    linear-gradient(160deg, #f6efe6, #f2d0c4 30%, #dec4dc 55%, #bcd9e4 80%, #f2ece0);
+}

@@ -5906,6 +5906,24 @@
       "palette": "pastel colors on a pale background",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-wind-lays-pastel-dunes-in-long-slow-ridges-and-combs-each-crest-into-a-line": {
+      "title": "The Wind Lays Pastel Dunes in Long Slow Ridges and Combs Each Crest Into a Line",
+      "page": "gallery/pieces/the-wind-lays-pastel-dunes-in-long-slow-ridges-and-combs-each-crest-into-a-line.html",
+      "patterns": [
+        "marching squares"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T15:44:43.903Z",
+      "prompt": "Add a new piece to the gallery. Technique, marching squares over a noise field. Mood, desert dunes in the wind. Palette, pastel colors on a pale background. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to marching squares. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T15:44:13.167Z",
+      "technique": "marching squares over a noise field",
+      "mood": "desert dunes in the wind",
+      "palette": "pastel colors on a pale background",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-wind-lifts-a-neon-curtain-along-the-black-pass-as-the-snow-goes-by": {
       "title": "The Wind Lifts a Neon Curtain Along the Black Pass as the Snow Goes By",
       "page": "gallery/pieces/the-wind-lifts-a-neon-curtain-along-the-black-pass-as-the-snow-goes-by.html",
