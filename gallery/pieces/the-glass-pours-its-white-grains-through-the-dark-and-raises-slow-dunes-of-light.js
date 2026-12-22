@@ -10,7 +10,7 @@
 
   const DEFAULT_SEED = 5151;
   const NOZZLES = 3;
-  const RATE = 2; // grains per nozzle per frame
+  const RATE = 5; // grains per nozzle per frame
   const TOP_FRACTION = 0.16; // the run ends when settled sand reaches this far from the top
 
   const seed = Gallery.seedFromUrl(DEFAULT_SEED);
