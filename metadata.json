@@ -4874,6 +4874,24 @@
       "palette": "monochrome with fine grain",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-reef-hangs-its-green-veil-in-the-slow-current-and-every-knot-keeps-a-gold-polyp": {
+      "title": "The Reef Hangs Its Green Veil in the Slow Current and Every Knot Keeps a Gold Polyp",
+      "page": "gallery/pieces/the-reef-hangs-its-green-veil-in-the-slow-current-and-every-knot-keeps-a-gold-polyp.html",
+      "patterns": [
+        "cloth simulation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T16:09:10.758Z",
+      "prompt": "Add a new piece to the gallery. Technique, a hanging cloth of points and springs that sways in a soft wind. Mood, a coral reef. Palette, muted greens and gold. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cloth simulation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T16:08:34.948Z",
+      "technique": "a hanging cloth of points and springs that sways in a soft wind",
+      "mood": "a coral reef",
+      "palette": "muted greens and gold",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-reef-lets-down-its-violet-silk-and-lights-its-coral-hem": {
       "title": "The Reef Lets Down Its Violet Silk and Lights Its Coral Hem",
       "page": "gallery/pieces/the-reef-lets-down-its-violet-silk-and-lights-its-coral-hem.html",

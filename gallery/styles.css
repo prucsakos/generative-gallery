@@ -3459,3 +3459,11 @@ a {
     repeating-radial-gradient(ellipse 50% 45% at 50% 52%, transparent 0 14px, rgba(240, 240, 240, 0.35) 14px 15px),
     #040405;
 }
+
+.art-the-reef-hangs-its-green-veil-in-the-slow-current-and-every-knot-keeps-a-gold-polyp {
+  background:
+    radial-gradient(circle, rgba(232, 196, 112, 0.9) 0 1.5px, transparent 2px) 0 0 / 18px 18px,
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(150, 190, 110, 0.45) 17px 18px),
+    repeating-linear-gradient(0deg, transparent 0 17px, rgba(150, 190, 110, 0.45) 17px 18px),
+    linear-gradient(180deg, #1d4a3a, #0a1c14 60%, #030806);
+}
