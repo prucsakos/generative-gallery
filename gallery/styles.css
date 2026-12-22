@@ -3369,3 +3369,11 @@ a {
     radial-gradient(ellipse 80% 26% at 62% 30%, rgba(36, 100, 235, 0.45), transparent 72%),
     linear-gradient(180deg, #020510, #06122b 60%, #0a1a3a);
 }
+
+.art-the-clockmaker-sets-three-slow-wells-turning-and-the-white-dust-winds-itself-around-the-red-one {
+  background:
+    radial-gradient(circle at 42% 44%, rgba(255, 36, 52, 0.7) 0 2%, rgba(255, 36, 52, 0.25) 3% 9%, transparent 14%),
+    repeating-radial-gradient(circle at 56% 56%, transparent 0 7px, rgba(238, 234, 224, 0.35) 7px 8px),
+    repeating-radial-gradient(circle at 38% 62%, transparent 0 9px, rgba(238, 234, 224, 0.22) 9px 10px),
+    linear-gradient(180deg, #050507, #0c0b10);
+}
