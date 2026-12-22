@@ -3143,3 +3143,13 @@ a {
     repeating-linear-gradient(-8deg, rgba(190, 56, 92, 0.6) 0 1px, transparent 1px 5.2px),
     linear-gradient(135deg, #3a1230, #14060f);
 }
+
+.art-the-city-turns-its-amber-blocks-in-slow-rings-and-the-night-streets-remember-the-light {
+  background:
+    radial-gradient(circle at 0 0, #5a3018 0 38%, transparent 40%),
+    radial-gradient(circle at 100% 100%, #5a3018 0 38%, transparent 40%),
+    radial-gradient(circle at 0 0, #d08c42 0 48%, transparent 50%),
+    radial-gradient(circle at 100% 100%, #d08c42 0 48%, transparent 50%),
+    #120a06;
+  background-size: 44px 44px;
+}
