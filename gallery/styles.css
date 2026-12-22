@@ -3062,3 +3062,11 @@ a {
     repeating-linear-gradient(-60deg, transparent 0 9px, rgba(226, 96, 112, 0.34) 9px 10px),
     radial-gradient(ellipse at 50% 50%, #3a1020, #030103 75%);
 }
+
+.art-the-sand-falls-white-over-the-dark-roofs-of-the-sleeping-city-and-one-red-grain-keeps-the-count {
+  background:
+    linear-gradient(90deg, transparent 0 62%, rgba(255, 28, 46, 0.9) 62% 64%, transparent 64%),
+    radial-gradient(ellipse 30% 14% at 28% 46%, rgba(240, 240, 244, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 14% at 70% 66%, rgba(240, 240, 244, 0.7), transparent 70%),
+    linear-gradient(180deg, #121214 30%, #060607);
+}
