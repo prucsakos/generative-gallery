@@ -125,7 +125,6 @@
     const half = Math.hypot(w, h) / 2 + 20;
     const margin = 12;
     const lines = Math.ceil(half / pitch);
-    ctx.beginPath();
     for (let k = -lines; k <= lines; k++) {
       const o = k * pitch + offset;
       const bx = cx + nx * o;
@@ -148,6 +147,9 @@
       if (s1 <= s0) continue;
       // Points the ripples do not touch lie on a straight line, so only the ends of such a run
       // are emitted; the drawn line is identical.
+      // One stroke per line (they never overlap): a single stroke of the whole path is far
+      // slower to rasterise.
+      ctx.beginPath();
       let first = true;
       let prevBent = false;
       let pend = false;
@@ -184,8 +186,8 @@
         }
       }
       if (pend) ctx.lineTo(px, py);
+      ctx.stroke();
     }
-    ctx.stroke();
   }
 
   function draw(ctx, size, dt, time) {

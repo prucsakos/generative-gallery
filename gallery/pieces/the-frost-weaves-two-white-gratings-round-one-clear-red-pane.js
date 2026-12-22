@@ -61,10 +61,12 @@
       cy = -Math.sin(angle) * ddx + Math.cos(angle) * ddy;
       rad = area.r + warp * 2 + lineWidth + 2;
     }
-    ctx.beginPath();
+    // One stroke per hairline: they never overlap, and a single stroke of the whole path is far
+    // slower to rasterise than the same lines stroked one by one.
     for (let x = -reach; x <= reach; x += spacing) {
       if (x < cx - rad || x > cx + rad) continue;
       let pen = false;
+      ctx.beginPath();
       for (let y = -reach; y <= reach; y += 48) {
         if (y < cy - rad - 48 || y > cy + rad + 48) {
           pen = false;
@@ -76,8 +78,8 @@
           pen = true;
         } else ctx.lineTo(x + dx, y);
       }
+      ctx.stroke();
     }
-    ctx.stroke();
     ctx.restore();
   }
 

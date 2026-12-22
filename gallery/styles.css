@@ -3377,3 +3377,8 @@ a {
     repeating-radial-gradient(circle at 38% 62%, transparent 0 9px, rgba(238, 234, 224, 0.22) 9px 10px),
     linear-gradient(180deg, #050507, #0c0b10);
 }
+
+.art-the-clockmaker-winds-twelve-hours-round-one-red-hand-and-the-cells-keep-time {
+  background:
+    conic-gradient(from 0deg at 38% 46%, #ff1e2c 0deg 14deg, #fff 14deg 40deg, #777 40deg 90deg, #111 90deg 200deg, #444 200deg 280deg, #ddd 280deg 330deg, #ff1e2c 330deg 345deg, #000 345deg 360deg);
+}
