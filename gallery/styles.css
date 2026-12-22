@@ -3467,3 +3467,11 @@ a {
     repeating-linear-gradient(0deg, transparent 0 17px, rgba(150, 190, 110, 0.45) 17px 18px),
     linear-gradient(180deg, #1d4a3a, #0a1c14 60%, #030806);
 }
+
+.art-the-stone-lets-its-grey-cloth-of-moss-hang-and-every-lichen-ring-leans-with-the-wind {
+  background:
+    radial-gradient(circle at 30% 35%, transparent 0 5px, rgba(240, 240, 232, 0.7) 5px 6px, transparent 6px 10px, rgba(240, 240, 232, 0.45) 10px 11px, transparent 11px),
+    radial-gradient(circle at 68% 62%, transparent 0 4px, rgba(240, 240, 232, 0.7) 4px 5px, transparent 5px 8px, rgba(240, 240, 232, 0.45) 8px 9px, transparent 9px),
+    repeating-linear-gradient(95deg, #2c2c2c 0 14px, #1d1d1d 14px 28px, #3a3a3a 28px 36px),
+    #161616;
+}
