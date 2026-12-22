@@ -2989,3 +2989,10 @@ a {
     repeating-linear-gradient(90deg, transparent 0 4px, rgba(214, 170, 120, 0.12) 4px 5px),
     linear-gradient(180deg, #1c120d, #0f0906);
 }
+
+.art-the-silk-lifts-one-grey-thread-from-every-peg-and-the-slow-air-folds-it-again {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(214, 216, 222, 0.5) 38.5% 39.5%, transparent 40%),
+    conic-gradient(from 20deg at 50% 50%, rgba(214, 216, 222, 0.0), rgba(214, 216, 222, 0.35), rgba(214, 216, 222, 0.0), rgba(214, 216, 222, 0.28), rgba(214, 216, 222, 0.0)),
+    radial-gradient(circle at 50% 50%, #15161a, #050506);
+}
