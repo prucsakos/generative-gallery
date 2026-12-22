@@ -3121,3 +3121,11 @@ a {
     radial-gradient(circle at 82% 72%, #8a8a8a 0 9%, transparent 10%),
     #050505;
 }
+
+.art-the-glass-pours-its-white-grains-through-the-dark-and-raises-slow-dunes-of-light {
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 100%, #d8d8d8 0 60%, transparent 62%),
+    radial-gradient(ellipse 55% 32% at 75% 100%, #8c8c8c 0 60%, transparent 62%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, #4a4a4a 0 60%, transparent 62%),
+    linear-gradient(180deg, #0a0a0a, #1a1a1a);
+}
