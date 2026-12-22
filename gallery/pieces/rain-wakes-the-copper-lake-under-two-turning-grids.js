@@ -125,6 +125,7 @@
     const half = Math.hypot(w, h) / 2 + 20;
     const margin = 12;
     const lines = Math.ceil(half / pitch);
+    ctx.beginPath();
     for (let k = -lines; k <= lines; k++) {
       const o = k * pitch + offset;
       const bx = cx + nx * o;
@@ -145,49 +146,23 @@
         s1 = Math.min(s1, Math.max(a, b));
       } else if (by < -margin || by > h + margin) continue;
       if (s1 <= s0) continue;
-      // Points the ripples do not touch lie on a straight line, so only the ends of such a run
-      // are emitted; the drawn line is identical.
-      // One stroke per line (they never overlap): a single stroke of the whole path is far
-      // slower to rasterise.
-      ctx.beginPath();
       let first = true;
-      let prevBent = false;
-      let pend = false;
-      let px = 0;
-      let py = 0;
       for (let s = s0; s <= s1 + STEP; s += STEP) {
         const ss = Math.min(s, s1);
         let x = bx + dxn * ss;
         let y = by + dyn * ss;
-        const d = live.length ? ripple(x, y, time, live) : 0;
-        if (d !== 0) {
+        if (live.length) {
+          const d = ripple(x, y, time, live);
           x += nx * d;
           y += ny * d;
-          if (pend) {
-            ctx.lineTo(px, py);
-            pend = false;
-          }
-          if (first) {
-            ctx.moveTo(x, y);
-            first = false;
-          } else ctx.lineTo(x, y);
-          prevBent = true;
-        } else if (first) {
+        }
+        if (first) {
           ctx.moveTo(x, y);
           first = false;
-          prevBent = false;
-        } else if (prevBent) {
-          ctx.lineTo(x, y);
-          prevBent = false;
-        } else {
-          pend = true;
-          px = x;
-          py = y;
-        }
+        } else ctx.lineTo(x, y);
       }
-      if (pend) ctx.lineTo(px, py);
-      ctx.stroke();
     }
+    ctx.stroke();
   }
 
   function draw(ctx, size, dt, time) {
@@ -206,7 +181,7 @@
     const common = theta0 + 0.0028 * time;
     const pitch = PITCH * unit;
 
-    ctx.lineJoin = 'bevel';
+    ctx.lineJoin = 'round';
     ctx.lineCap = 'butt';
     // Burgundy first, then copper on top: the copper hides the burgundy where they cross, and
     // that occlusion is what makes the fringes.

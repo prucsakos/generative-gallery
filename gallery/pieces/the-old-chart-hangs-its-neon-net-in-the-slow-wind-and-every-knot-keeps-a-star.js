@@ -40,6 +40,8 @@
   let carry = 0;
   let starSize = null;
   let back = null;
+  const bandOf = [];
+  for (let c = 0; c < COLS; c++) bandOf.push(Math.min(BANDS - 1, Math.floor((c / (COLS - 1)) * BANDS)));
   let front = null;
 
   function setup(ctx, size) {
@@ -193,14 +195,21 @@
     // The springs, in colour bands across the net, each drawn twice: a wide faint glow, then a thin bright line.
     const paths = [];
     for (let b = 0; b < BANDS; b++) paths.push(new Path2D());
+    // Each row's springs within a band, and each column's springs, are laid as one polyline rather than
+    // as a separate piece per spring: the same lines (the joins are round, like the caps), far fewer pieces.
+    ctx.lineJoin = 'round';
     for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
+      for (let c = 0; c + 1 < COLS; c++) {
         const i = r * COLS + c;
-        const band = Math.min(BANDS - 1, Math.floor((c / (COLS - 1)) * BANDS));
-        const p = paths[band];
-        if (c + 1 < COLS) { p.moveTo(x[i], y[i]); p.lineTo(x[i + 1], y[i + 1]); }
-        if (r + 1 < ROWS) { p.moveTo(x[i], y[i]); p.lineTo(x[i + COLS], y[i + COLS]); }
+        const p = paths[bandOf[c]];
+        if (c === 0 || bandOf[c] !== bandOf[c - 1]) p.moveTo(x[i], y[i]);
+        p.lineTo(x[i + 1], y[i + 1]);
       }
+    }
+    for (let c = 0; c < COLS; c++) {
+      const p = paths[bandOf[c]];
+      p.moveTo(x[c], y[c]);
+      for (let r = 1; r < ROWS; r++) p.lineTo(x[r * COLS + c], y[r * COLS + c]);
     }
     for (let b = 0; b < BANDS; b++) {
       const col = NEON[b];

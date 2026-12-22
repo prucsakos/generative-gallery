@@ -158,13 +158,15 @@
       else if (L.front && m >= L.acc1) b = 4;
       else { b = Math.floor(t * nb); if (b >= nb) b = nb - 1; }
       bucket[i] = b;
-      var h = L.len[i] * (0.35 + 0.65 * t) * 0.5;
+      // The needle is stroked with square ends, which are much cheaper than round ones; it is made half a
+      // line width longer at each end, which is the length a round end would have added.
+      var h = L.len[i] * (0.35 + 0.65 * t) * 0.5 + spec.width * 0.5;
       var c = Math.cos(L.th[i]) * h, s = Math.sin(L.th[i]) * h;
       seg[4 * i] = L.x[i] - c; seg[4 * i + 1] = L.y[i] - s;
       seg[4 * i + 2] = L.x[i] + c; seg[4 * i + 3] = L.y[i] + s;
     }
     ctx.lineWidth = spec.width;
-    ctx.lineCap = 'round';
+    ctx.lineCap = 'butt';
     var total = L.front ? 6 : 3;
     for (var bb = 0; bb < total; bb++) {
       var col, a;

@@ -201,7 +201,11 @@
       // An arc wholly outside the window (with room for its halo) cannot show.
       if (bx1 < -24 || bx0 > W + 24 || by1 < -24 || by0 > H + 24) continue;
 
-      var any = tracePath(c, k0, k1, 1);
+      // A small arc is a short stretch of a small ring: every other sample (every fourth for the halo)
+      // keeps it as round as the eye can tell.
+      var ext = Math.max(bx1 - bx0, by1 - by0);
+      var cs = ext < 50 ? 2 : 1, hs = ext < 40 ? 4 : 2;
+      var any = tracePath(c, k0, k1, cs);
       if (!any) continue;
 
       var zc = zsum / n;
@@ -217,12 +221,12 @@
       if (hAlpha > 0 && ((fb.index + frameNo) & 1) === 0) {
         // The wide, faint halo needs neither every sample nor every frame: each fiber lays it on one
         // frame in two, twice as strong, and the trail buffer averages the two out.
-        if (tracePath(c, k0, k1, 2)) {
+        if (tracePath(c, k0, k1, hs)) {
           c.globalAlpha = clamp(2 * hAlpha * gain * mult * alphaIn, 0, 1);
           c.lineWidth = lw * 5;
           c.stroke();
         }
-        tracePath(c, k0, k1, 1);
+        tracePath(c, k0, k1, cs);
       }
       c.globalAlpha = clamp(cAlpha * gain * mult * alphaIn, 0, 1);
       c.lineWidth = lw;
