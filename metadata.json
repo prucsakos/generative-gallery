@@ -1545,6 +1545,24 @@
       "palette": "burgundy and plum with brushed copper",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "one-red-edge-folds-around-the-gathering-storm-and-the-white-rings-remember-it": {
+      "title": "One Red Edge Folds Around the Gathering Storm and the White Rings Remember It",
+      "page": "gallery/pieces/one-red-edge-folds-around-the-gathering-storm-and-the-white-rings-remember-it.html",
+      "patterns": [
+        "differential growth"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T16:04:53.783Z",
+      "prompt": "Add a new piece to the gallery. Technique, differential growth of a closed line. Mood, a storm gathering. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to differential growth. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T16:04:24.333Z",
+      "technique": "differential growth of a closed line",
+      "mood": "a storm gathering",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "one-seed-writes-its-ivory-rain-row-by-row-as-the-storm-gathers": {
       "title": "One Seed Writes Its Ivory Rain Row by Row as the Storm Gathers",
       "page": "gallery/pieces/one-seed-writes-its-ivory-rain-row-by-row-as-the-storm-gathers.html",

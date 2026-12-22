@@ -3452,3 +3452,10 @@ a {
     radial-gradient(ellipse 9% 44% at 76% 80%, rgba(150, 110, 255, 0.8), transparent 80%),
     linear-gradient(180deg, #02030a, #050816 70%, #0a0b1c);
 }
+
+.art-one-red-edge-folds-around-the-gathering-storm-and-the-white-rings-remember-it {
+  background:
+    radial-gradient(ellipse 36% 30% at 50% 52%, transparent 0 62%, rgba(255, 36, 50, 0.85) 63% 66%, transparent 67%),
+    repeating-radial-gradient(ellipse 50% 45% at 50% 52%, transparent 0 14px, rgba(240, 240, 240, 0.35) 14px 15px),
+    #040405;
+}
