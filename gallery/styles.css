@@ -3045,3 +3045,13 @@ a {
     linear-gradient(135deg, transparent 40%, rgba(190, 20, 190, 0.35) 48% 52%, transparent 60%),
     linear-gradient(180deg, #0a0414, #030208);
 }
+
+.art-the-neon-grows-up-from-the-dark-ground-branch-by-branch-and-the-storm-leans-closer {
+  background:
+    linear-gradient(0deg, rgba(120, 40, 255, 0.9) 0 4%, transparent 4%),
+    linear-gradient(8deg, transparent 0 28%, rgba(255, 40, 190, 0.8) 28% 30%, transparent 30%),
+    linear-gradient(-12deg, transparent 0 56%, rgba(40, 240, 255, 0.75) 56% 58%, transparent 58%),
+    linear-gradient(3deg, transparent 0 74%, rgba(170, 255, 90, 0.7) 74% 76%, transparent 76%),
+    radial-gradient(ellipse at 50% 0%, rgba(90, 40, 170, 0.5), transparent 70%),
+    #04030a;
+}
