@@ -3346,3 +3346,11 @@ a {
     radial-gradient(circle at 78% 20%, #fffdf8 0 5%, rgba(255, 250, 240, 0.5) 9%, transparent 22%),
     linear-gradient(180deg, #dcd6ee, #ece6f2 55%, #f4ece8);
 }
+
+.art-the-shelves-fork-into-the-dark-and-every-unread-spine-keeps-its-neon {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(255, 79, 216, 0.35) 9px 12px, transparent 12px 14px, rgba(34, 245, 224, 0.35) 14px 16px, transparent 16px 24px) 0 100% / 100% 22% no-repeat,
+    repeating-linear-gradient(35deg, transparent 0 22px, rgba(138, 92, 255, 0.4) 22px 23px, transparent 23px 44px),
+    repeating-linear-gradient(-35deg, transparent 0 22px, rgba(58, 155, 255, 0.4) 22px 23px, transparent 23px 44px),
+    linear-gradient(180deg, #04040a, #0b0620);
+}
