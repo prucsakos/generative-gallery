@@ -22,7 +22,7 @@
   const SMOOTH = 0.28; // pull toward the midpoint of the neighbours
   const REPEL = 0.55; // push from close, non-adjacent nodes
   const SWIRL = 0.025; // sideways push about the centre, like a slow wind
-  const HAZE_STRIDE = 6; // nodes skipped between points of the haze outline
+  const HAZE_STRIDE = 4; // nodes skipped between points of the haze outline
   const MAX_MOVE = 1.6; // pixels a node may move in one step
   const FLAKES = 320;
 
@@ -42,6 +42,8 @@
   let phases;
   let sky = null;
   let veil = null;
+  let hazeCanvas = null;
+  let hazeCtx = null;
   let earthFill = null;
   let flakes = [];
   let stepNo = 0;
@@ -113,6 +115,11 @@
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
     });
+    hazeCanvas = document.createElement('canvas');
+    hazeCanvas.width = Math.max(1, Math.round(ctx.canvas.width / 2));
+    hazeCanvas.height = Math.max(1, Math.round(ctx.canvas.height / 2));
+    hazeCtx = hazeCanvas.getContext('2d');
+    hazeCtx.setTransform(hazeCanvas.width / w, 0, 0, hazeCanvas.height / h, 0, 0);
     veil = Gallery.layer(ctx, function (c) {
       Gallery.fillRadialFade(c, w / 2, h / 2, Math.min(w, h) * 0.4, Math.hypot(w, h) * 0.62, 'rgba(0, 0, 0, 0)', 'rgba(8, 4, 2, 0.7)', w, h);
     });
@@ -259,19 +266,22 @@
     loop.closePath();
 
     // A soft warm haze round the edge, wide and faint, in three widths.
-    // The haze is 12 to 36 px wide, so it is traced from every sixth node: its shape is the same to
-    // the eye, and a wide stroke of a path with a sixth of the vertices is far cheaper.
+    // The haze is 12 to 36 px wide, so it is traced from every fourth node: its shape is the same to
+    // the eye, and a wide stroke of a path with a quarter of the vertices is far cheaper.
     const haze = new Path2D();
     haze.moveTo(X[0], Y[0]);
     for (let i = HAZE_STRIDE; i < n; i += HAZE_STRIDE) haze.lineTo(X[i], Y[i]);
     haze.closePath();
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(176, 104, 52, 0.07)';
+    // It is laid on a canvas of half the size and stretched over the window, which suits so soft a glow.
+    hazeCtx.clearRect(0, 0, size.width, size.height);
+    hazeCtx.lineJoin = 'round';
+    hazeCtx.lineCap = 'round';
+    hazeCtx.strokeStyle = 'rgba(176, 104, 52, 0.07)';
     for (let k = 3; k >= 1; k--) {
-      ctx.lineWidth = k * 12 * unit;
-      ctx.stroke(haze);
+      hazeCtx.lineWidth = k * 12 * unit;
+      hazeCtx.stroke(haze);
     }
+    ctx.drawImage(hazeCanvas, 0, 0, size.width, size.height);
 
     // The earth: the loop's inside, with a slow breath of light moving across it.
     ctx.save();

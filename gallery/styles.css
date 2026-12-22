@@ -3425,3 +3425,11 @@ a {
     repeating-linear-gradient(160deg, transparent 0 20px, rgba(112, 86, 108, 0.5) 20px 21px, transparent 21px 26px, rgba(112, 86, 108, 0.25) 26px 27px),
     linear-gradient(160deg, #f6efe6, #f2d0c4 30%, #dec4dc 55%, #bcd9e4 80%, #f2ece0);
 }
+
+.art-the-storm-gathers-one-pastel-line-through-the-pale-sky-and-every-fold-darkens-it {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(70, 86, 140, 0.55) 10px 12px, transparent 12px 20px),
+    repeating-linear-gradient(0deg, transparent 0 10px, rgba(240, 160, 160, 0.6) 10px 12px, transparent 12px 20px),
+    linear-gradient(180deg, rgba(92, 100, 138, 0.5), transparent 70%),
+    linear-gradient(135deg, #f6e2c0, #f4d6d0 40%, #d8d2ea 75%, #ebe7ea);
+}
