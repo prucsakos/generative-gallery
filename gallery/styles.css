@@ -3475,3 +3475,11 @@ a {
     repeating-linear-gradient(95deg, #2c2c2c 0 14px, #1d1d1d 14px 28px, #3a3a3a 28px 36px),
     #161616;
 }
+
+.art-the-chart-lets-its-amber-net-hang-into-the-rose-dusk-and-every-star-goes-out-in-the-dark {
+  background:
+    radial-gradient(circle, rgba(255, 220, 170, 0.95) 0 1.5px, transparent 2px) 0 0 / 18px 18px,
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(240, 140, 100, 0.4) 17px 18px),
+    repeating-linear-gradient(0deg, transparent 0 17px, rgba(240, 140, 100, 0.4) 17px 18px),
+    linear-gradient(180deg, #5a2a22, #2a1018 50%, #060304);
+}

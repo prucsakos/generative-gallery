@@ -2303,6 +2303,24 @@
       "palette": "off white and one vivid red on near black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-chart-lets-its-amber-net-hang-into-the-rose-dusk-and-every-star-goes-out-in-the-dark": {
+      "title": "The Chart Lets Its Amber Net Hang Into the Rose Dusk and Every Star Goes Out in the Dark",
+      "page": "gallery/pieces/the-chart-lets-its-amber-net-hang-into-the-rose-dusk-and-every-star-goes-out-in-the-dark.html",
+      "patterns": [
+        "cloth simulation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T16:16:56.631Z",
+      "prompt": "Add a new piece to the gallery. Technique, a hanging cloth of points and springs that sways in a soft wind. Mood, old star charts. Palette, amber and rose fading into black. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cloth simulation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T16:16:31.125Z",
+      "technique": "a hanging cloth of points and springs that sways in a soft wind",
+      "mood": "old star charts",
+      "palette": "amber and rose fading into black",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-city-hangs-its-white-streets-from-the-night-and-one-red-avenue-sways-in-the-wind": {
       "title": "The City Hangs Its White Streets from the Night and One Red Avenue Sways in the Wind",
       "page": "gallery/pieces/the-city-hangs-its-white-streets-from-the-night-and-one-red-avenue-sways-in-the-wind.html",
