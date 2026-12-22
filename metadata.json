@@ -4821,6 +4821,24 @@
       "palette": "deep blues with one warm accent",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-weaver-lays-one-unbroken-thread-through-every-cell-and-the-earth-colours-run": {
+      "title": "The Weaver Lays One Unbroken Thread Through Every Cell and the Earth Colours Run",
+      "page": "gallery/pieces/the-weaver-lays-one-unbroken-thread-through-every-cell-and-the-earth-colours-run.html",
+      "patterns": [
+        "hilbert curve"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T11:05:00.047Z",
+      "prompt": "Add a new piece to the gallery. Technique, a space filling Hilbert curve traced slowly with color shifting along its length. Mood, a loom weaving cloth. Palette, warm earth tones. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to hilbert curve. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T11:04:25.368Z",
+      "technique": "a space filling Hilbert curve traced slowly with color shifting along its length",
+      "mood": "a loom weaving cloth",
+      "palette": "warm earth tones",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-wells-draw-their-white-dust-into-one-red-eye-and-the-storm-closes-over-the-pass": {
       "title": "The Wells Draw Their White Dust into One Red Eye and the Storm Closes Over the Pass",
       "page": "gallery/pieces/the-wells-draw-their-white-dust-into-one-red-eye-and-the-storm-closes-over-the-pass.html",

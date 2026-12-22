@@ -2981,3 +2981,11 @@ a {
     radial-gradient(circle at 56% 46%, transparent 0 34%, rgba(244, 240, 230, 0.28) 35% 37%, transparent 38%),
     linear-gradient(180deg, #07090d, #020203);
 }
+
+.art-the-weaver-lays-one-unbroken-thread-through-every-cell-and-the-earth-colours-run {
+  background:
+    repeating-linear-gradient(90deg, rgba(214, 146, 66, 0.75) 0 5px, transparent 5px 14px) 0 0 / 100% 40% no-repeat,
+    repeating-linear-gradient(0deg, rgba(172, 80, 48, 0.75) 0 5px, transparent 5px 14px) 0 100% / 100% 60% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(214, 170, 120, 0.12) 4px 5px),
+    linear-gradient(180deg, #1c120d, #0f0906);
+}
