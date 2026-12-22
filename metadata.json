@@ -2213,6 +2213,24 @@
       "palette": "off white and one vivid red on near black",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-city-hangs-its-white-streets-from-the-night-and-one-red-avenue-sways-in-the-wind": {
+      "title": "The City Hangs Its White Streets from the Night and One Red Avenue Sways in the Wind",
+      "page": "gallery/pieces/the-city-hangs-its-white-streets-from-the-night-and-one-red-avenue-sways-in-the-wind.html",
+      "patterns": [
+        "cloth simulation"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T11:12:41.981Z",
+      "prompt": "Add a new piece to the gallery. Technique, a hanging cloth of points and springs that sways in a soft wind. Mood, a city seen from above at night. Palette, black, white and a single red. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to cloth simulation. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T11:12:08.805Z",
+      "technique": "a hanging cloth of points and springs that sways in a soft wind",
+      "mood": "a city seen from above at night",
+      "palette": "black, white and a single red",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-city-lays-two-webs-of-white-streets-and-one-red-avenue-slips-between-them": {
       "title": "The City Lays Two Webs of White Streets and One Red Avenue Slips Between Them",
       "page": "gallery/pieces/the-city-lays-two-webs-of-white-streets-and-one-red-avenue-slips-between-them.html",

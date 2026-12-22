@@ -2996,3 +2996,11 @@ a {
     conic-gradient(from 20deg at 50% 50%, rgba(214, 216, 222, 0.0), rgba(214, 216, 222, 0.35), rgba(214, 216, 222, 0.0), rgba(214, 216, 222, 0.28), rgba(214, 216, 222, 0.0)),
     radial-gradient(circle at 50% 50%, #15161a, #050506);
 }
+
+.art-the-city-hangs-its-white-streets-from-the-night-and-one-red-avenue-sways-in-the-wind {
+  background:
+    linear-gradient(90deg, transparent 0 58%, rgba(255, 36, 52, 0.85) 58% 60%, transparent 60%),
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(240, 240, 244, 0.28) 14px 15px),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(240, 240, 244, 0.28) 14px 15px),
+    linear-gradient(180deg, #060608, #030304);
+}
