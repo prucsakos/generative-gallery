@@ -3246,3 +3246,10 @@ a {
     radial-gradient(ellipse 18% 14% at 74% 34%, transparent 0 55%, rgba(150, 196, 176, 0.7) 58% 63%, transparent 66%),
     linear-gradient(180deg, #07110f, #0d1c19);
 }
+
+.art-the-wells-draw-the-slate-cells-into-slow-spirals-and-the-ivory-seams-remember-them {
+  background:
+    radial-gradient(circle at 42% 52%, rgba(255, 200, 120, 0.8) 0 4%, rgba(200, 120, 70, 0.35) 14%, transparent 34%),
+    conic-gradient(from 20deg at 42% 52%, #223850, #3a5c76 12%, #1c2c44 22%, #46688a 34%, #22384e 46%, #34546e 58%, #1a2a40 70%, #3e6080 82%, #223850),
+    #060a12;
+}
