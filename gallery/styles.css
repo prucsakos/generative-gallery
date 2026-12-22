@@ -3196,3 +3196,10 @@ a {
     linear-gradient(200deg, transparent 0 52%, #13265a 52% 100%),
     linear-gradient(180deg, #040818, #13275a);
 }
+
+.art-the-sunflower-passes-one-gold-wave-from-seed-to-seed-and-every-seed-remembers-it {
+  background:
+    repeating-conic-gradient(from 20deg at 50% 50%, rgba(236, 206, 128, 0.55) 0 1.5deg, transparent 1.5deg 13.7deg),
+    radial-gradient(circle at 50% 50%, rgba(250, 232, 176, 0.7) 0 6%, rgba(92, 130, 116, 0.5) 18%, transparent 55%),
+    linear-gradient(180deg, #060b10, #0c1a22);
+}
