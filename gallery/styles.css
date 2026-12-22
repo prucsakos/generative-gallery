@@ -3111,3 +3111,13 @@ a {
     repeating-linear-gradient(90deg, transparent 0 11px, rgba(168, 74, 44, 0.6) 11px 14px, transparent 14px 25px),
     linear-gradient(180deg, #1d120c, #100a06);
 }
+
+.art-the-loom-passes-one-red-thread-through-the-white-spools-and-the-dark-closes-over-it {
+  background:
+    linear-gradient(180deg, transparent 46%, #d61622 46% 50%, transparent 50%),
+    radial-gradient(circle at 24% 30%, #e8e8e8 0 13%, transparent 14%),
+    radial-gradient(circle at 70% 26%, #bcbcbc 0 10%, transparent 11%),
+    radial-gradient(circle at 46% 74%, #f0f0f0 0 15%, transparent 16%),
+    radial-gradient(circle at 82% 72%, #8a8a8a 0 9%, transparent 10%),
+    #050505;
+}
