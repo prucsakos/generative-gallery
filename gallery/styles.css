@@ -3261,3 +3261,12 @@ a {
     radial-gradient(circle at 54% 24%, transparent 0 5%, rgba(220, 218, 210, 0.7) 6% 8%, transparent 9%),
     #060608;
 }
+
+.art-the-night-divides-itself-into-brown-blocks-and-the-lit-streets-drift-slowly-apart {
+  background:
+    linear-gradient(112deg, transparent 0 28%, rgba(246, 176, 84, 0.7) 28.4% 29.2%, transparent 29.6% 100%),
+    linear-gradient(64deg, transparent 0 46%, rgba(246, 176, 84, 0.6) 46.4% 47.2%, transparent 47.6% 100%),
+    linear-gradient(170deg, transparent 0 60%, rgba(246, 176, 84, 0.65) 60.4% 61.2%, transparent 61.6% 100%),
+    linear-gradient(20deg, transparent 0 38%, rgba(246, 176, 84, 0.5) 38.4% 39.2%, transparent 39.6% 100%),
+    conic-gradient(from 10deg at 50% 50%, #4a2c1c, #5c3622 16%, #3a2418 30%, #66442a 44%, #42281c 58%, #54301e 72%, #3a2418 86%, #4a2c1c);
+}
