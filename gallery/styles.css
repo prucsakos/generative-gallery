@@ -3070,3 +3070,10 @@ a {
     radial-gradient(ellipse 30% 14% at 70% 66%, rgba(240, 240, 244, 0.7), transparent 70%),
     linear-gradient(180deg, #121214 30%, #060607);
 }
+
+.art-the-ivory-wheels-turn-inside-one-another-and-the-old-chart-learns-a-new-constellation {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 11px, rgba(240, 232, 208, 0.55) 11px 12px, transparent 12px 23px),
+    radial-gradient(circle at 50% 50%, transparent 0 44%, rgba(240, 232, 208, 0.45) 45% 46%, transparent 47%),
+    radial-gradient(circle at 50% 50%, #171d4d, #070a1f);
+}

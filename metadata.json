@@ -3381,6 +3381,24 @@
       "palette": "ivory lines on deep indigo",
       "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
     },
+    "the-ivory-wheels-turn-inside-one-another-and-the-old-chart-learns-a-new-constellation": {
+      "title": "The Ivory Wheels Turn Inside One Another and the Old Chart Learns a New Constellation",
+      "page": "gallery/pieces/the-ivory-wheels-turn-inside-one-another-and-the-old-chart-learns-a-new-constellation.html",
+      "patterns": [
+        "spirograph"
+      ],
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "workflow": "single-pass-pyautogui",
+      "workflow_details": null,
+      "created_at": "2026-12-22T11:57:40.710Z",
+      "prompt": "Add a new piece to the gallery. Technique, a spirograph of nested rotating circles. Mood, old star charts. Palette, ivory lines on deep indigo. Give it a poetic title, put it in its own page in the pieces folder, make it animate slowly and fill the window, and add its card to index.html in the existing card format, with the data patterns attribute of the card set to spirograph. Aim for something a person would hang on a wall. Do not change the design, layout, search or scripts of index.html, as CLAUDE.md in this folder says.",
+      "prompt_sent_at": "2026-12-22T11:57:00.611Z",
+      "technique": "a spirograph of nested rotating circles",
+      "mood": "old star charts",
+      "palette": "ivory lines on deep indigo",
+      "session": "d9148495-63c4-4d1d-8862-11ffba066bcb"
+    },
     "the-kelp-writes-its-ivory-grammar-up-from-the-indigo-floor": {
       "title": "The Kelp Writes Its Ivory Grammar Up From the Indigo Floor",
       "page": "gallery/pieces/the-kelp-writes-its-ivory-grammar-up-from-the-indigo-floor.html",
